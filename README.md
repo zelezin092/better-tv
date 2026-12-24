@@ -211,7 +211,7 @@ If something fails halfway, open `INSTALL` again. Repeating it does no harm.
 | File | What it is for |
 |---|---|
 | `INSTALL` | Puts everything on the TV |
-| `CHANGE-KEY` | Adds or changes the assistant's key, or changes company. `TROCAR-CHAVE` is the same, in Portuguese |
+| `CHANGE-KEY` | Adds or changes the assistant's key, or changes company |
 | `UNDO` | Removes everything and brings back the previous screen and assistant |
 
 The installer speaks English, or Portuguese when Windows is in Portuguese.
@@ -430,7 +430,7 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 | Folder | What it is |
 |---|---|
 | [`launcher/`](launcher/) | The home screen, version 4.4.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | The assistant, version 4.3.1 |
+| [`assistant/`](assistant/) | The assistant, version 4.3.2 |
 | [`weather/`](weather/) | Weather and tide, version 1.5.1, modified from Clean Your TV's Weather add-on |
 | [`apks/`](apks/) | The three apps already built, which the installer uses |
 | [`tools/`](tools/) | What the `INSTALL`, `CHANGE-KEY` and `UNDO` files run |

@@ -275,7 +275,7 @@ Add the key now?
 Quer colocar a chave agora?
 
 No problem: open CHANGE-KEY whenever you like.
-Sem problema: quando quiser, abra o TROCAR-CHAVE.
+Sem problema: quando quiser, abra o CHANGE-KEY.
 
 1. I will open the company's site. Sign in with your account and accept the terms, if you agree.
 1. Vou abrir o site da empresa. Entre com a sua conta e aceite os termos, se concordar.
@@ -290,13 +290,13 @@ The key shows as ***. It is encrypted here and not kept on the PC.
 A chave aparece como ***. Ela é criptografada aqui e não fica guardada no PC.
 
 The assistant did not answer on the TV. Open CHANGE-KEY in a little while.
-O assistente não respondeu na TV. Abra o TROCAR-CHAVE daqui a pouco.
+O assistente não respondeu na TV. Abra o CHANGE-KEY daqui a pouco.
 
 Paste the key and press Enter (or just Enter to leave it for later)
 Cole a chave e aperte Enter (ou só Enter para deixar para depois)
 
 No key for now. Open CHANGE-KEY whenever you like.
-Sem chave por enquanto. Quando quiser, abra o TROCAR-CHAVE.
+Sem chave por enquanto. Quando quiser, abra o CHANGE-KEY.
 
 That does not look like the whole {0} key. Copy it again on the site.
 Isso não parece a chave inteira da {0}. Copie de novo no site.

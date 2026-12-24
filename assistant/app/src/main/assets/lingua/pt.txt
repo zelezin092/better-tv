@@ -79,7 +79,7 @@ Time Mar
 Preparando 5 perguntas sobre %1$s
 Leva alguns segundos.
 Voltar sai
-Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE.
+Falta a chave do Gemini. Envie pelo computador, com o arquivo CHANGE-KEY.
 As perguntas não vieram certas desta vez.
 OK tenta de novo · Voltar sai
 Desafio: %1$s
@@ -126,7 +126,7 @@ Cancelar
 Apagar
 falta enviar
 guardada
-Envie a chave pelo computador, com o arquivo TROCAR-CHAVE.
+Envie a chave pelo computador, com o arquivo CHANGE-KEY.
 Chave antiga do Claude
 O agente não usa mais esta chave. Aperte OK para apagá-la desta TV.
 Apagar a chave do Claude?
@@ -192,7 +192,7 @@ Hoje
 Escrever
 Escreva a sua pergunta
 Empresa da IA
-De quem é a inteligência artificial que responde. Cada empresa tem a sua chave, enviada pelo computador com o arquivo TROCAR-CHAVE.
+De quem é a inteligência artificial que responde. Cada empresa tem a sua chave, enviada pelo computador com o arquivo CHANGE-KEY.
 chave guardada
 grátis, com limites
 paga

@@ -82,7 +82,7 @@ public final class QuizActivity extends Activity {
             List<Quiz.Question> got = null;
             String problem = null;
             try {
-                if (!KeyVault.has(this)) throw new Gemini.Trouble(Company.chosen(this).in(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE.")));
+                if (!KeyVault.has(this)) throw new Gemini.Trouble(Company.chosen(this).in(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo CHANGE-KEY.")));
                 Gemini g = Gemini.chosen(this, "", (n, in) -> "");
                 got = Quiz.fetch(() -> g.write(Quiz.task(), "Tema: " + theme, true));
             } catch (Gemini.Trouble e) {

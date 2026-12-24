@@ -216,7 +216,7 @@ public final class SettingsActivity extends Activity {
 
     private void addCompany() {
         Row[] r = new Row[1];
-        r[0] = row(L.t("Empresa da IA"), false, false, L.t("De quem é a inteligência artificial que responde. Cada empresa tem a sua chave, enviada pelo computador com o arquivo TROCAR-CHAVE."), () -> {
+        r[0] = row(L.t("Empresa da IA"), false, false, L.t("De quem é a inteligência artificial que responde. Cada empresa tem a sua chave, enviada pelo computador com o arquivo CHANGE-KEY."), () -> {
             int n = Company.ALL.length, now = 0;
             String[] names = new String[n], hints = new String[n];
             for (int i = 0; i < n; i++) {
@@ -467,7 +467,7 @@ public final class SettingsActivity extends Activity {
             String terms = company.google() ? googles : L.t("As perguntas vão para a %1$s. Veja no site dela o que ela guarda e quanto cobra. Nas pesquisas, as palavras da busca vão para o Google Notícias e o Bing. Não fale dados pessoais.", company.name);
             r[0].name.setText(company.in(L.t("Chave do Gemini")));
             r[0].value.setText(has ? L.t("guardada") : L.t("falta enviar"));
-            r[0].about = has ? terms : L.t("Envie a chave pelo computador, com o arquivo TROCAR-CHAVE.") + " " + terms;
+            r[0].about = has ? terms : L.t("Envie a chave pelo computador, com o arquivo CHANGE-KEY.") + " " + terms;
         };
         showKey.run();
         if (!KeyVault.hasOld(this)) return;

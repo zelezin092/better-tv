@@ -1,6 +1,6 @@
 # Changes
 
-## December 2026 (home screen 4.4.0, assistant 4.3.1, weather 1.5.1)
+## December 2026 (home screen 4.4.0, assistant 4.3.2, weather 1.5.1)
 
 **New**
 - The TV finds your city from the internet address, instead of starting in Recife. The city can be changed in the Weather app.
@@ -15,7 +15,8 @@
   used with a real key.
 - Volume, opening apps, timers and notes work without the Gemini key.
 - The project is in English now: folders, scripts and documents. The guide also exists in French, Portuguese and Spanish.
-- `INSTALL` and `UNDO` speak Portuguese by themselves when Windows is in Portuguese, so `INSTALAR` and `DESFAZER` are gone.
+- `INSTALL`, `CHANGE-KEY` and `UNDO` speak Portuguese by themselves when Windows is in Portuguese, so `INSTALAR`, `TROCAR-CHAVE` and `DESFAZER`
+  are gone.
 
 **Fixed**
 - City news came out empty or generic outside the country of the chosen language, such as Toronto with the TV in English. They now come from the

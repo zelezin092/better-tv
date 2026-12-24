@@ -213,7 +213,7 @@ Si algo falla a mitad de camino, abre `INSTALL` otra vez. Repetirlo no causa nin
 | Archivo | Para qué sirve |
 |---|---|
 | `INSTALL` | Pone todo en la TV |
-| `CHANGE-KEY` | Añade o cambia la clave del asistente, o cambia de empresa. `TROCAR-CHAVE` es lo mismo, en portugués |
+| `CHANGE-KEY` | Añade o cambia la clave del asistente, o cambia de empresa |
 | `UNDO` | Quita todo y devuelve la pantalla y el asistente de antes |
 
 Guarda la carpeta del proyecto en el PC. La subcarpeta `data`, creada por el instalador, recuerda cómo estaba tu TV antes. No envíes esa subcarpeta a
@@ -432,7 +432,7 @@ apps no cambian.
 | Carpeta | Qué es |
 |---|---|
 | [`launcher/`](launcher/) | La pantalla de inicio, versión 4.4.0, modificada a partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | El asistente, versión 4.3.1 |
+| [`assistant/`](assistant/) | El asistente, versión 4.3.2 |
 | [`weather/`](weather/) | Tiempo y marea, versión 1.5.1, modificada a partir del complemento Weather de Clean Your TV |
 | [`apks/`](apks/) | Las tres apps ya compiladas, que usa el instalador |
 | [`tools/`](tools/) | Lo que ejecutan los archivos `INSTALL`, `CHANGE-KEY` y `UNDO` |

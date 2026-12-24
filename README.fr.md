@@ -219,7 +219,7 @@ Si quelque chose échoue en cours de route, ouvrez de nouveau `INSTALL`. Recomme
 | Fichier | À quoi il sert |
 |---|---|
 | `INSTALL` | Met tout sur la TV |
-| `CHANGE-KEY` | Ajoute ou change la clé de l'assistant, ou change d'entreprise. `TROCAR-CHAVE` est le même, en portugais |
+| `CHANGE-KEY` | Ajoute ou change la clé de l'assistant, ou change d'entreprise |
 | `UNDO` | Retire tout et rétablit l'écran et l'assistant d'avant |
 
 Gardez le dossier du projet sur le PC. Le sous-dossier `data`, créé par l'installateur, se souvient de l'état de votre TV avant l'installation.
@@ -441,7 +441,7 @@ Vous avez trouvé un problème de sécurité ? Voir [SECURITY.md](SECURITY.md) (
 | Dossier | Contenu |
 |---|---|
 | [`launcher/`](launcher/) | L'écran d'accueil, version 4.4.0, modifié à partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | L'assistant, version 4.3.1 |
+| [`assistant/`](assistant/) | L'assistant, version 4.3.2 |
 | [`weather/`](weather/) | Météo et marée, version 1.5.1, modifiée à partir de l'extension Weather de Clean Your TV |
 | [`apks/`](apks/) | Les trois applications déjà compilées, utilisées par l'installateur |
 | [`tools/`](tools/) | Ce que lancent les fichiers `INSTALL`, `CHANGE-KEY` et `UNDO` |

@@ -510,7 +510,7 @@ public final class VoiceActivity extends Activity {
         heard.setText(question);
         // The plain commands got here without it: only the AI needs the key.
         if (!KeyVault.has(this)) {
-            idle(Company.chosen(this).in(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE.")));
+            idle(Company.chosen(this).in(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo CHANGE-KEY.")));
             return;
         }
         show(L.t("Pensando"));

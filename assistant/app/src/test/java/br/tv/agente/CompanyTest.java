@@ -159,7 +159,7 @@ public class CompanyTest {
         for (String[] l : L.ALL) {
             L.set(new Locale(l[0]), n -> Files.newInputStream(Paths.get("src/main/assets/lingua", n)));
             for (String s : new String[] {"A chave do Gemini não foi aceita. Se ela é nova, espere um minuto; senão, envie outra pelo computador.", "Chave do Gemini", "Apagar a chave do Gemini?",
-                    "Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE.", "O Google não oferece mais este modelo. Escolha outro nas configurações do agente."}) {
+                    "Falta a chave do Gemini. Envie pelo computador, com o arquivo CHANGE-KEY.", "O Google não oferece mais este modelo. Escolha outro nas configurações do agente."}) {
                 String said = NVIDIA.in(L.t(s));
                 assertTrue(l[0] + ": " + said, said.contains("NVIDIA") && !said.contains("Gemini") && !said.contains("Google"));
                 assertEquals(L.t(s), Company.GOOGLE.in(L.t(s)));

@@ -182,7 +182,7 @@ Veja [as outras empresas](#outras-empresas-de-ia).
 
 ![Criar a chave no site do Google e colar na janela do instalador](images/install/pt/7-key.jpg)
 
-Não quer agora? Digite **N**. Volume, abrir apps, timers e bilhetes funcionam sem a chave. Para colocar depois, abra o `TROCAR-CHAVE`.
+Não quer agora? Digite **N**. Volume, abrir apps, timers e bilhetes funcionam sem a chave. Para colocar depois, abra o `CHANGE-KEY`.
 
 ### 8. Feche a porta e aproveite
 
@@ -210,7 +210,7 @@ Se algo falhar no meio, abra o `INSTALL` de novo. Repetir não estraga nada.
 | Arquivo | Para que serve |
 |---|---|
 | `INSTALL` | Coloca tudo na TV |
-| `TROCAR-CHAVE` | Coloca ou troca a chave do assistente, ou muda de empresa. `CHANGE-KEY` é o mesmo, em inglês |
+| `CHANGE-KEY` | Coloca ou troca a chave do assistente, ou muda de empresa |
 | `UNDO` | Tira tudo e devolve a tela e o assistente de antes |
 
 O instalador fala português quando o Windows está em português; nos outros casos, inglês.
@@ -287,7 +287,7 @@ e você digita.
 
 ### Outras empresas de IA
 
-O assistente vem pronto para o Gemini e aceita chaves de outras empresas. Abra o `TROCAR-CHAVE`, escolha a empresa e cole a chave dela. As
+O assistente vem pronto para o Gemini e aceita chaves de outras empresas. Abra o `CHANGE-KEY`, escolha a empresa e cole a chave dela. As
 chaves ficam guardadas juntas: para trocar entre elas, abra o app **Agente** e use **Configurações → Empresa da IA**.
 
 | Empresa | Custo | Onde criar a chave |
@@ -374,7 +374,7 @@ A cidade é deduzida do endereço da sua internet, e alguns provedores respondem
 
 <details><summary><b>Quero trocar a chave ou desfazer, e a TV não conecta</b></summary>
 
-No fim da instalação a depuração é desligada, por segurança. O `TROCAR-CHAVE` e o `UNDO` mostram como ligar de novo. São os passos 4 e 5
+No fim da instalação a depuração é desligada, por segurança. O `CHANGE-KEY` e o `UNDO` mostram como ligar de novo. São os passos 4 e 5
 desta página.
 
 </details>
@@ -431,10 +431,10 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 | Pasta | O que é |
 |---|---|
 | [`launcher/`](launcher/) | A tela inicial, versão 4.4.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | O assistente, versão 4.3.1 |
+| [`assistant/`](assistant/) | O assistente, versão 4.3.2 |
 | [`weather/`](weather/) | Clima e maré, versão 1.5.1, modificado do complemento Weather do Clean Your TV |
 | [`apks/`](apks/) | Os três apps já compilados, que o instalador usa |
-| [`tools/`](tools/) | O que os arquivos `INSTALL`, `TROCAR-CHAVE` e `UNDO` executam |
+| [`tools/`](tools/) | O que os arquivos `INSTALL`, `CHANGE-KEY` e `UNDO` executam |
 | [`languages/`](languages/) | As traduções, um arquivo por língua |
 | [`theme/`](theme/) | Os papéis de parede e a configuração de tela das fotos |
 
