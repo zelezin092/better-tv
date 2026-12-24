@@ -1,0 +1,28 @@
+up|monte le son|augmente le volume|plus fort|monte le volume|augmente le son
+down|baisse le son|baisse le volume|moins fort|diminue le volume|diminue le son
+mute|coupe le son|muet|silence|mets en sourdine
+unmute|remets le son|rétablis le son|active le son
+pause|pause|mets en pause|mets pause
+play|lecture|reprends|continue|remets la lecture
+next|suivant|vidéo suivante|chanson suivante|épisode suivant|passe
+prev|précédent|vidéo précédente|chanson précédente|épisode précédent
+tomorrow|mon agenda de demain|mon agenda demain|qu'est-ce que j'ai demain|j'ai quoi demain|mes rendez-vous de demain
+nextweek|mon agenda de la semaine prochaine|mon agenda la semaine prochaine|qu'est-ce que j'ai la semaine prochaine|j'ai quoi la semaine prochaine
+week|mon agenda de la semaine|mon agenda cette semaine|qu'est-ce que j'ai cette semaine|j'ai quoi cette semaine|mes prochains rendez-vous
+today|mon agenda|mon agenda d'aujourd'hui|mon agenda aujourd'hui|agenda|qu'est-ce que j'ai aujourd'hui|j'ai quoi aujourd'hui|mes rendez-vous d'aujourd'hui
+off|éteins la tv dans # minutes|éteins la télé dans # minutes|éteindre la tv dans # minutes
+warn|préviens-moi dans # minutes|minuteur de # minutes|mets un minuteur de # minutes|minuteur # minutes|rappelle-moi dans # minutes
+left|combien de temps reste-t-il|il reste combien de temps|combien de temps il reste
+cancel|annule le minuteur|annule les minuteurs|arrête le minuteur|n'éteins pas la tv
+notes|mes notes|lis mes notes|montre mes notes|affiche mes notes|quelles sont mes notes
+wipe|efface toutes les notes|efface toutes mes notes|efface mes notes|supprime toutes les notes|supprime toutes mes notes
+remove|retire la note #|efface la note #|supprime la note #|retire la note numéro #
+note|note *|note que *|rappelle-moi de *|prends note de *
+quiz|quiz|on joue|jouons|lance un quiz|quiz sur *|lance un quiz sur *
+story|raconte une histoire|raconte-moi une histoire|raconte une histoire sur *|raconte-moi une histoire sur *|raconte-moi l'histoire de *
+luck|chaîne surprise|surprends-moi|chaîne au hasard
+youtube|cherche * sur youtube|recherche * sur youtube|trouve * sur youtube|mets * sur youtube
+settings|ouvre les paramètres|paramètres|ouvre les réglages|réglages|paramètres de la tv
+open|ouvre l'application *|ouvre l'appli *|ouvre *|lance *|va sur *
+yes|oui|oui s'il te plaît|d'accord|bien sûr|confirme|efface|efface tout|efface-les|vas-y
+fresh|actualité|nouvelles|score|résultat|qui a gagné|prix|combien coûte|cours du|taux de change|bitcoin|dernier|dernière|actuel|récent|aujourd'hui|hier|cette semaine|cette année|sortie|internet

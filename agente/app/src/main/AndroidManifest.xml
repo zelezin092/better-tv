@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Asked for only when the owner turns the agenda on. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <queries>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+        <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH" /></intent>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+        <provider android:authorities="br.tv.clima.painel" />
+        <provider android:authorities="com.gathin.tvhome.timers" />
+    </queries>
+    <application android:allowBackup="false" android:label="@string/app_name" android:icon="@drawable/icone"
+        android:banner="@drawable/banner" android:theme="@style/Tema"
+        android:networkSecurityConfig="@xml/rede">
+        <activity android:name=".VoiceActivity" android:exported="true" android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".SettingsActivity" android:exported="false" android:theme="@style/TemaAjustes" />
+        <activity android:name=".QuizActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="singleTop"
+            android:theme="@style/TemaAjustes" android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode|navigation" />
+        <activity android:name=".StoryActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="singleTop"
+            android:theme="@style/TemaEscuro" android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode|navigation" />
+        <!-- Open to the launcher's button for it. All it can do is open a search on YouTube from its own list. -->
+        <activity android:name=".LuckActivity" android:exported="true" android:excludeFromRecents="true" android:noHistory="true"
+            android:theme="@style/TemaEscuro" android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode|navigation">
+            <intent-filter>
+                <action android:name="br.tv.agente.CANAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- Answers only the launcher, and only once the owner turns it on. -->
+        <provider android:name=".AgendaProvider" android:authorities="br.tv.agente.agenda" android:exported="true" />
+        <!-- Only the ADB shell holds this permission. The key arrives encrypted for this TV. -->
+        <receiver android:name=".SetupReceiver" android:exported="true"
+            android:permission="android.permission.WRITE_SECURE_SETTINGS" />
+    </application>
+</manifest>

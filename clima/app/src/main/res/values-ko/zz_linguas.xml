@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_now">%1$s · 지금</string>
+    <string name="home_tomorrow">%1$s · 내일</string>
+    <string name="home_detail">최고 %1$d° · 최저 %2$d° · 습도 %3$d%%</string>
+    <string name="home_offline">날씨를 가져올 수 없음</string>
+    <string name="home_days">%1$s · 앞으로 며칠</string>
+    <string name="home_lows">최저 %1$s</string>
+    <string name="home_rain_top">%1$s · 오늘 비</string>
+    <string name="home_rain">비 올 확률 %1$d%%</string>
+    <string name="home_rain_tomorrow">내일 %1$d%%</string>
+    <string name="home_sun_top">%1$s · 오늘 해</string>
+    <string name="home_sun">%1$s~%2$s</string>
+    <string name="home_light">낮 길이 %1$d시간 %2$d분</string>
+    <string name="home_feels_top">%1$s · 바깥</string>
+    <string name="home_feels">체감 %1$d°</string>
+    <string name="home_wind">바람 %1$d km/h</string>
+    <string name="tide_top">%1$s · 조석</string>
+    <string name="tide_high">만조 약 %1$s</string>
+    <string name="tide_low">간조 약 %1$s</string>
+    <string name="tide_then_high">다음 만조 약 %1$s</string>
+    <string name="tide_then_low">다음 간조 약 %1$s</string>
+    <string name="tide_then_high_tomorrow">다음 만조 내일 약 %1$s</string>
+    <string name="tide_then_low_tomorrow">다음 간조 내일 약 %1$s</string>
+    <string name="tide_estimate">추정</string>
+</resources>

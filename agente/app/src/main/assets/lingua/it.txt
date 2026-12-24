@@ -1,0 +1,191 @@
+Senza titolo
+L'agenda è disattivata. Attivala in Impostazioni, alla voce Google Calendar.
+niente in agenda
+tutto il giorno
+; e altri %1$d
+oggi
+domani
+Prossima festività
+Cambio
+Notizie
+Nota
+Note
+Agenda
+Posso impostare da 1 a %1$d minuti.
+Per usare il timer, attiva i tasti del telecomando nelle impostazioni.
+I timer vocali sono disattivati nelle impostazioni della schermata Home.
+Non sono riuscito a contattare la schermata Home. Nessun timer è cambiato.
+Va bene, ti avviso tra %1$s.
+Va bene, la TV si spegne tra %1$s.
+Nessun timer attivo.
+Ho annullato i due timer.
+Timer annullato.
+Va bene, la TV non si spegnerà più.
+Avviso: %1$s.
+Spegnimento TV: %1$s.
+meno di 1 minuto
+, con ricerca su internet
+Non sono riuscito a finire la risposta. Prova a chiedere in un altro modo.
+Gemini ha impiegato troppo a rispondere. Riprova.
+Non sono riuscito a contattare Gemini. Controlla l'internet della TV.
+Gemini ha mandato una risposta che non ho capito. Riprova.
+Gemini non ha voluto scrivere su questo. Prova un altro tema.
+Fatto.
+La chiave di Gemini non è stata accettata. Se è nuova, aspetta un minuto; altrimenti inviane un'altra dal computer.
+Google non offre più questo modello. Scegline un altro nelle impostazioni dell'agente.
+Questa chiave di Gemini non può usare il modello.
+La quota gratuita di oggi è finita. Torna durante la notte.
+Gemini ha raggiunto il limite gratuito. Riprova tra un minuto; se continua, solo domani.
+Gemini ha un problema in questo momento. Riprova tra poco.
+Gemini ha rifiutato la richiesta (codice %1$d). Inizia un nuovo argomento e riprova.
+CANALE %1$d
+YouTube non è installato su questa TV.
+Di' che cosa annotare.
+Questa nota è troppo lunga. Il limite è di %1$d lettere.
+Questa nota c'è già.
+Ci sono già %1$d note. Togline una prima di aggiungerne un'altra.
+Annotato: %1$s.
+Nessuna nota.
+Non c'è la nota numero %1$d.
+Ho tolto la nota: %1$s.
+Quale? Di', per esempio: togli la nota 2.
+Non ho trovato una nota su %1$s.
+Più di una nota ne parla, quindi non ne ho tolta nessuna: 
+. Di' il numero: togli la nota %1$d.
+Ho cancellato tutte le note.
+Cancellare tutte le note?
+ Premi OK su Cancella, oppure il microfono e di' sì.
+Dollaro a R$ %1$.2f
+%1$s%2$.1f%% oggi · Euro a R$ %3$.2f
+Oggi: %1$s
+%1$s è domani
+%1$s tra %2$d giorni
+Volume alzato.
+Volume abbassato.
+Audio disattivato.
+Audio attivato.
+In pausa.
+Riproduco.
+Successivo.
+Precedente.
+Preparo il quiz.
+qualsiasi argomento
+Spengo le luci.
+Cerco un canale.
+Cerco su YouTube.
+Apro le impostazioni.
+Squadra Sole
+Squadra Mare
+Preparo 5 domande su %1$s
+Ci vogliono pochi secondi.
+Indietro per uscire
+Manca la chiave di Gemini. Inviala dal computer con il file TROCAR-CHAVE.
+Questa volta le domande non sono arrivate bene.
+OK riprova · Indietro per uscire
+Quiz: %1$s
+Le squadre si alternano. Le frecce sono le risposte, con 20 secondi per ognuna.\nDomande scritte da un'IA, possono contenere errori.
+OK inizia con %1$s · Indietro per uscire
+Domande scritte da un'IA, possono contenere errori
+Tempo scaduto.
+Giusto!
+Questa volta no.
+OK: prossima, per %1$s
+OK: risultato
+Pareggio!
+Vince %1$s!
+%1$d a %2$d
+OK gioca altre 5, inizia %1$s · Indietro per uscire
+Agente
+Automatico
+Automatico usa il migliore dei modelli veloci e lo fa riflettere di più quando la domanda è difficile. Se è lento o senza quota, ne risponde un altro.
+Se la sua quota finisce, l'agente ti avvisa. In Automatico risponde un altro modello.
+Modello
+consigliato
+Leggi le risposte
+Con la voce disattivata, la risposta appare solo sullo schermo.
+Voce
+Sono voci già presenti sulla TV che parlano senza internet. Nell'elenco, fermati su una per ascoltarla.
+la voce della TV
+Velocità della voce
+Usa le frecce laterali per rendere la voce più lenta o più veloce. Senti un esempio a ogni modifica. OK ripete l'esempio.
+Voce %1$d
+Tono della voce
+Rende la voce scelta più grave, a sinistra, o più acuta, a destra.
+Google Calendar
+Agenda nella schermata Home
+Mostra i prossimi impegni di oggi e domani sotto l'orologio, insieme al meteo. Li vede anche chi è nella stanza.
+Usa l'account Google già presente su questa TV.
+Account: %1$s.
+Chiedi: la mia agenda di oggi, di domani o della settimana. L'agenda viene letta solo qui e non va a Gemini.
+Senza l'autorizzazione, l'agente non legge l'agenda. Premi di nuovo OK per concederla.
+Nel piano gratuito, Google limita l'uso giornaliero, usa le domande per migliorare i suoi prodotti e delle persone possono leggerle. Nelle ricerche, le parole vanno a Google News e Bing. Non dire dati personali.
+Chiave di Gemini
+Cancellare la chiave di Gemini?
+L'agente smette di rispondere finché non ne invii un'altra dal computer.
+Annulla
+Cancella
+da inviare
+salvata
+Invia la chiave dal computer con il file TROCAR-CHAVE.
+Vecchia chiave di Claude
+L'agente non usa più questa chiave. Premi OK per cancellarla da questa TV.
+Cancellare la chiave di Claude?
+Sparisce da questa TV. Nella Claude Console esiste ancora.
+non usata
+in uso
+Risponderò con questa voce.
+Apro %1$s.
+la mia agenda di oggi, di domani o della settimana
+La voce della TV non ha risposto.
+Cerco una storia…
+La storia non è arrivata intera. Chiedila di nuovo.
+Vuoi che spenga la TV?
+Spegni
+Non sono riuscito a spegnere la TV. Usa il tasto del telecomando.
+Non ora
+Tutto pronto.
+Parla
+sì
+Nuovo argomento
+Puoi chiedere altro.
+Impostazioni
+Ti ascolto
+Non ho sentito nulla. Premi OK su Parla per riprovare.
+Il riconoscimento vocale è senza internet.
+Non ho capito. Premi OK su Parla per riprovare.
+Questa TV non ha aperto il riconoscimento vocale.
+Senza il microfono non posso sentire.
+Sto pensando
+Cerco su internet
+Non sono riuscito a modificare le note. Riprova.
+Google Calendar, letto solo su questa TV
+Ho avuto un problema imprevisto. Riprova.
+Ferma
+Mi sono fermato. Premi OK su Parla quando vuoi.
+normale
+il più veloce
+Il più veloce.
+veloce, meno recente
+Veloce, di una generazione precedente.
+più intelligente, più lento
+Più intelligente, ma nel piano gratuito è spesso lento.
+il più intelligente, molto lento
+Il più intelligente, ma nel piano gratuito può superare i 40 secondi.
+Capodanno
+Carnevale
+Venerdì Santo
+Pasqua
+Corpus Domini
+Tiradentes
+Festa del Lavoro
+Festa dell'Indipendenza
+Nostra Signora di Aparecida
+Commemorazione dei defunti
+Proclamazione della Repubblica
+Giornata della Coscienza Nera
+Natale
+cultura generale
+Domani
+Nei prossimi 7 giorni
+La prossima settimana
+Oggi

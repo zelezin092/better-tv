@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_now">%1$s · şimdi</string>
+    <string name="home_tomorrow">%1$s · yarın</string>
+    <string name="home_detail">En yüksek %1$d° · En düşük %2$d° · Nem %%%3$d</string>
+    <string name="home_offline">Hava durumu alınamıyor</string>
+    <string name="home_days">%1$s · önümüzdeki günler</string>
+    <string name="home_lows">En düşükler %1$s</string>
+    <string name="home_rain_top">%1$s · bugün yağmur</string>
+    <string name="home_rain">Yağmur olasılığı %%%1$d</string>
+    <string name="home_rain_tomorrow">Yarın %%%1$d</string>
+    <string name="home_sun_top">%1$s · bugün güneş</string>
+    <string name="home_sun">%1$s - %2$s</string>
+    <string name="home_light">%1$d sa %2$d dk gün ışığı</string>
+    <string name="home_feels_top">%1$s · dışarısı</string>
+    <string name="home_feels">Hissedilen %1$d°</string>
+    <string name="home_wind">Rüzgâr %1$d km/sa</string>
+    <string name="tide_top">%1$s · gelgit</string>
+    <string name="tide_high">Deniz yükselmesi yaklaşık %1$s</string>
+    <string name="tide_low">Deniz alçalması yaklaşık %1$s</string>
+    <string name="tide_then_high">Sonra yükselme yaklaşık %1$s</string>
+    <string name="tide_then_low">Sonra alçalma yaklaşık %1$s</string>
+    <string name="tide_then_high_tomorrow">Sonra yarın yükselme yaklaşık %1$s</string>
+    <string name="tide_then_low_tomorrow">Sonra yarın alçalma yaklaşık %1$s</string>
+    <string name="tide_estimate">Tahmini</string>
+</resources>

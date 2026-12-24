@@ -1,0 +1,471 @@
+[A]
+Başlıksız
+Takvim kapalı. Ayarlar'da Google Takvim seçeneğinden aç.
+takvimde bir şey yok
+tüm gün
+; ve %1$d tane daha
+bugün
+yarın
+Sonraki tatil
+Döviz kuru
+Haberler
+@10
+Not
+Notlar
+Takvim
+1 ile %1$d dakika arasında ayarlayabilirim.
+Zamanlayıcı için ayarlardan kumanda tuşlarını aç.
+Sesli zamanlayıcılar ana ekran ayarlarında kapalı.
+Ana ekrana ulaşamadım. Hiçbir zamanlayıcı değişmedi.
+Tamam, haber veririm. Süre: %1$s.
+Tamam, TV kapanacak. Süre: %1$s.
+Açık zamanlayıcı yok.
+@20
+İki zamanlayıcıyı da iptal ettim.
+Zamanlayıcı iptal edildi.
+Tamam, TV artık kapanmayacak.
+Hatırlatma: %1$s.
+TV'nin kapanması: %1$s.
+1 dakikadan az
+, internet aramasıyla
+Bu yanıtı tamamlayamadım. Başka türlü sormayı dene.
+Gemini'nin yanıtı çok uzun sürdü. Tekrar dene.
+Gemini'ye ulaşamadım. TV'nin internetini kontrol et.
+@30
+Gemini anlamadığım bir yanıt gönderdi. Tekrar dene.
+Gemini bu konuda yazmak istemedi. Başka bir konu dene.
+Tamam.
+Gemini anahtarı kabul edilmedi. Yeniyse bir dakika bekle; değilse bilgisayardan başka bir tane gönder.
+Google bu modeli artık sunmuyor. Asistan ayarlarından başka birini seç.
+Bu Gemini anahtarının modeli kullanma izni yok.
+Bugünkü ücretsiz kota bitti. Gece yenilenir.
+Gemini ücretsiz sınıra ulaştı. Bir dakika sonra tekrar dene; sürerse yarını bekle.
+Gemini şu anda sorun yaşıyor. Biraz sonra tekrar dene.
+Gemini isteği reddetti (kod %1$d). Yeni bir konu başlatıp tekrar dene.
+@40
+KANAL %1$d
+Bu TV'de YouTube yüklü değil.
+Ne not edeceğimi söyle.
+Bu not çok uzun. Sınır %1$d harf.
+Bu not zaten var.
+Zaten %1$d not var. Yenisini eklemeden önce birini sil.
+Not edildi: %1$s.
+Not yok.
+%1$d numaralı not yok.
+Notu sildim: %1$s.
+@50
+Hangisi? Örneğin şöyle de: 2 numaralı notu sil.
+Bununla ilgili not bulamadım: %1$s.
+Birden fazla not bundan söz ediyor, bu yüzden hiçbirini silmedim: 
+. Numarayı söyle: %1$d numaralı notu sil.
+Tüm notları sildim.
+Tüm notlar silinsin mi?
+ Sil düğmesinde OK'a bas ya da mikrofona basıp evet de.
+Dolar: R$ %1$.2f
+Günlük %1$s%2$.1f%% · Euro: R$ %3$.2f
+Bugün: %1$s
+@60
+%1$s yarın
+%1$s: %2$d gün sonra
+Ses açıldı.
+Ses kısıldı.
+Sessiz.
+Ses geri geldi.
+Duraklatıldı.
+Devam ediyor.
+Sonraki.
+Önceki.
+@70
+Yarışmayı hazırlıyorum.
+herhangi bir konu
+Işıkları kapatıyorum.
+Bir kanal arıyorum.
+YouTube'da arıyorum.
+Ayarları açıyorum.
+Güneş Takımı
+Deniz Takımı
+5 soru hazırlanıyor: %1$s
+Birkaç saniye sürer.
+@80
+Geri: çıkış
+Gemini anahtarı eksik. Bilgisayardan TROCAR-CHAVE dosyasıyla gönder.
+Sorular bu kez doğru gelmedi.
+OK: tekrar dene · Geri: çıkış
+Yarışma: %1$s
+Takımlar sırayla oynar. Oklar yanıtlardır, her soru için 20 saniye var.\nSoruları yapay zekâ yazdı, hata olabilir.
+OK: başla, ilk: %1$s · Geri: çıkış
+Soruları yapay zekâ yazdı, hata olabilir
+Süre bitti.
+Doğru!
+@90
+Bu sefer olmadı.
+OK: sonraki, sıra: %1$s
+OK: sonuç
+Berabere!
+%1$s kazandı!
+%1$d - %2$d
+OK: 5 soru daha, ilk: %1$s · Geri: çıkış
+Asistan
+Otomatik
+Otomatik, hızlı modellerin en iyisini kullanır ve soru zor olunca onu daha çok düşündürür. Yavaşlarsa ya da kotası biterse başka biri yanıtlar.
+@100
+Kotası biterse asistan haber verir. Otomatik'te başka bir model yanıtlar.
+Model
+önerilen
+Yanıtları seslendir
+Ses kapalıyken yanıt yalnızca ekranda görünür.
+Ses
+Bunlar TV'de zaten bulunan ve internetsiz konuşan sesler. Dinlemek için listede birinin üzerinde dur.
+TV'nin sesi
+Konuşma hızı
+Sol ve sağ oklarla sesi yavaşlat ya da hızlandır. Her değişiklikte bir örnek duyarsın. OK örneği tekrarlar.
+@110
+Ses %1$d
+Ses tonu
+Seçilen sesi sola doğru kalınlaştırır, sağa doğru inceltir.
+Google Takvim
+Ana ekranda takvim
+Bugünün ve yarının sıradaki etkinliklerini saatin altında hava durumuyla birlikte gösterir. Odadaki herkes görür.
+Bu TV'de zaten bulunan Google hesabını kullanır.
+Hesap: %1$s.
+Şöyle sor: bugünkü takvimim, yarınki takvimim ya da bu haftaki takvimim. Takvim yalnızca burada okunur ve Gemini'ye gitmez.
+İzin olmadan asistan takvimi okuyamaz. İzin vermek için tekrar OK'a bas.
+@120
+Ücretsiz planda Google günlük kullanımı sınırlar, soruları ürünlerini geliştirmek için kullanır ve insanlar bunları okuyabilir. Aramalarda sözcükler Google Haberler'e ve Bing'e gider. Kişisel bilgi söyleme.
+Gemini anahtarı
+Gemini anahtarı silinsin mi?
+Bilgisayardan başka bir tane gönderene kadar asistan yanıt vermez.
+İptal
+Sil
+gönderilmedi
+kayıtlı
+Anahtarı bilgisayardan TROCAR-CHAVE dosyasıyla gönder.
+Eski Claude anahtarı
+@130
+Asistan bu anahtarı artık kullanmıyor. Bu TV'den silmek için OK'a bas.
+Claude anahtarı silinsin mi?
+Bu TV'den silinir. Claude Console'da durmaya devam eder.
+kullanılmıyor
+kullanılıyor
+Sana bu sesle yanıt vereceğim.
+Açılıyor: %1$s.
+bugünkü takvimim, yarınki takvimim ya da bu haftaki takvimim
+TV'nin sesi yanıt vermedi.
+Bir hikâye arıyorum…
+@140
+Hikâye eksik geldi. Yeniden iste.
+TV'yi kapatmamı ister misin?
+Kapat
+TV'yi kapatamadım. Kumandadaki tuşu kullan.
+Şimdi değil
+Her şey hazır.
+Konuş
+evet
+Yeni konu
+Başka bir şey sorabilirsin.
+@150
+Ayarlar
+Seni dinliyorum
+Hiçbir şey duymadım. Tekrar denemek için Konuş düğmesinde OK'a bas.
+Ses tanımanın interneti yok.
+Anlamadım. Tekrar denemek için Konuş düğmesinde OK'a bas.
+Bu TV ses tanımayı açmadı.
+Mikrofon olmadan duyamam.
+Düşünüyorum
+İnternette arıyorum
+Notları değiştiremedim. Tekrar dene.
+@160
+Google Takvim, yalnızca bu TV'de okunur
+Beklenmedik bir sorun oldu. Tekrar dene.
+Dur
+Durdum. İstediğinde Konuş düğmesinde OK'a bas.
+normal
+en hızlısı
+En hızlısı.
+hızlı, daha eski
+Hızlı, önceki nesilden.
+daha akıllı, daha yavaş
+@170
+Daha akıllı, ama ücretsiz planda çoğunlukla yavaş.
+en akıllısı, çok yavaş
+En akıllısı, ama ücretsiz planda 40 saniyeyi geçebilir.
+Yılbaşı
+Karnaval
+Kutsal Cuma
+Paskalya
+Corpus Christi
+Tiradentes Günü
+İşçi Bayramı
+@180
+Bağımsızlık Günü
+Aparecida Meryem Ana Günü
+Ölüler Günü
+Cumhuriyetin İlanı
+Siyah Bilinci Günü
+Noel
+genel kültür
+Yarın
+Önümüzdeki 7 gün
+Gelecek hafta
+@190
+Bugün
+[C]
+%1$s · şimdi
+%1$s · yarın
+En yüksek %1$d° · En düşük %2$d° · Nem %%%3$d
+Hava durumu alınamıyor
+%1$s · önümüzdeki günler
+En düşükler %1$s
+%1$s · bugün yağmur
+Yağmur olasılığı %%%1$d
+Yarın %%%1$d
+%1$s · bugün güneş
+@10
+%1$s - %2$s
+%1$d sa %2$d dk gün ışığı
+%1$s · dışarısı
+Hissedilen %1$d°
+Rüzgâr %1$d km/sa
+%1$s · gelgit
+Deniz yükselmesi yaklaşık %1$s
+Deniz alçalması yaklaşık %1$s
+Sonra yükselme yaklaşık %1$s
+Sonra alçalma yaklaşık %1$s
+@20
+Sonra yarın yükselme yaklaşık %1$s
+Sonra yarın alçalma yaklaşık %1$s
+Tahmini
+[L]
+Her satıra kaç uygulama sığacağı. Daha az uygulama, daha büyük kutular demektir.
+Kaydırmadan önce ana satırın altında kaç uygulama satırı görüneceği.
+Ana satırın arkasındaki şeridin duvar kâğıdından ne kadar ayrıldığı.
+Temanınki, resmi günün saatine göre değiştirir.
+12 ya da 24 saat, ya da TV ile aynı.
+Animasyonlar
+Uygulamalar arasında geçerken hareket. Kapalıyken ana ekran daha hafiftir.
+TV açılınca bir uygulamayı kendiliğinden açar.
+Temayı izle
+Bu ekranda değiştirilen her seçenek temanın ayarına döner.
+@10
+Seçimlerimi geri al
+kullanılıyor
+Ağ, ses, görüntü, hesaplar ve TV'nin diğer ayarları.
+Saatin altındaki satır
+Saatin altında hava, takvim, haberler ve daha fazlası: neyin ne kadar görüneceğini seç.
+özelleştir
+Paneli göster
+Ana ekranda saatin altında sırayla görünen satırlar.
+Her birinin süresi
+Her satırın ne kadar kalacağı. Örnekteki çubuk bu sürede dolar.
+@20
+Geçiş efekti
+Bir satırın yerini sonrakine nasıl bıraktığı.
+Yok
+Solma
+Kayma
+Yazı boyutu
+Büyük, yalnızca uygulamaların üstünde yer varken büyür.
+Küçük
+Normal
+Büyük
+@30
+İlk gelen
+Diğerleri bu listenin sırasını izler.
+Liste sırası
+Şu anki hava
+Sıcaklık, gökyüzü, en yüksek, en düşük ve nem.
+Yarınki hava
+Yarının en yüksek ve en düşük sıcaklığı ve gökyüzü.
+Sonraki 3 gün
+Önümüzdeki üç günün en yüksek ve en düşük sıcaklıkları.
+Yağmur olasılığı
+@40
+Bugün ve yarın için.
+Gün doğumu ve batımı
+Bugünün saatleri ve gün ışığının süresi.
+Hissedilen, rüzgâr ve hava
+Hissedilen sıcaklık, rüzgâr ve hava kalitesi.
+Takvim
+Bugünün ve yarının etkinlikleri. Önce asistan ayarlarından Google Takvim ve Ana ekranda takvim seçeneklerini aç.
+Sonraki tatil
+Brezilya'daki bir sonraki resmî tatile kaç gün kaldığı.
+Dolar ve euro
+@50
+Real cinsinden fiyat, yarım saatte bir okunur.
+Haberler
+Kaç Google Haberler başlığının sırayla görüneceği. En solda hiç yok.
+Haber konusu
+Hangi başlıkların geleceği.
+Mesaj
+Sana ait bir satır, örneğin evdekilere bir mesaj.
+boş
+Buraya yaz
+Kaydet
+@60
+Temizle
+Başa dön
+Yalnızca bu ekranın seçenekleri.
+Bu ekranın seçenekleri ilk hâline döner ve mesajın silinir.
+Sıfırla
+Kapalı: saatin altında bir şey görünmez.
+Burada görmek için listeden bir şey aç.
+Örnek görmek için aç.
+Şu an gösterecek bir şey yok.
+Burada görmek için bir şey yaz.
+@70
+Kumanda tuşları
+Kumandadaki her tuşun ne yapacağını seç.
+Tuş değişiklikleri
+kapalı, OK'a bas
+OK'a bas, sonra Cihaz Tercihleri, Erişilebilirlik, Kumanda tuşları yolunu izleyip aç. Tuşları ve Netflix ya da Prime Video'yu değiştirirsen hangi uygulamanın açıldığını görür. Ekranı asla görmez.
+Kumanda tuşlarına launcher ayarlarında seçtiğin görevleri verir. Tuşları ve Netflix ya da Prime Video'yu değiştirirsen hangi uygulamanın açıldığını görür; ekrandakini asla görmez.
+Hepsi eskisi gibi
+Her tuş hep yaptığını yapar.
+Güç, ses, oklar ve OK hiç değişmez.\n\nListede bulmak için başka bir tuşa bas.
+Ana ekran
+@80
+Geri
+Asistan (mikrofon)
+Menü
+Uygulamalar
+Ayarlar
+Sessiz
+Giriş
+Özel tuş %1$s
+Ne yapacağını seçmek için OK'a bas.
+Ne yapacağını seçmek için OK'a bas. Basılı tutulunca hep kendi işini yapar, böylece bir uygulamada takılı kalmazsın.
+@90
+Özgün
+Uygulama aç…
+Hiçbir şey
+Ana ekrana git
+Geri dön
+Asistanla konuş
+Son uygulamalar
+TV ayarları
+Launcher ayarları
+Oynat ya da duraklat
+@100
+Sonraki
+Önceki
+Sessiz
+Bildirimler
+Güç menüsü
+Bekleme
+Bu uygulamayı TV'nin kendisi açar: seçtiğin görevden önce bir an görünebilir.
+Ekran koruyucu
+Sahneler, renkler, saat ve ne zaman başlayacağı.
+Sahne
+@110
+Sol ve sağ, sahneleri örnekte dener. OK tüm listeyi gösterir.
+Duvar kâğıdı
+Yumuşak ışıltı
+Tamamen siyah
+Yıldızlar
+Kuzey ışıkları
+Ateş böcekleri
+Kar
+Baloncuklar
+Dijital yağmur
+@120
+Havai fişek
+Beni şaşırt
+Renk
+Sahnenin kendi renkleri ya da tek bir renk. Duvar kâğıdını değiştirmez.
+Sahnenin kendisi
+Kehribar
+Mavi
+Yeşil
+Mor
+Pembe
+@130
+Beyaz
+Hız
+Hareketli sahnelerin ne kadar hızlı olduğu.
+Sakin
+Normal
+Canlı
+Parlaklık
+Gece yatak odasında koyu olması daha rahattır.
+Saati göster
+Ekranda iz bırakmasın diye her dakika yer değiştirir.
+@140
+Saat boyutu
+Saatin, tarihin ve hava durumunun boyutu.
+Hava durumunu göster
+Saatin altında şu anki sıcaklık ve gökyüzü.
+28°  Parçalı bulutlu
+Ana ekranda başlama süresi
+Ana ekranda kumandaya dokunmadan geçen süre. Uygulamalarda TV'nin kendi süresi geçerlidir.
+Hiçbir zaman
+Şimdi gör
+Tam ekran açar. Herhangi bir tuş geri döner.
+@150
+TV'nin ekran koruyucusu
+Uygulamalarda görünen. TV'nin listesini, diğerleri ve başlama süresiyle birlikte açar.
+bu
+başka biri
+Yalnızca ekran koruyucu seçeneklerini ilk hâline döndürür.
+Recife'ye açılan pencere
+Havai fişek at
+Oklar ve OK tam ekranda fişek atar. Geri: çıkış.
+Oklar fişek atar · OK büyük bir tane · Geri: çıkış
+Yılbaşı geri sayımı
+@160
+31 Aralık 23.59'da, ana ekran ya da saati görünüyorsa. Asla bir uygulamanın üstünde değil.
+Geri sayımı şimdi gör
+Son 15 saniye ve havai fişekler, herhangi bir gün. Geri: çıkış.
+%1$d yılına 1 dakika
+Mutlu yıllar %1$d!
+Sesli zamanlayıcılar
+Asistana şöyle de: \"12 dakika sonra haber ver\" ya da \"30 dakika sonra televizyonu kapat\". Kapatmak onları iptal eder.
+Zamanlayıcı  %1$d:%2$02d
+Süre bitti
+TV 1 dakika sonra kapanacak · Geri: iptal
+@170
+TV %1$d sn sonra kapanacak · Geri: iptal
+Gelgit
+Kıyı kentlerinde bir sonraki yükselme ya da alçalma. Tahminidir: seyir için kullanma.
+Sesli notlar
+Asistandan not etmesini istediklerin. Şöyle de: \"not al kahve al\". TV'nin önündeki herkes görür.
+Sürpriz kanal
+Dil
+Ana ekran, hava durumu ve sesli asistan için. Asistan da bu dilde dinler ve konuşur.
+TV ile aynı
+Öne çıkanlar|Brezilya|Dünya|Spor|Ekonomi|Teknoloji|Eğlence|Bilim|Sağlık
+[X]
+wallpaper_names=Alacakaranlıkta dağlar|Altın sahil|Ay ışığında göl|Kuzey ışıkları|Kumullar|Bulutların üstünde|Ayna göl|Çay tepeleri|Alp parıltısı|Şehir ışıkları|Gün doğumunda balonlar|Muson|Deniz feneri kıyısı|Sonbahar vadisi
+[F]
+up|sesi aç|sesi yükselt|sesi artır|daha yüksek
+down|sesi kıs|sesi azalt|sesi düşür|daha alçak
+mute|sessiz|sesi kapat|sessize al
+unmute|sessizden çık|sesi geri aç|sessizi kapat
+pause|duraklat|durdur|videoyu duraklat|müziği duraklat
+play|devam et|oynat|devam
+next|sonraki|sonraki video|sonraki şarkı|sonraki bölüm|geç
+prev|önceki|önceki video|önceki şarkı|önceki bölüm
+tomorrow|yarınki takvimim|yarın takvimimde ne var|yarın neyim var|yarınki etkinliklerim|yarınki programım
+nextweek|gelecek haftaki takvimim|gelecek hafta neyim var|haftaya neyim var|gelecek haftaki programım
+week|bu haftaki takvimim|haftalık takvimim|bu hafta neyim var|yaklaşan etkinliklerim|bu haftaki programım
+today|takvimim|bugünkü takvimim|takvim|bugün takvimimde ne var|bugün neyim var|bugünkü etkinliklerim|bugünkü programım
+off|# dakika sonra televizyonu kapat|# dakika sonra tv yi kapat|televizyonu # dakika sonra kapat|tv yi # dakika sonra kapat
+warn|# dakika sonra haber ver|# dakika sonra hatırlat|# dakikalık zamanlayıcı|# dakikalık zamanlayıcı kur|zamanlayıcı # dakika
+left|ne kadar kaldı|kaç dakika kaldı|zamanlayıcıda ne kadar kaldı
+cancel|zamanlayıcıyı iptal et|zamanlayıcıları iptal et|zamanlayıcıyı durdur|televizyonu kapatma
+notes|notlarım|notlarımı oku|notları oku|notlarımı göster
+wipe|tüm notları sil|bütün notları sil|tüm notlarımı sil|bütün notlarımı sil|notlarımı sil
+remove|# numaralı notu sil|not # sil|# notu sil
+note|not al *|not et *|şunu not et *
+quiz|yarışma|bilgi yarışması|yarışma başlat|hadi oynayalım|* hakkında yarışma|* yarışması
+story|bana bir hikaye anlat|hikaye anlat|bir hikaye anlat|masal anlat|bana masal anlat|* hakkında hikaye anlat|* hakkında bir hikaye anlat|bana * hakkında bir hikaye anlat
+luck|sürpriz kanal|beni şaşırt|şans kanalı
+youtube|youtube da * ara|youtube'da * ara|* youtube'da ara|youtube'da * aç
+settings|ayarlar|ayarları aç|tv ayarları|televizyon ayarları
+open|* uygulamasını aç|* aç|* başlat
+yes|evet|evet lütfen|tabii|onaylıyorum|sil|hepsini sil|olur
+fresh|haber|skor|sonuç|kim kazandı|fiyat|ne kadar eder|kaç para|kur|dolar|bitcoin|son dakika|en son|güncel|bugün|dün|bu hafta|bu yıl|ne zaman çıkıyor|internet
+[N]
+Filtre kahve|Ev yapımı ekmek|Sabah esnemesi|Dünyanın kuşları|Sokak pazarları|Evde sebze bahçesi|Sabah cazı|Klasik çizgi filmler|Orman yürüyüşü 4K|Kolay yoga|Menemen tarifi|Sahilde gün doğumu 4K|Akustik gitar|Hayvanlar hakkında ilginç bilgiler|Şehirde bisiklet turu 4K
+Nasıl yapılır|Kolay kek tarifi|Sihirbazlık sırları|Evde bilim deneyleri|Tren kabin yolculuğu 4K|Kolay origami|Tarihi şehirler|Mercan resifi 4K|En güzel goller|Ahşap projeleri|Nadir müzik aletleri|Uçak kalkışı kokpit|Dev domino|Sevimli yavru hayvanlar|Manzara resmi yapımı
+Canlı orkestra|Halk müziği|Akustik konser|Taze makarna tarifi|Gezegenler belgeseli|Tokyo gece yürüyüşü 4K|Aile komedisi|Drone yarışları|Sirk akrobasisi|Vahşi yaşam belgeseli|Türk sanat müziği konseri|İnanılmaz evler|Geleneksel danslar|Mangal tarifleri|Büyük icatlar
+Pencerede yağmur|Şömine 4K|Yıldızlı gökyüzü timelapse|Sakin piyano|Gece dalga sesi|Akvaryum 4K|Kuzey ışıkları 4K|Gece cazı|Gece treni|Lo-fi müzik|Gece orman sesleri|Uzaydan Dünya|Sakin gitar|Denizanaları 4K|Yağan kar 4K

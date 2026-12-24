@@ -1,0 +1,187 @@
+package io.github.sumyabazar1.weather;
+
+import android.content.ContentProvider;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.database.MatrixCursor;
+import android.net.Uri;
+
+/**
+ * The line the launcher shows under the clock. The launcher asks from a background thread while Home is on
+ * screen; the forecast is fetched only then, and at most every 30 minutes. A row's end_ms is when the launcher
+ * should ask again.
+ */
+public final class HomeProvider extends ContentProvider {
+    private static final String[] COLUMNS = {"top_line", "word", "start_ms", "end_ms", "colour", "calendar",
+            "turn_seconds", "headline", "detail", "kind", "code", "is_day", "sunrise", "sunset"};
+    /** Where the launcher's screensaver scenes find the sky: the last four columns, the same in every row. */
+    private static final int SKY = COLUMNS.length - 4;
+    private static final String TURNS = "content://br.tv.clima.painel/turns";
+    private static final long MINUTE = 60_000L;
+    private static final long STALE_LIMIT = 3 * 60 * MINUTE;
+
+    private Forecast.Report report;
+    /** The tide, asked for at most once for each reading of the weather, and only when Home wants its line. */
+    private Forecast.Sea sea;
+    private Forecast.Report seaOf;
+    private long fetchedAt;
+    private long lastTry;
+    private String placeKey = "";
+
+    /** The first city, until another is picked in the app. */
+    static void seed(SharedPreferences place) {
+        if (place.contains("name")) return;
+        place.edit().putString("name", "Recife")
+                .putLong("lat", Double.doubleToRawLongBits(-8.05389))
+                .putLong("lon", Double.doubleToRawLongBits(-34.88111)).apply();
+    }
+
+    /** The city or the weather changed in the app: a launcher on screen asks again, one off screen asks when it is back. */
+    static void changed(Context ctx) { ctx.getContentResolver().notifyChange(Uri.parse(TURNS), null); }
+
+    /** A row with the sky at its end: the WMO code, 1 by day, and the hours of the sun as "05:03", empty when unknown. */
+    static Object[] withSky(Object[] row, int code, boolean day, String sunrise, String sunset) {
+        Object[] out = java.util.Arrays.copyOf(row, COLUMNS.length);
+        out[SKY] = code;
+        out[SKY + 1] = day ? 1 : 0;
+        out[SKY + 2] = hour(sunrise);
+        out[SKY + 3] = hour(sunset);
+        return out;
+    }
+
+    /** "2026-12-23T05:03" as "05:03". */
+    static String hour(String iso) { return iso == null || iso.length() < 16 ? "" : iso.substring(11, 16); }
+
+    private void add(MatrixCursor out, Object... row) {
+        out.addRow(withSky(row, report.code, report.day, report.sunrise, report.sunset));
+    }
+
+    @Override
+    public boolean onCreate() {
+        return true;
+    }
+
+    @Override
+    public synchronized Cursor query(Uri uri, String[] projection, String selection, String[] args, String sort) {
+        Context ctx = Language.wrap(getContext());
+        SharedPreferences place = ctx.getSharedPreferences("place", Context.MODE_PRIVATE);
+        seed(place);
+        double lat = Double.longBitsToDouble(place.getLong("lat", 0));
+        double lon = Double.longBitsToDouble(place.getLong("lon", 0));
+        String name = place.getString("name", "");
+        String key = lat + "," + lon;
+        long now = System.currentTimeMillis();
+        if (!key.equals(placeKey)) {
+            placeKey = key;
+            report = null;
+            sea = null;
+            lastTry = 0;
+        }
+        boolean stale = report == null || now - fetchedAt >= Forecast.REFRESH_MS || now < fetchedAt || report.over(now);
+        if (stale && Math.abs(now - lastTry) >= 30_000) {
+            lastTry = now;
+            try {
+                report = Forecast.fetch(lat, lon, 1);
+                fetchedAt = System.currentTimeMillis();
+                stale = false;
+            } catch (Exception offline) {
+                // Keeps the last reading for up to three hours; asked again below.
+            }
+        }
+        now = System.currentTimeMillis();
+        if (report != null && now - fetchedAt > STALE_LIMIT) report = null;
+        // The launcher names the lines it wants; without that, the weather now and tomorrow.
+        String asked = uri.getQueryParameter("itens"), items = "," + (asked == null ? "agora,amanha" : asked) + ",";
+        MatrixCursor out = new MatrixCursor(COLUMNS);
+        long start = now - 1000;
+        if (report == null) {
+            // Without the sky: those columns stay null.
+            out.addRow(java.util.Arrays.copyOf(new Object[] {name, "", start, now + MINUTE, 0xFF90A4AE, "", 20,
+                    ctx.getString(R.string.home_offline), "", "agora"}, COLUMNS.length));
+            return out;
+        }
+        // Asked again at midnight, and without internet then, only the days still to come are named.
+        long end = Math.min(stale ? now + 5 * MINUTE : fetchedAt + Forecast.REFRESH_MS, report.midnight(now));
+        java.util.List<Forecast.Day> ahead = report.after(report.date(now));
+        java.time.LocalDate tomorrow = report.date(now).plusDays(1);
+        String sky = ctx.getString(Forecast.sky(report.code, report.day));
+        if (items.contains(",agora,")) add(out, ctx.getString(R.string.home_now, name), "", start, end, 0xFF4FC3F7, "", 20,
+                Forecast.degrees(report.tempC, false) + "°  " + sky,
+                ctx.getString(R.string.home_detail, Forecast.degrees(report.today.maxC, false),
+                        Forecast.degrees(report.today.minC, false), report.humidity), "agora");
+        if (!ahead.isEmpty() && ahead.get(0).date.equals(tomorrow) && items.contains(",amanha,")) {
+            Forecast.Day d = ahead.get(0);
+            add(out, ctx.getString(R.string.home_tomorrow, name), "", start + 1, end, 0xFFFFB74D, "", 20,
+                    Forecast.degrees(d.maxC, false) + "° / " + Forecast.degrees(d.minC, false) + "°",
+                    ctx.getString(Forecast.sky(d.code, true)), "amanha");
+        }
+        if (!ahead.isEmpty() && items.contains(",dias,")) {
+            StringBuilder high = new StringBuilder(), low = new StringBuilder();
+            for (Forecast.Day d : ahead.subList(0, Math.min(3, ahead.size()))) {
+                String day = d.date.format(java.time.format.DateTimeFormatter.ofPattern("EEE", java.util.Locale.getDefault())).replace(".", "");
+                high.append(high.length() > 0 ? "  ·  " : "").append(day).append(' ').append(Forecast.degrees(d.maxC, false)).append('°');
+                low.append(low.length() > 0 ? " · " : "").append(Forecast.degrees(d.minC, false)).append('°');
+            }
+            add(out, ctx.getString(R.string.home_days, name), "", start + 2, end, 0xFFFFB74D, "", 20,
+                    high.toString(), ctx.getString(R.string.home_lows, low), "dias");
+        }
+        if (report.rainToday >= 0 && !report.over(now) && items.contains(",chuva,")) {
+            add(out, ctx.getString(R.string.home_rain_top, name), "", start + 3, end, 0xFF64B5F6, "", 20,
+                    ctx.getString(R.string.home_rain, report.rainToday),
+                    report.rainTomorrow < 0 ? "" : ctx.getString(R.string.home_rain_tomorrow, report.rainTomorrow), "chuva");
+        }
+        if (report.sunrise.length() >= 16 && report.sunset.length() >= 16 && items.contains(",sol,")) {
+            java.time.LocalTime up = java.time.LocalTime.parse(report.sunrise.substring(11, 16));
+            java.time.LocalTime down = java.time.LocalTime.parse(report.sunset.substring(11, 16));
+            int light = (int) Math.max(0, java.time.Duration.between(up, down).toMinutes());
+            add(out, ctx.getString(R.string.home_sun_top, name), "", start + 4, end, 0xFFFFD54F, "", 20,
+                    ctx.getString(R.string.home_sun, up.toString(), down.toString()),
+                    ctx.getString(R.string.home_light, light / 60, light % 60), "sol");
+        }
+        if (items.contains(",ar,")) {
+            String air = report.aqi < 0 ? "" : " · " + ctx.getString(R.string.aqi_line, report.aqi, ctx.getString(Forecast.aqiLabel(report.aqi)));
+            add(out, ctx.getString(R.string.home_feels_top, name), "", start + 5, end, 0xFF80CBC4, "", 20,
+                    ctx.getString(R.string.home_feels, Forecast.degrees(report.feelsC, false)),
+                    ctx.getString(R.string.home_wind, report.windKmh) + air, "ar");
+        }
+        if (items.contains(",mare,")) tide(ctx, out, lat, lon, name, start + 6, end);
+        return out;
+    }
+
+    /** Nothing at all for a place without sea, or when the tide could not be read. */
+    private void tide(Context ctx, MatrixCursor out, double lat, double lon, String name, long start, long end) {
+        if (seaOf != report) {
+            seaOf = report;
+            try {
+                sea = Forecast.sea(lat, lon);
+            } catch (java.io.IOException | org.json.JSONException | RuntimeException unknown) {
+                // The last one still holds: it goes to the end of tomorrow.
+            }
+        }
+        if (sea == null) return;
+        java.time.LocalDateTime now = java.time.LocalDateTime.now(sea.zone);
+        java.util.List<Tide.Turn> next = Tide.after(sea.turns, now);
+        if (next.isEmpty()) return;
+        boolean pt = ctx.getResources().getConfiguration().getLocales().get(0).getLanguage().equals("pt");
+        Tide.Turn t = next.get(0);
+        String then = "";
+        if (next.size() > 1) {
+            Tide.Turn n = next.get(1);
+            boolean tomorrow = n.when.toLocalDate().isAfter(now.toLocalDate());
+            then = ctx.getString(n.high ? tomorrow ? R.string.tide_then_high_tomorrow : R.string.tide_then_high
+                    : tomorrow ? R.string.tide_then_low_tomorrow : R.string.tide_then_low, Tide.hour(n.when, pt)) + " · ";
+        }
+        // Asked again when it turns, for the next one.
+        long turns = t.when.toInstant(sea.zone).toEpochMilli();
+        add(out, ctx.getString(R.string.tide_top, name), "", start, Math.max(start + 2000, Math.min(end, turns)), 0xFF4DD0E1, "", 20,
+                ctx.getString(t.high ? R.string.tide_high : R.string.tide_low, Tide.hour(t.when, pt)),
+                then + ctx.getString(R.string.tide_estimate), "mare");
+    }
+
+    @Override public String getType(Uri uri) { return null; }
+    @Override public Uri insert(Uri uri, ContentValues values) { return null; }
+    @Override public int delete(Uri uri, String selection, String[] args) { return 0; }
+    @Override public int update(Uri uri, ContentValues values, String selection, String[] args) { return 0; }
+}

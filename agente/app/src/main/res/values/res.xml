@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Agente</string>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <!-- The panel animates itself. -->
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+    <style name="TemaAjustes" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF0B0E14</item>
+    </style>
+    <style name="TemaEscuro" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

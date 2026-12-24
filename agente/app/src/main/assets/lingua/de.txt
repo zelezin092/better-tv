@@ -1,0 +1,191 @@
+Ohne Titel
+Der Kalender ist ausgeschaltet. Schalte ihn in den Einstellungen unter Google Kalender ein.
+nichts im Kalender
+ganztägig
+; und %1$d weitere
+heute
+morgen
+Nächster Feiertag
+Wechselkurs
+Nachrichten
+Notiz
+Notizen
+Kalender
+Ich kann 1 bis %1$d Minuten einstellen.
+Für den Timer musst du die Fernbedienungstasten in den Einstellungen einschalten.
+Sprach-Timer sind in den Einstellungen des Startbildschirms ausgeschaltet.
+Ich konnte den Startbildschirm nicht erreichen. Kein Timer wurde geändert.
+Gut, ich melde mich. Zeit: %1$s.
+Gut, der Fernseher geht aus. Zeit: %1$s.
+Kein Timer aktiv.
+Beide Timer abgebrochen.
+Timer abgebrochen.
+Gut, der Fernseher geht nicht mehr aus.
+Erinnerung: %1$s.
+Fernseher aus: %1$s.
+weniger als 1 Minute
+, mit Internetsuche
+Ich konnte die Antwort nicht beenden. Frag bitte anders.
+Gemini hat zu lange gebraucht. Versuch es noch einmal.
+Ich konnte Gemini nicht erreichen. Prüfe das Internet des Fernsehers.
+Gemini hat eine Antwort geschickt, die ich nicht verstanden habe. Versuch es noch einmal.
+Gemini wollte darüber nicht schreiben. Versuch ein anderes Thema.
+Fertig.
+Der Gemini-Schlüssel wurde nicht akzeptiert. Wenn er neu ist, warte eine Minute; sonst sende vom Computer einen anderen.
+Google bietet dieses Modell nicht mehr an. Wähle in den Einstellungen des Agenten ein anderes.
+Dieser Gemini-Schlüssel darf das Modell nicht verwenden.
+Das kostenlose Kontingent für heute ist aufgebraucht. Nachts gibt es neues.
+Gemini hat das kostenlose Limit erreicht. Versuch es in einer Minute wieder; sonst erst morgen.
+Gemini hat gerade Probleme. Versuch es gleich noch einmal.
+Gemini hat die Anfrage abgelehnt (Code %1$d). Beginne ein neues Thema und versuch es noch einmal.
+KANAL %1$d
+YouTube ist auf diesem Fernseher nicht installiert.
+Sag, was ich notieren soll.
+Diese Notiz ist zu lang. Das Limit sind %1$d Buchstaben.
+Diese Notiz gibt es schon.
+Es gibt schon %1$d Notizen. Entferne eine, bevor du eine neue schreibst.
+Notiert: %1$s.
+Keine Notizen.
+Es gibt keine Notiz Nummer %1$d.
+Notiz entfernt: %1$s.
+Welche? Sag zum Beispiel: Notiz 2 entfernen.
+Ich habe keine Notiz über %1$s gefunden.
+Mehrere Notizen handeln davon, deshalb habe ich keine entfernt: 
+. Sag die Nummer: Notiz %1$d entfernen.
+Alle Notizen gelöscht.
+Alle Notizen löschen?
+ Drück OK auf Löschen oder das Mikrofon und sag ja.
+Dollar bei R$ %1$.2f
+%1$s%2$.1f%% heute · Euro bei R$ %3$.2f
+Heute: %1$s
+%1$s ist morgen
+%1$s in %2$d Tagen
+Lauter.
+Leiser.
+Ton aus.
+Ton an.
+Pausiert.
+Weiter geht’s.
+Nächstes.
+Vorheriges.
+Ich bereite das Quiz vor.
+ein beliebiges Thema
+Ich mache das Licht aus.
+Ich suche einen Kanal.
+Suche auf YouTube.
+Einstellungen werden geöffnet.
+Team Sonne
+Team Meer
+5 Fragen werden vorbereitet: %1$s
+Das dauert ein paar Sekunden.
+Zurück beendet
+Der Gemini-Schlüssel fehlt. Sende ihn vom Computer mit der Datei TROCAR-CHAVE.
+Die Fragen sind diesmal nicht richtig angekommen.
+OK versucht es erneut · Zurück beendet
+Quiz: %1$s
+Die Teams wechseln sich ab. Die Pfeile sind die Antworten, mit 20 Sekunden für jede.\nFragen von einer KI, Fehler sind möglich.
+OK beginnt mit %1$s · Zurück beendet
+Fragen von einer KI, Fehler sind möglich
+Die Zeit ist um.
+Richtig!
+Diesmal nicht.
+OK: nächste Frage, für %1$s
+OK: Ergebnis
+Unentschieden!
+%1$s gewinnt!
+%1$d zu %2$d
+OK spielt 5 weitere, %1$s beginnt · Zurück beendet
+Agent
+Automatisch
+Automatisch nutzt das beste der schnellen Modelle und lässt es bei schwierigen Fragen länger nachdenken. Ist es langsam oder sein Kontingent aufgebraucht, antwortet ein anderes.
+Wenn sein Kontingent aufgebraucht ist, sagt der Agent Bescheid. Bei Automatisch antwortet ein anderes Modell.
+Modell
+empfohlen
+Antworten vorlesen
+Ohne Stimme erscheint die Antwort nur auf dem Bildschirm.
+Stimme
+Diese Stimmen sind schon auf dem Fernseher und sprechen ohne Internet. Bleib in der Liste auf einer stehen, um sie zu hören.
+die Stimme des Fernsehers
+Sprechtempo
+Mit den Pfeilen links und rechts wird die Stimme langsamer oder schneller. Bei jeder Änderung hörst du ein Beispiel. OK wiederholt es.
+Stimme %1$d
+Stimmhöhe
+Macht die gewählte Stimme tiefer, nach links, oder höher, nach rechts.
+Google Kalender
+Kalender auf dem Startbildschirm
+Zeigt die nächsten Termine von heute und morgen unter der Uhr, zusammen mit dem Wetter. Wer im Raum ist, sieht sie auch.
+Nutzt das Google-Konto, das schon auf diesem Fernseher ist.
+Konto: %1$s.
+Frag: mein Kalender heute, morgen oder diese Woche. Der Kalender wird nur hier gelesen und geht nicht an Gemini.
+Ohne die Berechtigung kann der Agent den Kalender nicht lesen. Drück noch einmal OK, um sie zu erteilen.
+Im kostenlosen Tarif begrenzt Google die tägliche Nutzung, verwendet die Fragen zur Verbesserung seiner Produkte, und Menschen können sie lesen. Bei Suchen gehen die Suchwörter an Google News und Bing. Nenne keine persönlichen Daten.
+Gemini-Schlüssel
+Gemini-Schlüssel löschen?
+Der Agent antwortet erst wieder, wenn du vom Computer einen anderen sendest.
+Abbrechen
+Löschen
+fehlt noch
+gespeichert
+Sende den Schlüssel vom Computer mit der Datei TROCAR-CHAVE.
+Alter Claude-Schlüssel
+Der Agent verwendet diesen Schlüssel nicht mehr. Drück OK, um ihn von diesem Fernseher zu löschen.
+Claude-Schlüssel löschen?
+Er verschwindet von diesem Fernseher. In der Claude Console gibt es ihn weiterhin.
+unbenutzt
+in Gebrauch
+Mit dieser Stimme werde ich antworten.
+%1$s wird geöffnet.
+mein Kalender heute, morgen oder diese Woche
+Die Stimme des Fernsehers hat nicht reagiert.
+Ich suche eine Geschichte…
+Die Geschichte ist nicht vollständig angekommen. Frag noch einmal.
+Soll ich den Fernseher ausschalten?
+Ausschalten
+Ich konnte den Fernseher nicht ausschalten. Nimm die Taste der Fernbedienung.
+Jetzt nicht
+Alles bereit.
+Sprechen
+ja
+Neues Thema
+Du kannst etwas anderes fragen.
+Einstellungen
+Ich höre
+Ich habe nichts gehört. Drück OK auf Sprechen, um es erneut zu versuchen.
+Die Spracherkennung hat kein Internet.
+Ich habe das nicht verstanden. Drück OK auf Sprechen, um es erneut zu versuchen.
+Dieser Fernseher hat die Spracherkennung nicht geöffnet.
+Ohne das Mikrofon kann ich nichts hören.
+Ich denke nach
+Suche im Internet
+Ich konnte die Notizen nicht ändern. Versuch es noch einmal.
+Google Kalender, nur auf diesem Fernseher gelesen
+Es gab ein unerwartetes Problem. Versuch es noch einmal.
+Stopp
+Angehalten. Drück OK auf Sprechen, wann du möchtest.
+normal
+das schnellste
+Das schnellste.
+schnell, älter
+Schnell, aus einer früheren Generation.
+klüger, langsamer
+Klüger, aber im kostenlosen Tarif oft langsam.
+das klügste, sehr langsam
+Das klügste, kann aber im kostenlosen Tarif über 40 Sekunden brauchen.
+Neujahr
+Karneval
+Karfreitag
+Ostern
+Fronleichnam
+Tiradentes
+Tag der Arbeit
+Unabhängigkeitstag
+Unsere Liebe Frau von Aparecida
+Allerseelen
+Tag der Republik
+Tag des Schwarzen Bewusstseins
+Weihnachten
+Allgemeinwissen
+Morgen
+In den nächsten 7 Tagen
+Nächste Woche
+Heute

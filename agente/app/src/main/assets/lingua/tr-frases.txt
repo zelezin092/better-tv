@@ -1,0 +1,28 @@
+up|sesi aç|sesi yükselt|sesi artır|daha yüksek
+down|sesi kıs|sesi azalt|sesi düşür|daha alçak
+mute|sessiz|sesi kapat|sessize al
+unmute|sessizden çık|sesi geri aç|sessizi kapat
+pause|duraklat|durdur|videoyu duraklat|müziği duraklat
+play|devam et|oynat|devam
+next|sonraki|sonraki video|sonraki şarkı|sonraki bölüm|geç
+prev|önceki|önceki video|önceki şarkı|önceki bölüm
+tomorrow|yarınki takvimim|yarın takvimimde ne var|yarın neyim var|yarınki etkinliklerim|yarınki programım
+nextweek|gelecek haftaki takvimim|gelecek hafta neyim var|haftaya neyim var|gelecek haftaki programım
+week|bu haftaki takvimim|haftalık takvimim|bu hafta neyim var|yaklaşan etkinliklerim|bu haftaki programım
+today|takvimim|bugünkü takvimim|takvim|bugün takvimimde ne var|bugün neyim var|bugünkü etkinliklerim|bugünkü programım
+off|# dakika sonra televizyonu kapat|# dakika sonra tv yi kapat|televizyonu # dakika sonra kapat|tv yi # dakika sonra kapat
+warn|# dakika sonra haber ver|# dakika sonra hatırlat|# dakikalık zamanlayıcı|# dakikalık zamanlayıcı kur|zamanlayıcı # dakika
+left|ne kadar kaldı|kaç dakika kaldı|zamanlayıcıda ne kadar kaldı
+cancel|zamanlayıcıyı iptal et|zamanlayıcıları iptal et|zamanlayıcıyı durdur|televizyonu kapatma
+notes|notlarım|notlarımı oku|notları oku|notlarımı göster
+wipe|tüm notları sil|bütün notları sil|tüm notlarımı sil|bütün notlarımı sil|notlarımı sil
+remove|# numaralı notu sil|not # sil|# notu sil
+note|not al *|not et *|şunu not et *
+quiz|yarışma|bilgi yarışması|yarışma başlat|hadi oynayalım|* hakkında yarışma|* yarışması
+story|bana bir hikaye anlat|hikaye anlat|bir hikaye anlat|masal anlat|bana masal anlat|* hakkında hikaye anlat|* hakkında bir hikaye anlat|bana * hakkında bir hikaye anlat
+luck|sürpriz kanal|beni şaşırt|şans kanalı
+youtube|youtube da * ara|youtube'da * ara|* youtube'da ara|youtube'da * aç
+settings|ayarlar|ayarları aç|tv ayarları|televizyon ayarları
+open|* uygulamasını aç|* aç|* başlat
+yes|evet|evet lütfen|tabii|onaylıyorum|sil|hepsini sil|olur
+fresh|haber|skor|sonuç|kim kazandı|fiyat|ne kadar eder|kaç para|kur|dolar|bitcoin|son dakika|en son|güncel|bugün|dün|bu hafta|bu yıl|ne zaman çıkıyor|internet

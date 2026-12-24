@@ -1,0 +1,28 @@
+up|volume up|turn it up|turn up the volume|turn the volume up|louder
+down|volume down|turn it down|turn down the volume|turn the volume down|quieter|lower the volume
+mute|mute|mute the tv|turn off the sound|silence
+unmute|unmute|unmute the tv|turn on the sound|sound on
+pause|pause|pause it|pause the video|pause the movie|pause the music
+play|play|resume|continue|resume the video|keep playing
+next|next|skip|next video|next song|next episode|skip this
+prev|previous|previous video|previous song|previous episode|go back to the previous one
+tomorrow|my calendar tomorrow|my calendar for tomorrow|what's on my calendar tomorrow|what do i have tomorrow|do i have anything tomorrow|my events tomorrow|my schedule tomorrow
+nextweek|my calendar next week|my calendar for next week|what's on my calendar next week|what do i have next week|my schedule next week
+week|my calendar this week|my calendar for this week|my calendar for the week|what's on my calendar this week|what do i have this week|my upcoming events|my schedule this week
+today|my calendar|my calendar today|my calendar for today|calendar|what's on my calendar|what's on my calendar today|what do i have today|do i have anything today|my events today|my schedule|my schedule today
+off|turn off the tv in # minutes|turn the tv off in # minutes|switch off the tv in # minutes|sleep timer # minutes|sleep timer for # minutes
+warn|set a timer for # minutes|set a # minute timer|# minute timer|timer for # minutes|timer # minutes|remind me in # minutes|tell me in # minutes
+left|how much time is left|how long is left|how much time is left on the timer|how long is left on the timer
+cancel|cancel the timer|cancel timer|cancel the timers|stop the timer|don't turn off the tv
+notes|my notes|read my notes|show my notes|what are my notes|read the notes|show the notes
+wipe|erase all my notes|erase all the notes|erase all notes|delete all my notes|delete all the notes|delete all notes|clear my notes
+remove|remove note #|remove note number #|delete note #|delete note number #|erase note #
+note|note *|make a note *|write down *|remind me to *
+quiz|quiz|start a quiz|let's play a quiz|play a quiz|quiz about *|start a quiz about *|let's play a quiz about *
+story|tell me a story|tell a story|tell me a bedtime story|tell me a story about *|tell a story about *
+luck|lucky channel|surprise me
+youtube|search * on youtube|search for * on youtube|find * on youtube|look up * on youtube|search youtube for *
+settings|open settings|open the settings|settings|tv settings|open the tv settings
+open|open *|launch *|start *|go to *
+yes|yes|yes please|sure|confirm|erase|erase them|erase all|delete them|go ahead
+fresh|news|headline|score|result|who won|price|how much is|stock|bitcoin|exchange rate|latest|current|recent|today|yesterday|this week|this year|release date|internet

@@ -1,0 +1,28 @@
+up|lauter|mach lauter|mach es lauter|lautstärke erhöhen|ton lauter
+down|leiser|mach leiser|mach es leiser|lautstärke verringern|ton leiser
+mute|stumm|stumm schalten|ton aus|mach den ton aus
+unmute|ton an|mach den ton an|stummschaltung aufheben
+pause|pause|pausieren|anhalten|video anhalten|musik anhalten
+play|weiter|abspielen|fortsetzen|weiter abspielen|spiel weiter
+next|nächstes|nächstes video|nächstes lied|nächste folge|überspringen
+prev|vorheriges|vorheriges video|vorheriges lied|vorherige folge
+tomorrow|mein kalender morgen|mein kalender für morgen|was habe ich morgen|habe ich morgen etwas|meine termine morgen|meine termine für morgen
+nextweek|mein kalender nächste woche|mein kalender für nächste woche|was habe ich nächste woche|meine termine nächste woche
+week|mein kalender diese woche|mein kalender für diese woche|was habe ich diese woche|meine termine diese woche|meine nächsten termine
+today|mein kalender|mein kalender heute|mein kalender für heute|kalender|was habe ich heute|habe ich heute etwas|meine termine|meine termine heute|meine termine für heute
+off|schalte den fernseher in # minuten aus|fernseher in # minuten ausschalten|mach den fernseher in # minuten aus
+warn|erinnere mich in # minuten|timer # minuten|timer auf # minuten|stell einen timer auf # minuten|stelle einen timer auf # minuten|stell einen timer für # minuten|stelle einen timer für # minuten
+left|wie lange noch|wie viel zeit bleibt|wie viel zeit ist noch übrig|wie lange läuft der timer noch
+cancel|timer abbrechen|brich den timer ab|timer löschen|timer stoppen|fernseher nicht ausschalten
+notes|meine notizen|lies meine notizen|zeig meine notizen|lies meine notizen vor|was sind meine notizen
+wipe|alle notizen löschen|lösche alle notizen|lösche alle meine notizen|meine notizen löschen|lösche meine notizen
+remove|notiz # entfernen|notiz # löschen|entferne notiz #|lösche notiz #|entferne die notiz #|lösche die notiz #
+note|notiere *|notiz *|schreib auf *|erinnere mich an *
+quiz|quiz|starte ein quiz|lass uns ein quiz spielen|quiz über *|starte ein quiz über *
+story|erzähl mir eine geschichte|erzähle eine geschichte|erzähl eine geschichte|erzähl mir eine geschichte über *|erzähl eine geschichte über *|erzähl mir eine geschichte von *
+luck|überraschungskanal|überrasch mich|überrasche mich
+youtube|suche * auf youtube|such * auf youtube|suche auf youtube nach *|such auf youtube nach *|finde * auf youtube
+settings|einstellungen|öffne die einstellungen|öffne einstellungen|einstellungen öffnen
+open|öffne die app *|öffne *|starte *|geh zu *
+yes|ja|ja bitte|klar|bestätigen|löschen|alle löschen|mach das
+fresh|nachrichten|schlagzeile|spielstand|ergebnis|wer hat gewonnen|preis|wie viel kostet|was kostet|kurs|bitcoin|aktuell|neueste|letzte|heute|gestern|diese woche|dieses jahr|erscheint|internet

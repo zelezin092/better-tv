@@ -1,0 +1,191 @@
+Başlıksız
+Takvim kapalı. Ayarlar'da Google Takvim seçeneğinden aç.
+takvimde bir şey yok
+tüm gün
+; ve %1$d tane daha
+bugün
+yarın
+Sonraki tatil
+Döviz kuru
+Haberler
+Not
+Notlar
+Takvim
+1 ile %1$d dakika arasında ayarlayabilirim.
+Zamanlayıcı için ayarlardan kumanda tuşlarını aç.
+Sesli zamanlayıcılar ana ekran ayarlarında kapalı.
+Ana ekrana ulaşamadım. Hiçbir zamanlayıcı değişmedi.
+Tamam, haber veririm. Süre: %1$s.
+Tamam, TV kapanacak. Süre: %1$s.
+Açık zamanlayıcı yok.
+İki zamanlayıcıyı da iptal ettim.
+Zamanlayıcı iptal edildi.
+Tamam, TV artık kapanmayacak.
+Hatırlatma: %1$s.
+TV'nin kapanması: %1$s.
+1 dakikadan az
+, internet aramasıyla
+Bu yanıtı tamamlayamadım. Başka türlü sormayı dene.
+Gemini'nin yanıtı çok uzun sürdü. Tekrar dene.
+Gemini'ye ulaşamadım. TV'nin internetini kontrol et.
+Gemini anlamadığım bir yanıt gönderdi. Tekrar dene.
+Gemini bu konuda yazmak istemedi. Başka bir konu dene.
+Tamam.
+Gemini anahtarı kabul edilmedi. Yeniyse bir dakika bekle; değilse bilgisayardan başka bir tane gönder.
+Google bu modeli artık sunmuyor. Asistan ayarlarından başka birini seç.
+Bu Gemini anahtarının modeli kullanma izni yok.
+Bugünkü ücretsiz kota bitti. Gece yenilenir.
+Gemini ücretsiz sınıra ulaştı. Bir dakika sonra tekrar dene; sürerse yarını bekle.
+Gemini şu anda sorun yaşıyor. Biraz sonra tekrar dene.
+Gemini isteği reddetti (kod %1$d). Yeni bir konu başlatıp tekrar dene.
+KANAL %1$d
+Bu TV'de YouTube yüklü değil.
+Ne not edeceğimi söyle.
+Bu not çok uzun. Sınır %1$d harf.
+Bu not zaten var.
+Zaten %1$d not var. Yenisini eklemeden önce birini sil.
+Not edildi: %1$s.
+Not yok.
+%1$d numaralı not yok.
+Notu sildim: %1$s.
+Hangisi? Örneğin şöyle de: 2 numaralı notu sil.
+Bununla ilgili not bulamadım: %1$s.
+Birden fazla not bundan söz ediyor, bu yüzden hiçbirini silmedim: 
+. Numarayı söyle: %1$d numaralı notu sil.
+Tüm notları sildim.
+Tüm notlar silinsin mi?
+ Sil düğmesinde OK'a bas ya da mikrofona basıp evet de.
+Dolar: R$ %1$.2f
+Günlük %1$s%2$.1f%% · Euro: R$ %3$.2f
+Bugün: %1$s
+%1$s yarın
+%1$s: %2$d gün sonra
+Ses açıldı.
+Ses kısıldı.
+Sessiz.
+Ses geri geldi.
+Duraklatıldı.
+Devam ediyor.
+Sonraki.
+Önceki.
+Yarışmayı hazırlıyorum.
+herhangi bir konu
+Işıkları kapatıyorum.
+Bir kanal arıyorum.
+YouTube'da arıyorum.
+Ayarları açıyorum.
+Güneş Takımı
+Deniz Takımı
+5 soru hazırlanıyor: %1$s
+Birkaç saniye sürer.
+Geri: çıkış
+Gemini anahtarı eksik. Bilgisayardan TROCAR-CHAVE dosyasıyla gönder.
+Sorular bu kez doğru gelmedi.
+OK: tekrar dene · Geri: çıkış
+Yarışma: %1$s
+Takımlar sırayla oynar. Oklar yanıtlardır, her soru için 20 saniye var.\nSoruları yapay zekâ yazdı, hata olabilir.
+OK: başla, ilk: %1$s · Geri: çıkış
+Soruları yapay zekâ yazdı, hata olabilir
+Süre bitti.
+Doğru!
+Bu sefer olmadı.
+OK: sonraki, sıra: %1$s
+OK: sonuç
+Berabere!
+%1$s kazandı!
+%1$d - %2$d
+OK: 5 soru daha, ilk: %1$s · Geri: çıkış
+Asistan
+Otomatik
+Otomatik, hızlı modellerin en iyisini kullanır ve soru zor olunca onu daha çok düşündürür. Yavaşlarsa ya da kotası biterse başka biri yanıtlar.
+Kotası biterse asistan haber verir. Otomatik'te başka bir model yanıtlar.
+Model
+önerilen
+Yanıtları seslendir
+Ses kapalıyken yanıt yalnızca ekranda görünür.
+Ses
+Bunlar TV'de zaten bulunan ve internetsiz konuşan sesler. Dinlemek için listede birinin üzerinde dur.
+TV'nin sesi
+Konuşma hızı
+Sol ve sağ oklarla sesi yavaşlat ya da hızlandır. Her değişiklikte bir örnek duyarsın. OK örneği tekrarlar.
+Ses %1$d
+Ses tonu
+Seçilen sesi sola doğru kalınlaştırır, sağa doğru inceltir.
+Google Takvim
+Ana ekranda takvim
+Bugünün ve yarının sıradaki etkinliklerini saatin altında hava durumuyla birlikte gösterir. Odadaki herkes görür.
+Bu TV'de zaten bulunan Google hesabını kullanır.
+Hesap: %1$s.
+Şöyle sor: bugünkü takvimim, yarınki takvimim ya da bu haftaki takvimim. Takvim yalnızca burada okunur ve Gemini'ye gitmez.
+İzin olmadan asistan takvimi okuyamaz. İzin vermek için tekrar OK'a bas.
+Ücretsiz planda Google günlük kullanımı sınırlar, soruları ürünlerini geliştirmek için kullanır ve insanlar bunları okuyabilir. Aramalarda sözcükler Google Haberler'e ve Bing'e gider. Kişisel bilgi söyleme.
+Gemini anahtarı
+Gemini anahtarı silinsin mi?
+Bilgisayardan başka bir tane gönderene kadar asistan yanıt vermez.
+İptal
+Sil
+gönderilmedi
+kayıtlı
+Anahtarı bilgisayardan TROCAR-CHAVE dosyasıyla gönder.
+Eski Claude anahtarı
+Asistan bu anahtarı artık kullanmıyor. Bu TV'den silmek için OK'a bas.
+Claude anahtarı silinsin mi?
+Bu TV'den silinir. Claude Console'da durmaya devam eder.
+kullanılmıyor
+kullanılıyor
+Sana bu sesle yanıt vereceğim.
+Açılıyor: %1$s.
+bugünkü takvimim, yarınki takvimim ya da bu haftaki takvimim
+TV'nin sesi yanıt vermedi.
+Bir hikâye arıyorum…
+Hikâye eksik geldi. Yeniden iste.
+TV'yi kapatmamı ister misin?
+Kapat
+TV'yi kapatamadım. Kumandadaki tuşu kullan.
+Şimdi değil
+Her şey hazır.
+Konuş
+evet
+Yeni konu
+Başka bir şey sorabilirsin.
+Ayarlar
+Seni dinliyorum
+Hiçbir şey duymadım. Tekrar denemek için Konuş düğmesinde OK'a bas.
+Ses tanımanın interneti yok.
+Anlamadım. Tekrar denemek için Konuş düğmesinde OK'a bas.
+Bu TV ses tanımayı açmadı.
+Mikrofon olmadan duyamam.
+Düşünüyorum
+İnternette arıyorum
+Notları değiştiremedim. Tekrar dene.
+Google Takvim, yalnızca bu TV'de okunur
+Beklenmedik bir sorun oldu. Tekrar dene.
+Dur
+Durdum. İstediğinde Konuş düğmesinde OK'a bas.
+normal
+en hızlısı
+En hızlısı.
+hızlı, daha eski
+Hızlı, önceki nesilden.
+daha akıllı, daha yavaş
+Daha akıllı, ama ücretsiz planda çoğunlukla yavaş.
+en akıllısı, çok yavaş
+En akıllısı, ama ücretsiz planda 40 saniyeyi geçebilir.
+Yılbaşı
+Karnaval
+Kutsal Cuma
+Paskalya
+Corpus Christi
+Tiradentes Günü
+İşçi Bayramı
+Bağımsızlık Günü
+Aparecida Meryem Ana Günü
+Ölüler Günü
+Cumhuriyetin İlanı
+Siyah Bilinci Günü
+Noel
+genel kültür
+Yarın
+Önümüzdeki 7 gün
+Gelecek hafta
+Bugün

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_now">%1$s · adesso</string>
+    <string name="home_tomorrow">%1$s · domani</string>
+    <string name="home_detail">Max %1$d° · Min %2$d° · Umidità %3$d%%</string>
+    <string name="home_offline">Meteo non disponibile</string>
+    <string name="home_days">%1$s · prossimi giorni</string>
+    <string name="home_lows">Minime %1$s</string>
+    <string name="home_rain_top">%1$s · pioggia oggi</string>
+    <string name="home_rain">%1$d%% di probabilità di pioggia</string>
+    <string name="home_rain_tomorrow">Domani %1$d%%</string>
+    <string name="home_sun_top">%1$s · sole oggi</string>
+    <string name="home_sun">%1$s - %2$s</string>
+    <string name="home_light">%1$d h %2$d min di luce</string>
+    <string name="home_feels_top">%1$s · fuori</string>
+    <string name="home_feels">Percepiti %1$d°</string>
+    <string name="home_wind">Vento %1$d km/h</string>
+    <string name="tide_top">%1$s · marea</string>
+    <string name="tide_high">Alta marea verso le %1$s</string>
+    <string name="tide_low">Bassa marea verso le %1$s</string>
+    <string name="tide_then_high">Poi alta verso le %1$s</string>
+    <string name="tide_then_low">Poi bassa verso le %1$s</string>
+    <string name="tide_then_high_tomorrow">Poi alta domani verso le %1$s</string>
+    <string name="tide_then_low_tomorrow">Poi bassa domani verso le %1$s</string>
+    <string name="tide_estimate">Stima</string>
+</resources>

@@ -1,0 +1,472 @@
+[A]
+Sin título
+La agenda está desactivada. Actívala en Configuración, en Agenda de Google.
+nada en tu agenda
+todo el día
+; y %1$d más
+hoy
+mañana
+Próximo feriado
+Cotización
+Noticias
+@10
+Nota
+Notas
+Agenda
+Puedo programar de 1 a %1$d minutos.
+Para usar el temporizador, activa los botones del control en la configuración.
+Los temporizadores por voz están desactivados en la configuración de la pantalla de inicio.
+No pude hablar con la pantalla de inicio. No se cambió ningún temporizador.
+Listo, te aviso en %1$s.
+Listo, la TV se apaga en %1$s.
+No hay ningún temporizador activo.
+@20
+Cancelé los dos temporizadores.
+Temporizador cancelado.
+Listo, la TV ya no se va a apagar.
+Aviso: %1$s.
+Apagar la TV: %1$s.
+menos de 1 minuto
+, con búsqueda en internet
+No pude terminar esa respuesta. Intenta preguntar de otra manera.
+Gemini tardó demasiado en responder. Inténtalo de nuevo.
+No pude conectarme con Gemini. Revisa el internet de la TV.
+@30
+Gemini envió una respuesta que no entendí. Inténtalo de nuevo.
+Gemini no quiso escribir sobre eso. Prueba otro tema.
+Listo.
+La clave de Gemini no fue aceptada. Si es nueva, espera un minuto; si no, envía otra desde la computadora.
+Google ya no ofrece este modelo. Elige otro en la configuración del agente.
+Esta clave de Gemini no tiene permiso para usar el modelo.
+La cuota gratis de hoy se acabó. Vuelve de madrugada.
+Gemini llegó al límite gratis. Inténtalo en un minuto; si sigue igual, mañana.
+Gemini tiene problemas ahora. Inténtalo dentro de un rato.
+Gemini rechazó el pedido (código %1$d). Empieza un tema nuevo e inténtalo otra vez.
+@40
+CANAL %1$d
+YouTube no está instalado en esta TV.
+Di qué quieres anotar.
+Esa nota es demasiado larga. El límite es de %1$d letras.
+Esa nota ya está anotada.
+Ya hay %1$d notas. Quita una antes de anotar otra.
+Anotado: %1$s.
+No hay notas.
+No hay nota número %1$d.
+Quité la nota: %1$s.
+@50
+¿Cuál? Di, por ejemplo: quita la nota 2.
+No encontré una nota sobre %1$s.
+Más de una nota habla de eso, así que no quité ninguna: 
+. Di el número: quita la nota %1$d.
+Borré todas las notas.
+¿Borrar todas las notas?
+ Pulsa OK en Borrar, o el micrófono y di sí.
+Dólar a R$ %1$.2f
+%1$s%2$.1f%% en el día · Euro a R$ %3$.2f
+Hoy: %1$s
+@60
+%1$s es mañana
+%1$s en %2$d días
+Volumen más alto.
+Volumen más bajo.
+Sin sonido.
+Sonido activado.
+En pausa.
+Continuando.
+Siguiente.
+Anterior.
+@70
+Preparando el desafío.
+cualquier tema
+Apagando las luces.
+Buscando un canal.
+Buscando en YouTube.
+Abriendo la configuración.
+Equipo Sol
+Equipo Mar
+Preparando 5 preguntas sobre %1$s
+Tarda unos segundos.
+@80
+Atrás sale
+Falta la clave de Gemini. Envíala desde la computadora con el archivo TROCAR-CHAVE.
+Las preguntas no llegaron bien esta vez.
+OK intenta de nuevo · Atrás sale
+Desafío: %1$s
+Los equipos se turnan. Las flechas son las respuestas, con 20 segundos para cada una.\nPreguntas hechas por IA, pueden tener errores.
+OK empieza con el %1$s · Atrás sale
+Preguntas hechas por IA, pueden tener errores
+Se acabó el tiempo.
+¡Correcto!
+@90
+Esta vez no.
+OK: siguiente, para el %1$s
+OK: resultado
+¡Empate!
+¡Gana el %1$s!
+%1$d a %2$d
+OK juega 5 más, empieza el %1$s · Atrás sale
+Agente
+Automático
+Automático usa el mejor de los modelos rápidos y lo hace pensar más cuando la pregunta es difícil. Si tarda o se queda sin cuota, responde otro.
+@100
+Si se acaba su cuota, el agente avisa. En Automático, responde otro modelo.
+Modelo
+recomendado
+Decir las respuestas
+Con la voz desactivada, la respuesta solo aparece en la pantalla.
+Voz
+Son voces que ya están en la TV y hablan sin internet. En la lista, detente en una para oírla.
+la voz de la TV
+Velocidad de la voz
+Usa las flechas laterales para que la voz sea más lenta o más rápida. Oyes un ejemplo en cada cambio. OK repite el ejemplo.
+@110
+Voz %1$d
+Tono de la voz
+Hace la voz elegida más grave, hacia la izquierda, o más aguda, hacia la derecha.
+Agenda de Google
+Agenda en la pantalla de inicio
+Muestra los próximos eventos de hoy y de mañana debajo del reloj, junto con el clima. Quien esté en la sala también los ve.
+Usa la cuenta de Google que ya está en esta TV.
+Cuenta: %1$s.
+Pregunta: mi agenda de hoy, de mañana o de la semana. La agenda solo se lee aquí y no va a Gemini.
+Sin el permiso, el agente no puede leer la agenda. Pulsa OK otra vez para permitirlo.
+@120
+En el plan gratis, Google limita el uso diario, usa las preguntas para mejorar sus productos y hay personas que pueden leerlas. En las búsquedas, las palabras van a Google Noticias y Bing. No digas datos personales.
+Clave de Gemini
+¿Borrar la clave de Gemini?
+El agente deja de responder hasta que envíes otra desde la computadora.
+Cancelar
+Borrar
+falta enviarla
+guardada
+Envía la clave desde la computadora con el archivo TROCAR-CHAVE.
+Clave antigua de Claude
+@130
+El agente ya no usa esta clave. Pulsa OK para borrarla de esta TV.
+¿Borrar la clave de Claude?
+Sale de esta TV. En Claude Console sigue existiendo.
+sin uso
+en uso
+Con esta voz voy a responder.
+Abriendo %1$s.
+mi agenda de hoy, de mañana o de la semana
+La voz de la TV no respondió.
+Buscando una historia…
+@140
+La historia no llegó completa. Pídela de nuevo.
+¿Quieres que apague la TV?
+Apagar
+No pude apagar la TV. Usa el botón del control.
+Ahora no
+Todo listo.
+Hablar
+sí
+Tema nuevo
+Puedes preguntar otra cosa.
+@150
+Configuración
+Puedes hablar
+No oí nada. Pulsa OK en Hablar para intentar de nuevo.
+El reconocimiento de voz no tiene internet.
+No entendí. Pulsa OK en Hablar para intentar de nuevo.
+Esta TV no abrió el reconocimiento de voz.
+Sin el micrófono no puedo oír.
+Pensando
+Buscando en internet
+No pude cambiar las notas. Inténtalo de nuevo.
+@160
+Agenda de Google, leída solo en esta TV
+Tuve un problema inesperado. Inténtalo de nuevo.
+Parar
+Paré. Pulsa OK en Hablar cuando quieras.
+normal
+el más rápido
+El más rápido.
+rápido, más antiguo
+Rápido, de una generación anterior.
+más inteligente, tarda
+@170
+Más inteligente, pero en el plan gratis suele tardar.
+el más inteligente, tarda mucho
+El más inteligente, pero en el plan gratis puede pasar de 40 segundos.
+Año Nuevo
+Carnaval
+Viernes Santo
+Pascua
+Corpus Christi
+Tiradentes
+Día del Trabajo
+@180
+Independencia
+Nuestra Señora Aparecida
+Día de los Difuntos
+Proclamación de la República
+Conciencia Negra
+Navidad
+cultura general
+Mañana
+En los próximos 7 días
+La próxima semana
+@190
+Hoy
+[C]
+%1$s · ahora
+%1$s · mañana
+Máx. %1$d° · Mín. %2$d° · Humedad %3$d%%
+Clima no disponible
+%1$s · próximos días
+Mínimas %1$s
+%1$s · lluvia hoy
+%1$d%% de probabilidad de lluvia
+Mañana %1$d%%
+%1$s · sol hoy
+@10
+%1$s a %2$s
+%1$d h %2$d min de luz
+%1$s · afuera
+Sensación de %1$d°
+Viento %1$d km/h
+%1$s · marea
+Marea alta hacia las %1$s
+Marea baja hacia las %1$s
+Luego alta hacia las %1$s
+Luego baja hacia las %1$s
+@20
+Luego alta mañana hacia las %1$s
+Luego baja mañana hacia las %1$s
+Estimación
+[L]
+Cuántas apps caben en cada fila. Menos apps significa cuadros más grandes.
+Cuántas filas de apps aparecen debajo de la principal antes de bajar.
+Cuánto destaca del fondo la franja detrás de la fila principal.
+El del tema cambia la imagen según la hora del día.
+12 o 24 horas, o igual que la TV.
+Animaciones
+Movimiento al pasar de una app a otra. Sin él, la pantalla de inicio es más ligera.
+Abre una app sola al encender la TV.
+Seguir el tema
+Todo lo que cambiaste en esta pantalla vuelve a lo que define el tema.
+@10
+Deshacer mis cambios
+en uso
+Red, sonido, imagen, cuentas y los demás ajustes de la TV.
+Línea bajo el reloj
+Clima, agenda, noticias y más bajo el reloj: elige qué aparece y por cuánto tiempo.
+personalizar
+Mostrar el panel
+Las líneas que se turnan bajo el reloj en la pantalla de inicio.
+Tiempo de cada una
+Cuánto queda cada línea antes de la siguiente. La barra del ejemplo se llena en ese tiempo.
+@20
+Efecto de cambio
+Cómo una línea da paso a la siguiente.
+Ninguno
+Fundido
+Deslizar
+Tamaño del texto
+Grande solo crece mientras haya espacio sobre las apps.
+Pequeño
+Normal
+Grande
+@30
+Va primero
+Las demás siguen el orden de esta lista.
+Orden de la lista
+Clima ahora
+Temperatura, cielo, máxima, mínima y humedad.
+Clima mañana
+Máxima, mínima y cielo de mañana.
+Próximos 3 días
+Las máximas y mínimas de los próximos tres días.
+Probabilidad de lluvia
+@40
+Para hoy y mañana.
+Salida y puesta del sol
+Los horarios de hoy y cuánto dura la luz.
+Sensación, viento y aire
+Cuánto calor se siente, el viento y la calidad del aire.
+Agenda
+Los eventos de hoy y de mañana. Primero activa Agenda de Google y Agenda en la pantalla de inicio en la configuración del agente.
+Próximo feriado
+Cuántos días faltan para el próximo feriado nacional de Brasil.
+Dólar y euro
+@50
+El precio en reales, leído cada media hora.
+Noticias
+Cuántos titulares de Google Noticias se turnan. A la izquierda del todo no hay ninguno.
+Tema de las noticias
+Qué titulares traer.
+Mensaje
+Una línea tuya, como un recado para quien esté en casa.
+vacío
+Escribe aquí
+Guardar
+@60
+Borrar
+Volver al inicio
+Solo las opciones de esta pantalla.
+Las opciones de esta pantalla vuelven a como vinieron y tu mensaje se borra.
+Restablecer
+Desactivado: no aparece nada bajo el reloj.
+Activa algo en la lista para verlo aquí.
+Actívalo para ver un ejemplo.
+Nada que mostrar ahora.
+Escribe algo para verlo aquí.
+@70
+Botones del control
+Elige qué hace cada botón del control.
+Cambio de botones
+desactivado, pulsa OK
+Pulsa OK, luego Preferencias del dispositivo, Accesibilidad, Botones del control, y actívalo. Ve los botones y, si cambias Netflix o Prime Video, qué app se abrió. Nunca la pantalla.
+Da a los botones del control las funciones que elegiste en la configuración del launcher. Ve los botones y, si cambias Netflix o Prime Video, qué app se abrió; nunca lo que hay en la pantalla.
+Todo como estaba
+Cada botón hace lo de siempre.
+Encender, volumen, flechas y OK nunca cambian.\n\nPulsa otro botón para encontrarlo en la lista.
+Inicio
+@80
+Atrás
+Asistente (micrófono)
+Menú
+Apps
+Configuración
+Silencio
+Entrada
+Botón especial %1$s
+Pulsa OK para elegir qué hace.
+Pulsa OK para elegir qué hace. Si lo mantienes pulsado, siempre hace su función propia, así nunca te quedas atrapado en una app.
+@90
+Original
+Abrir una app…
+Nada
+Ir al inicio
+Volver
+Hablar con el agente
+Apps recientes
+Configuración de la TV
+Configuración del launcher
+Reproducir o pausar
+@100
+Siguiente
+Anterior
+Silencio
+Notificaciones
+Menú de apagado
+Reposo
+La propia TV abre esta app: puede aparecer un momento antes de la función que elijas.
+Protector de pantalla
+Escenas, colores, reloj y cuándo empieza.
+Escena
+@110
+Izquierda y derecha prueban las escenas en el ejemplo. OK muestra la lista completa.
+Fondo de pantalla
+Brillo suave
+Todo negro
+Cielo estrellado
+Aurora boreal
+Luciérnagas
+Nieve
+Burbujas
+Lluvia digital
+@120
+Fuegos artificiales
+Sorpréndeme
+Color
+Los colores propios de la escena, o uno solo. No cambia el fondo de pantalla.
+Los de la escena
+Ámbar
+Azul
+Verde
+Morado
+Rosa
+@130
+Blanco
+Velocidad
+Qué tan rápido se mueven las escenas animadas.
+Tranquila
+Normal
+Animada
+Brillo
+Más oscuro es más cómodo en un dormitorio de noche.
+Mostrar el reloj
+Cambia de lugar cada minuto para no marcar la pantalla.
+@140
+Tamaño del reloj
+El tamaño de la hora, la fecha y el clima.
+Mostrar el clima
+La temperatura y el cielo ahora, bajo el reloj.
+28°  Parcialmente nublado
+Empezar en el inicio tras
+Tiempo sin tocar el control en la pantalla de inicio. Dentro de las apps vale el tiempo de la TV.
+Nunca
+Verlo ahora
+Lo abre en pantalla completa. Cualquier botón vuelve.
+@150
+Protector de pantalla de la TV
+El que aparece dentro de las apps. Abre la lista de la TV, con los demás que tiene y el tiempo para empezar.
+este
+otro
+Solo las opciones del protector de pantalla vuelven a como vinieron.
+Ventana a Recife
+Lanzar fuegos artificiales
+Las flechas y OK los lanzan, en pantalla completa. Atrás sale.
+Las flechas lanzan fuegos · OK uno grande · Atrás sale
+Cuenta regresiva de Año Nuevo
+@160
+El 31 de diciembre a las 23:59, si la pantalla de inicio o su reloj están a la vista. Nunca sobre una app.
+Ver la cuenta regresiva ahora
+Los últimos 15 segundos y los fuegos, cualquier día. Atrás sale.
+1 minuto para %1$d
+¡Feliz %1$d!
+Temporizadores por voz
+Dile al agente: \"avísame en 12 minutos\" o \"apaga la TV en 30 minutos\". Al desactivarlo se cancelan.
+Temporizador  %1$d:%2$02d
+Se acabó el tiempo
+La TV se apaga en 1 minuto · Atrás cancela
+@170
+La TV se apaga en %1$d s · Atrás cancela
+Marea
+La próxima marea alta o baja, en ciudades costeras. Es una estimación: no la uses para navegar.
+Notas por voz
+Lo que le pediste al agente que anotara. Di: \"anota comprar café\". Cualquiera frente a la TV las ve.
+Canal sorpresa
+Idioma
+Para la pantalla de inicio, el clima y el agente de voz. El agente también escucha y habla en este idioma.
+El mismo de la TV
+Principales|Brasil|Mundo|Deportes|Economía|Tecnología|Entretenimiento|Ciencia|Salud
+[X]
+wallpaper_names=Montañas al anochecer|Costa dorada|Lago a la luz de la luna|Aurora|Dunas|Sobre las nubes|Lago espejo|Colinas de té|Resplandor alpino|Luces de la ciudad|Globos al amanecer|Monzón|Costa del faro|Valle de otoño
+good_forenoon=Buenos días
+[F]
+up|sube el volumen|más volumen|más alto|sube la voz|volumen más alto
+down|baja el volumen|menos volumen|más bajo|volumen más bajo
+mute|silencio|silencia la tv|quita el sonido|sin sonido
+unmute|pon el sonido|activa el sonido|quita el silencio
+pause|pausa|pausa el video|pausa la película|pausa la música
+play|play|reproduce|continúa|sigue|reanuda
+next|siguiente|próximo|siguiente video|siguiente canción|siguiente episodio
+prev|anterior|video anterior|canción anterior|episodio anterior
+tomorrow|mi agenda de mañana|mi agenda mañana|qué tengo mañana|tengo algo mañana|mis eventos de mañana
+nextweek|mi agenda de la próxima semana|mi agenda de la semana que viene|qué tengo la próxima semana|qué tengo la semana que viene
+week|mi agenda de la semana|mi agenda de esta semana|mi agenda esta semana|qué tengo esta semana|mis próximos eventos
+today|mi agenda|mi agenda de hoy|mi agenda hoy|agenda|qué tengo hoy|tengo algo hoy|mis eventos de hoy
+off|apaga la tv en # minutos|apaga la tele en # minutos|apagar la tv en # minutos|apaga el televisor en # minutos
+warn|avísame en # minutos|temporizador de # minutos|pon un temporizador de # minutos|pon un temporizador de # minutos|alarma en # minutos
+left|cuánto falta|cuánto tiempo falta|cuánto queda|cuánto le queda al temporizador
+cancel|cancela el temporizador|cancela los temporizadores|para el temporizador|no apagues la tv
+notes|mis notas|lee mis notas|muestra mis notas|cuáles son mis notas|lee las notas
+wipe|borra todas las notas|borra todas mis notas|borra mis notas|elimina todas las notas
+remove|quita la nota #|borra la nota #|elimina la nota #|quita la nota número #
+note|anota *|anota que *|toma nota de *|recuérdame *
+quiz|desafío|quiz|vamos a jugar|juguemos|desafío de *|desafío sobre *|quiz de *|quiz sobre *
+story|cuéntame una historia|cuéntame un cuento|cuenta una historia|cuéntame una historia de *|cuéntame una historia sobre *|cuéntame un cuento de *|cuéntame un cuento sobre *
+luck|canal sorpresa|canal de la suerte|sorpréndeme
+youtube|busca * en youtube|buscar * en youtube|pon * en youtube
+settings|abre la configuración|abre los ajustes|configuración|ajustes|configuración de la tv
+open|abre la app *|abre *|abrir *|inicia *|ve a *
+yes|sí|sí por favor|claro|confirmo|borra|bórralas|borrar|borra todo|adelante
+fresh|noticia|titular|marcador|resultado|quién ganó|precio|cuánto cuesta|cuánto está|cotización|bitcoin|último|última|actual|reciente|hoy|ayer|esta semana|este año|estreno|internet
+[N]
+Café filtrado|Pan casero|Estiramiento matinal|Aves del mundo|Mercados callejeros|Huerto en casa|Jazz de la mañana|Dibujos animados clásicos|Caminata por el bosque 4K|Yoga fácil|Arepas|Amanecer en la playa 4K|Guitarra acústica|Curiosidades de animales|Paseo en bicicleta por la ciudad 4K
+Cómo se hace|Receta de pastel sencillo|Trucos de magia explicados|Ciencia en casa|Viaje en tren cabina 4K|Origami fácil|Ciudades históricas|Arrecife de coral 4K|Los mejores goles|Proyectos de carpintería|Instrumentos musicales raros|Despegue de avión cabina|Dominó gigante|Crías de animales tiernas|Pintura de paisajes
+Orquesta en vivo|Música folclórica|Concierto acústico|Receta de pasta fresca|Documental de planetas|Paseo nocturno por Tokio 4K|Comedia familiar|Carreras de drones|Acrobacias de circo|Documental de vida salvaje|Boleros en vivo|Casas increíbles|Danzas tradicionales|Recetas de asado|Grandes inventos
+Lluvia en la ventana|Chimenea 4K|Cielo estrellado timelapse|Piano tranquilo|Olas del mar de noche|Acuario 4K|Aurora boreal 4K|Jazz de medianoche|Tren nocturno|Música lo-fi|Sonidos del bosque de noche|La Tierra desde el espacio|Guitarra tranquila|Medusas 4K|Nieve cayendo 4K

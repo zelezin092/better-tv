@@ -1,0 +1,245 @@
+[A]
+No title
+The calendar is off. Turn it on in Settings, under Google Calendar.
+nothing on your calendar
+all day
+; and %1$d more
+today
+tomorrow
+Next holiday
+Exchange rate
+News
+@10
+Note
+Notes
+Calendar
+I can set from 1 to %1$d minutes.
+To use the timer, turn on the remote buttons in the settings.
+Voice timers are switched off in the Home settings.
+I couldn't reach the Home screen. No timer was changed.
+OK, I'll let you know in %1$s.
+OK, the TV turns off in %1$s.
+No timer is on.
+@20
+I cancelled both timers.
+Timer cancelled.
+OK, the TV won't turn off any more.
+Reminder: %1$s.
+TV off: %1$s.
+less than 1 minute
+, with an internet search
+I couldn't finish that answer. Try asking another way.
+Gemini took too long to answer. Try again.
+I couldn't reach Gemini. Check the TV's internet.
+@30
+Gemini sent an answer I didn't understand. Try again.
+Gemini wouldn't write about that. Try another topic.
+Done.
+The Gemini key wasn't accepted. If it's new, wait a minute; if not, send another one from the computer.
+Google no longer offers this model. Choose another in the agent's settings.
+This Gemini key isn't allowed to use the model.
+Today's free quota is used up. It comes back overnight.
+Gemini reached the free limit. Try again in a minute; if it goes on, only tomorrow.
+Gemini is having trouble right now. Try again in a little while.
+Gemini refused the request (code %1$d). Start a new topic and try again.
+@40
+CHANNEL %1$d
+YouTube isn't installed on this TV.
+Say what to write down.
+That note is too long. The limit is %1$d letters.
+That note is already there.
+There are already %1$d notes. Remove one before writing another.
+Noted: %1$s.
+No notes.
+There is no note number %1$d.
+I removed the note: %1$s.
+@50
+Which one? Say, for example: remove note 2.
+I didn't find a note about %1$s.
+More than one note is about that, so I removed none: 
+. Say the number: remove note %1$d.
+I erased all the notes.
+Erase all the notes?
+ Press OK on Erase, or press the microphone and say yes.
+Dollar at R$ %1$.2f
+%1$s%2$.1f%% today · Euro at R$ %3$.2f
+Today: %1$s
+@60
+%1$s is tomorrow
+%1$s in %2$d days
+Volume up.
+Volume down.
+Muted.
+Sound on.
+Paused.
+Playing.
+Next.
+Previous.
+@70
+Getting the quiz ready.
+any subject
+Turning down the lights.
+Looking for a channel.
+Searching YouTube.
+Opening the settings.
+Team Sun
+Team Sea
+Preparing 5 questions about %1$s
+It takes a few seconds.
+@80
+Back exits
+The Gemini key is missing. Send it from the computer with the TROCAR-CHAVE file.
+The questions didn't come out right this time.
+OK tries again · Back exits
+Quiz: %1$s
+The teams take turns. The arrows are the answers, with 20 seconds for each one.\nQuestions written by AI may contain mistakes.
+OK starts with %1$s · Back exits
+Questions written by AI may contain mistakes
+Time's up.
+Right!
+@90
+Not this time.
+OK: next, for %1$s
+OK: result
+It's a draw!
+%1$s wins!
+%1$d to %2$d
+OK plays 5 more, %1$s first · Back exits
+Agent
+Automatic
+Automatic uses the best of the fast models and makes it think harder when the question is difficult. If it is slow or out of quota, another one answers.
+@100
+If its quota runs out, the agent tells you. In Automatic, another model answers.
+Model
+recommended
+Speak the answers
+With the voice off, the answer only shows on screen.
+Voice
+Voices already on the TV that talk without the internet. In the list, stop on one to hear it.
+the TV's voice
+Voice speed
+Use the left and right arrows to make the voice slower or faster. You hear an example at each change. OK repeats the example.
+@110
+Voice %1$d
+Voice pitch
+Makes the chosen voice deeper, to the left, or higher, to the right.
+Google Calendar
+Calendar on Home
+Shows today's and tomorrow's next events under the clock, along with the weather. Whoever is in the room sees them too.
+Uses the Google account already on this TV.
+Account: %1$s.
+Ask: my calendar today, tomorrow or this week. The calendar is only read here and does not go to Gemini.
+Without the permission, the agent can't read the calendar. Press OK again to allow it.
+@120
+On the free plan, Google limits daily use, uses the questions to improve its products, and people may read them. In searches, the search words go to Google News and Bing. Don't say personal information.
+Gemini key
+Erase the Gemini key?
+The agent stops answering until you send another one from the computer.
+Cancel
+Erase
+not sent yet
+saved
+Send the key from the computer with the TROCAR-CHAVE file.
+Old Claude key
+@130
+The agent no longer uses this key. Press OK to erase it from this TV.
+Erase the Claude key?
+It leaves this TV. In the Claude Console it still exists.
+not used
+in use
+This is the voice I will answer with.
+Opening %1$s.
+my calendar today, tomorrow or this week
+The TV's voice didn't respond.
+Looking for a story…
+@140
+The story didn't arrive complete. Ask again.
+Do you want me to turn off the TV?
+Turn off
+I couldn't turn off the TV. Use the button on the remote.
+Not now
+All ready.
+Talk
+yes
+New topic
+You can ask something else.
+@150
+Settings
+Go ahead
+I didn't hear anything. Press OK on Talk to try again.
+Voice recognition has no internet.
+I didn't understand. Press OK on Talk to try again.
+This TV didn't open voice recognition.
+Without the microphone I can't hear.
+Thinking
+Searching the internet
+I couldn't change the notes. Try again.
+@160
+Google Calendar, read only on this TV
+I had an unexpected problem. Try again.
+Stop
+I stopped. Press OK on Talk whenever you like.
+normal
+the fastest
+The fastest.
+fast, older
+Fast, from an earlier generation.
+smarter, slower
+@170
+Smarter, but often slow on the free plan.
+the smartest, very slow
+The smartest, but on the free plan it can take more than 40 seconds.
+New Year's Day
+Carnival
+Good Friday
+Easter
+Corpus Christi
+Tiradentes Day
+Labour Day
+@180
+Independence Day
+Our Lady of Aparecida
+All Souls' Day
+Republic Day
+Black Awareness Day
+Christmas
+general knowledge
+Tomorrow
+Over the next 7 days
+Next week
+@190
+Today
+[F]
+up|volume up|turn it up|turn up the volume|turn the volume up|louder
+down|volume down|turn it down|turn down the volume|turn the volume down|quieter|lower the volume
+mute|mute|mute the tv|turn off the sound|silence
+unmute|unmute|unmute the tv|turn on the sound|sound on
+pause|pause|pause it|pause the video|pause the movie|pause the music
+play|play|resume|continue|resume the video|keep playing
+next|next|skip|next video|next song|next episode|skip this
+prev|previous|previous video|previous song|previous episode|go back to the previous one
+tomorrow|my calendar tomorrow|my calendar for tomorrow|what's on my calendar tomorrow|what do i have tomorrow|do i have anything tomorrow|my events tomorrow|my schedule tomorrow
+nextweek|my calendar next week|my calendar for next week|what's on my calendar next week|what do i have next week|my schedule next week
+week|my calendar this week|my calendar for this week|my calendar for the week|what's on my calendar this week|what do i have this week|my upcoming events|my schedule this week
+today|my calendar|my calendar today|my calendar for today|calendar|what's on my calendar|what's on my calendar today|what do i have today|do i have anything today|my events today|my schedule|my schedule today
+off|turn off the tv in # minutes|turn the tv off in # minutes|switch off the tv in # minutes|sleep timer # minutes|sleep timer for # minutes
+warn|set a timer for # minutes|set a # minute timer|# minute timer|timer for # minutes|timer # minutes|remind me in # minutes|tell me in # minutes
+left|how much time is left|how long is left|how much time is left on the timer|how long is left on the timer
+cancel|cancel the timer|cancel timer|cancel the timers|stop the timer|don't turn off the tv
+notes|my notes|read my notes|show my notes|what are my notes|read the notes|show the notes
+wipe|erase all my notes|erase all the notes|erase all notes|delete all my notes|delete all the notes|delete all notes|clear my notes
+remove|remove note #|remove note number #|delete note #|delete note number #|erase note #
+note|note *|make a note *|write down *|remind me to *
+quiz|quiz|start a quiz|let's play a quiz|play a quiz|quiz about *|start a quiz about *|let's play a quiz about *
+story|tell me a story|tell a story|tell me a bedtime story|tell me a story about *|tell a story about *
+luck|lucky channel|surprise me
+youtube|search * on youtube|search for * on youtube|find * on youtube|look up * on youtube|search youtube for *
+settings|open settings|open the settings|settings|tv settings|open the tv settings
+open|open *|launch *|start *|go to *
+yes|yes|yes please|sure|confirm|erase|erase them|erase all|delete them|go ahead
+fresh|news|headline|score|result|who won|price|how much is|stock|bitcoin|exchange rate|latest|current|recent|today|yesterday|this week|this year|release date|internet
+[N]
+Pour-over coffee|Homemade bread|Morning stretch|Birds of the world|Street markets|Vegetable garden at home|Morning jazz|Classic cartoons|Forest walk 4K|Easy yoga|Pancakes|Beach sunrise 4K|Acoustic guitar|Animal facts|City bike ride 4K
+How it's made|Simple cake recipe|Magic tricks explained|Science at home|Train cab ride 4K|Easy origami|Historic cities|Coral reef 4K|Best football goals|Woodworking projects|Rare musical instruments|Airplane takeoff cockpit|Giant dominoes|Cute baby animals|Landscape painting
+Live orchestra|Folk music|Acoustic concert|Fresh pasta recipe|Planets documentary|Tokyo night walk 4K|Family comedy|Drone racing|Circus acrobatics|Wildlife documentary|Soul classics live|Amazing houses|Traditional dances|Barbecue recipes|Great inventions
+Rain on the window|Fireplace 4K|Starry sky timelapse|Calm piano|Ocean waves at night|Aquarium 4K|Northern lights 4K|Late night jazz|Night train ride|Lo-fi music|Night forest sounds|Earth from space|Calm guitar|Jellyfish 4K|Falling snow 4K

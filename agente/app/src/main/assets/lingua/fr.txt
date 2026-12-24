@@ -1,0 +1,191 @@
+Sans titre
+L'agenda est désactivé. Activez-le dans Paramètres, option Agenda Google.
+rien dans votre agenda
+toute la journée
+ ; et %1$d de plus
+aujourd'hui
+demain
+Prochain jour férié
+Taux de change
+Actualités
+Note
+Notes
+Agenda
+Je peux régler de 1 à %1$d minutes.
+Pour utiliser le minuteur, activez les boutons de la télécommande dans les paramètres.
+Les minuteurs vocaux sont désactivés dans les paramètres de l'accueil.
+Je n'ai pas pu joindre l'écran d'accueil. Aucun minuteur n'a été modifié.
+D'accord, je vous préviens dans %1$s.
+D'accord, la TV s'éteint dans %1$s.
+Aucun minuteur en cours.
+J'ai annulé les deux minuteurs.
+Minuteur annulé.
+D'accord, la TV ne s'éteindra plus.
+Rappel : %1$s.
+Arrêt de la TV : %1$s.
+moins d'une minute
+, avec recherche sur Internet
+Je n'ai pas pu terminer cette réponse. Essayez de demander autrement.
+Gemini a mis trop de temps à répondre. Réessayez.
+Je n'ai pas pu joindre Gemini. Vérifiez la connexion Internet de la TV.
+Gemini a envoyé une réponse que je n'ai pas comprise. Réessayez.
+Gemini n'a pas voulu écrire là-dessus. Essayez un autre thème.
+C'est fait.
+La clé Gemini n'a pas été acceptée. Si elle est nouvelle, attendez une minute ; sinon, envoyez-en une autre depuis l'ordinateur.
+Google ne propose plus ce modèle. Choisissez-en un autre dans les paramètres de l'agent.
+Cette clé Gemini n'est pas autorisée à utiliser le modèle.
+Le quota gratuit du jour est épuisé. Il revient dans la nuit.
+Gemini a atteint la limite gratuite. Réessayez dans une minute ; si cela continue, seulement demain.
+Gemini a un problème en ce moment. Réessayez dans un instant.
+Gemini a refusé la demande (code %1$d). Commencez un nouveau sujet et réessayez.
+CHAÎNE %1$d
+YouTube n'est pas installé sur cette TV.
+Dites ce qu'il faut noter.
+Cette note est trop longue. La limite est de %1$d lettres.
+Cette note existe déjà.
+Il y a déjà %1$d notes. Retirez-en une avant d'en ajouter une autre.
+Noté : %1$s.
+Aucune note.
+Il n'y a pas de note numéro %1$d.
+J'ai retiré la note : %1$s.
+Laquelle ? Dites par exemple : retire la note 2.
+Je n'ai pas trouvé de note sur %1$s.
+Plusieurs notes en parlent, je n'en ai donc retiré aucune : 
+. Dites le numéro : retire la note %1$d.
+J'ai effacé toutes les notes.
+Effacer toutes les notes ?
+ Appuyez sur OK sur Effacer, ou sur le micro et dites oui.
+Dollar à %1$.2f R$
+%1$s%2$.1f %% ce jour · Euro à %3$.2f R$
+Aujourd'hui : %1$s
+%1$s, c'est demain
+%1$s dans %2$d jours
+Volume augmenté.
+Volume baissé.
+Son coupé.
+Son rétabli.
+En pause.
+Lecture.
+Suivant.
+Précédent.
+Je prépare le quiz.
+n'importe quel sujet
+J'éteins les lumières.
+Je cherche une chaîne.
+Recherche sur YouTube.
+J'ouvre les paramètres.
+Équipe Soleil
+Équipe Mer
+Préparation de 5 questions sur %1$s
+Quelques secondes suffisent.
+Retour pour quitter
+Il manque la clé Gemini. Envoyez-la depuis l'ordinateur avec le fichier TROCAR-CHAVE.
+Les questions ne sont pas arrivées correctement cette fois.
+OK pour réessayer · Retour pour quitter
+Quiz : %1$s
+Les équipes jouent à tour de rôle. Les flèches sont les réponses, avec 20 secondes pour chacune.\nQuestions écrites par une IA, erreurs possibles.
+OK commence avec : %1$s · Retour pour quitter
+Questions écrites par une IA, erreurs possibles
+Temps écoulé.
+Exact !
+Pas cette fois.
+OK : suivante, pour : %1$s
+OK : résultat
+Égalité !
+Victoire : %1$s !
+%1$d à %2$d
+OK pour 5 de plus, %1$s d'abord · Retour pour quitter
+Agent
+Automatique
+Automatique utilise le meilleur des modèles rapides et le fait réfléchir davantage quand la question est difficile. S'il tarde ou n'a plus de quota, un autre répond.
+Si son quota s'épuise, l'agent vous prévient. En Automatique, un autre modèle répond.
+Modèle
+recommandé
+Lire les réponses à voix haute
+Sans la voix, la réponse s'affiche seulement à l'écran.
+Voix
+Ces voix sont déjà sur la TV et parlent sans Internet. Dans la liste, arrêtez-vous sur l'une d'elles pour l'écouter.
+la voix de la TV
+Vitesse de la voix
+Les flèches gauche et droite ralentissent ou accélèrent la voix. Vous entendez un exemple à chaque changement. OK répète l'exemple.
+Voix %1$d
+Hauteur de la voix
+Rend la voix choisie plus grave, à gauche, ou plus aiguë, à droite.
+Agenda Google
+Agenda sur l'accueil
+Affiche les prochains rendez-vous d'aujourd'hui et de demain sous l'horloge, avec la météo. Les personnes présentes les voient aussi.
+Utilise le compte Google déjà présent sur cette TV.
+Compte : %1$s.
+Demandez : mon agenda d'aujourd'hui, de demain ou de la semaine. L'agenda est lu seulement ici et n'est pas envoyé à Gemini.
+Sans l'autorisation, l'agent ne peut pas lire l'agenda. Appuyez de nouveau sur OK pour l'accorder.
+Avec l'offre gratuite, Google limite l'usage quotidien, utilise les questions pour améliorer ses produits et des personnes peuvent les lire. Lors des recherches, les mots vont à Google Actualités et à Bing. Ne dites pas de données personnelles.
+Clé Gemini
+Effacer la clé Gemini ?
+L'agent ne répondra plus tant que vous n'en enverrez pas une autre depuis l'ordinateur.
+Annuler
+Effacer
+à envoyer
+enregistrée
+Envoyez la clé depuis l'ordinateur avec le fichier TROCAR-CHAVE.
+Ancienne clé Claude
+L'agent n'utilise plus cette clé. Appuyez sur OK pour l'effacer de cette TV.
+Effacer la clé Claude ?
+Elle quitte cette TV. Elle existe toujours dans la Claude Console.
+inutilisée
+utilisé
+C'est avec cette voix que je vais répondre.
+J'ouvre %1$s.
+mon agenda d'aujourd'hui, de demain ou de la semaine
+La voix de la TV n'a pas répondu.
+Je cherche une histoire…
+L'histoire n'est pas arrivée en entier. Redemandez-la.
+Voulez-vous que j'éteigne la TV ?
+Éteindre
+Je n'ai pas pu éteindre la TV. Utilisez le bouton de la télécommande.
+Pas maintenant
+Tout est prêt.
+Parler
+oui
+Nouveau sujet
+Vous pouvez demander autre chose.
+Paramètres
+Je vous écoute
+Je n'ai rien entendu. Appuyez sur OK sur Parler pour réessayer.
+La reconnaissance vocale n'a pas Internet.
+Je n'ai pas compris. Appuyez sur OK sur Parler pour réessayer.
+Cette TV n'a pas ouvert la reconnaissance vocale.
+Sans le micro, je ne peux pas entendre.
+Je réfléchis
+Recherche sur Internet
+Je n'ai pas pu modifier les notes. Réessayez.
+Agenda Google, lu seulement sur cette TV
+J'ai eu un problème inattendu. Réessayez.
+Arrêter
+J'ai arrêté. Appuyez sur OK sur Parler quand vous voulez.
+normale
+le plus rapide
+Le plus rapide.
+rapide, plus ancien
+Rapide, d'une génération précédente.
+plus intelligent, plus lent
+Plus intelligent, mais souvent lent avec l'offre gratuite.
+le plus intelligent, très lent
+Le plus intelligent, mais il peut dépasser 40 secondes avec l'offre gratuite.
+Jour de l'An
+Carnaval
+Vendredi saint
+Pâques
+Fête-Dieu
+Tiradentes
+Fête du Travail
+Fête de l'Indépendance
+Notre-Dame d'Aparecida
+Jour des Morts
+Proclamation de la République
+Conscience noire
+Noël
+culture générale
+Demain
+Dans les 7 prochains jours
+La semaine prochaine
+Aujourd'hui

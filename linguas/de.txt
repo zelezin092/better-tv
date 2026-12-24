@@ -1,0 +1,472 @@
+[A]
+Ohne Titel
+Der Kalender ist ausgeschaltet. Schalte ihn in den Einstellungen unter Google Kalender ein.
+nichts im Kalender
+ganztägig
+; und %1$d weitere
+heute
+morgen
+Nächster Feiertag
+Wechselkurs
+Nachrichten
+@10
+Notiz
+Notizen
+Kalender
+Ich kann 1 bis %1$d Minuten einstellen.
+Für den Timer musst du die Fernbedienungstasten in den Einstellungen einschalten.
+Sprach-Timer sind in den Einstellungen des Startbildschirms ausgeschaltet.
+Ich konnte den Startbildschirm nicht erreichen. Kein Timer wurde geändert.
+Gut, ich melde mich. Zeit: %1$s.
+Gut, der Fernseher geht aus. Zeit: %1$s.
+Kein Timer aktiv.
+@20
+Beide Timer abgebrochen.
+Timer abgebrochen.
+Gut, der Fernseher geht nicht mehr aus.
+Erinnerung: %1$s.
+Fernseher aus: %1$s.
+weniger als 1 Minute
+, mit Internetsuche
+Ich konnte die Antwort nicht beenden. Frag bitte anders.
+Gemini hat zu lange gebraucht. Versuch es noch einmal.
+Ich konnte Gemini nicht erreichen. Prüfe das Internet des Fernsehers.
+@30
+Gemini hat eine Antwort geschickt, die ich nicht verstanden habe. Versuch es noch einmal.
+Gemini wollte darüber nicht schreiben. Versuch ein anderes Thema.
+Fertig.
+Der Gemini-Schlüssel wurde nicht akzeptiert. Wenn er neu ist, warte eine Minute; sonst sende vom Computer einen anderen.
+Google bietet dieses Modell nicht mehr an. Wähle in den Einstellungen des Agenten ein anderes.
+Dieser Gemini-Schlüssel darf das Modell nicht verwenden.
+Das kostenlose Kontingent für heute ist aufgebraucht. Nachts gibt es neues.
+Gemini hat das kostenlose Limit erreicht. Versuch es in einer Minute wieder; sonst erst morgen.
+Gemini hat gerade Probleme. Versuch es gleich noch einmal.
+Gemini hat die Anfrage abgelehnt (Code %1$d). Beginne ein neues Thema und versuch es noch einmal.
+@40
+KANAL %1$d
+YouTube ist auf diesem Fernseher nicht installiert.
+Sag, was ich notieren soll.
+Diese Notiz ist zu lang. Das Limit sind %1$d Buchstaben.
+Diese Notiz gibt es schon.
+Es gibt schon %1$d Notizen. Entferne eine, bevor du eine neue schreibst.
+Notiert: %1$s.
+Keine Notizen.
+Es gibt keine Notiz Nummer %1$d.
+Notiz entfernt: %1$s.
+@50
+Welche? Sag zum Beispiel: Notiz 2 entfernen.
+Ich habe keine Notiz über %1$s gefunden.
+Mehrere Notizen handeln davon, deshalb habe ich keine entfernt: 
+. Sag die Nummer: Notiz %1$d entfernen.
+Alle Notizen gelöscht.
+Alle Notizen löschen?
+ Drück OK auf Löschen oder das Mikrofon und sag ja.
+Dollar bei R$ %1$.2f
+%1$s%2$.1f%% heute · Euro bei R$ %3$.2f
+Heute: %1$s
+@60
+%1$s ist morgen
+%1$s in %2$d Tagen
+Lauter.
+Leiser.
+Ton aus.
+Ton an.
+Pausiert.
+Weiter geht’s.
+Nächstes.
+Vorheriges.
+@70
+Ich bereite das Quiz vor.
+ein beliebiges Thema
+Ich mache das Licht aus.
+Ich suche einen Kanal.
+Suche auf YouTube.
+Einstellungen werden geöffnet.
+Team Sonne
+Team Meer
+5 Fragen werden vorbereitet: %1$s
+Das dauert ein paar Sekunden.
+@80
+Zurück beendet
+Der Gemini-Schlüssel fehlt. Sende ihn vom Computer mit der Datei TROCAR-CHAVE.
+Die Fragen sind diesmal nicht richtig angekommen.
+OK versucht es erneut · Zurück beendet
+Quiz: %1$s
+Die Teams wechseln sich ab. Die Pfeile sind die Antworten, mit 20 Sekunden für jede.\nFragen von einer KI, Fehler sind möglich.
+OK beginnt mit %1$s · Zurück beendet
+Fragen von einer KI, Fehler sind möglich
+Die Zeit ist um.
+Richtig!
+@90
+Diesmal nicht.
+OK: nächste Frage, für %1$s
+OK: Ergebnis
+Unentschieden!
+%1$s gewinnt!
+%1$d zu %2$d
+OK spielt 5 weitere, %1$s beginnt · Zurück beendet
+Agent
+Automatisch
+Automatisch nutzt das beste der schnellen Modelle und lässt es bei schwierigen Fragen länger nachdenken. Ist es langsam oder sein Kontingent aufgebraucht, antwortet ein anderes.
+@100
+Wenn sein Kontingent aufgebraucht ist, sagt der Agent Bescheid. Bei Automatisch antwortet ein anderes Modell.
+Modell
+empfohlen
+Antworten vorlesen
+Ohne Stimme erscheint die Antwort nur auf dem Bildschirm.
+Stimme
+Diese Stimmen sind schon auf dem Fernseher und sprechen ohne Internet. Bleib in der Liste auf einer stehen, um sie zu hören.
+die Stimme des Fernsehers
+Sprechtempo
+Mit den Pfeilen links und rechts wird die Stimme langsamer oder schneller. Bei jeder Änderung hörst du ein Beispiel. OK wiederholt es.
+@110
+Stimme %1$d
+Stimmhöhe
+Macht die gewählte Stimme tiefer, nach links, oder höher, nach rechts.
+Google Kalender
+Kalender auf dem Startbildschirm
+Zeigt die nächsten Termine von heute und morgen unter der Uhr, zusammen mit dem Wetter. Wer im Raum ist, sieht sie auch.
+Nutzt das Google-Konto, das schon auf diesem Fernseher ist.
+Konto: %1$s.
+Frag: mein Kalender heute, morgen oder diese Woche. Der Kalender wird nur hier gelesen und geht nicht an Gemini.
+Ohne die Berechtigung kann der Agent den Kalender nicht lesen. Drück noch einmal OK, um sie zu erteilen.
+@120
+Im kostenlosen Tarif begrenzt Google die tägliche Nutzung, verwendet die Fragen zur Verbesserung seiner Produkte, und Menschen können sie lesen. Bei Suchen gehen die Suchwörter an Google News und Bing. Nenne keine persönlichen Daten.
+Gemini-Schlüssel
+Gemini-Schlüssel löschen?
+Der Agent antwortet erst wieder, wenn du vom Computer einen anderen sendest.
+Abbrechen
+Löschen
+fehlt noch
+gespeichert
+Sende den Schlüssel vom Computer mit der Datei TROCAR-CHAVE.
+Alter Claude-Schlüssel
+@130
+Der Agent verwendet diesen Schlüssel nicht mehr. Drück OK, um ihn von diesem Fernseher zu löschen.
+Claude-Schlüssel löschen?
+Er verschwindet von diesem Fernseher. In der Claude Console gibt es ihn weiterhin.
+unbenutzt
+in Gebrauch
+Mit dieser Stimme werde ich antworten.
+%1$s wird geöffnet.
+mein Kalender heute, morgen oder diese Woche
+Die Stimme des Fernsehers hat nicht reagiert.
+Ich suche eine Geschichte…
+@140
+Die Geschichte ist nicht vollständig angekommen. Frag noch einmal.
+Soll ich den Fernseher ausschalten?
+Ausschalten
+Ich konnte den Fernseher nicht ausschalten. Nimm die Taste der Fernbedienung.
+Jetzt nicht
+Alles bereit.
+Sprechen
+ja
+Neues Thema
+Du kannst etwas anderes fragen.
+@150
+Einstellungen
+Ich höre
+Ich habe nichts gehört. Drück OK auf Sprechen, um es erneut zu versuchen.
+Die Spracherkennung hat kein Internet.
+Ich habe das nicht verstanden. Drück OK auf Sprechen, um es erneut zu versuchen.
+Dieser Fernseher hat die Spracherkennung nicht geöffnet.
+Ohne das Mikrofon kann ich nichts hören.
+Ich denke nach
+Suche im Internet
+Ich konnte die Notizen nicht ändern. Versuch es noch einmal.
+@160
+Google Kalender, nur auf diesem Fernseher gelesen
+Es gab ein unerwartetes Problem. Versuch es noch einmal.
+Stopp
+Angehalten. Drück OK auf Sprechen, wann du möchtest.
+normal
+das schnellste
+Das schnellste.
+schnell, älter
+Schnell, aus einer früheren Generation.
+klüger, langsamer
+@170
+Klüger, aber im kostenlosen Tarif oft langsam.
+das klügste, sehr langsam
+Das klügste, kann aber im kostenlosen Tarif über 40 Sekunden brauchen.
+Neujahr
+Karneval
+Karfreitag
+Ostern
+Fronleichnam
+Tiradentes
+Tag der Arbeit
+@180
+Unabhängigkeitstag
+Unsere Liebe Frau von Aparecida
+Allerseelen
+Tag der Republik
+Tag des Schwarzen Bewusstseins
+Weihnachten
+Allgemeinwissen
+Morgen
+In den nächsten 7 Tagen
+Nächste Woche
+@190
+Heute
+[C]
+%1$s · jetzt
+%1$s · morgen
+Max. %1$d° · Min. %2$d° · Feuchte %3$d%%
+Wetter nicht verfügbar
+%1$s · nächste Tage
+Tiefstwerte %1$s
+%1$s · Regen heute
+%1$d%% Regenwahrscheinlichkeit
+Morgen %1$d%%
+%1$s · Sonne heute
+@10
+%1$s bis %2$s
+%1$d Std. %2$d Min. Tageslicht
+%1$s · draußen
+Gefühlt %1$d°
+Wind %1$d km/h
+%1$s · Gezeiten
+Hochwasser gegen %1$s
+Niedrigwasser gegen %1$s
+Dann Hochwasser gegen %1$s
+Dann Niedrigwasser gegen %1$s
+@20
+Dann Hochwasser morgen gegen %1$s
+Dann Niedrigwasser morgen gegen %1$s
+Schätzung
+[L]
+Wie viele Apps in eine Reihe passen. Weniger Apps bedeuten größere Kacheln.
+Wie viele App-Reihen unter der Hauptreihe zu sehen sind, bevor du scrollst.
+Wie stark sich der Streifen hinter der Hauptreihe vom Hintergrund abhebt.
+Der des Themes wechselt das Bild mit der Tageszeit.
+12 oder 24 Stunden oder wie der Fernseher.
+Animationen
+Bewegung beim Wechsel zwischen Apps. Ohne sie läuft der Startbildschirm leichter.
+Öffnet beim Einschalten des Fernsehers von selbst eine App.
+Dem Theme folgen
+Alle auf diesem Bildschirm geänderten Optionen gehen auf die Vorgaben des Themes zurück.
+@10
+Meine Auswahl verwerfen
+in Gebrauch
+Netzwerk, Ton, Bild, Konten und die übrigen Einstellungen des Fernsehers.
+Zeile unter der Uhr
+Wetter, Kalender, Nachrichten und mehr unter der Uhr: Wähle, was erscheint und wie lange.
+anpassen
+Anzeige einblenden
+Die Zeilen, die sich unter der Uhr auf dem Startbildschirm abwechseln.
+Dauer pro Zeile
+Wie lange jede Zeile bleibt, bis die nächste kommt. Der Balken im Beispiel füllt sich in dieser Zeit.
+@20
+Übergang
+Wie eine Zeile der nächsten Platz macht.
+Keiner
+Überblenden
+Schieben
+Textgröße
+Groß wächst nur, solange über den Apps Platz ist.
+Klein
+Normal
+Groß
+@30
+Kommt zuerst
+Die anderen folgen in der Reihenfolge dieser Liste.
+Reihenfolge der Liste
+Wetter jetzt
+Temperatur, Himmel, Höchst- und Tiefstwert und Luftfeuchte.
+Wetter morgen
+Höchst- und Tiefstwert und Himmel von morgen.
+Nächste 3 Tage
+Die Höchst- und Tiefstwerte der nächsten drei Tage.
+Regenwahrscheinlichkeit
+@40
+Für heute und morgen.
+Sonnenauf- und -untergang
+Die Zeiten von heute und wie lange es hell ist.
+Gefühlt, Wind und Luft
+Wie warm es sich anfühlt, der Wind und die Luftqualität.
+Kalender
+Termine von heute und morgen. Schalte zuerst in den Einstellungen des Agenten Google Kalender und Kalender auf dem Startbildschirm ein.
+Nächster Feiertag
+Wie viele Tage bis zum nächsten nationalen Feiertag in Brasilien.
+Dollar und Euro
+@50
+Der Preis in Real, jede halbe Stunde gelesen.
+Nachrichten
+Wie viele Schlagzeilen von Google News sich abwechseln. Ganz links sind es keine.
+Nachrichtenthema
+Welche Schlagzeilen kommen sollen.
+Nachricht
+Eine eigene Zeile, zum Beispiel eine Nachricht an alle zu Hause.
+leer
+Hier schreiben
+Speichern
+@60
+Leeren
+Zurück zum Anfang
+Nur die Optionen dieses Bildschirms.
+Die Optionen dieses Bildschirms werden zurückgesetzt und deine Nachricht wird gelöscht.
+Zurücksetzen
+Aus: Unter der Uhr erscheint nichts.
+Schalte etwas in der Liste ein, um es hier zu sehen.
+Schalte es ein, um ein Beispiel zu sehen.
+Gerade nichts zu zeigen.
+Schreib etwas, um es hier zu sehen.
+@70
+Fernbedienungstasten
+Wähle, was jede Taste der Fernbedienung tut.
+Tastenbelegung
+aus, drück OK
+Drück OK, dann Geräteeinstellungen, Bedienungshilfen, Fernbedienungstasten und schalte es ein. Es sieht die Tasten und, wenn du Netflix oder Prime Video änderst, welche App geöffnet wurde. Nie den Bildschirm.
+Gibt den Tasten der Fernbedienung die Aufgaben, die du in den Launcher-Einstellungen gewählt hast. Es sieht die Tasten und, wenn du Netflix oder Prime Video änderst, welche App geöffnet wurde; nie, was auf dem Bildschirm ist.
+Alles wie vorher
+Jede Taste tut wieder, was sie immer tat.
+Ein/Aus, Lautstärke, Pfeile und OK ändern sich nie.\n\nDrück eine andere Taste, um sie in der Liste zu finden.
+Home
+@80
+Zurück
+Assistent (Mikrofon)
+Menü
+Apps
+Einstellungen
+Stumm
+Eingang
+Sondertaste %1$s
+Drück OK und wähle, was sie tut.
+Drück OK und wähle, was sie tut. Lange gedrückt macht sie immer ihre eigene Aufgabe, damit du nie in einer App festsitzt.
+@90
+Original
+App öffnen…
+Nichts
+Zum Startbildschirm
+Zurückgehen
+Mit dem Agenten sprechen
+Letzte Apps
+TV-Einstellungen
+Launcher-Einstellungen
+Wiedergabe oder Pause
+@100
+Weiter
+Zurück
+Stumm
+Benachrichtigungen
+Ein/Aus-Menü
+Standby
+Der Fernseher öffnet diese App selbst: Sie kann kurz aufblitzen, bevor deine Aufgabe kommt.
+Bildschirmschoner
+Szenen, Farben, Uhr und wann er startet.
+Szene
+@110
+Links und rechts probieren die Szenen im Beispiel aus. OK zeigt die ganze Liste.
+Hintergrundbild
+Sanftes Leuchten
+Ganz schwarz
+Sternenfeld
+Polarlicht
+Glühwürmchen
+Schnee
+Seifenblasen
+Digitaler Regen
+@120
+Feuerwerk
+Überrasch mich
+Farbe
+Die eigenen Farben der Szene oder eine einzige. Das Hintergrundbild ändert sich nicht.
+Die der Szene
+Bernstein
+Blau
+Grün
+Lila
+Rosa
+@130
+Weiß
+Tempo
+Wie schnell sich die animierten Szenen bewegen.
+Ruhig
+Normal
+Lebhaft
+Helligkeit
+Dunkler ist nachts im Schlafzimmer angenehmer.
+Uhr anzeigen
+Sie wechselt jede Minute den Platz, damit sie sich nicht einbrennt.
+@140
+Größe der Uhr
+Die Größe von Uhrzeit, Datum und Wetter.
+Wetter anzeigen
+Temperatur und Himmel gerade jetzt, unter der Uhr.
+28°  Teilweise bewölkt
+Auf dem Startbildschirm starten nach
+Zeit ohne Tastendruck auf dem Startbildschirm. In den Apps gilt die Zeit des Fernsehers.
+Nie
+Jetzt ansehen
+Öffnet ihn im Vollbild. Jede Taste führt zurück.
+@150
+Bildschirmschoner des Fernsehers
+Der, der in den Apps erscheint. Öffnet die Liste des Fernsehers mit den anderen und der Startzeit.
+dieser
+ein anderer
+Setzt nur die Optionen des Bildschirmschoners zurück.
+Fenster nach Recife
+Feuerwerk zünden
+Die Pfeile und OK zünden es, im Vollbild. Zurück beendet.
+Pfeile zünden Feuerwerk · OK ein großes · Zurück beendet
+Neujahrs-Countdown
+@160
+Am 31. Dezember um 23:59, wenn der Startbildschirm oder seine Uhr zu sehen ist. Nie über einer App.
+Countdown jetzt ansehen
+Die letzten 15 Sekunden und das Feuerwerk, an jedem Tag. Zurück beendet.
+1 Minute bis %1$d
+Frohes neues Jahr %1$d!
+Sprach-Timer
+Sag dem Agenten: \"erinnere mich in 12 Minuten\" oder \"schalte den Fernseher in 30 Minuten aus\". Ausschalten bricht sie ab.
+Timer  %1$d:%2$02d
+Die Zeit ist um
+Der Fernseher geht in 1 Minute aus · Zurück bricht ab
+@170
+Der Fernseher geht in %1$d s aus · Zurück bricht ab
+Gezeiten
+Das nächste Hoch- oder Niedrigwasser, in Küstenstädten. Eine Schätzung: nicht zur Navigation verwenden.
+Gesprochene Notizen
+Was der Agent für dich notiert hat. Sag: \"notiere Kaffee kaufen\". Jeder vor dem Fernseher sieht sie.
+Überraschungskanal
+Sprache
+Für Startbildschirm, Wetter und Sprachagent. Der Agent hört und spricht dann auch in dieser Sprache.
+Wie der Fernseher
+Schlagzeilen|Brasilien|Welt|Sport|Wirtschaft|Technik|Unterhaltung|Wissenschaft|Gesundheit
+[X]
+wallpaper_names=Berge in der Dämmerung|Goldene Küste|See im Mondlicht|Polarlicht|Dünen|Über den Wolken|Spiegelsee|Teehügel|Alpenglühen|Lichter der Stadt|Ballons bei Sonnenaufgang|Monsun|Küste mit Leuchtturm|Herbsttal
+good_forenoon=Guten Vormittag
+[F]
+up|lauter|mach lauter|mach es lauter|lautstärke erhöhen|ton lauter
+down|leiser|mach leiser|mach es leiser|lautstärke verringern|ton leiser
+mute|stumm|stumm schalten|ton aus|mach den ton aus
+unmute|ton an|mach den ton an|stummschaltung aufheben
+pause|pause|pausieren|anhalten|video anhalten|musik anhalten
+play|weiter|abspielen|fortsetzen|weiter abspielen|spiel weiter
+next|nächstes|nächstes video|nächstes lied|nächste folge|überspringen
+prev|vorheriges|vorheriges video|vorheriges lied|vorherige folge
+tomorrow|mein kalender morgen|mein kalender für morgen|was habe ich morgen|habe ich morgen etwas|meine termine morgen|meine termine für morgen
+nextweek|mein kalender nächste woche|mein kalender für nächste woche|was habe ich nächste woche|meine termine nächste woche
+week|mein kalender diese woche|mein kalender für diese woche|was habe ich diese woche|meine termine diese woche|meine nächsten termine
+today|mein kalender|mein kalender heute|mein kalender für heute|kalender|was habe ich heute|habe ich heute etwas|meine termine|meine termine heute|meine termine für heute
+off|schalte den fernseher in # minuten aus|fernseher in # minuten ausschalten|mach den fernseher in # minuten aus
+warn|erinnere mich in # minuten|timer # minuten|timer auf # minuten|stell einen timer auf # minuten|stelle einen timer auf # minuten|stell einen timer für # minuten|stelle einen timer für # minuten
+left|wie lange noch|wie viel zeit bleibt|wie viel zeit ist noch übrig|wie lange läuft der timer noch
+cancel|timer abbrechen|brich den timer ab|timer löschen|timer stoppen|fernseher nicht ausschalten
+notes|meine notizen|lies meine notizen|zeig meine notizen|lies meine notizen vor|was sind meine notizen
+wipe|alle notizen löschen|lösche alle notizen|lösche alle meine notizen|meine notizen löschen|lösche meine notizen
+remove|notiz # entfernen|notiz # löschen|entferne notiz #|lösche notiz #|entferne die notiz #|lösche die notiz #
+note|notiere *|notiz *|schreib auf *|erinnere mich an *
+quiz|quiz|starte ein quiz|lass uns ein quiz spielen|quiz über *|starte ein quiz über *
+story|erzähl mir eine geschichte|erzähle eine geschichte|erzähl eine geschichte|erzähl mir eine geschichte über *|erzähl eine geschichte über *|erzähl mir eine geschichte von *
+luck|überraschungskanal|überrasch mich|überrasche mich
+youtube|suche * auf youtube|such * auf youtube|suche auf youtube nach *|such auf youtube nach *|finde * auf youtube
+settings|einstellungen|öffne die einstellungen|öffne einstellungen|einstellungen öffnen
+open|öffne die app *|öffne *|starte *|geh zu *
+yes|ja|ja bitte|klar|bestätigen|löschen|alle löschen|mach das
+fresh|nachrichten|schlagzeile|spielstand|ergebnis|wer hat gewonnen|preis|wie viel kostet|was kostet|kurs|bitcoin|aktuell|neueste|letzte|heute|gestern|diese woche|dieses jahr|erscheint|internet
+[N]
+Filterkaffee|Brot selber backen|Dehnen am Morgen|Vögel der Welt|Wochenmärkte|Gemüsegarten zu Hause|Jazz am Morgen|Klassische Zeichentrickfilme|Waldspaziergang 4K|Yoga für Anfänger|Pfannkuchen|Sonnenaufgang am Strand 4K|Akustikgitarre|Wissenswertes über Tiere|Fahrradtour durch die Stadt 4K
+Wie wird das gemacht|Einfaches Kuchenrezept|Zaubertricks erklärt|Experimente zu Hause|Führerstandsmitfahrt 4K|Einfaches Origami|Historische Städte|Korallenriff 4K|Schönste Fußballtore|Holzarbeiten|Seltene Musikinstrumente|Flugzeugstart Cockpit|Riesen-Domino|Süße Tierbabys|Landschaftsmalerei
+Orchester live|Volksmusik|Akustikkonzert|Frische Pasta Rezept|Planeten Doku|Tokio bei Nacht 4K|Comedy für die Familie|Drohnenrennen|Zirkusakrobatik|Tierdoku|Schlager live|Unglaubliche Häuser|Traditionelle Tänze|Grillrezepte|Große Erfindungen
+Regen am Fenster|Kaminfeuer 4K|Sternenhimmel Zeitraffer|Ruhiges Klavier|Meereswellen bei Nacht|Aquarium 4K|Polarlichter 4K|Jazz in der Nacht|Nachtzug|Lo-fi Musik|Wald bei Nacht Geräusche|Erde aus dem Weltall|Ruhige Gitarre|Quallen 4K|Schneefall 4K

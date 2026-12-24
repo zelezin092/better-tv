@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_now">%1$s · maintenant</string>
+    <string name="home_tomorrow">%1$s · demain</string>
+    <string name="home_detail">Max. %1$d° · Min. %2$d° · Humidité %3$d %%</string>
+    <string name="home_offline">Météo indisponible</string>
+    <string name="home_days">%1$s · prochains jours</string>
+    <string name="home_lows">Minimales %1$s</string>
+    <string name="home_rain_top">%1$s · pluie aujourd\'hui</string>
+    <string name="home_rain">%1$d %% de risque de pluie</string>
+    <string name="home_rain_tomorrow">Demain %1$d %%</string>
+    <string name="home_sun_top">%1$s · soleil aujourd\'hui</string>
+    <string name="home_sun">%1$s à %2$s</string>
+    <string name="home_light">%1$d h %2$d min de jour</string>
+    <string name="home_feels_top">%1$s · dehors</string>
+    <string name="home_feels">Ressenti %1$d°</string>
+    <string name="home_wind">Vent %1$d km/h</string>
+    <string name="tide_top">%1$s · marée</string>
+    <string name="tide_high">Marée haute vers %1$s</string>
+    <string name="tide_low">Marée basse vers %1$s</string>
+    <string name="tide_then_high">Puis haute vers %1$s</string>
+    <string name="tide_then_low">Puis basse vers %1$s</string>
+    <string name="tide_then_high_tomorrow">Puis haute demain vers %1$s</string>
+    <string name="tide_then_low_tomorrow">Puis basse demain vers %1$s</string>
+    <string name="tide_estimate">Estimation</string>
+    <string name="weather_settings">Paramètres de la météo</string>
+    <string name="settings_done">Terminé</string>
+    <string name="setting_units">Unité de température</string>
+    <string name="setting_both_units">Afficher les deux unités</string>
+    <string name="setting_days">Durée des prévisions</string>
+    <string name="setting_humidity">Afficher l\'humidité</string>
+    <string name="setting_wind">Afficher le vent</string>
+    <string name="setting_reset">Réinitialiser la météo</string>
+    <string name="option_on">Activé</string>
+    <string name="option_off">Désactivé</string>
+</resources>

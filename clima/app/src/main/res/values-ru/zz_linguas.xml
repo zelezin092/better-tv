@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_now">%1$s · сейчас</string>
+    <string name="home_tomorrow">%1$s · завтра</string>
+    <string name="home_detail">Макс. %1$d° · Мин. %2$d° · Влажность %3$d%%</string>
+    <string name="home_offline">Погода недоступна</string>
+    <string name="home_days">%1$s · ближайшие дни</string>
+    <string name="home_lows">Минимум %1$s</string>
+    <string name="home_rain_top">%1$s · дождь сегодня</string>
+    <string name="home_rain">Вероятность дождя %1$d%%</string>
+    <string name="home_rain_tomorrow">Завтра %1$d%%</string>
+    <string name="home_sun_top">%1$s · солнце сегодня</string>
+    <string name="home_sun">%1$s – %2$s</string>
+    <string name="home_light">Световой день %1$d ч %2$d мин</string>
+    <string name="home_feels_top">%1$s · на улице</string>
+    <string name="home_feels">Ощущается как %1$d°</string>
+    <string name="home_wind">Ветер %1$d км/ч</string>
+    <string name="tide_top">%1$s · прилив</string>
+    <string name="tide_high">Прилив около %1$s</string>
+    <string name="tide_low">Отлив около %1$s</string>
+    <string name="tide_then_high">Затем прилив около %1$s</string>
+    <string name="tide_then_low">Затем отлив около %1$s</string>
+    <string name="tide_then_high_tomorrow">Затем прилив завтра около %1$s</string>
+    <string name="tide_then_low_tomorrow">Затем отлив завтра около %1$s</string>
+    <string name="tide_estimate">Оценка</string>
+</resources>

@@ -1,0 +1,28 @@
+up|sube el volumen|más volumen|más alto|sube la voz|volumen más alto
+down|baja el volumen|menos volumen|más bajo|volumen más bajo
+mute|silencio|silencia la tv|quita el sonido|sin sonido
+unmute|pon el sonido|activa el sonido|quita el silencio
+pause|pausa|pausa el video|pausa la película|pausa la música
+play|play|reproduce|continúa|sigue|reanuda
+next|siguiente|próximo|siguiente video|siguiente canción|siguiente episodio
+prev|anterior|video anterior|canción anterior|episodio anterior
+tomorrow|mi agenda de mañana|mi agenda mañana|qué tengo mañana|tengo algo mañana|mis eventos de mañana
+nextweek|mi agenda de la próxima semana|mi agenda de la semana que viene|qué tengo la próxima semana|qué tengo la semana que viene
+week|mi agenda de la semana|mi agenda de esta semana|mi agenda esta semana|qué tengo esta semana|mis próximos eventos
+today|mi agenda|mi agenda de hoy|mi agenda hoy|agenda|qué tengo hoy|tengo algo hoy|mis eventos de hoy
+off|apaga la tv en # minutos|apaga la tele en # minutos|apagar la tv en # minutos|apaga el televisor en # minutos
+warn|avísame en # minutos|temporizador de # minutos|pon un temporizador de # minutos|pon un temporizador de # minutos|alarma en # minutos
+left|cuánto falta|cuánto tiempo falta|cuánto queda|cuánto le queda al temporizador
+cancel|cancela el temporizador|cancela los temporizadores|para el temporizador|no apagues la tv
+notes|mis notas|lee mis notas|muestra mis notas|cuáles son mis notas|lee las notas
+wipe|borra todas las notas|borra todas mis notas|borra mis notas|elimina todas las notas
+remove|quita la nota #|borra la nota #|elimina la nota #|quita la nota número #
+note|anota *|anota que *|toma nota de *|recuérdame *
+quiz|desafío|quiz|vamos a jugar|juguemos|desafío de *|desafío sobre *|quiz de *|quiz sobre *
+story|cuéntame una historia|cuéntame un cuento|cuenta una historia|cuéntame una historia de *|cuéntame una historia sobre *|cuéntame un cuento de *|cuéntame un cuento sobre *
+luck|canal sorpresa|canal de la suerte|sorpréndeme
+youtube|busca * en youtube|buscar * en youtube|pon * en youtube
+settings|abre la configuración|abre los ajustes|configuración|ajustes|configuración de la tv
+open|abre la app *|abre *|abrir *|inicia *|ve a *
+yes|sí|sí por favor|claro|confirmo|borra|bórralas|borrar|borra todo|adelante
+fresh|noticia|titular|marcador|resultado|quién ganó|precio|cuánto cuesta|cuánto está|cotización|bitcoin|último|última|actual|reciente|hoy|ayer|esta semana|este año|estreno|internet

@@ -1,0 +1,191 @@
+Sem título
+A agenda está desligada. Ligue em Configurações, na opção Agenda do Google.
+nada na sua agenda
+o dia todo
+; e mais %1$d
+hoje
+amanhã
+Próximo feriado
+Cotação
+Notícias
+Bilhete
+Bilhetes
+Agenda
+Posso marcar de 1 a %1$d minutos.
+Para usar o timer, ligue os botões do controle nas configurações.
+Os timers por voz estão desligados nas configurações da tela inicial.
+Não consegui falar com a tela inicial. Nenhum timer foi mudado.
+Certo, aviso em %1$s.
+Certo, a TV desliga em %1$s.
+Nenhum timer ligado.
+Cancelei os dois timers.
+Timer cancelado.
+Certo, a TV não vai mais desligar.
+Aviso: %1$s.
+Desligar a TV: %1$s.
+menos de 1 minuto
+, com pesquisa na internet
+Não consegui terminar essa resposta. Tente perguntar de outro jeito.
+O Gemini demorou demais para responder. Tente de novo.
+Não consegui falar com o Gemini. Verifique a internet da TV.
+O Gemini mandou uma resposta que eu não entendi. Tente de novo.
+O Gemini não quis escrever sobre isso. Tente outro tema.
+Pronto.
+A chave do Gemini não foi aceita. Se ela é nova, espere um minuto; senão, envie outra pelo computador.
+O Google não oferece mais este modelo. Escolha outro nas configurações do agente.
+Esta chave do Gemini não tem permissão para usar o modelo.
+A cota grátis de hoje acabou. Ela volta de madrugada.
+O Gemini atingiu o limite grátis. Tente de novo daqui a um minuto; se continuar, só amanhã.
+O Gemini está com problema agora. Tente de novo daqui a pouco.
+O Gemini recusou o pedido (código %1$d). Comece um novo assunto e tente de novo.
+CANAL %1$d
+O YouTube não está instalado nesta TV.
+Diga o que é para anotar.
+Esse bilhete ficou longo demais. O limite é de %1$d letras.
+Esse bilhete já está anotado.
+Já há %1$d bilhetes. Tire um antes de anotar outro.
+Anotado: %1$s.
+Nenhum bilhete anotado.
+Não há bilhete número %1$d.
+Tirei o bilhete: %1$s.
+Qual deles? Diga, por exemplo: tira o bilhete 2.
+Não achei um bilhete sobre %1$s.
+Mais de um bilhete fala disso, então não tirei nenhum: 
+. Diga o número: tira o bilhete %1$d.
+Apaguei todos os bilhetes.
+Apagar todos os bilhetes?
+ Aperte OK em Apagar, ou no microfone e diga sim.
+Dólar a R$ %1$.2f
+%1$s%2$.1f%% no dia · Euro a R$ %3$.2f
+Hoje: %1$s
+%1$s é amanhã
+%1$s em %2$d dias
+Volume aumentado.
+Volume diminuído.
+Sem som.
+Som ligado.
+Pausado.
+Continuando.
+Próximo.
+Anterior.
+Preparando o desafio.
+qualquer assunto
+Apagando as luzes.
+Procurando um canal.
+Procurando no YouTube.
+Abrindo as configurações.
+Time Sol
+Time Mar
+Preparando 5 perguntas sobre %1$s
+Leva alguns segundos.
+Voltar sai
+Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE.
+As perguntas não vieram certas desta vez.
+OK tenta de novo · Voltar sai
+Desafio: %1$s
+Os times se revezam. As setas são as respostas, com 20 segundos para cada uma.\nPerguntas feitas por IA, podem ter erro.
+OK começa com o %1$s · Voltar sai
+Perguntas feitas por IA, podem ter erro
+Acabou o tempo.
+Certo!
+Não foi dessa vez.
+OK: próxima, para o %1$s
+OK: resultado
+Empate!
+Vitória do %1$s!
+%1$d a %2$d
+OK joga mais 5, com o %1$s primeiro · Voltar sai
+Agente
+Automático
+O Automático usa o melhor dos modelos rápidos e o faz pensar mais quando a pergunta é difícil. Se ele demorar ou ficar sem cota, outro responde.
+Se a cota dele acabar, o agente avisa. No Automático, outro modelo responde.
+Modelo
+recomendado
+Falar as respostas
+Com a voz desligada, a resposta aparece só na tela.
+Voz
+São vozes que já estão na TV e falam sem depender da internet. Na lista, pare em uma para ouvir.
+a voz padrão
+Velocidade da voz
+Use as setas para os lados para deixar a voz mais lenta ou mais rápida. Você ouve um exemplo a cada mudança. OK repete o exemplo.
+Voz %1$d
+Tom da voz
+Deixa a voz escolhida mais grave, para a esquerda, ou mais aguda, para a direita.
+Agenda do Google
+Agenda na tela inicial
+Mostra os próximos compromissos de hoje e de amanhã embaixo do relógio, junto com o clima. Quem estiver na sala também vê.
+Usa a conta Google que já está nesta TV.
+Conta: %1$s.
+Pergunte: minha agenda de hoje, de amanhã ou da semana. A agenda é lida só aqui e não vai para o Gemini.
+Sem a permissão, o agente não lê a agenda. Aperte OK de novo para permitir.
+No plano grátis, o Google limita o uso por dia, usa as perguntas para melhorar os produtos dele e pessoas podem lê-las. Nas pesquisas, as palavras da busca vão para o Google Notícias e o Bing. Não fale dados pessoais.
+Chave do Gemini
+Apagar a chave do Gemini?
+O agente para de responder até você enviar outra pelo computador.
+Cancelar
+Apagar
+falta enviar
+guardada
+Envie a chave pelo computador, com o arquivo TROCAR-CHAVE.
+Chave antiga do Claude
+O agente não usa mais esta chave. Aperte OK para apagá-la desta TV.
+Apagar a chave do Claude?
+Ela sai desta TV. No Claude Console ela continua existindo.
+sem uso
+em uso
+É com esta voz que eu vou responder.
+Abrindo %1$s.
+minha agenda de hoje, de amanhã ou da semana
+A voz da TV não respondeu.
+Procurando uma história…
+A história não veio inteira. Peça de novo.
+Quer que eu desligue a TV?
+Desligar
+Não consegui desligar a TV. Use o botão do controle.
+Agora não
+Tudo pronto.
+Falar
+sim
+Novo assunto
+Pode perguntar outra coisa.
+Configurações
+Pode falar
+Não ouvi nada. Aperte OK em Falar para tentar de novo.
+O reconhecimento de voz está sem internet.
+Não entendi. Aperte OK em Falar para tentar de novo.
+Esta TV não abriu o reconhecimento de voz.
+Sem o microfone eu não consigo ouvir.
+Pensando
+Pesquisando na internet
+Não consegui mexer nos bilhetes. Tente de novo.
+Google Agenda, lida só nesta TV
+Tive um problema inesperado. Tente de novo.
+Parar
+Parei. Aperte OK em Falar quando quiser.
+normal
+o mais rápido
+O mais rápido.
+rápido, mais antigo
+Rápido, de uma geração anterior.
+mais inteligente, demora
+Mais inteligente, mas no plano grátis costuma demorar.
+o mais inteligente, demora muito
+O mais inteligente, mas no plano grátis pode passar de 40 segundos.
+Ano-Novo
+Carnaval
+Sexta-feira Santa
+Páscoa
+Corpus Christi
+Tiradentes
+Dia do Trabalho
+Independência
+Nossa Senhora Aparecida
+Finados
+Proclamação da República
+Consciência Negra
+Natal
+conhecimentos gerais
+Amanhã
+Nos próximos 7 dias
+Na próxima semana
+Hoje

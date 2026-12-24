@@ -1,0 +1,28 @@
+up|alza il volume|più volume|più forte|volume più alto
+down|abbassa il volume|meno volume|più piano|volume più basso
+mute|muto|silenzio|togli l'audio|disattiva l'audio
+unmute|riattiva l'audio|attiva l'audio|rimetti l'audio
+pause|pausa|metti in pausa|ferma il video|ferma la musica
+play|play|riproduci|continua|riprendi
+next|successivo|avanti|prossimo video|prossima canzone|prossimo episodio
+prev|precedente|video precedente|canzone precedente|episodio precedente
+tomorrow|la mia agenda di domani|la mia agenda domani|cosa ho domani|che cosa ho domani|ho qualcosa domani|i miei impegni di domani
+nextweek|la mia agenda della prossima settimana|cosa ho la prossima settimana|che cosa ho la prossima settimana|i miei impegni della prossima settimana
+week|la mia agenda della settimana|la mia agenda di questa settimana|cosa ho questa settimana|che cosa ho questa settimana|i miei prossimi impegni
+today|la mia agenda|la mia agenda di oggi|la mia agenda oggi|agenda|cosa ho oggi|che cosa ho oggi|ho qualcosa oggi|i miei impegni di oggi
+off|spegni la tv tra # minuti|spegni la televisione tra # minuti|spegni la tv fra # minuti
+warn|avvisami tra # minuti|avvisami fra # minuti|timer di # minuti|imposta un timer di # minuti|metti un timer di # minuti|timer # minuti
+left|quanto manca|quanto tempo manca|quanto manca al timer
+cancel|annulla il timer|annulla i timer|ferma il timer|non spegnere la tv
+notes|le mie note|leggi le mie note|mostra le mie note|leggi le note|quali sono le mie note
+wipe|cancella tutte le note|cancella tutte le mie note|cancella le mie note|elimina tutte le note
+remove|togli la nota #|cancella la nota #|elimina la nota #|togli la nota numero #
+note|annota *|prendi nota di *|nota *|ricordami di *
+quiz|quiz|facciamo un quiz|giochiamo|inizia un quiz|quiz su *|facciamo un quiz su *
+story|raccontami una storia|racconta una storia|raccontami una storia su *|racconta una storia su *|raccontami la storia di *
+luck|canale a sorpresa|sorprendimi
+youtube|cerca * su youtube|trova * su youtube|metti * su youtube
+settings|impostazioni|apri le impostazioni|apri impostazioni|impostazioni della tv
+open|apri l'app *|apri *|avvia *|vai su *
+yes|sì|sì grazie|certo|conferma|cancella|cancella tutto|cancellale|vai
+fresh|notizi|titoli|punteggio|risultato|chi ha vinto|prezzo|quanto costa|cambio|bitcoin|ultimo|ultima|ultime|attuale|recente|oggi|ieri|questa settimana|quest'anno|uscita|internet

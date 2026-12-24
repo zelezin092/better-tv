@@ -1,0 +1,54 @@
+{
+  "dock_apps": [
+    "com.netflix.ninja",
+    "com.amazon.amazonvideo.livingroom",
+    "com.google.android.youtube.tv",
+    "com.wbd.stream",
+    "com.crunchyroll.crunchyroid",
+    "com.spotify.tv.android",
+    "com.sofascore.results"
+  ],
+  "columns": 7,
+  "wallpaper": true,
+  "wallpaper_rotation_minutes": 5,
+  "wallpaper_true_color": true,
+  "wallpaper_moods": {
+    "morning": [
+      "02-golden-coast.jpg",
+      "06-above-the-clouds.jpg",
+      "07-mirror-lake.jpg",
+      "08-tea-hills.jpg",
+      "11-balloon-sunrise.jpg",
+      "14-autumn-valley.jpg"
+    ],
+    "evening": [
+      "01-dusk-peaks.jpg",
+      "05-dunes.jpg",
+      "09-alpenglow.jpg",
+      "13-lighthouse-coast.jpg",
+      "14-autumn-valley.jpg"
+    ],
+    "night": [
+      "03-moon-lake.jpg",
+      "04-aurora.jpg",
+      "10-city-lights.jpg",
+      "12-monsoon.jpg"
+    ]
+  },
+  "dock_glass": true,
+  "app_glow": true,
+  "fade_rows": true,
+  "animations": true,
+  "advanced_effects": true,
+  "home_idle_clock_minutes": 5,
+  "back_opens_clock": true,
+  "clock_wallpaper": true,
+  "clock_wallpaper_dim": 30,
+  "launcher_settings_button": true,
+  "reorder_button": true,
+  "app_library": true,
+  "library_button": true,
+  "show_library_pill": false,
+  "open_on_start_choice": true,
+  "tile_menu": true
+}

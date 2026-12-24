@@ -1,0 +1,586 @@
+package br.tv.agente;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import android.speech.tts.TextToSpeech;
+import android.graphics.drawable.GradientDrawable;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/** The panel the voice button opens: listens, asks the AI, shows and says the answer. */
+public final class VoiceActivity extends Activity {
+    private static final int ASK_MIC = 1, SPEAK_SCREEN = 2;
+    private static final long NEW_SUBJECT_MS = 10 * 60_000L;
+    private static final Locale BR = new Locale("pt", "BR");
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private SharedPreferences options;
+    private TextView heard, status, talk, by;
+    private WaveView wave;
+    private View root, content;
+    private String shown = "";
+    private boolean leaving;
+    private ScrollView scroll;
+    private SpeechRecognizer ears;
+    private TextToSpeech voice;
+    private boolean voiceReady, voiceless;
+    private String pendingSpeech;
+    private AudioManager audio;
+    private AudioFocusRequest focus;
+    private volatile Gemini agent;
+    private long lastUse, asked;
+    /** Grows with every new question or cancel; an answer for an older one is dropped. */
+    private volatile int turn;
+    private boolean busy, opening, screenOpen;
+    /** The turn after whose answer the panel closes by itself. */
+    private int leavesAt = -1;
+    /** Until when a yes erases every note; 0 when nothing was asked. */
+    private long eraseUntil;
+    /** The button says yes too, but only while the question is on screen: once it listens again, only a spoken yes does. */
+    private boolean eraseButton;
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        options = getSharedPreferences("opcoes", MODE_PRIVATE);
+        L.load(this);
+        language = L.code();
+        audio = getSystemService(AudioManager.class);
+        focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                .setOnAudioFocusChangeListener(change -> { }).build();
+        build();
+        voice = new TextToSpeech(this, result -> {
+            if (voice == null) return;
+            if (result != TextToSpeech.SUCCESS) {
+                // No voice: the answers are only read, and the panel goes on as if they had been said.
+                voiceless = true;
+                if (pendingSpeech != null) say(pendingSpeech);
+                return;
+            }
+            Voices.apply(voice, options, Voices.chosen(options));
+            voice.setOnUtteranceProgressListener(new Beats(main, wave, this::spoken) {
+                @Override public void onStart(String id) {
+                    if (id.contains("@0")) android.util.Log.i("Agente", "tempo: falou em " + (SystemClock.elapsedRealtime() - asked) + " ms");
+                    super.onStart(id);
+                }
+                @Override void word(int from) { follow(from); }
+            });
+            voiceReady = true;
+            if (pendingSpeech != null) say(pendingSpeech);
+            // Loads the voice while the person talks, or its first sentence starts a second or two late.
+            else voice.synthesizeToFile(L.t("Tudo pronto."), null, new java.io.File(getCacheDir(), "voz.wav"), Beats.SILENT);
+        });
+        begin();
+    }
+
+    private void build() {
+        FrameLayout root = new FrameLayout(this);
+        this.root = root;
+        root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[] {0x000B0E14, 0xD90B0E14, 0xFF0B0E14, 0xFF0B0E14, 0xFF0B0E14}));
+        wave = new WaveView(this);
+        FrameLayout.LayoutParams low = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 92), Gravity.BOTTOM);
+        low.bottomMargin = Ui.dp(this, 82);
+        root.addView(wave, low);
+
+        LinearLayout column = new LinearLayout(this);
+        content = column;
+        column.setOrientation(LinearLayout.VERTICAL);
+        column.setGravity(Gravity.BOTTOM);
+        column.setClipChildren(false);
+        heard = Ui.text(this, 17, Ui.LIGHT, R.font.outfit_regular);
+        status = Ui.text(this, 30, Ui.PAPER, R.font.outfit_light);
+        status.setLineSpacing(0, 1.1f);
+        scroll = new ScrollView(this) {
+            /** As tall as the answer, up to what fits; the rest scrolls along with the voice. */
+            @Override protected void onMeasure(int w, int h) {
+                super.onMeasure(w, View.MeasureSpec.makeMeasureSpec(Ui.dp(getContext(), 150), View.MeasureSpec.AT_MOST));
+            }
+        };
+        scroll.setVerticalScrollBarEnabled(false);
+        scroll.setFocusable(false);
+        scroll.setDefaultFocusHighlightEnabled(false);
+        scroll.addView(status);
+        LinearLayout buttons = new LinearLayout(this);
+        buttons.setGravity(Gravity.CENTER_VERTICAL);
+        buttons.setClipChildren(false);
+        buttons.setClipToPadding(false);
+        talk = Ui.button(this, L.t("Falar"), v -> {
+            if (eraseButton && erasing()) ask(L.t("sim"));
+            else if (busy) stopAll(true);
+            else listen();
+        });
+        addButton(buttons, talk);
+        addButton(buttons, Ui.button(this, L.t("Novo assunto"), v -> {
+            eraseUntil = 0;
+            stopAll(false);
+            forget();
+            heard.setText("");
+            by.setText("");
+            show(L.t("Pode perguntar outra coisa."));
+        }));
+        addButton(buttons, Ui.button(this, L.t("Configurações"), v -> startActivity(new Intent(this, SettingsActivity.class),
+                android.app.ActivityOptions.makeCustomAnimation(this, R.anim.entra, R.anim.fica).toBundle())));
+        by = Ui.text(this, 14, Ui.MUTED, R.font.outfit_regular);
+        by.setGravity(Gravity.END);
+        buttons.addView(by, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        column.addView(heard);
+        LinearLayout.LayoutParams middle = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        middle.topMargin = Ui.dp(this, 8);
+        // Room for the ribbons between the answer and the buttons.
+        middle.bottomMargin = Ui.dp(this, 92);
+        column.addView(scroll, middle);
+        column.addView(buttons);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        int m = Ui.dp(this, 64);
+        lp.setMargins(m, 0, m, Ui.dp(this, 36));
+        root.addView(column, lp);
+        root.setClipChildren(false);
+        setContentView(root);
+        // Only the part of the screen it uses: the rest needs no drawing, which this GPU feels.
+        getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 410));
+        getWindow().setGravity(Gravity.BOTTOM);
+        talk.requestFocus();
+        root.setAlpha(0);
+        root.animate().alpha(1).setDuration(240);
+        column.setTranslationY(Ui.dp(this, 48));
+        column.animate().translationY(0).setDuration(520).setInterpolator(Ui.SETTLE);
+    }
+
+    private void show(String text) {
+        if (text.equals(shown)) return;
+        shown = text;
+        Ui.swap(status, text, () -> {
+            status.setTextSize(text.length() > 170 ? 24 : 30);
+            scroll.scrollTo(0, 0);
+            // With more than fits, Up reaches the text and the arrows move it.
+            status.post(() -> scroll.setFocusable(status.getHeight() > scroll.getHeight()));
+        });
+    }
+
+    /** Keeps the line being spoken in view. */
+    private void follow(int letter) {
+        android.text.Layout l = status.getLayout();
+        if (l == null || letter > l.getText().length() || status.getHeight() <= scroll.getHeight()) return;
+        scroll.smoothScrollTo(0, l.getLineTop(Math.max(0, l.getLineForOffset(letter) - 1)));
+    }
+
+    /** Leaves the way it came. When another app was opened it goes at once, to be out of its way. */
+    private void leave() {
+        if (leaving || isFinishing()) return;
+        leaving = true;
+        stopAll(false);
+        content.animate().translationY(Ui.dp(this, 32)).setDuration(200);
+        root.animate().alpha(0).setDuration(200).withEndAction(this::finish);
+    }
+
+    @Override
+    public void onBackPressed() { leave(); }
+
+    private void addButton(LinearLayout row, View b) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMarginEnd(Ui.dp(this, 12));
+        row.addView(b, lp);
+    }
+
+    private String language;
+
+    /** The voice button again while the panel is open: a new question. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        // Kept from before the language was changed, with the buttons, the ears and the voice of the other one.
+        L.load(this);
+        if (!L.code().equals(language)) {
+            recreate();
+            return;
+        }
+        if (leaving) {
+            leaving = false;
+            root.animate().cancel();
+            root.animate().alpha(1).setDuration(160).withEndAction(null);
+            content.animate().translationY(0).setDuration(300);
+        }
+        stopAll(false);
+        begin();
+    }
+
+    private void begin() {
+        opening = false;
+        String test = rehearsal;
+        rehearsal = null;
+        if (test != null) {
+            ask(test);
+            return;
+        }
+        if (!KeyVault.has(this)) {
+            show(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE."));
+            return;
+        }
+        listen();
+    }
+
+    private void listen() {
+        eraseButton = false;
+        stopAll(false);
+        if (!KeyVault.has(this)) {
+            begin();
+            return;
+        }
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, ASK_MIC);
+            return;
+        }
+        heard.setText("");
+        by.setText("");
+        show(L.t("Pode falar"));
+        wave.mode(WaveView.LISTEN);
+        setBusy(true);
+        audio.requestAudioFocus(focus);
+        int mine = ++turn;
+        prepare();
+        ears = SpeechRecognizer.createSpeechRecognizer(this);
+        ears.setRecognitionListener(new RecognitionListener() {
+            @Override public void onReadyForSpeech(Bundle b) { }
+            @Override public void onBeginningOfSpeech() { }
+            @Override public void onRmsChanged(float v) { if (mine == turn) wave.beat((v + 1) / 10); }
+            @Override public void onBufferReceived(byte[] b) { }
+            @Override public void onEndOfSpeech() { }
+            @Override public void onEvent(int t, Bundle b) { }
+
+            @Override
+            public void onPartialResults(Bundle b) {
+                String s = best(b);
+                if (mine == turn && !s.isEmpty()) heard.setText(s);
+            }
+
+            @Override
+            public void onResults(Bundle b) {
+                if (mine != turn) return;
+                String s = best(b);
+                if (s.isEmpty()) idle(L.t("Não ouvi nada. Aperte OK em Falar para tentar de novo."));
+                else ask(s);
+            }
+
+            @Override
+            public void onError(int code) {
+                if (mine != turn) return;
+                if (code == SpeechRecognizer.ERROR_CLIENT || code == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS
+                        || code == SpeechRecognizer.ERROR_AUDIO) {
+                    googleScreen();
+                } else if (code == SpeechRecognizer.ERROR_NETWORK || code == SpeechRecognizer.ERROR_NETWORK_TIMEOUT) {
+                    idle(L.t("O reconhecimento de voz está sem internet."));
+                } else {
+                    idle(L.t("Não entendi. Aperte OK em Falar para tentar de novo."));
+                }
+            }
+        });
+        ears.startListening(speechIntent().putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true));
+    }
+
+    private static Intent speechIntent() {
+        return new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, L.speech());
+    }
+
+    /** When the recogniser refuses to work inside this panel, the TV's own speech screen does the listening. */
+    private void googleScreen() {
+        dropEars();
+        try {
+            screenOpen = true;
+            startActivityForResult(speechIntent(), SPEAK_SCREEN);
+        } catch (RuntimeException e) {
+            screenOpen = false;
+            idle(L.t("Esta TV não abriu o reconhecimento de voz."));
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        if (request != SPEAK_SCREEN) return;
+        screenOpen = false;
+        ArrayList<String> all = data == null ? null : data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+        if (result == RESULT_OK && all != null && !all.isEmpty()) ask(all.get(0));
+        else idle(L.t("Não ouvi nada. Aperte OK em Falar para tentar de novo."));
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] names, int[] granted) {
+        if (granted.length > 0 && granted[0] == PackageManager.PERMISSION_GRANTED) listen();
+        else idle(L.t("Sem o microfone eu não consigo ouvir."));
+    }
+
+    private static String best(Bundle b) {
+        ArrayList<String> all = b == null ? null : b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        return all == null || all.isEmpty() || all.get(0) == null ? "" : all.get(0).trim();
+    }
+
+    /** On the io thread: the conversation to use, a new one if the last is old or another model was chosen. */
+    private Gemini brain() throws Exception {
+        String chosen = options.getString("modelo", Gemini.AUTO);
+        if (agent != null && (SystemClock.elapsedRealtime() - lastUse > NEW_SUBJECT_MS || !chosen.equals(agent.choice))) agent = null;
+        if (agent == null) {
+            lastUse = SystemClock.elapsedRealtime();
+            agent = new Gemini(KeyVault.read(this), null, TvTools.known(this), chosen, new TvTools(this, () -> opening = true,
+                    () -> main.post(() -> { if (shown.equals(L.t("Pensando"))) show(L.t("Pesquisando na internet")); })));
+        }
+        return agent;
+    }
+
+    /** Gets everything ready while the person is still talking. */
+    private void prepare() {
+        io.execute(() -> {
+            try {
+                TvTools.apps(this);   // before brain(), which takes the list
+                brain().warm();
+            } catch (Throwable e) {
+                android.util.Log.w("Agente", "preparo falhou: " + e.getClass().getSimpleName());
+            }
+        });
+    }
+
+    /** Set by the setup receiver only (the PC over ADB): the next question, as if it had been spoken. */
+    static volatile String rehearsal;
+
+    /** Runs a plain command right here when the sentence is one; anything else goes to the AI. */
+    private void ask(String question) {
+        asked = SystemClock.elapsedRealtime();
+        dropEars();
+        heard.setText(question);
+        setBusy(true);
+        int mine = ++turn;
+        // Whatever is said next answers it: a yes, or anything else, which is a no.
+        boolean erase = erasing() && Notes.yes(Shortcuts.plain(question));
+        eraseUntil = 0;
+        eraseButton = false;
+        setBusy(true);
+        new Thread(() -> {
+            String shown = null;
+            boolean own = false, timer = false, asks = false, notes = erase;
+            try {
+                Shortcuts.Command c = erase ? null : Shortcuts.of(question, TvTools.known(this), Notes.load(this));
+                notes |= c != null && c.tool.equals(Notes.TOOL);
+                if (erase) {
+                    own = timer = true;
+                    shown = Notes.run(this, Notes.CLEAR, "");
+                } else if (c != null && Notes.CLEAR.equals(c.input.get("acao"))) {
+                    shown = Notes.confirm(Notes.load(this));
+                    asks = shown != null;
+                    own = true;
+                    timer = !asks;
+                    if (!asks) shown = Notes.run(this, Notes.CLEAR, "");
+                } else if (c != null) {
+                    // The app that was playing gets the sound back before it is told to play or pause.
+                    timer = c.tool.equals(Countdown.TOOL) || c.tool.equals(Notes.TOOL);
+                    own = timer || c.tool.equals(Agenda.TOOL);
+                    if (!own) audio.abandonAudioFocusRequest(focus);
+                    String result = new TvTools(this, () -> opening = true, () -> { }).run(c.tool, c.input);
+                    shown = own ? result : c.shown;
+                }
+            } catch (Exception e) {
+                android.util.Log.w("Agente", "comando direto falhou: " + e.getClass().getSimpleName());
+                // A note that could not be kept here must not go to Gemini instead.
+                if (notes) {
+                    shown = L.t("Não consegui mexer nos bilhetes. Tente de novo.");
+                    own = timer = true;
+                    asks = false;
+                }
+            }
+            String done = shown;
+            boolean said = own, goes = timer, waits = asks;
+            main.post(() -> {
+                if (mine != turn || isDestroyed()) return;
+                if (done == null) {
+                    askAi(question);
+                    return;
+                }
+                if (said) {
+                    show(done);
+                    if (waits) {
+                        eraseButton = true;
+                        eraseUntil = SystemClock.elapsedRealtime() + 60_000;
+                        main.postDelayed(() -> { if (!isDestroyed()) setBusy(busy); }, 60_100);   // the button is Falar again
+                        setBusy(true);
+                        talk.requestFocus();
+                    }
+                    by.setText(goes || waits ? "" : L.t("Google Agenda, lida só nesta TV"));
+                    leavesAt = goes ? mine : -1;
+                    if (options.getBoolean("falar", true)) say(done);
+                    else spoken();
+                    return;
+                }
+                android.util.Log.i("Agente", "tempo: comando direto em " + (SystemClock.elapsedRealtime() - asked) + " ms");
+                idle(done);
+                if (opening) finish();
+                else main.postDelayed(() -> { if (mine == turn && !isDestroyed()) leave(); }, 1300);
+            });
+        }).start();
+    }
+
+    static String now() {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM 'de' yyyy, HH:mm", BR));
+    }
+
+    private void askAi(String question) {
+        dropEars();
+        heard.setText(question);
+        show(L.t("Pensando"));
+        wave.mode(WaveView.THINK);
+        setBusy(true);
+        int mine = ++turn;
+        String when = now();
+        io.execute(() -> {
+            if (mine != turn) return;
+            String answer, model = "";
+            try {
+                Gemini b = brain();
+                answer = b.ask(when, question, () -> mine != turn);
+                lastUse = SystemClock.elapsedRealtime();
+                android.util.Log.i("Agente", "tempo: respondeu em " + (lastUse - asked) + " ms; " + b.timing);
+                model = b.answeredBy();
+            } catch (Throwable e) {
+                android.util.Log.e("Agente", "falha", e);
+                answer = L.t("Tive um problema inesperado. Tente de novo.");
+            }
+            String said = answer, who = model;
+            main.post(() -> {
+                if (mine != turn || isDestroyed()) return;
+                show(said);
+                by.setText(who);
+                if (options.getBoolean("falar", true)) say(said);
+                else spoken();
+            });
+        });
+    }
+
+    private void say(String text) {
+        if (voiceless) {
+            pendingSpeech = null;
+            spoken();
+            return;
+        }
+        if (!voiceReady) {
+            pendingSpeech = text;
+            return;
+        }
+        pendingSpeech = null;
+        Voices.apply(voice, options, Voices.chosen(options));
+        wave.mode(WaveView.SPEAK);
+        java.util.List<String> pieces = Speed.pieces(text);
+        int from = 0;
+        for (int i = 0; i < pieces.size(); i++) {
+            String id = "r" + turn + "@" + from + (i < pieces.size() - 1 ? Beats.MORE : "");
+            if (voice.speak(pieces.get(i), i == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, null, id) != TextToSpeech.SUCCESS) {
+                voice.stop();
+                spoken();
+                return;
+            }
+            from += pieces.get(i).length();
+        }
+    }
+
+    private void spoken() {
+        wave.mode(WaveView.REST);
+        setBusy(false);
+        audio.abandonAudioFocusRequest(focus);
+        if (opening) finish();
+        else if (leavesAt == turn) {
+            // A timer was set, a note written: back to what was on, once there was time to read it.
+            int mine = turn;
+            main.postDelayed(() -> { if (mine == turn && !busy && !isDestroyed()) leave(); }, stays(shown, options.getBoolean("falar", true) && !voiceless));
+        }
+    }
+
+    /** How long an answer stays after its end: one that was not said still has to be read. */
+    static long stays(String text, boolean said) { return said ? 2000 : 2000 + 60L * text.length(); }
+
+    private void idle(String text) {
+        dropEars();
+        show(text);
+        wave.mode(WaveView.REST);
+        setBusy(false);
+        audio.abandonAudioFocusRequest(focus);
+    }
+
+    private void setBusy(boolean b) {
+        busy = b;
+        talk.setText(eraseButton && erasing() ? L.t("Apagar") : b ? L.t("Parar") : L.t("Falar"));
+    }
+
+    private boolean erasing() { return SystemClock.elapsedRealtime() < eraseUntil; }
+
+    private void dropEars() {
+        if (ears != null) ears.destroy();
+        ears = null;
+    }
+
+    /** Gives up the question under way: what it asked for no longer happens, and the next one does not wait for it. */
+    private void giveUp() {
+        turn++;
+        Gemini g = agent;
+        if (g != null) new Thread(g.cut()).start();
+    }
+
+    private void stopAll(boolean tell) {
+        giveUp();
+        dropEars();
+        pendingSpeech = null;
+        if (voiceReady) voice.stop();
+        setBusy(false);
+        audio.abandonAudioFocusRequest(focus);
+        wave.mode(WaveView.REST);
+        if (tell && (shown.equals(L.t("Pode falar")) || shown.equals(L.t("Pensando")) || shown.equals(L.t("Pesquisando na internet")))) show(L.t("Parei. Aperte OK em Falar quando quiser."));
+    }
+
+    private void forget() {
+        io.execute(() -> agent = null);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // Left by the person: stop listening and talking. Left because the agent opened something: finish the sentence.
+        if (!opening && !screenOpen) stopAll(false);
+    }
+
+    @Override
+    protected void onDestroy() {
+        giveUp();
+        dropEars();
+        if (voice != null) voice.shutdown();
+        voice = null;
+        voiceReady = false;
+        forget();
+        io.shutdown();
+        super.onDestroy();
+    }
+}
