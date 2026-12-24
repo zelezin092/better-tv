@@ -22,8 +22,7 @@ Sem root e com um instalador que faz perguntas simples.</p>
 > inteligência artificial, o Claude Code, guiada por uma pessoa que não é programadora.
 >
 > - Foi testado em **um único aparelho**: Xiaomi TV Stick 4K de 1ª geração, com Android 11.
-> - As versões de agora (tela inicial 4.3.0, assistente 4.1.0 e clima 1.4.1) passaram nos testes de código e em instalações simuladas, mas
->   ainda não foram abertas em uma TV de verdade. As anteriores foram.
+> - Os três apps foram abertos e conferidos nessa TV. O **instalador** só foi testado com aparelhos simulados.
 > - Pode ter erros. **Use por sua conta e risco.**
 > - Não gostou? O arquivo **`DESFAZER`** tira os apps e devolve a tela e o assistente de antes.
 

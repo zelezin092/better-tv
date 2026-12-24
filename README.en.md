@@ -22,8 +22,7 @@ No root, and an installer that asks simple questions.</p>
 > artificial intelligence, Claude Code, guided by a person who is not a programmer.
 >
 > - It was tested on **one single device**: a Xiaomi TV Stick 4K, 1st generation, with Android 11.
-> - The current versions (home screen 4.3.0, assistant 4.1.0 and weather 1.4.1) passed the code tests and simulated installs, but have not yet
->   been opened on a real TV. The previous ones were.
+> - The three apps were opened and checked on that TV. The **installer** was only tested with simulated devices.
 > - It may have bugs. **Use it at your own risk.**
 > - Don't like it? The **`UNDO`** file removes the apps and brings back the previous screen and assistant.
 
