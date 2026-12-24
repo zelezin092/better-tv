@@ -88,7 +88,7 @@ Team Meer
 Das dauert ein paar Sekunden.
 @80
 Zurück beendet
-Der Gemini-Schlüssel fehlt. Sende ihn vom Computer mit der Datei TROCAR-CHAVE.
+Der Gemini-Schlüssel fehlt. Sende ihn vom Computer mit der Datei CHANGE-KEY.
 Die Fragen sind diesmal nicht richtig angekommen.
 OK versucht es erneut · Zurück beendet
 Quiz: %1$s
@@ -139,7 +139,7 @@ Abbrechen
 Löschen
 fehlt noch
 gespeichert
-Sende den Schlüssel vom Computer mit der Datei TROCAR-CHAVE.
+Sende den Schlüssel vom Computer mit der Datei CHANGE-KEY.
 Alter Claude-Schlüssel
 @130
 Der Agent verwendet diesen Schlüssel nicht mehr. Drück OK, um ihn von diesem Fernseher zu löschen.
@@ -209,6 +209,8 @@ In den nächsten 7 Tagen
 Nächste Woche
 @190
 Heute
+Schreiben
+Schreib deine Frage
 [C]
 %1$s · jetzt
 %1$s · morgen

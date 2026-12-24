@@ -1,6 +1,7 @@
 package br.tv.agente;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -17,7 +18,7 @@ import java.util.TreeMap;
 
 /** What the agent can do on this TV. Nothing here installs, deletes, buys or changes a system setting. */
 final class TvTools implements Skills.Tools {
-    private static final String YOUTUBE = "com.google.android.youtube.tv";
+    private static final String YOUTUBE = "com.google.android.youtube.tv", FIRE_YOUTUBE = "com.amazon.firetv.youtube";
     private final Activity activity;
     private final Runnable leaving, searching;
 
@@ -28,12 +29,26 @@ final class TvTools implements Skills.Tools {
         this.searching = searching;
     }
 
-    static Intent youtube(String search) {
-        return new Intent(Intent.ACTION_VIEW, new Uri.Builder().scheme("https").authority("www.youtube.com")
-                .path("results").appendQueryParameter("search_query", search).build()).setPackage(YOUTUBE);
+    /** Amazon's TVs: their microphone answers only Alexa, and their apps are listed another way. */
+    static boolean fire(Context c) { return c.getPackageManager().hasSystemFeature("amazon.hardware.fire_tv"); }
+
+    /** Fire TV, and the boxes with a phone's Android: there many apps only have the plain icon. */
+    private static boolean plain(Context c) { return fire(c) || !c.getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK); }
+
+    /** What opens an app: its TV icon, else the plain one. */
+    static Intent launch(Context c, String pkg) {
+        Intent tv = c.getPackageManager().getLeanbackLaunchIntentForPackage(pkg);
+        return tv != null || !plain(c) ? tv : c.getPackageManager().getLaunchIntentForPackage(pkg);
     }
 
-    static boolean hasYoutube(Context c) { return c.getPackageManager().getLeanbackLaunchIntentForPackage(YOUTUBE) != null; }
+    private static String youtubeApp(Context c) { return launch(c, YOUTUBE) == null && launch(c, FIRE_YOUTUBE) != null ? FIRE_YOUTUBE : YOUTUBE; }
+
+    static Intent youtube(Context c, String search) {
+        return new Intent(Intent.ACTION_VIEW, new Uri.Builder().scheme("https").authority("www.youtube.com")
+                .path("results").appendQueryParameter("search_query", search).build()).setPackage(youtubeApp(c));
+    }
+
+    static boolean hasYoutube(Context c) { return launch(c, youtubeApp(c)) != null; }
 
     private static volatile String known;
 
@@ -45,18 +60,22 @@ final class TvTools implements Skills.Tools {
 
     static String apps(Context c) {
         PackageManager pm = c.getPackageManager();
-        List<ResolveInfo> found = pm.queryIntentActivities(
-                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0);
+        List<ResolveInfo> found = new java.util.ArrayList<>(pm.queryIntentActivities(
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0));
+        if (plain(c)) found.addAll(pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0));
+        List<String[]> apps = new java.util.ArrayList<>();
+        for (ResolveInfo r : found) apps.add(new String[] {r.activityInfo.packageName, String.valueOf(r.activityInfo.applicationInfo.loadLabel(pm))});
+        known = lines(apps, c.getPackageName());
+        return known;
+    }
+
+    /** One line for each app, without this one, however many icons it has. Each is {package, name}. */
+    static String lines(List<String[]> apps, String own) {
         TreeMap<String, String> names = new TreeMap<>();
-        for (ResolveInfo r : found) {
-            if (!r.activityInfo.packageName.equals(c.getPackageName())) {
-                names.put(r.activityInfo.packageName, String.valueOf(r.activityInfo.applicationInfo.loadLabel(pm)));
-            }
-        }
+        for (String[] a : apps) if (!a[0].equals(own)) names.put(a[0], a[1]);
         StringBuilder out = new StringBuilder();
         names.forEach((pkg, label) -> out.append(label.replace('\n', ' ')).append(" = ").append(pkg).append('\n'));
-        known = out.toString();
-        return known;
+        return out.toString();
     }
 
     @Override
@@ -64,12 +83,12 @@ final class TvTools implements Skills.Tools {
         AudioManager audio = activity.getSystemService(AudioManager.class);
         switch (name) {
             case "abrir_app": {
-                Intent i = activity.getPackageManager().getLeanbackLaunchIntentForPackage(text(in, "pacote"));
+                Intent i = launch(activity, text(in, "pacote"));
                 if (i == null) throw new IllegalArgumentException("esse app não está instalado");
                 return open(i);
             }
             case "buscar_no_youtube":
-                return open(youtube(text(in, "busca")));
+                return open(youtube(activity, text(in, "busca")));
             case "volume": {
                 int how;
                 switch (text(in, "acao")) {
@@ -135,11 +154,28 @@ final class TvTools implements Skills.Tools {
             case "abrir_configuracoes":
                 switch (text(in, "tela")) {
                     case "agente": return open(new Intent(activity, SettingsActivity.class));
-                    case "wifi": return open(new Intent(Settings.ACTION_WIFI_SETTINGS));
-                    default: return open(new Intent(Settings.ACTION_SETTINGS));
+                    case "wifi": return settings(Settings.ACTION_WIFI_SETTINGS);
+                    default: return settings(Settings.ACTION_SETTINGS);
                 }
             default:
                 throw new IllegalArgumentException("ferramenta desconhecida");
+        }
+    }
+
+    /** Fire OS answers Android's own settings screens with one that opens nothing: there its menu is opened by name. */
+    private String settings(String screen) throws Exception {
+        if (fire(activity)) {
+            try {
+                return open(new Intent().setClassName("com.amazon.tv.launcher", "com.amazon.tv.launcher.ui.MainSettingsActivity"));
+            } catch (ActivityNotFoundException | SecurityException e) {
+                // Another version of it: whatever answers below.
+            }
+        }
+        try {
+            return open(new Intent(screen));
+        } catch (ActivityNotFoundException e) {
+            // A box without a Wi-Fi screen of its own.
+            return open(new Intent(Settings.ACTION_SETTINGS));
         }
     }
 

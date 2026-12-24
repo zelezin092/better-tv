@@ -88,7 +88,7 @@ Preparando 5 preguntas sobre %1$s
 Tarda unos segundos.
 @80
 Atrás sale
-Falta la clave de Gemini. Envíala desde la computadora con el archivo TROCAR-CHAVE.
+Falta la clave de Gemini. Envíala desde la computadora con el archivo CHANGE-KEY.
 Las preguntas no llegaron bien esta vez.
 OK intenta de nuevo · Atrás sale
 Desafío: %1$s
@@ -139,7 +139,7 @@ Cancelar
 Borrar
 falta enviarla
 guardada
-Envía la clave desde la computadora con el archivo TROCAR-CHAVE.
+Envía la clave desde la computadora con el archivo CHANGE-KEY.
 Clave antigua de Claude
 @130
 El agente ya no usa esta clave. Pulsa OK para borrarla de esta TV.
@@ -209,6 +209,8 @@ En los próximos 7 días
 La próxima semana
 @190
 Hoy
+Escribir
+Escribe tu pregunta
 [C]
 %1$s · ahora
 %1$s · mañana

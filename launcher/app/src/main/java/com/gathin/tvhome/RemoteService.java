@@ -204,6 +204,7 @@ public final class RemoteService extends AccessibilityService {
             case "power_menu": performGlobalAction(GLOBAL_ACTION_POWER_DIALOG); break;
             case "sleep":
                 if (android.os.Build.VERSION.SDK_INT >= 28) performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
+                else open(null);   // Android 8 has no such action: said, instead of a button that does nothing
                 break;
             case "agent": open(new Intent(Intent.ACTION_ASSIST).setPackage("br.tv.agente")); break;
             case "luck": open(new Intent("br.tv.agente.CANAL").setPackage("br.tv.agente")); break;

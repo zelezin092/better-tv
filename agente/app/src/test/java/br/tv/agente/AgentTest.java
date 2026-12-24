@@ -273,4 +273,11 @@ public class AgentTest {
         assertFalse(KeyVault.looksRight("sk-ant-api03-abc_DEF00000000000000"));
         assertFalse(KeyVault.looksRight("minha senha"));
     }
+
+    @Test public void anAppWithTwoIconsIsListedOnce() {
+        assertEquals("Netflix = com.netflix.ninja\nDuas linhas = z.app\n", TvTools.lines(java.util.Arrays.asList(
+                new String[] {"z.app", "Duas\nlinhas"}, new String[] {"com.netflix.ninja", "Netflix"},
+                new String[] {"br.tv.agente", "Agente"}, new String[] {"com.netflix.ninja", "Netflix"}), "br.tv.agente"));
+        assertEquals("", TvTools.lines(new java.util.ArrayList<>(), "br.tv.agente"));
+    }
 }

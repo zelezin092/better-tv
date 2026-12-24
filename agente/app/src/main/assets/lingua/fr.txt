@@ -79,7 +79,7 @@ J'ouvre les paramètres.
 Préparation de 5 questions sur %1$s
 Quelques secondes suffisent.
 Retour pour quitter
-Il manque la clé Gemini. Envoyez-la depuis l'ordinateur avec le fichier TROCAR-CHAVE.
+Il manque la clé Gemini. Envoyez-la depuis l'ordinateur avec le fichier CHANGE-KEY.
 Les questions ne sont pas arrivées correctement cette fois.
 OK pour réessayer · Retour pour quitter
 Quiz : %1$s
@@ -126,7 +126,7 @@ Annuler
 Effacer
 à envoyer
 enregistrée
-Envoyez la clé depuis l'ordinateur avec le fichier TROCAR-CHAVE.
+Envoyez la clé depuis l'ordinateur avec le fichier CHANGE-KEY.
 Ancienne clé Claude
 L'agent n'utilise plus cette clé. Appuyez sur OK pour l'effacer de cette TV.
 Effacer la clé Claude ?
@@ -189,3 +189,5 @@ Demain
 Dans les 7 prochains jours
 La semaine prochaine
 Aujourd'hui
+Écrire
+Écrivez votre question

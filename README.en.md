@@ -1,0 +1,432 @@
+<h1 align="center">better-tv</h1>
+
+<p align="center"><b>A beautiful home screen, weather and a voice assistant for your Android TV stick.</b><br>
+No root, and an installer that asks simple questions.</p>
+
+<p align="center"><a href="README.md">Português</a> · <b>English</b></p>
+
+<p align="center">
+<a href="#does-it-work-on-my-device">Does it work on mine?</a> ·
+<a href="#install">Install</a> ·
+<a href="#what-it-does">What it does</a> ·
+<a href="#common-questions">Questions</a> ·
+<a href="#privacy">Privacy</a> ·
+<a href="#limits">Limits</a> ·
+<a href="CHANGELOG.md">Changes</a>
+</p>
+
+![better-tv: the new home screen and the Window on Recife screensaver](imagens/capa.jpg)
+
+> [!IMPORTANT]
+> **This project is vibecoded.** The assistant, the installer, this page and the changes to the other two apps were written by
+> artificial intelligence, Claude Code, guided by a person who is not a programmer.
+>
+> - It was tested on **one single device**: a Xiaomi TV Stick 4K, 1st generation, with Android 11.
+> - The current versions (home screen 4.3.0, assistant 4.1.0 and weather 1.4.1) passed the code tests and simulated installs, but have not yet
+>   been opened on a real TV. The previous ones were.
+> - It may have bugs. **Use it at your own risk.**
+> - Don't like it? The **`UNDO`** file removes the apps and brings back the previous screen and assistant.
+
+## Does it work on my device?
+
+| Device | Does it work? | What to expect |
+|---|---|---|
+| **Xiaomi TV Stick 4K, 1st generation** (Android 11) | ✅ Tested | Everything |
+| Others with **Android TV or Google TV, Android 9 or newer**. Examples: Mi TV Stick, Chromecast with Google TV, onn, Realme, TCL | 🟡 Should work, not tested | Everything, but some with Google TV do not let the home screen be changed. On Android 9 the assistant opens from the list of apps, not from the microphone button |
+| Android TV with **Android 8** | 🟡 Should partly work, not tested | Home screen and weather only, no assistant |
+| **Fire TV with Fire OS 7 or 8** | 🟡 Should partly work, not tested | Home screen, weather and assistant with **typed** questions. See [the Fire TV limits](#fire-tv) |
+| Boxes with plain Android, without Android TV | 🟡 Maybe, in part | The installer asks before going on |
+| Fire TV with **Fire OS 6 or older** | ❌ No | Its Android is too old |
+| Fire TV with **Vega OS**: Fire TV Stick 4K Select (2025) and Fire TV Stick HD (2026) | ❌ No | It does not run Android apps. Its software version starts with 1 |
+| Roku, Apple TV, Samsung (Tizen) and LG (webOS) TVs | ❌ No | They do not use Android |
+
+**How to see the version:** on the TV, open **Settings → System → About**. On some devices it is **Settings → Device Preferences → About**. On a
+Fire TV it is **Settings → My Fire TV → About**.
+
+Used it on another device? [Tell us if it worked](https://github.com/Arthur-dev123/better-tv/issues/new/choose). It helps a lot.
+
+## Install
+
+It takes about 15 minutes. You do not need to know how to program or use a cable. You will need:
+
+- a **Windows PC** (on Mac or Linux? See [this way](#mac-and-linux));
+- the **TV remote**;
+- the PC and the TV **on the same Wi-Fi**.
+
+The pictures are drawings with example numbers. On your TV, names may differ a little.
+
+### 1. Download it on the PC
+
+At the top of [the project page](https://github.com/Arthur-dev123/better-tv), click the green **Code** button and then **Download ZIP**.
+
+![Project page: first click on Code, second click on Download ZIP](imagens/instalar/en/1-baixar.jpg)
+
+### 2. Extract it and open INSTALL
+
+1. Right-click the downloaded file and choose **Extract All**.
+2. Open the folder that appears. If there is another folder with the same name inside it, open that one too.
+3. Double-click **INSTALL**.
+
+![Right-click the ZIP to extract it and double-click INSTALL](imagens/instalar/en/2-extrair.jpg)
+
+Windows may show a blue warning, because the file came from the internet. If you trust the project, click **More info** and then **Run
+anyway**.
+
+![Windows warning: click More info and then Run anyway](imagens/instalar/en/2-aviso-do-windows.jpg)
+
+### 3. Answer the first two questions
+
+A black window with text opens. That is normal. To answer, type **Y** (yes) or **N** (no) and press **Enter**.
+
+1. **Download it now?** This is a free program from Google, about 8 MB, that lets the PC talk to the TV. Type **Y**. It only appears the first time.
+2. **Is the device an Amazon Fire TV?** Type **Y** if it is. For anything else, type **N**.
+
+![Installer window asking whether the device is a Fire TV](imagens/instalar/en/3-e-fire-tv.jpg)
+
+From here on, follow only the path for your device:
+
+| Path | Who it is for |
+|---|---|
+| **A** | Android TV or Google TV that has the **Wireless debugging** option |
+| **B** | Android TV or Google TV that only has **USB debugging** |
+| **C** | Fire TV |
+
+Not sure if it is A or B? You find out in the next step.
+
+### 4. On the TV, turn on debugging
+
+"Debugging" is the permission that lets the PC install apps on the TV. It comes hidden. At the end, the installer offers to turn it off.
+
+#### Paths A and B: Android TV and Google TV
+
+1. Open **Settings → System → About**.
+2. Go down to **Android TV OS build** (or **Build**, or **Build number**) and press OK **7 times in a row**.
+
+![About screen on the TV: press OK seven times on the system build](imagens/instalar/en/4-modo-desenvolvedor.jpg)
+
+3. Press **Back** once and open **Developer options**.
+4. Go down the list and see which option your TV has. On the PC, type **1** or **2**. If both are there, choose **1**.
+
+![Developer options: with Wireless debugging type 1, with only USB debugging type 2](imagens/instalar/en/4-qual-opcao.jpg)
+
+#### Path C: Fire TV
+
+1. Open **Settings → My Fire TV → About**.
+2. Look at **Software Version**. If it says **Vega OS** or starts with **1**, stop here: that model does not run Android apps.
+3. On the first item in the list, the device's name, press the centre button **7 times**.
+4. Press **Back**, open **Developer options** and turn on **ADB debugging**.
+
+![Fire TV: press seven times on the device's name and turn on ADB debugging](imagens/instalar/en/4-fire-tv.jpg)
+
+### 5. Connect the PC to the TV
+
+#### Path A: you typed 1
+
+1. On the TV, open **Wireless debugging** and turn the switch on.
+2. Choose **Pair device with pairing code** and leave that screen open.
+
+![Wireless debugging screen: turn the switch on and open the pairing code](imagens/instalar/en/5-depuracao-wifi.jpg)
+
+3. On the PC, type the **IP address & Port**, colon included. Then type the **6-digit code**.
+
+![Type on the PC the address and the code shown on the TV](imagens/instalar/en/5-codigo.jpg)
+
+If the PC asks for **another address**, press Back once on the TV and type the one shown on the **Wireless debugging** screen. Its end is
+different from the first one.
+
+#### Path B: you typed 2
+
+1. On the TV, turn on **USB debugging**. No cable is needed.
+2. Find the TV's IP address in **Settings → Network & Internet → (your Wi-Fi)** and type it on the PC.
+3. Look at the TV: tick **Always allow** and choose **Allow**.
+
+![Type the IP address on the PC and choose Allow on the TV](imagens/instalar/en/5-permissao.jpg)
+
+#### Path C: Fire TV
+
+1. Find the IP address in **Settings → My Fire TV → About → Network** and type it on the PC.
+2. Look at the TV: tick **Always allow** and choose **OK**.
+
+![Fire TV: IP address on the Network screen, typed on the PC, and the permission on the TV](imagens/instalar/en/5-fire-tv.jpg)
+
+### 6. Answer the questions
+
+Check that the name shown is your device's. The installer puts the apps in and asks before turning each thing on.
+
+#### Paths A and B: Android TV and Google TV
+
+![Installer questions: confirm the TV, turn on the buttons and change the assistant](imagens/instalar/en/6-perguntas.jpg)
+
+If the TV asks which home screen to use, choose **Home** and then **Always**.
+
+Some questions depend on the Android version: the one about changing the assistant only appears from Android 10 on.
+
+#### Path C: Fire TV
+
+The installer asks for a test: open any app on the TV and press the **Home** button (the little house). Amazon's screen comes up first, and the
+new one tries to open right after it. On the PC, answer whether it came up.
+
+![Fire TV: press the Home button and answer whether the new screen came up](imagens/instalar/en/6-fire-tv.jpg)
+
+It did not come up? Type **N**. Open the new screen from the list of apps, where it is called **Home**. The rest works.
+
+### 7. Add the assistant's key (optional)
+
+**Android 8?** This step does not appear, because the assistant does not work on it. Go to step 8.
+
+The key is a free password that lets the assistant use Gemini, Google's artificial intelligence.
+
+1. The installer opens Google's site. If it does not open, go to <https://aistudio.google.com/apikey>. Sign in with your account.
+2. Click **Create API key** and copy the key. **Do not add a card or turn billing on.**
+3. Go back to the installer window, right-click in it to paste, and press **Enter**.
+
+![Create the key on Google's site and paste it into the installer window](imagens/instalar/en/7-chave.jpg)
+
+Not now? Type **N**. Volume, opening apps, timers and notes work without the key. To add it later, open `CHANGE-KEY`.
+
+### 8. Close the door and enjoy
+
+The installer offers to turn debugging off. Answer **Y**: it was only needed to install.
+
+![The installer turns debugging off and shows Done](imagens/instalar/en/8-fechar.jpg)
+
+Press the **Home** button on the remote. Your TV should look a bit like this (the photo is in Portuguese; yours follows the TV's language):
+
+![Finished home screen, with clock, calendar and apps](imagens/inicio.jpg)
+
+Now:
+
+- Open the **Weather** app and choose your city.
+- **Changed the assistant?** Press the microphone button, allow it, and say "volume up".
+- **Android 9, or did not change it?** Open the **Agente** app from the list of apps and ask the same.
+- **Fire TV?** Open the **Agente** app, choose **Type** and ask "open YouTube".
+- Is an app missing from the new screen? Press the button with little squares, at the top, and add it. This is common on Fire TV and on boxes.
+- To change the language or the look, open **Launcher settings**, at the top of the screen. "Launcher" is the technical name for the home
+  screen.
+
+If something fails halfway, open `INSTALL` again. Repeating it does no harm.
+
+### The three files
+
+| File | In Portuguese | What it is for |
+|---|---|---|
+| `INSTALL` | `INSTALAR` | Puts everything on the TV |
+| `CHANGE-KEY` | `TROCAR-CHAVE` | Adds or changes the assistant's free key |
+| `UNDO` | `DESFAZER` | Removes everything and brings back the previous screen and assistant |
+
+Keep the project folder on the PC. The `dados` subfolder, created by the installer, remembers how your TV was before. Do not send that
+subfolder to anyone.
+
+### What the installer does on the TV
+
+- Installs the apps: home screen, weather and assistant. It **does not delete or disable anything** that is already there.
+- Asks before turning on the remote buttons, changing the assistant and turning debugging off.
+- Downloads a Google program (`platform-tools`) to the PC, if you allow it. It stays in the project folder only.
+
+### Mac and Linux
+
+<details><summary><b>Install from the terminal, with your own adb</b></summary>
+
+The installer that asks questions is for Windows only. On Mac and Linux you need `adb`, which comes in
+[Google's platform-tools](https://developer.android.com/studio/releases/platform-tools). Turn on debugging on the TV (step 4), open the terminal
+in the project folder and use:
+
+```sh
+adb connect 192.168.1.50:5555
+adb install -r prontos/clima.apk
+adb install -r prontos/launcher.apk
+adb install -r --force-queryable prontos/agente.apk
+adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
+```
+
+- Replace the address with your TV's.
+- If the TV uses **Wireless debugging**, first run `adb pair` with the address from the code screen. Then, in `adb connect`, use the address and
+  port from the **Wireless debugging** screen.
+- On Android 9 and 10, leave out `--force-queryable`. On Android 8, do not install `agente.apk`.
+- On a Fire TV, skip the last line: it does not let the home screen be changed.
+- This way cannot send the Gemini key, which depends on the Windows tool. Volume, opening apps, timers and notes do not need it.
+- For the timers and the buttons, turn on **Settings → System → Accessibility → Remote buttons** on the TV.
+- At the end, turn debugging off on the TV.
+
+</details>
+
+## What it does
+
+### Home screen
+
+- Panel under the clock: weather, tide, calendar, holidays, dollar rate, news and notes.
+- You choose what each button on the remote does. Power, volume, arrows and OK do not change.
+- Screensaver with 11 scenes. One of them is the **Window on Recife**, which follows the real time, moon and rain.
+- Fireworks from the remote's arrows and a countdown to New Year.
+
+The photos were taken on a TV in Portuguese.
+
+| | |
+|---|---|
+| ![Window on Recife screensaver, at night](imagens/janela-do-recife.jpg) | ![Fireworks with the words Happy 2027 in Portuguese](imagens/virada.jpg) |
+| ![Clock panel settings](imagens/painel.jpg) | ![Screensaver settings](imagens/protecao-de-tela.jpg) |
+
+### Assistant
+
+On the TV, the app is called **Agente**, in every language. Speak with the microphone button. On a Fire TV, and on devices where the microphone cannot be
+used, the **Talk** button becomes **Type** and you write.
+
+| Ask | What happens | Needs the key? |
+|---|---|---|
+| "volume up", "open YouTube" | Done at once, without AI | No |
+| "remind me in 12 minutes", "turn off the TV in 30 minutes" | A timer on top of any app | No |
+| "write down buy coffee" | A note on the home screen | No |
+| "lucky channel" | A surprise search on YouTube | No |
+| "quiz about football" | A question game for two teams | Yes |
+| "tell me a story about a sailboat" | A story told in the dark | Yes |
+| any other question | An answer from Gemini, with a news search if needed | Yes |
+
+| | |
+|---|---|
+| ![Question game for two teams](imagens/desafio.jpg) | ![End of a story: the assistant asks whether to turn off the TV](imagens/historia.jpg) |
+
+### Weather
+
+The weather now, the next days, and the tide in coastal cities. No account needed.
+
+### 12 languages
+
+In **Launcher settings → Language**, a single choice changes the home screen, the weather and the assistant, which then listens and speaks in it:
+Portuguese, English, Spanish, Arabic, Simplified Chinese, Korean, Japanese, French, German, Italian, Russian and Turkish. **Same as the TV**
+follows the device's language.
+
+## Common questions
+
+<details><summary><b>Where are the "Developer options"?</b></summary>
+
+They come hidden. On the TV, open **Settings → System → About** (on some devices, **Device Preferences → About**), go down to **Android TV OS
+build** and press OK **7 times**. Then press Back: the option appears in the list. On a Fire TV, press 7 times on the device's name, in **My Fire
+TV → About**.
+
+</details>
+
+<details><summary><b>"The TV did not answer" or "does not look like a TV"</b></summary>
+
+Check the Wi-Fi, the address, and that debugging is still on. If it never answers, the device may not accept installation over the network: close the
+window, nothing was changed. The installer also refuses devices that say they have a telephone, so that it never touches a phone by mistake. Some boxes
+fall under that rule and cannot be used.
+
+</details>
+
+<details><summary><b>What is the "IP address"?</b></summary>
+
+It is your TV's number inside your Wi-Fi, like `192.168.1.50`. With **Wireless debugging**, it is shown on the TV screen itself, with an ending
+after a colon, like `192.168.1.50:37123`. Type all of it, and use the number on **your** TV.
+
+</details>
+
+<details><summary><b>The code did not work</b></summary>
+
+The code and the end of the address change every time the screen is opened. Leave the screen open while you type. If you closed it, open it again
+and use the new numbers. Also check that the PC is not on the guest network or using a VPN.
+
+</details>
+
+<details><summary><b>The Home button still opens the old screen</b></summary>
+
+Some devices with Google TV only accept their own screen. The installer tells you when that happens. The new screen stays in the list of apps,
+where it is called **Home**, and the assistant and the weather work just the same. For Fire TV, see [the limits](#fire-tv).
+
+</details>
+
+<details><summary><b>What is the "key"? Does it cost money?</b></summary>
+
+It is a password that lets the assistant use Gemini, Google's artificial intelligence. You create yours for free, with your Google account. Do not
+add a card or turn billing on. Do not send the key to anyone. When you paste it, seeing only `***` is normal.
+
+</details>
+
+<details><summary><b>The weather shows Recife</b></summary>
+
+That is the city it comes with. Open the **Weather** app on the TV and choose yours.
+
+</details>
+
+<details><summary><b>I want to change the key or undo, and the TV does not connect</b></summary>
+
+At the end of the installation debugging is turned off, for safety. `CHANGE-KEY` and `UNDO` show how to turn it on again. It is steps 4 and 5 of
+this page.
+
+</details>
+
+<details><summary><b>How do I go back to how it was?</b></summary>
+
+Open `UNDO` on the PC and follow the questions. It removes the three apps, with their key, notes and settings, and brings back the previous screen
+and assistant. Your other apps do not change.
+
+</details>
+
+## Privacy
+
+- **Gemini key:** it is encrypted on the PC for your TV and kept only there. There is no key in this repository.
+- **Home screen:** it has no internet access. For the timers and the buttons it uses the TV's Accessibility, which shows it the remote's key
+  presses and which app opened. This stays on the TV.
+- **Questions:** the ones that need AI go to Gemini. On the free quota, Google may use the content to improve its products, and people may read
+  it. Do not say personal information.
+- **The assistant's searches:** the search words go to Google News and Bing.
+- **Voice:** speech is turned into text by the speech service that comes with the TV.
+- **Calendar:** read only on the TV and never sent to Gemini. It comes turned off.
+- **Notes:** they stay on the TV and only go to Gemini if you ask the AI a question about them.
+- **Weather and tide:** the chosen city goes to Open-Meteo.
+
+Found a security problem? See [SECURITY.md](SECURITY.md).
+
+## Limits
+
+- Tested on a single device, with Android 11. For Android 8, 11 and 13 and Fire OS 7 and 8, the installer was only rehearsed with a simulated
+  device.
+- The translations were made by AI and were not reviewed by speakers of each language. The installer and this guide exist in Portuguese and
+  English.
+- The voice in each language depends on the voices the TV has. In Arabic the texts change, but the screens still run from left to right.
+- Holidays and the dollar line are still Brazil's in any language.
+- On other models, the remote's buttons may behave differently.
+- The quiz questions are written by AI and may contain mistakes.
+- The tide is an estimate. Do not use it to navigate.
+- If the TV restarts or loses power, "turn off in X minutes" is dropped: the clock may come back wrong.
+- The home screen is over the original project's 640 KB limit.
+
+### Fire TV
+
+- The Home button always opens Amazon's screen. The new screen tries to appear right after it, through Accessibility.
+- Reports on similar programs differ from one another. On some models this may not work. If so, open **Home** from the list of apps.
+- An Amazon update may turn this off. If that happens, open `INSTALL` again.
+- The remote's microphone belongs to Alexa, and its button cannot be changed. In the **Agente** app, choose **Type** and write.
+
+## For programmers
+
+| Folder | What it is |
+|---|---|
+| [`launcher/`](launcher/) | The home screen, version 4.3.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`agente/`](agente/) | The assistant, version 4.1.0 |
+| [`clima/`](clima/) | Weather and tide, version 1.4.1, modified from Clean Your TV's Weather add-on |
+| [`prontos/`](prontos/) | The three apps already built, which the installer uses |
+| [`ferramentas/`](ferramentas/) | What the `INSTALL`, `CHANGE-KEY` and `UNDO` files run |
+| [`linguas/`](linguas/) | The translations, one file per language |
+| [`tema/`](tema/) | The wallpapers and the screen setup shown in the photos |
+
+The APKs in `prontos/` come from this code. To build your own, with JDK 17 (`JAVA_HOME`) and Android SDK 34 (`ANDROID_HOME`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ferramentas\compilar.ps1
+```
+
+Build all three on the same PC: the timer and the calendar only accept apps with the same signature. For the same reason, if you already have the
+ready-made ones, run `UNDO` before installing your own.
+
+Want to help, even without programming? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Credits and licence
+
+Code under the [MIT licence](LICENSE).
+
+- Launcher and wallpapers (`scenes` theme): [Clean Your TV](https://github.com/Gathin23/cleanyourtv), by Gathin and contributors.
+- Weather: the Weather add-on, by [@Sumyabazar1](https://github.com/Sumyabazar1). Data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
+- Outfit font: SIL Open Font License 1.1 ([text](launcher/FONT-LICENSE-OFL.txt)).
+- Fluent Emoji icons: [licence](launcher/ICONS-LICENSE-FLUENT-EMOJI.txt).
+
+Made with Claude Code. Netflix, YouTube, Gemini, Fire TV and the other brands belong to their owners. This project is not connected to them.

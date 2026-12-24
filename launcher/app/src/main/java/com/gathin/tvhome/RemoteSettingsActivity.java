@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.provider.Settings;
@@ -15,7 +14,6 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -82,15 +80,7 @@ public final class RemoteSettingsActivity extends LauncherSettingsActivity {
     }
 
     private void pickApp(String id, String name) {
-        PackageManager pm = getPackageManager();
-        List<String[]> apps = new ArrayList<>();
-        for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0)) {
-            String pkg = r.activityInfo.packageName;
-            boolean seen = pkg.equals(getPackageName());
-            for (String[] a : apps) seen |= a[1].equals(pkg);
-            if (!seen) apps.add(new String[] {r.loadLabel(pm).toString(), pkg});
-        }
-        Collections.sort(apps, (a, b) -> a[0].compareToIgnoreCase(b[0]));
+        List<String[]> apps = apps();
         String now = choices.getString(RemoteButtons.MAP + id, "");
         String[] names = new String[apps.size()];
         int at = 0;

@@ -79,7 +79,7 @@ Squadra Mare
 Preparo 5 domande su %1$s
 Ci vogliono pochi secondi.
 Indietro per uscire
-Manca la chiave di Gemini. Inviala dal computer con il file TROCAR-CHAVE.
+Manca la chiave di Gemini. Inviala dal computer con il file CHANGE-KEY.
 Questa volta le domande non sono arrivate bene.
 OK riprova · Indietro per uscire
 Quiz: %1$s
@@ -126,7 +126,7 @@ Annulla
 Cancella
 da inviare
 salvata
-Invia la chiave dal computer con il file TROCAR-CHAVE.
+Invia la chiave dal computer con il file CHANGE-KEY.
 Vecchia chiave di Claude
 L'agente non usa più questa chiave. Premi OK per cancellarla da questa TV.
 Cancellare la chiave di Claude?
@@ -189,3 +189,5 @@ Domani
 Nei prossimi 7 giorni
 La prossima settimana
 Oggi
+Scrivi
+Scrivi la tua domanda

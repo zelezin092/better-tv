@@ -35,7 +35,7 @@ public final class StoryActivity extends Activity {
     private FirefliesView lights;
     private TextView title;
     private LinearLayout offer;
-    private boolean voiceReady, telling, over, failed, pausedByWindow;
+    private boolean voiceReady, voiceless, telling, over, failed, pausedByWindow;
     private List<String> pieces = new ArrayList<>();
     /** The piece being said, where a pause goes back to. */
     private int piece;
@@ -62,9 +62,12 @@ public final class StoryActivity extends Activity {
         root.addView(title, low);
         setContentView(root);
         root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE);
-        voice = new TextToSpeech(this, result -> {
+        // Posted: on a TV with no voice engine the answer comes from inside the constructor, before voice is set. Not
+        // through main, which another story empties.
+        voice = new TextToSpeech(this, result -> title.post(() -> {
             if (voice == null || isFinishing()) return;
             if (result != TextToSpeech.SUCCESS) {
+                voiceless = true;
                 fail(L.t("A voz da TV não respondeu."));
                 return;
             }
@@ -78,7 +81,7 @@ public final class StoryActivity extends Activity {
             });
             voiceReady = true;
             tell();
-        });
+        }));
         fetch();
     }
 
@@ -118,8 +121,8 @@ public final class StoryActivity extends Activity {
             String why = problem;
             main.post(() -> {
                 if (mine != load || isDestroyed() || isFinishing()) return;
-                if (story == null) {
-                    fail(why);
+                if (story == null || voiceless) {
+                    fail(voiceless ? L.t("A voz da TV não respondeu.") : why);
                     return;
                 }
                 title.setText(story.title);

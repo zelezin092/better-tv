@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- As in the launcher: a string missing from a values-* folder falls back to English by design (the units, "%1$d°C",
+         are the same everywhere, and Dutch is not one of the languages offered on the TV). -->
+    <issue id="MissingTranslation" severity="informational" />
+</lint>

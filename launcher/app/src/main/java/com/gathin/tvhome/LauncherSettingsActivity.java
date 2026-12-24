@@ -682,19 +682,29 @@ public class LauncherSettingsActivity extends Activity {
         });
     }
 
-    /** Off, then every app with a TV entry point by name. Saved at once; it is read on the next boot. */
-    private void showOpenOnStartPicker() {
+    /** {name, package} of every app with a TV entry point, by name. On Fire TV, and on boxes with a phone's Android, many
+     *  only have the phone one, so those count there too. */
+    List<String[]> apps() {
         PackageManager pm = getPackageManager();
+        List<ResolveInfo> found = new ArrayList<>(pm.queryIntentActivities(
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0));
+        if (pm.hasSystemFeature("amazon.hardware.fire_tv") || !pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK)) {
+            found.addAll(pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0));
+        }
         List<String[]> apps = new ArrayList<>();
-        Intent tv = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
-        for (ResolveInfo r : pm.queryIntentActivities(tv, 0)) {
+        for (ResolveInfo r : found) {
             String pkg = r.activityInfo.packageName;
-            if (pkg.equals(getPackageName())) continue;
-            boolean seen = false;
+            boolean seen = pkg.equals(getPackageName());
             for (String[] a : apps) seen |= a[1].equals(pkg);
             if (!seen) apps.add(new String[]{r.loadLabel(pm).toString(), pkg});
         }
         Collections.sort(apps, (a, b) -> a[0].compareToIgnoreCase(b[0]));
+        return apps;
+    }
+
+    /** Off, then every app by name. Saved at once; it is read on the next boot. */
+    private void showOpenOnStartPicker() {
+        List<String[]> apps = apps();
         String[] names = new String[apps.size() + 1];
         names[0] = getString(R.string.off);
         String current = choices.getString(OpenOnStart.KEY, "");

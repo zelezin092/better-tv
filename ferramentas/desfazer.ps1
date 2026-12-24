@@ -1,10 +1,10 @@
 ﻿# Devolve a TV ao que era antes do INSTALAR.
-param([string]$Adb)
+param([string]$Adb, [switch]$Ingles)
 . (Join-Path $PSScriptRoot 'comum.ps1')
 Rodar {
     Write-Host ''
-    Write-Host 'Vou tirar a tela inicial nova, o clima e o assistente, e devolver a tela e o assistente de antes.'
-    Write-Host 'A chave, os bilhetes e os ajustes desses apps também saem da TV. Seus outros apps não mudam.'
+    Diz 'Vou tirar a tela inicial nova, o clima e o assistente, e devolver a tela e o assistente de antes.'
+    Diz 'A chave, os bilhetes e os ajustes desses apps também saem da TV. Seus outros apps não mudam.'
     if (-not (Sim 'Continuar?')) { Parar 'Nada foi mudado.' }
     Preparar-Adb $Adb
     Conectar
@@ -14,13 +14,13 @@ Rodar {
 
     # Os outros ajudantes de acessibilidade continuam ligados.
     $resto = ((Tv 'settings get secure enabled_accessibility_services') -split ':' | Where-Object { $_ -and $_ -ne 'null' -and $_ -notmatch $nossos }) -join ':'
-    if ($resto) { Tv "settings put secure enabled_accessibility_services $resto" | Out-Null } else { Tv 'settings delete secure enabled_accessibility_services; settings put secure accessibility_enabled 0' | Out-Null }
+    if ($resto) { Tv "settings put secure enabled_accessibility_services '$resto'" | Out-Null } else { Tv 'settings delete secure enabled_accessibility_services; settings put secure accessibility_enabled 0' | Out-Null }
 
     $dono = if ($antes -and $antes.assistente -match '/' -and $antes.assistente -notmatch $nossos) { ($antes.assistente -split '/')[0] } else { 'com.google.android.katniss' }
     if ((Tv 'settings get secure assistant') -like "$AGENTE/*") { Tv "cmd role add-role-holder --user 0 android.app.role.ASSISTANT $dono" | Out-Null }
 
     if ((Tv 'settings get secure screensaver_components') -match $nossos) {
-        if ($antes -and $antes.protecao -match '/' -and $antes.protecao -notmatch $nossos) { Tv "settings put secure screensaver_components $($antes.protecao)" | Out-Null }
+        if ($antes -and $antes.protecao -match '/' -and $antes.protecao -notmatch $nossos) { Tv "settings put secure screensaver_components '$($antes.protecao)'" | Out-Null }
         else { Tv 'settings delete secure screensaver_components' | Out-Null }
     }
 
@@ -34,7 +34,7 @@ Rodar {
     $nomes = @{ $AGENTE = 'Assistente de voz'; $CLIMA = 'Clima'; $LAUNCHER = 'Tela inicial nova' }
     foreach ($p in $AGENTE, $CLIMA, $LAUNCHER) {
         if ((Tv "pm path $p") -notmatch 'package:') { continue }
-        if ((Adb -s $script:tv uninstall $p) -match 'Success') { Certo "Saiu: $($nomes[$p])" } else { Aviso "Não consegui tirar: $($nomes[$p]). Tire na TV: Configurações > Apps." }
+        if ((Adb -s $script:tv uninstall $p) -match 'Success') { Certo 'Saiu: {0}' (T $nomes[$p]) } else { Aviso 'Não consegui tirar: {0}. Tire na TV: Configurações > Apps.' (T $nomes[$p]) }
     }
     Tv 'input keyevent HOME' | Out-Null
     Certo 'A TV voltou à tela de antes.'

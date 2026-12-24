@@ -504,14 +504,22 @@ public final class SettingsActivity extends Activity {
 
     private void sample() {
         if (voice == null) {
-            voice = new TextToSpeech(this, result -> {
-                if (result != TextToSpeech.SUCCESS || voice == null) return;
+            // Posted: on a TV with no voice engine the answer comes from inside the constructor, before voice is set.
+            voice = new TextToSpeech(this, result -> main.post(() -> {
+                if (voice == null) return;
+                if (result != TextToSpeech.SUCCESS) {
+                    voice.shutdown();
+                    voice = null;   // the next OK tries again
+                    wanted = null;
+                    Ui.swap(help, L.t("A voz da TV não respondeu."), null);
+                    return;
+                }
                 voice.setOnUtteranceProgressListener(new Beats(main, wave, () -> wave.mode(WaveView.REST)));
                 voiceReady = true;
                 if (wanted != null) wanted.run();
                 else sample();
                 wanted = null;
-            });
+            }));
             return;
         }
         if (!voiceReady) return;

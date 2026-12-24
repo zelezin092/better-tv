@@ -88,7 +88,7 @@ Preparing 5 questions about %1$s
 It takes a few seconds.
 @80
 Back exits
-The Gemini key is missing. Send it from the computer with the TROCAR-CHAVE file.
+The Gemini key is missing. Send it from the computer with the CHANGE-KEY file.
 The questions didn't come out right this time.
 OK tries again · Back exits
 Quiz: %1$s
@@ -139,7 +139,7 @@ Cancel
 Erase
 not sent yet
 saved
-Send the key from the computer with the TROCAR-CHAVE file.
+Send the key from the computer with the CHANGE-KEY file.
 Old Claude key
 @130
 The agent no longer uses this key. Press OK to erase it from this TV.
@@ -209,6 +209,8 @@ Over the next 7 days
 Next week
 @190
 Today
+Type
+Type your question
 [F]
 up|volume up|turn it up|turn up the volume|turn the volume up|louder
 down|volume down|turn it down|turn down the volume|turn the volume down|quieter|lower the volume

@@ -79,7 +79,7 @@ Deniz Takımı
 5 soru hazırlanıyor: %1$s
 Birkaç saniye sürer.
 Geri: çıkış
-Gemini anahtarı eksik. Bilgisayardan TROCAR-CHAVE dosyasıyla gönder.
+Gemini anahtarı eksik. Bilgisayardan CHANGE-KEY dosyasıyla gönder.
 Sorular bu kez doğru gelmedi.
 OK: tekrar dene · Geri: çıkış
 Yarışma: %1$s
@@ -126,7 +126,7 @@ Bilgisayardan başka bir tane gönderene kadar asistan yanıt vermez.
 Sil
 gönderilmedi
 kayıtlı
-Anahtarı bilgisayardan TROCAR-CHAVE dosyasıyla gönder.
+Anahtarı bilgisayardan CHANGE-KEY dosyasıyla gönder.
 Eski Claude anahtarı
 Asistan bu anahtarı artık kullanmıyor. Bu TV'den silmek için OK'a bas.
 Claude anahtarı silinsin mi?
@@ -189,3 +189,5 @@ Yarın
 Önümüzdeki 7 gün
 Gelecek hafta
 Bugün
+Yaz
+Sorunu yaz

@@ -62,7 +62,7 @@ public final class LuckActivity extends Activity {
             root.addView(words, middle());
             main.postDelayed(() -> {
                 try {
-                    startActivity(TvTools.youtube(c.search).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+                    startActivity(TvTools.youtube(this, c.search).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
                     finish();
                 } catch (RuntimeException gone) {
                     root.removeView(words);

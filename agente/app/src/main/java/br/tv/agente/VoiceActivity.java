@@ -64,6 +64,11 @@ public final class VoiceActivity extends Activity {
     private long eraseUntil;
     /** The button says yes too, but only while the question is on screen: once it listens again, only a spoken yes does. */
     private boolean eraseButton;
+    /** This TV lets no app hear the microphone (Fire TV), or has nothing that understands speech: the question is written. */
+    private boolean writes;
+    /** The microphone itself failed, so the TV's own speech screen may hear nothing either. */
+    private boolean deaf;
+    private android.app.AlertDialog page;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -71,13 +76,15 @@ public final class VoiceActivity extends Activity {
         options = getSharedPreferences("opcoes", MODE_PRIVATE);
         L.load(this);
         language = L.code();
+        writes = TvTools.fire(this) || !SpeechRecognizer.isRecognitionAvailable(this);
         audio = getSystemService(AudioManager.class);
         focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
                 .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
                 .setOnAudioFocusChangeListener(change -> { }).build();
         build();
-        voice = new TextToSpeech(this, result -> {
+        // Posted: on a TV with no voice engine the answer comes from inside the constructor, before voice is set.
+        voice = new TextToSpeech(this, result -> main.post(() -> {
             if (voice == null) return;
             if (result != TextToSpeech.SUCCESS) {
                 // No voice: the answers are only read, and the panel goes on as if they had been said.
@@ -97,7 +104,7 @@ public final class VoiceActivity extends Activity {
             if (pendingSpeech != null) say(pendingSpeech);
             // Loads the voice while the person talks, or its first sentence starts a second or two late.
             else voice.synthesizeToFile(L.t("Tudo pronto."), null, new java.io.File(getCacheDir(), "voz.wav"), Beats.SILENT);
-        });
+        }));
         begin();
     }
 
@@ -133,7 +140,7 @@ public final class VoiceActivity extends Activity {
         buttons.setGravity(Gravity.CENTER_VERTICAL);
         buttons.setClipChildren(false);
         buttons.setClipToPadding(false);
-        talk = Ui.button(this, L.t("Falar"), v -> {
+        talk = Ui.button(this, L.t(writes ? "Escrever" : "Falar"), v -> {
             if (eraseButton && erasing()) ask(L.t("sim"));
             else if (busy) stopAll(true);
             else listen();
@@ -241,18 +248,14 @@ public final class VoiceActivity extends Activity {
             ask(test);
             return;
         }
-        if (!KeyVault.has(this)) {
-            show(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE."));
-            return;
-        }
         listen();
     }
 
     private void listen() {
         eraseButton = false;
         stopAll(false);
-        if (!KeyVault.has(this)) {
-            begin();
+        if (writes) {
+            write();
             return;
         }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
@@ -293,6 +296,7 @@ public final class VoiceActivity extends Activity {
             @Override
             public void onError(int code) {
                 if (mine != turn) return;
+                deaf = code == SpeechRecognizer.ERROR_AUDIO;
                 if (code == SpeechRecognizer.ERROR_CLIENT || code == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS
                         || code == SpeechRecognizer.ERROR_AUDIO) {
                     googleScreen();
@@ -304,6 +308,41 @@ public final class VoiceActivity extends Activity {
             }
         });
         ears.startListening(speechIntent().putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true));
+    }
+
+    /** The question typed with the TV's own keyboard. */
+    private void write() {
+        heard.setText("");
+        by.setText("");
+        show(L.t("Escreva a sua pergunta"));
+        prepare();
+        android.widget.EditText line = new android.widget.EditText(this);
+        line.setHint(L.t("Escreva a sua pergunta"));
+        line.setSingleLine(true);
+        line.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);
+        FrameLayout box = new FrameLayout(this);
+        int m = Ui.dp(this, 24);
+        box.setPadding(m, m, m, 0);
+        box.addView(line);
+        android.app.AlertDialog mine = new android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert).setView(box)
+                .setPositiveButton(android.R.string.ok, (d, w) -> written(line)).setNegativeButton(android.R.string.cancel, null).create();
+        line.setOnEditorActionListener((v, action, key) -> {
+            // The remote's OK opens the keyboard; only the keyboard's own button sends.
+            if (action != android.view.inputmethod.EditorInfo.IME_ACTION_GO) return false;
+            written(line);
+            mine.dismiss();
+            return true;
+        });
+        page = mine;
+        // At the top, or the keyboard covers it.
+        mine.getWindow().setGravity(Gravity.TOP);
+        mine.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        mine.show();
+    }
+
+    private void written(android.widget.EditText line) {
+        String s = line.getText().toString().trim();
+        if (!s.isEmpty()) ask(s);
     }
 
     private static Intent speechIntent() {
@@ -320,6 +359,8 @@ public final class VoiceActivity extends Activity {
             startActivityForResult(speechIntent(), SPEAK_SCREEN);
         } catch (RuntimeException e) {
             screenOpen = false;
+            // Nothing here can listen after all.
+            writes = true;
             idle(L.t("Esta TV não abriu o reconhecimento de voz."));
         }
     }
@@ -330,13 +371,20 @@ public final class VoiceActivity extends Activity {
         screenOpen = false;
         ArrayList<String> all = data == null ? null : data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
         if (result == RESULT_OK && all != null && !all.isEmpty()) ask(all.get(0));
+        else if (deaf) noMicrophone();
         else idle(L.t("Não ouvi nada. Aperte OK em Falar para tentar de novo."));
     }
 
     @Override
     public void onRequestPermissionsResult(int code, String[] names, int[] granted) {
         if (granted.length > 0 && granted[0] == PackageManager.PERMISSION_GRANTED) listen();
-        else idle(L.t("Sem o microfone eu não consigo ouvir."));
+        else noMicrophone();
+    }
+
+    /** The question can still be written. */
+    private void noMicrophone() {
+        writes = true;
+        idle(L.t("Sem o microfone eu não consigo ouvir."));
     }
 
     private static String best(Bundle b) {
@@ -386,8 +434,9 @@ public final class VoiceActivity extends Activity {
         new Thread(() -> {
             String shown = null;
             boolean own = false, timer = false, asks = false, notes = erase;
+            Shortcuts.Command c = null;
             try {
-                Shortcuts.Command c = erase ? null : Shortcuts.of(question, TvTools.known(this), Notes.load(this));
+                c = erase ? null : Shortcuts.of(question, TvTools.known(this), Notes.load(this));
                 notes |= c != null && c.tool.equals(Notes.TOOL);
                 if (erase) {
                     own = timer = true;
@@ -413,6 +462,11 @@ public final class VoiceActivity extends Activity {
                     shown = L.t("Não consegui mexer nos bilhetes. Tente de novo.");
                     own = timer = true;
                     asks = false;
+                } else if (c != null && !KeyVault.has(this)) {
+                    // Without the key there is no Gemini to try it another way: the key is not what went wrong.
+                    shown = L.t(c.tool.equals("buscar_no_youtube") && !TvTools.hasYoutube(this) ? "O YouTube não está instalado nesta TV."
+                            : "Tive um problema inesperado. Tente de novo.");
+                    own = timer = true;
                 }
             }
             String done = shown;
@@ -453,6 +507,11 @@ public final class VoiceActivity extends Activity {
     private void askAi(String question) {
         dropEars();
         heard.setText(question);
+        // The plain commands got here without it: only the AI needs the key.
+        if (!KeyVault.has(this)) {
+            idle(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE."));
+            return;
+        }
         show(L.t("Pensando"));
         wave.mode(WaveView.THINK);
         setBusy(true);
@@ -533,13 +592,17 @@ public final class VoiceActivity extends Activity {
 
     private void setBusy(boolean b) {
         busy = b;
-        talk.setText(eraseButton && erasing() ? L.t("Apagar") : b ? L.t("Parar") : L.t("Falar"));
+        talk.setText(eraseButton && erasing() ? L.t("Apagar") : b ? L.t("Parar") : L.t(writes ? "Escrever" : "Falar"));
     }
 
     private boolean erasing() { return SystemClock.elapsedRealtime() < eraseUntil; }
 
     private void dropEars() {
-        if (ears != null) ears.destroy();
+        try {
+            if (ears != null) ears.destroy();
+        } catch (RuntimeException e) {
+            // Up to Android 11 it fails when no recogniser was ever chosen on this TV.
+        }
         ears = null;
     }
 
@@ -552,13 +615,15 @@ public final class VoiceActivity extends Activity {
 
     private void stopAll(boolean tell) {
         giveUp();
+        if (page != null) page.dismiss();
+        page = null;
         dropEars();
         pendingSpeech = null;
         if (voiceReady) voice.stop();
         setBusy(false);
         audio.abandonAudioFocusRequest(focus);
         wave.mode(WaveView.REST);
-        if (tell && (shown.equals(L.t("Pode falar")) || shown.equals(L.t("Pensando")) || shown.equals(L.t("Pesquisando na internet")))) show(L.t("Parei. Aperte OK em Falar quando quiser."));
+        if (tell && (shown.equals(L.t("Pode falar")) || shown.equals(L.t("Pensando")) || shown.equals(L.t("Pesquisando na internet")))) show(L.t(writes ? "Escreva a sua pergunta" : "Parei. Aperte OK em Falar quando quiser."));
     }
 
     private void forget() {
@@ -575,6 +640,7 @@ public final class VoiceActivity extends Activity {
     @Override
     protected void onDestroy() {
         giveUp();
+        if (page != null) page.dismiss();
         dropEars();
         if (voice != null) voice.shutdown();
         voice = null;
