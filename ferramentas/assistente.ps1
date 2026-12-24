@@ -77,17 +77,36 @@ function Ligar-Botoes {
     else { Aviso 'A TV não deixou. Ligue nela: Configurações > Sistema > Acessibilidade > "Botões do controle".' }
 }
 
+# Id que o assistente conhece, nome, página onde a chave é criada, começo da chave e quanto custa.
+$EMPRESAS = @(
+    @('gemini', 'Gemini, do Google', 'https://aistudio.google.com/apikey', '(AIza|AQ\.)', 'grátis, com limites'),
+    @('nvidia', 'NVIDIA', 'https://build.nvidia.com/settings/api-keys', 'nvapi-', 'grátis, com limites'),
+    @('groq', 'Groq', 'https://console.groq.com/keys', 'gsk_', 'grátis, com limites'),
+    @('openrouter', 'OpenRouter', 'https://openrouter.ai/settings/keys', 'sk-or-', 'grátis, com limites'),
+    @('cerebras', 'Cerebras', 'https://cloud.cerebras.ai', 'csk-', 'paga'),
+    @('mistral', 'Mistral', 'https://console.mistral.ai/api-keys', '', 'paga'),
+    @('openai', 'OpenAI', 'https://platform.openai.com/api-keys', 'sk-(?!or-|ant-)', 'paga'),
+    @('deepseek', 'DeepSeek', 'https://platform.deepseek.com/api_keys', 'sk-(?!or-|ant-|proj-)', 'paga'),
+    @('xai', 'xAI', 'https://console.x.ai', 'xai-', 'paga')
+)
+
 function Enviar-Chave {
-    Titulo 'Chave gratuita do assistente de voz'
-    Diz 'O assistente usa o Gemini, do Google. A chave é uma senha gratuita que você cria com a sua conta Google.'
-    Diz 'Não coloque cartão nem ative faturamento. Volume, abrir apps, timers e bilhetes funcionam mesmo sem a chave.'
+    Titulo 'Chave do assistente de voz'
+    Diz 'A chave é uma senha que deixa o assistente usar a inteligência artificial de uma empresa. Há opções grátis.'
+    Diz 'Nas grátis, não coloque cartão nem ative faturamento. Volume, abrir apps, timers e bilhetes funcionam mesmo sem a chave.'
     if (-not (Sim 'Quer colocar a chave agora?')) { Aviso 'Sem problema: quando quiser, abra o TROCAR-CHAVE.'; return }
-    Diz '  1. Vou abrir o site do Google. Entre com a sua conta e aceite os termos, se concordar.'
+    Write-Host ''
+    Diz 'De qual empresa? Na dúvida, escolha 1.'
+    for ($i = 0; $i -lt $EMPRESAS.Count; $i++) { Write-Host "  $($i + 1) = $(T $EMPRESAS[$i][1]) ($(T $EMPRESAS[$i][4]))" }
+    do { $qual = Perguntar 'Digite o número da empresa' } until ($qual -match '^[1-9]$')
+    $id, $nome, $site, $comeco, $custo = $EMPRESAS[[int]$qual - 1]
+    if ($custo -eq 'paga') { Aviso 'Esta empresa cobra pelo uso. Veja o preço no site dela e, se der, coloque um limite de gasto.' }
+    Diz '  1. Vou abrir o site da empresa. Entre com a sua conta e aceite os termos, se concordar.'
     Diz '  2. Clique em "Criar chave de API" (Create API key) e copie a chave.'
     Diz '  3. Volte para esta janela, clique nela com o botão direito para colar e aperte Enter.'
     Diz '     A chave aparece como ***. Ela é criptografada aqui e não fica guardada no PC.'
-    Write-Host '     https://aistudio.google.com/apikey'
-    if (-not $Adb) { Start-Process 'https://aistudio.google.com/apikey' }
+    Write-Host "     $site"
+    if (-not $Adb) { Start-Process $site }
     $out = Tv "am broadcast -n $AGENTE/.SetupReceiver -a $AGENTE.PUBLICA"
     if ($out -notmatch 'data="([A-Za-z0-9+/=]+):([A-Za-z0-9+/=]+)"') { Aviso 'O assistente não respondeu na TV. Abra o TROCAR-CHAVE daqui a pouco.'; return }
     $p = New-Object System.Security.Cryptography.RSAParameters
@@ -100,14 +119,14 @@ function Enviar-Chave {
         $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($segura)
         try {
             $clara = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr).Trim()
-            $boa = $clara -match '^(AIza|AQ\.)[A-Za-z0-9._-]{16,190}$'
+            $boa = $clara -cmatch "^$comeco[A-Za-z0-9._-]{16,190}`$"
             if ($boa) { $caixa = [Convert]::ToBase64String($rsa.Encrypt([Text.Encoding]::UTF8.GetBytes($clara), $true)) }
         } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr); $clara = $null }
-        if (-not $boa) { Aviso 'Isso não parece a chave inteira. Ela começa com AIza ou AQ. Copie de novo no site.'; continue }
-        $out = Tv "am broadcast -n $AGENTE/.SetupReceiver -a $AGENTE.CHAVE --es dados '$caixa'"
-        if ($out -notmatch 'GUARDADA') { Aviso 'A TV não guardou a chave. Tente de novo.'; continue }
-        if ($out -match 'NAO_ACEITA') { Aviso 'Guardada, mas o Google ainda não aceitou. Se a chave é nova, espere um minuto; senão, copie de novo.' }
-        else { Certo 'Chave guardada na TV e aceita pelo Google.' }
+        if (-not $boa) { Aviso 'Isso não parece a chave inteira da {0}. Copie de novo no site.' (T $nome); continue }
+        $out = Tv "am broadcast -n $AGENTE/.SetupReceiver -a $AGENTE.CHAVE --es empresa $id --es dados '$caixa'"
+        if ($out -notmatch 'GUARDADA') { Aviso 'A TV não guardou a chave. Se o assistente dela for antigo, abra o INSTALAR para atualizar.'; continue }
+        if ($out -match 'NAO_ACEITA') { Aviso 'Guardada, mas {0} ainda não aceitou. Se a chave é nova, espere um minuto; senão, copie de novo.' (T $nome) }
+        else { Certo 'Chave guardada na TV e aceita: {0}.' (T $nome) }
         return
     }
 }

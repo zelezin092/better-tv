@@ -109,8 +109,8 @@ public final class StoryActivity extends Activity {
             Story got = null;
             String problem = L.t("A história não veio inteira. Peça de novo.");
             try {
-                if (!KeyVault.has(this)) throw new Gemini.Trouble(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE."));
-                got = Story.parse(new Gemini(KeyVault.read(this), null, "", options.getString("modelo", Gemini.AUTO), (n, in) -> "")
+                if (!KeyVault.has(this)) throw new Gemini.Trouble(Company.chosen(this).in(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE.")));
+                got = Story.parse(Gemini.chosen(this, "", (n, in) -> "")
                         .write(Story.task(), "Assunto: " + theme, false));
             } catch (Gemini.Trouble e) {
                 problem = e.getMessage();

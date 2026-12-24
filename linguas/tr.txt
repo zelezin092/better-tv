@@ -211,6 +211,14 @@ Gelecek hafta
 Bugün
 Yaz
 Sorunu yaz
+Yapay zekâ şirketi
+Yanıt veren yapay zekânın hangi şirkete ait olduğu. Her şirketin kendi anahtarı vardır; bilgisayardan CHANGE-KEY dosyasıyla gönderilir.
+anahtar kayıtlı
+ücretsiz, sınırlı
+ücretli
+Otomatik, %1$s şirketinin hızlı modellerini kullanır. Biri yanıt vermez veya gecikirse diğeri yanıtlar.
+Sorular %1$s şirketine gider. Neleri sakladığına ve ücretine sitesinden bakın. Aramalarda kelimeler Google Haberler ve Bing'e gider. Kişisel bilgi söylemeyin.
+%1$s hesabında kredi kalmadı. Asistan ayarlarından başka bir şirket veya model seçin.
 [C]
 %1$s · şimdi
 %1$s · yarın

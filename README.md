@@ -173,9 +173,10 @@ Não apareceu? Digite **N**. Abra a tela nova pela lista de apps, com o nome **I
 
 **Android 8?** Este passo não aparece, porque o assistente não funciona nele. Vá para o passo 8.
 
-A chave é uma senha gratuita que deixa o assistente usar o Gemini, a inteligência artificial do Google.
+A chave é uma senha que deixa o assistente usar a inteligência artificial de uma empresa. **Na dúvida, escolha 1, o Gemini, do Google: é grátis.**
+Veja [as outras empresas](#outras-empresas-de-ia).
 
-1. O instalador abre o site do Google. Se não abrir, entre em <https://aistudio.google.com/apikey>. Entre com a sua conta.
+1. Digite o número da empresa. O instalador abre o site dela. Para o Gemini, é <https://aistudio.google.com/apikey>. Entre com a sua conta.
 2. Clique em **Criar chave de API** e copie a chave. **Não coloque cartão nem ative faturamento.**
 3. Volte para a janela do instalador, clique nela com o botão direito do mouse para colar e aperte **Enter**.
 
@@ -209,7 +210,7 @@ Se algo falhar no meio, abra o `INSTALAR` de novo. Repetir não estraga nada.
 | Arquivo | Em inglês | Para que serve |
 |---|---|---|
 | `INSTALAR` | `INSTALL` | Coloca tudo na TV |
-| `TROCAR-CHAVE` | `CHANGE-KEY` | Coloca ou troca a chave gratuita do assistente |
+| `TROCAR-CHAVE` | `CHANGE-KEY` | Coloca ou troca a chave do assistente, ou muda de empresa |
 | `DESFAZER` | `UNDO` | Tira tudo e devolve a tela e o assistente de antes |
 
 Guarde a pasta do projeto no PC. A subpasta `dados`, criada pelo instalador, lembra como a sua TV era antes. Não mande essa subpasta para
@@ -242,7 +243,7 @@ adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
   porta da tela **Depuração por Wi-Fi**.
 - No Android 9 e 10, tire o `--force-queryable`. No Android 8, não instale o `agente.apk`.
 - No Fire TV, pule a última linha: ele não deixa trocar a tela inicial.
-- Por este caminho não dá para enviar a chave do Gemini, que depende da ferramenta do Windows. Volume, abrir apps, timers e bilhetes não
+- Por este caminho não dá para enviar a chave da IA, que depende da ferramenta do Windows. Volume, abrir apps, timers e bilhetes não
   precisam dela.
 - Para os timers e os botões, ligue na TV **Configurações → Sistema → Acessibilidade → Botões do controle**.
 - No fim, desligue a depuração na TV.
@@ -276,11 +277,31 @@ e você digita.
 | "canal da sorte" | Uma busca surpresa no YouTube | Não |
 | "desafio sobre futebol" | Jogo de perguntas para dois times | Sim |
 | "conta uma história sobre uma jangada" | História narrada no escuro | Sim |
-| qualquer outra pergunta | Resposta do Gemini, com pesquisa de notícias se precisar | Sim |
+| qualquer outra pergunta | Resposta da IA escolhida, com pesquisa de notícias se precisar | Sim |
 
 | | |
 |---|---|
 | ![Jogo de perguntas para dois times](imagens/desafio.jpg) | ![Fim da história: o assistente pergunta se deve desligar a TV](imagens/historia.jpg) |
+
+### Outras empresas de IA
+
+O assistente vem pronto para o Gemini e aceita chaves de outras empresas. Abra o `TROCAR-CHAVE`, escolha a empresa e cole a chave dela. As
+chaves ficam guardadas juntas: para trocar entre elas, abra o app **Agente** e use **Configurações → Empresa da IA**.
+
+| Empresa | Custo | Onde criar a chave |
+|---|---|---|
+| **Gemini, do Google** (recomendada) | Grátis, com limites | <https://aistudio.google.com/apikey> |
+| NVIDIA | Grátis, com limites | <https://build.nvidia.com/settings/api-keys> |
+| Groq | Grátis, com limites | <https://console.groq.com/keys> |
+| OpenRouter | Só os modelos grátis aparecem na TV | <https://openrouter.ai/settings/keys> |
+| Cerebras | Paga; dá um crédito inicial | <https://cloud.cerebras.ai> |
+| Mistral | Paga | <https://console.mistral.ai/api-keys> |
+| OpenAI | Paga | <https://platform.openai.com/api-keys> |
+| DeepSeek | Paga | <https://platform.deepseek.com/api_keys> |
+| xAI | Paga | <https://console.x.ai> |
+
+Conferido em dezembro de 2026; preços e limites mudam, então veja o site de cada uma. **Só o Gemini foi usado de verdade.** As outras passaram em
+testes com respostas simuladas, sem uma chave real.
 
 ### Clima
 
@@ -333,8 +354,8 @@ nome **Início**, e o assistente e o clima funcionam do mesmo jeito. No Fire TV,
 
 <details><summary><b>O que é a "chave"? É paga?</b></summary>
 
-É uma senha que libera o Gemini, a inteligência artificial do Google, para o assistente. Você cria a sua de graça, com a sua conta Google. Não
-coloque cartão nem ative faturamento. Não mande a chave para ninguém. Ao colar, é normal ver só `***`.
+É uma senha que libera uma inteligência artificial para o assistente. A do Gemini, do Google, é grátis: não coloque cartão nem ative
+faturamento. Também dá para usar [outras empresas](#outras-empresas-de-ia), algumas pagas. Não mande a chave para ninguém. Ao colar, é normal ver só `***`.
 
 </details>
 
@@ -360,15 +381,15 @@ de antes. Seus outros apps não mudam.
 
 ## Privacidade
 
-- **Chave do Gemini:** é criptografada no PC para a sua TV e fica guardada só nela. Não há chave neste repositório.
+- **Chave da IA:** é criptografada no PC para a sua TV e fica guardada só nela. Não há chave neste repositório.
 - **Tela inicial:** não tem acesso à internet. Para os timers e os botões, ela usa a Acessibilidade da TV, que mostra a ela os toques do
   controle e qual app abriu. Isso fica só na TV.
-- **Perguntas:** as que precisam de IA vão para o Gemini. Na cota grátis, o Google pode usar o conteúdo para melhorar os produtos dele, e
+- **Perguntas:** as que precisam de IA vão para a empresa escolhida, e cada uma tem as suas regras. Na cota grátis do Gemini, o Google pode usar o conteúdo para melhorar os produtos dele, e
   pessoas podem ler. Não diga informações pessoais.
 - **Pesquisas do assistente:** as palavras da busca vão para o Google Notícias e o Bing.
 - **Voz:** quem transforma a fala em texto é o serviço de voz que já vem na TV.
-- **Agenda:** lida só na TV e nunca enviada ao Gemini. Vem desligada.
-- **Bilhetes:** ficam na TV e só vão ao Gemini se você fizer à IA uma pergunta sobre eles.
+- **Agenda:** lida só na TV e nunca enviada à IA. Vem desligada.
+- **Bilhetes:** ficam na TV e só vão à empresa da IA se você fizer à IA uma pergunta sobre eles.
 - **Clima e maré:** a cidade escolhida vai para o Open-Meteo.
 
 Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
@@ -398,7 +419,7 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 | Pasta | O que é |
 |---|---|
 | [`launcher/`](launcher/) | A tela inicial, versão 4.3.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`agente/`](agente/) | O assistente, versão 4.1.0 |
+| [`agente/`](agente/) | O assistente, versão 4.2.0 |
 | [`clima/`](clima/) | Clima e maré, versão 1.4.1, modificado do complemento Weather do Clean Your TV |
 | [`prontos/`](prontos/) | Os três apps já compilados, que o instalador usa |
 | [`ferramentas/`](ferramentas/) | O que os arquivos `INSTALAR`, `TROCAR-CHAVE` e `DESFAZER` executam |
@@ -425,4 +446,4 @@ Código sob a [licença MIT](LICENSE).
 - Fonte Outfit: SIL Open Font License 1.1 ([texto](launcher/FONT-LICENSE-OFL.txt)).
 - Ícones Fluent Emoji: [licença](launcher/ICONS-LICENSE-FLUENT-EMOJI.txt).
 
-Feito com o Claude Code. Netflix, YouTube, Gemini, Fire TV e as outras marcas são dos seus donos. Este projeto não tem ligação com elas.
+Feito com o Claude Code. Netflix, YouTube, Gemini, NVIDIA, Fire TV e as outras marcas são dos seus donos. Este projeto não tem ligação com elas.

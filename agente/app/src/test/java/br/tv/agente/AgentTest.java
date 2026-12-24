@@ -268,10 +268,10 @@ public class AgentTest {
     }
 
     @Test public void onlyGoogleKeysAreKept() {
-        assertTrue(KeyVault.looksRight("AIzaSyA0000000000000000000000000000000"));
-        assertTrue(KeyVault.looksRight("AQ.Ab0000000000000000000000000000000"));
-        assertFalse(KeyVault.looksRight("sk-ant-api03-abc_DEF00000000000000"));
-        assertFalse(KeyVault.looksRight("minha senha"));
+        assertTrue(Company.GOOGLE.looksRight("AIzaSyA0000000000000000000000000000000"));
+        assertTrue(Company.GOOGLE.looksRight("AQ.Ab0000000000000000000000000000000"));
+        assertFalse(Company.GOOGLE.looksRight("sk-ant-api03-abc_DEF00000000000000"));
+        assertFalse(Company.GOOGLE.looksRight("minha senha"));
     }
 
     @Test public void anAppWithTwoIconsIsListedOnce() {

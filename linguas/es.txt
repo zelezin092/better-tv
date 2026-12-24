@@ -211,6 +211,14 @@ La próxima semana
 Hoy
 Escribir
 Escribe tu pregunta
+Empresa de la IA
+De quién es la inteligencia artificial que responde. Cada empresa tiene su clave, que se envía desde la computadora con el archivo CHANGE-KEY.
+clave guardada
+gratis, con límites
+de pago
+El Automático usa los modelos rápidos de %1$s. Si uno falla o tarda, responde otro.
+Las preguntas van a %1$s. Mira en su sitio qué guarda y cuánto cobra. En las búsquedas, las palabras van a Google Noticias y Bing. No digas datos personales.
+La cuenta de %1$s no tiene crédito. Elige otra empresa u otro modelo en los ajustes del agente.
 [C]
 %1$s · ahora
 %1$s · mañana

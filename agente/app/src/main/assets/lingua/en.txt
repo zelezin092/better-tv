@@ -191,3 +191,11 @@ Next week
 Today
 Type
 Type your question
+AI company
+Whose artificial intelligence answers. Each company has its own key, sent from the computer with the CHANGE-KEY file.
+key saved
+free, with limits
+paid
+Automatic uses the fast models from %1$s. If one fails or is slow, another answers.
+Questions go to %1$s. See on its website what it keeps and what it charges. In searches, the search words go to Google News and Bing. Do not say personal data.
+The %1$s account is out of credit. Choose another company or another model in the agent settings.

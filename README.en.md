@@ -173,9 +173,10 @@ It did not come up? Type **N**. Open the new screen from the list of apps, where
 
 **Android 8?** This step does not appear, because the assistant does not work on it. Go to step 8.
 
-The key is a free password that lets the assistant use Gemini, Google's artificial intelligence.
+The key is a password that lets the assistant use one company's artificial intelligence. **If in doubt, choose 1, Gemini, by Google: it is free.**
+See [the other companies](#other-ai-companies).
 
-1. The installer opens Google's site. If it does not open, go to <https://aistudio.google.com/apikey>. Sign in with your account.
+1. Type the number of the company. The installer opens its site. For Gemini it is <https://aistudio.google.com/apikey>. Sign in with your account.
 2. Click **Create API key** and copy the key. **Do not add a card or turn billing on.**
 3. Go back to the installer window, right-click in it to paste, and press **Enter**.
 
@@ -210,7 +211,7 @@ If something fails halfway, open `INSTALL` again. Repeating it does no harm.
 | File | In Portuguese | What it is for |
 |---|---|---|
 | `INSTALL` | `INSTALAR` | Puts everything on the TV |
-| `CHANGE-KEY` | `TROCAR-CHAVE` | Adds or changes the assistant's free key |
+| `CHANGE-KEY` | `TROCAR-CHAVE` | Adds or changes the assistant's key, or changes company |
 | `UNDO` | `DESFAZER` | Removes everything and brings back the previous screen and assistant |
 
 Keep the project folder on the PC. The `dados` subfolder, created by the installer, remembers how your TV was before. Do not send that
@@ -243,7 +244,7 @@ adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
   port from the **Wireless debugging** screen.
 - On Android 9 and 10, leave out `--force-queryable`. On Android 8, do not install `agente.apk`.
 - On a Fire TV, skip the last line: it does not let the home screen be changed.
-- This way cannot send the Gemini key, which depends on the Windows tool. Volume, opening apps, timers and notes do not need it.
+- This way cannot send the AI key, which depends on the Windows tool. Volume, opening apps, timers and notes do not need it.
 - For the timers and the buttons, turn on **Settings → System → Accessibility → Remote buttons** on the TV.
 - At the end, turn debugging off on the TV.
 
@@ -278,11 +279,31 @@ used, the **Talk** button becomes **Type** and you write.
 | "lucky channel" | A surprise search on YouTube | No |
 | "quiz about football" | A question game for two teams | Yes |
 | "tell me a story about a sailboat" | A story told in the dark | Yes |
-| any other question | An answer from Gemini, with a news search if needed | Yes |
+| any other question | An answer from the chosen AI, with a news search if needed | Yes |
 
 | | |
 |---|---|
 | ![Question game for two teams](imagens/desafio.jpg) | ![End of a story: the assistant asks whether to turn off the TV](imagens/historia.jpg) |
+
+### Other AI companies
+
+The assistant is ready for Gemini and accepts keys from other companies. Open `CHANGE-KEY`, choose the company and paste its key. The keys are
+kept side by side: to switch between them, open the **Agente** app and use **Settings → AI company**.
+
+| Company | Cost | Where to create the key |
+|---|---|---|
+| **Gemini, by Google** (recommended) | Free, with limits | <https://aistudio.google.com/apikey> |
+| NVIDIA | Free, with limits | <https://build.nvidia.com/settings/api-keys> |
+| Groq | Free, with limits | <https://console.groq.com/keys> |
+| OpenRouter | Only the free models appear on the TV | <https://openrouter.ai/settings/keys> |
+| Cerebras | Paid; gives some credit to start | <https://cloud.cerebras.ai> |
+| Mistral | Paid | <https://console.mistral.ai/api-keys> |
+| OpenAI | Paid | <https://platform.openai.com/api-keys> |
+| DeepSeek | Paid | <https://platform.deepseek.com/api_keys> |
+| xAI | Paid | <https://console.x.ai> |
+
+Checked in December 2026; prices and limits change, so see each site. **Only Gemini was really used.** The others passed tests with simulated
+answers, without a real key.
 
 ### Weather
 
@@ -335,8 +356,8 @@ where it is called **Home**, and the assistant and the weather work just the sam
 
 <details><summary><b>What is the "key"? Does it cost money?</b></summary>
 
-It is a password that lets the assistant use Gemini, Google's artificial intelligence. You create yours for free, with your Google account. Do not
-add a card or turn billing on. Do not send the key to anyone. When you paste it, seeing only `***` is normal.
+It is a password that opens an artificial intelligence to the assistant. The one for Gemini, by Google, is free: do not add a card or turn
+billing on. [Other companies](#other-ai-companies) work too, some of them paid. Do not send the key to anyone. When you paste it, seeing only `***` is normal.
 
 </details>
 
@@ -362,15 +383,15 @@ and assistant. Your other apps do not change.
 
 ## Privacy
 
-- **Gemini key:** it is encrypted on the PC for your TV and kept only there. There is no key in this repository.
+- **AI key:** it is encrypted on the PC for your TV and kept only there. There is no key in this repository.
 - **Home screen:** it has no internet access. For the timers and the buttons it uses the TV's Accessibility, which shows it the remote's key
   presses and which app opened. This stays on the TV.
-- **Questions:** the ones that need AI go to Gemini. On the free quota, Google may use the content to improve its products, and people may read
+- **Questions:** the ones that need AI go to the chosen company, and each has its own rules. On Gemini's free quota, Google may use the content to improve its products, and people may read
   it. Do not say personal information.
 - **The assistant's searches:** the search words go to Google News and Bing.
 - **Voice:** speech is turned into text by the speech service that comes with the TV.
-- **Calendar:** read only on the TV and never sent to Gemini. It comes turned off.
-- **Notes:** they stay on the TV and only go to Gemini if you ask the AI a question about them.
+- **Calendar:** read only on the TV and never sent to the AI. It comes turned off.
+- **Notes:** they stay on the TV and only go to the AI company if you ask the AI a question about them.
 - **Weather and tide:** the chosen city goes to Open-Meteo.
 
 Found a security problem? See [SECURITY.md](SECURITY.md).
@@ -401,7 +422,7 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 | Folder | What it is |
 |---|---|
 | [`launcher/`](launcher/) | The home screen, version 4.3.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`agente/`](agente/) | The assistant, version 4.1.0 |
+| [`agente/`](agente/) | The assistant, version 4.2.0 |
 | [`clima/`](clima/) | Weather and tide, version 1.4.1, modified from Clean Your TV's Weather add-on |
 | [`prontos/`](prontos/) | The three apps already built, which the installer uses |
 | [`ferramentas/`](ferramentas/) | What the `INSTALL`, `CHANGE-KEY` and `UNDO` files run |
@@ -428,4 +449,4 @@ Code under the [MIT licence](LICENSE).
 - Outfit font: SIL Open Font License 1.1 ([text](launcher/FONT-LICENSE-OFL.txt)).
 - Fluent Emoji icons: [licence](launcher/ICONS-LICENSE-FLUENT-EMOJI.txt).
 
-Made with Claude Code. Netflix, YouTube, Gemini, Fire TV and the other brands belong to their owners. This project is not connected to them.
+Made with Claude Code. Netflix, YouTube, Gemini, NVIDIA, Fire TV and the other brands belong to their owners. This project is not connected to them.

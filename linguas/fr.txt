@@ -211,6 +211,14 @@ La semaine prochaine
 Aujourd'hui
 Écrire
 Écrivez votre question
+Entreprise de l'IA
+À qui appartient l'intelligence artificielle qui répond. Chaque entreprise a sa clé, envoyée depuis l'ordinateur avec le fichier CHANGE-KEY.
+clé enregistrée
+gratuit, avec des limites
+payant
+Automatique utilise les modèles rapides de %1$s. Si l'un échoue ou tarde, un autre répond.
+Les questions vont à %1$s. Voyez sur son site ce qu'elle garde et ce qu'elle facture. Pour les recherches, les mots vont à Google Actualités et à Bing. Ne dites pas de données personnelles.
+Le compte %1$s n'a plus de crédit. Choisissez une autre entreprise ou un autre modèle dans les réglages de l'agent.
 [C]
 %1$s · maintenant
 %1$s · demain

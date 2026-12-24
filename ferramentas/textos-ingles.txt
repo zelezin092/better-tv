@@ -262,14 +262,14 @@ Buttons and timers.
 A TV não deixou. Ligue nela: Configurações > Sistema > Acessibilidade > "Botões do controle".
 The TV did not allow it. Turn it on there: Settings > System > Accessibility > "Remote buttons".
 
-Chave gratuita do assistente de voz
-Free key for the voice assistant
+Chave do assistente de voz
+Voice assistant key
 
-O assistente usa o Gemini, do Google. A chave é uma senha gratuita que você cria com a sua conta Google.
-The assistant uses Google's Gemini. The key is a free password you create with your Google account.
+A chave é uma senha que deixa o assistente usar a inteligência artificial de uma empresa. Há opções grátis.
+The key is a password that lets the assistant use one company's artificial intelligence. Some are free.
 
-Não coloque cartão nem ative faturamento. Volume, abrir apps, timers e bilhetes funcionam mesmo sem a chave.
-Do not add a card or turn billing on. Volume, opening apps, timers and notes work without the key.
+Nas grátis, não coloque cartão nem ative faturamento. Volume, abrir apps, timers e bilhetes funcionam mesmo sem a chave.
+With the free ones, do not add a card or turn billing on. Volume, opening apps, timers and notes work without the key.
 
 Quer colocar a chave agora?
 Add the key now?
@@ -277,8 +277,8 @@ Add the key now?
 Sem problema: quando quiser, abra o TROCAR-CHAVE.
 No problem: open CHANGE-KEY whenever you like.
 
-1. Vou abrir o site do Google. Entre com a sua conta e aceite os termos, se concordar.
-1. Google's site is about to open. Sign in with your account and accept the terms, if you agree.
+1. Vou abrir o site da empresa. Entre com a sua conta e aceite os termos, se concordar.
+1. I will open the company's site. Sign in with your account and accept the terms, if you agree.
 
 2. Clique em "Criar chave de API" (Create API key) e copie a chave.
 2. Click "Create API key" and copy the key.
@@ -298,17 +298,17 @@ Paste the key and press Enter (or just Enter to leave it for later)
 Sem chave por enquanto. Quando quiser, abra o TROCAR-CHAVE.
 No key for now. Open CHANGE-KEY whenever you like.
 
-Isso não parece a chave inteira. Ela começa com AIza ou AQ. Copie de novo no site.
-That does not look like the whole key. It starts with AIza or AQ. Copy it again on the site.
+Isso não parece a chave inteira da {0}. Copie de novo no site.
+That does not look like the whole {0} key. Copy it again on the site.
 
-A TV não guardou a chave. Tente de novo.
-The TV did not keep the key. Try again.
+A TV não guardou a chave. Se o assistente dela for antigo, abra o INSTALAR para atualizar.
+The TV did not keep the key. If its assistant is an old one, open INSTALL to update it.
 
-Guardada, mas o Google ainda não aceitou. Se a chave é nova, espere um minuto; senão, copie de novo.
-Kept, but Google has not accepted it yet. If the key is new, wait a minute; if not, copy it again.
+Guardada, mas {0} ainda não aceitou. Se a chave é nova, espere um minuto; senão, copie de novo.
+Kept, but {0} has not accepted it yet. If the key is new, wait a minute; if not, copy it again.
 
-Chave guardada na TV e aceita pelo Google.
-The key is on the TV and Google accepted it.
+Chave guardada na TV e aceita: {0}.
+The key is on the TV and accepted: {0}.
 
 No Fire TV, o microfone do controle é só da Alexa. Abra o Agente pela lista de apps e escreva a pergunta.
 On a Fire TV the remote's microphone is Alexa's only. Open "Agente" from the list of apps and type your question.
@@ -405,3 +405,22 @@ The TV is back to its previous screen.
 
 Se continuar assim, este aparelho pode não aceitar instalação pela rede. Para desistir, feche esta janela: nada foi mudado.
 If this goes on, the device may not accept installation over the network. To give up, close this window: nothing was changed.
+
+
+De qual empresa? Na dúvida, escolha 1.
+Which company? If in doubt, choose 1.
+
+Gemini, do Google
+Gemini, by Google
+
+grátis, com limites
+free, with limits
+
+paga
+paid
+
+Digite o número da empresa
+Type the number of the company
+
+Esta empresa cobra pelo uso. Veja o preço no site dela e, se der, coloque um limite de gasto.
+This company charges for use. See the price on its site and, if you can, set a spending limit.

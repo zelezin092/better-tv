@@ -211,6 +211,14 @@ La prossima settimana
 Oggi
 Scrivi
 Scrivi la tua domanda
+Azienda dell'IA
+Di chi è l'intelligenza artificiale che risponde. Ogni azienda ha la sua chiave, inviata dal computer con il file CHANGE-KEY.
+chiave salvata
+gratis, con limiti
+a pagamento
+Automatico usa i modelli veloci di %1$s. Se uno fallisce o tarda, risponde un altro.
+Le domande vanno a %1$s. Guarda sul suo sito cosa conserva e quanto costa. Nelle ricerche, le parole vanno a Google News e Bing. Non dire dati personali.
+L'account di %1$s non ha più credito. Scegli un'altra azienda o un altro modello nelle impostazioni dell'agente.
 [C]
 %1$s · adesso
 %1$s · domani

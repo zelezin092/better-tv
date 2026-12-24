@@ -19,7 +19,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
 /**
- * One conversation with Google's models on the free tier. Each model has its own quota. With "auto" the best
+ * One conversation with the models of Google, on the free tier, or of another company. Each model has its own quota. With "auto" the best
  * of the fast models is asked first; when it gives no answer in time the next is asked too, and the first answer to
  * arrive is used. A hard question makes the model think more. Finished turns are kept as
  * plain text; inside a turn the model's messages go back exactly as they came, because they carry signatures.
@@ -55,7 +55,11 @@ final class Gemini {
     private static final Map<String, Long> RESTING = new ConcurrentHashMap<>();
 
     final String choice;
+    final Company company;
+    /** The keys that had been sent when this conversation began. */
+    final int keys = KeyVault.sent;
     private final String key, base, system;
+    private final List<Model> models;
     private final Skills.Tools tools;
     private final List<JSONObject> history = new ArrayList<>();
     /** How long each step of the last question took. Never holds what was said. */
@@ -71,11 +75,24 @@ final class Gemini {
     private boolean searched;
 
     Gemini(String key, String base, String apps, String choice, Skills.Tools tools) {
+        this(Company.GOOGLE, new ArrayList<>(), key, base, apps, choice, tools);
+    }
+
+    /** With the company and the model chosen in the settings. */
+    static Gemini chosen(android.content.Context c, String apps, Skills.Tools tools) throws Exception {
+        Company company = Company.chosen(c);
+        return new Gemini(company, company.known(c), KeyVault.read(c, company), null, apps, company.model(c), tools);
+    }
+
+    /** known: the models the company said it has. */
+    Gemini(Company company, List<String> known, String key, String base, String apps, String choice, Skills.Tools tools) {
+        this.company = company;
+        models = company.best(known);
         this.key = key;
-        this.base = base == null ? URL_BASE : base;
+        this.base = company.url(base);
         this.choice = choice;
         this.tools = tools;
-        system = Skills.prompt(apps);
+        system = Skills.prompt(apps, company);
     }
 
     /** Null for "auto" or a model that is no longer offered. */
@@ -101,14 +118,14 @@ final class Gemini {
     }
 
     /** The models to try, best first. */
-    static List<Model> order(String choice) {
+    private List<Model> order(String choice) {
         List<Model> out = new ArrayList<>();
-        Model fixed = model(choice);
+        Model fixed = company.google() ? model(choice) : choice.equals(AUTO) ? null : company.entry(choice);
         if (fixed != null) {
             out.add(fixed);
             return out;
         }
-        for (Model m : MODELS) out.add(m);
+        out.addAll(models);
         List<Model> rested = new ArrayList<>();
         long now = System.currentTimeMillis();
         for (Model m : out) if (RESTING.getOrDefault(m.id, 0L) <= now) rested.add(m);
@@ -116,7 +133,13 @@ final class Gemini {
     }
 
     /** Opens the connection while the person is still talking, so the question does not wait for it. */
-    void warm() { check(key, base); }
+    void warm() {
+        try {
+            get(company, key, base, company.google() ? "/v1beta/models/" + MODELS[0].id : "/models");
+        } catch (IOException | JSONException e) {
+            // The question will say what is wrong.
+        }
+    }
 
     /** Blocks. Returns the sentence to show and say; problems come back as a sentence too. */
     synchronized String ask(String when, String question) { return ask(when, question, () -> false); }
@@ -153,11 +176,13 @@ final class Gemini {
 
     private void goOn() throws IOException { if (stopped.getAsBoolean()) throw new IOException("cancelada"); }
 
-    private static String sentence(Exception e) {
-        if (e instanceof Refused) return ((Refused) e).sentence();
-        if (e instanceof java.net.SocketTimeoutException) return L.t("O Gemini demorou demais para responder. Tente de novo.");
-        if (e instanceof IOException) return L.t("Não consegui falar com o Gemini. Verifique a internet da TV.");
-        return L.t("O Gemini mandou uma resposta que eu não entendi. Tente de novo.");
+    private String sentence(Exception e) { return sentence(e, company); }
+
+    private static String sentence(Exception e, Company company) {
+        if (e instanceof Refused) return ((Refused) e).sentence(company);
+        if (e instanceof java.net.SocketTimeoutException) return company.in(L.t("O Gemini demorou demais para responder. Tente de novo."));
+        if (e instanceof IOException) return company.in(L.t("Não consegui falar com o Gemini. Verifique a internet da TV."));
+        return company.in(L.t("O Gemini mandou uma resposta que eu não entendi. Tente de novo."));
     }
 
     /** A request that failed, with the sentence that says why. */
@@ -183,7 +208,7 @@ final class Gemini {
             JSONArray candidates = race(order(choice), body, patienceWriting, patienceWriting).optJSONArray("candidates");
             JSONObject candidate = candidates == null ? null : candidates.optJSONObject(0), content = candidate == null ? null : candidate.optJSONObject("content");
             JSONArray parts = content == null ? null : content.optJSONArray("parts");
-            if (parts == null) throw new Trouble(L.t("O Gemini não quis escrever sobre isso. Tente outro tema."));
+            if (parts == null) throw new Trouble(company.in(L.t("O Gemini não quis escrever sobre isso. Tente outro tema.")));
             StringBuilder text = new StringBuilder();
             for (int i = 0; i < parts.length(); i++) if (!parts.getJSONObject(i).optBoolean("thought")) text.append(parts.getJSONObject(i).optString("text"));
             return text.toString();
@@ -304,7 +329,7 @@ final class Gemini {
             last = o.error;
             if (o.error instanceof Refused) {
                 Refused e = (Refused) o.error;
-                if (!e.otherModelMayWork()) throw e;
+                if (!e.otherModelMayWork(company)) throw e;
                 rest(o.model, e.restMs());
             } else if (o.error instanceof java.net.SocketTimeoutException) {
                 rest(o.model, 10 * MINUTE);
@@ -384,7 +409,8 @@ final class Gemini {
         String how = "ok ";
         try {
             goOn();
-            return call(open, stopped, base + "/v1beta/models/" + m.id + ":generateContent", key,
+            if (!company.google()) return sendOther(m, body);
+            return call(open, stopped, company, base + "/v1beta/models/" + m.id + ":generateContent", key,
                     body.replace("\"thinkingLevel\":\"%NIVEL%\"", "\"thinkingLevel\":\"" + (forced != null ? forced : hard ? m.deep : m.quick) + "\""));
         } catch (IOException e) {
             how = e.getMessage() + " ";
@@ -394,20 +420,55 @@ final class Gemini {
         }
     }
 
+    /** Not every model takes every option: one that refuses the request is asked again with none. */
+    private JSONObject sendOther(Model m, String body) throws IOException, JSONException {
+        String url = base + "/chat/completions";
+        try {
+            return OpenAi.reply(call(open, stopped, company, url, key, OpenAi.request(body, m.id, company.tokens(), new JSONObject(hard ? m.deep : m.quick))));
+        } catch (Refused e) {
+            if (e.status != 400 && e.status != 422) throw e;
+            goOn();
+            return OpenAi.reply(call(open, stopped, company, url, key, OpenAi.request(body, m.id, company.tokens(), null)));
+        }
+    }
+
+    static JSONObject get(Company company, String key, String path) throws IOException, JSONException { return get(company, key, null, path); }
+
+    private static JSONObject get(Company company, String key, String base, String path) throws IOException, JSONException {
+        return call(null, null, company, company.url(base) + path, key, null);
+    }
+
+    /** Null when the company accepts the key, else the sentence that says why not. */
+    static String check(Company company, String key, String base) {
+        if (company.google()) return check(key, base);
+        try {
+            if (company.check != null) get(company, key, base, company.check);
+            // NVIDIA shows its list to anyone: only a question, of one word, tries the key.
+            else call(null, null, company, company.url(base) + "/chat/completions", key, new JSONObject().put("model", company.auto[0]).put("max_tokens", 1)
+                    .put("messages", new JSONArray().put(new JSONObject().put("role", "user").put("content", "oi"))).toString());
+            return null;
+        } catch (Refused e) {
+            // Any other refusal comes after the key was accepted.
+            return e.status == 401 || e.status == 403 ? e.sentence(company) : null;
+        } catch (IOException | JSONException e) {
+            return sentence(e, company);
+        }
+    }
+
     /** Null when Google accepts the key, else the sentence that says why not. Reads a model's card: uses no quota of answers. */
     static String check(String key, String base) {
         try {
-            call(null, null, (base == null ? URL_BASE : base) + "/v1beta/models/" + MODELS[0].id, key, null);
+            get(Company.GOOGLE, key, base, "/v1beta/models/" + MODELS[0].id);
             return null;
         } catch (Refused e) {
-            return e.sentence();
+            return e.sentence(Company.GOOGLE);
         } catch (IOException | JSONException e) {
             return L.t("Não consegui falar com o Gemini. Verifique a internet da TV.");
         }
     }
 
     /** open: where the request is kept while it lasts, for cut(); null for one nobody stops. */
-    private static JSONObject call(java.util.Set<HttpURLConnection> open, java.util.function.BooleanSupplier stopped, String url, String key, String body)
+    private static JSONObject call(java.util.Set<HttpURLConnection> open, java.util.function.BooleanSupplier stopped, Company company, String url, String key, String body)
             throws IOException, JSONException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         if (open != null) open.add(c);
@@ -417,7 +478,8 @@ final class Gemini {
             c.setConnectTimeout(body == null ? 4_000 : 15_000);
             c.setReadTimeout(body == null ? 4_000 : 40_000);
             c.setInstanceFollowRedirects(false);
-            c.setRequestProperty("x-goog-api-key", key);
+            if (company.google()) c.setRequestProperty("x-goog-api-key", key);
+            else c.setRequestProperty("Authorization", "Bearer " + key);
             if (body != null) {
                 byte[] out = body.getBytes(StandardCharsets.UTF_8);
                 c.setDoOutput(true);
@@ -456,7 +518,10 @@ final class Gemini {
             this.body = body;
         }
 
-        boolean otherModelMayWork() { return status == 429 || status == 404 || status >= 500; }
+        /** Google refuses a bad key with 400 too; for the others that is about the model, as one that takes no tools. */
+        boolean otherModelMayWork(Company company) { return status == 429 && !broke() || status == 404 || status >= 500 || !company.google() && (status == 400 || status == 410 || status == 422); }
+
+        private boolean broke() { return status == 402 || body.contains("insufficient_quota"); }
 
         /** Free quotas come back at midnight in California; a per-minute one, in a minute. */
         long restMs() {
@@ -466,7 +531,12 @@ final class Gemini {
             return java.time.Duration.between(now, now.toLocalDate().plusDays(1).atStartOfDay(now.getZone())).toMillis();
         }
 
-        String sentence() {
+        String sentence(Company company) {
+            if (!company.google() && broke()) return L.t("A conta na %1$s está sem crédito. Escolha outra empresa ou outro modelo nas configurações do agente.", company.name);
+            return company.in(words(!company.google() && status == 403 ? 401 : status));
+        }
+
+        private String words(int status) {
             if (status == 401 || body.contains("API_KEY_INVALID")) {
                 return L.t("A chave do Gemini não foi aceita. Se ela é nova, espere um minuto; senão, envie outra pelo computador.");
             }

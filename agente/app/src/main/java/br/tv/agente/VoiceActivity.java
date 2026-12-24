@@ -394,11 +394,12 @@ public final class VoiceActivity extends Activity {
 
     /** On the io thread: the conversation to use, a new one if the last is old or another model was chosen. */
     private Gemini brain() throws Exception {
-        String chosen = options.getString("modelo", Gemini.AUTO);
-        if (agent != null && (SystemClock.elapsedRealtime() - lastUse > NEW_SUBJECT_MS || !chosen.equals(agent.choice))) agent = null;
+        Company company = Company.chosen(this);
+        String chosen = company.model(this);
+        if (agent != null && (SystemClock.elapsedRealtime() - lastUse > NEW_SUBJECT_MS || !chosen.equals(agent.choice) || company != agent.company || agent.keys != KeyVault.sent)) agent = null;
         if (agent == null) {
             lastUse = SystemClock.elapsedRealtime();
-            agent = new Gemini(KeyVault.read(this), null, TvTools.known(this), chosen, new TvTools(this, () -> opening = true,
+            agent = Gemini.chosen(this, TvTools.known(this), new TvTools(this, () -> opening = true,
                     () -> main.post(() -> { if (shown.equals(L.t("Pensando"))) show(L.t("Pesquisando na internet")); })));
         }
         return agent;
@@ -509,7 +510,7 @@ public final class VoiceActivity extends Activity {
         heard.setText(question);
         // The plain commands got here without it: only the AI needs the key.
         if (!KeyVault.has(this)) {
-            idle(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE."));
+            idle(Company.chosen(this).in(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo TROCAR-CHAVE.")));
             return;
         }
         show(L.t("Pensando"));

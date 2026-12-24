@@ -211,6 +211,14 @@ Nächste Woche
 Heute
 Schreiben
 Schreib deine Frage
+KI-Anbieter
+Wessen künstliche Intelligenz antwortet. Jeder Anbieter hat einen eigenen Schlüssel, der vom Computer mit der Datei CHANGE-KEY gesendet wird.
+Schlüssel gespeichert
+kostenlos, mit Limits
+kostenpflichtig
+Automatisch nutzt die schnellen Modelle von %1$s. Wenn eines ausfällt oder zu lange braucht, antwortet ein anderes.
+Fragen gehen an %1$s. Auf der Website steht, was gespeichert wird und was es kostet. Bei Suchen gehen die Suchwörter an Google News und Bing. Nenne keine persönlichen Daten.
+Das Konto bei %1$s hat kein Guthaben mehr. Wähle in den Einstellungen des Agenten einen anderen Anbieter oder ein anderes Modell.
 [C]
 %1$s · jetzt
 %1$s · morgen

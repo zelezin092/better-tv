@@ -16,10 +16,18 @@ public final class SetupReceiver extends BroadcastReceiver {
                 L.load(context);
                 switch (action) {
                     case "br.tv.agente.PUBLICA": out = KeyVault.publicKey(); break;
-                    case "br.tv.agente.CHAVE":
-                        if (!KeyVault.save(context, String.valueOf(intent.getStringExtra("dados")))) out = "RECUSADA";
-                        else out = "GUARDADA " + (Gemini.check(KeyVault.read(context), null) == null ? "ACEITA" : "NAO_ACEITA");
+                    case "br.tv.agente.CHAVE": {
+                        // Without a company it comes from an installer that only knew Gemini.
+                        Company company = Company.of(intent.getStringExtra("empresa"));
+                        if (!KeyVault.save(context, company, String.valueOf(intent.getStringExtra("dados")))) out = "RECUSADA";
+                        else {
+                            // Whoever sends a key wants to use it.
+                            company.choose(context);
+                            company.refresh(context);
+                            out = "GUARDADA " + company.id + (Gemini.check(company, KeyVault.read(context, company), null) == null ? " ACEITA" : " NAO_ACEITA");
+                        }
                         break;
+                    }
                     case "br.tv.agente.TESTE":
                         SelfTest test = new SelfTest();
                         out = test.run() + " | " + test.calls + " | " + test.paths;
@@ -32,7 +40,8 @@ public final class SetupReceiver extends BroadcastReceiver {
                         // Uses one or two of the day's free questions.
                         long t0 = android.os.SystemClock.elapsedRealtime();
                         String modelo = intent.getStringExtra("modelo");
-                        Gemini g = new Gemini(KeyVault.read(context), null, TvTools.apps(context),
+                        Company company = Company.chosen(context);
+                        Gemini g = new Gemini(company, company.known(context), KeyVault.read(context, company), null, TvTools.apps(context),
                                 modelo == null ? Gemini.AUTO : modelo, (name, input) -> name.equals(Skills.SEARCH)
                                 ? Search.run(String.valueOf(input.get("busca")), String.valueOf(input.get("periodo"))) : "ok");
                         g.forced = intent.getStringExtra("nivel");

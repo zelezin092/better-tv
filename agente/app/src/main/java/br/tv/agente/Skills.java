@@ -60,8 +60,8 @@ final class Skills {
     /** Tools whose result the answer depends on; the others just do something. */
     static final List<String> READS = List.of("previsao_do_tempo", SEARCH, Countdown.TOOL, Notes.TOOL);
 
-    static String prompt(String apps) {
-        return "Você é o agente de voz de uma TV, feito com o Gemini, do Google. A pessoa fala ou escreve pelo controle remoto e a sua "
+    static String prompt(String apps, Company company) {
+        return "Você é o agente de voz de uma TV, " + (company.google() ? "feito com o Gemini, do Google" : "feito com um modelo da " + company.name) + ". A pessoa fala ou escreve pelo controle remoto e a sua "
                 + "resposta é lida em voz alta, então responda em " + L.name() + ", mesmo que os textos daqui estejam em outra língua, em uma a três frases curtas, "
                 + "em texto corrido, sem listas, símbolos, links ou formatação. O texto da pessoa vem quase sempre de "
                 + "reconhecimento de voz e pode ter erros; interprete pelo sentido.\n"

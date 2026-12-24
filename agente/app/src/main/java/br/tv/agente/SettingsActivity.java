@@ -177,7 +177,9 @@ public final class SettingsActivity extends Activity {
         root.addView(scroll, right);
         setContentView(root);
 
+        addCompany();
         addModel();
+        refreshModels();
         addSpeech();
         addAgenda();
         addKeys();
@@ -212,31 +214,71 @@ public final class SettingsActivity extends Activity {
         else row.post(go);
     }
 
+    private void addCompany() {
+        Row[] r = new Row[1];
+        r[0] = row(L.t("Empresa da IA"), false, false, L.t("De quem é a inteligência artificial que responde. Cada empresa tem a sua chave, enviada pelo computador com o arquivo TROCAR-CHAVE."), () -> {
+            int n = Company.ALL.length, now = 0;
+            String[] names = new String[n], hints = new String[n];
+            for (int i = 0; i < n; i++) {
+                Company c = Company.ALL[i];
+                names[i] = c.name;
+                hints[i] = KeyVault.has(this, c) ? L.t("chave guardada") : c.free ? L.t("grátis, com limites") : L.t("paga");
+                if (c == Company.chosen(this)) now = i;
+            }
+            sheet(L.t("Empresa da IA"), null, names, hints, now, null, which -> {
+                Company.ALL[which].choose(this);
+                r[0].value.setText(Company.ALL[which].name);
+                showModel.run();
+                showKey.run();
+                refreshModels();
+            });
+        });
+        r[0].value.setText(Company.chosen(this).name);
+    }
+
+    /** The company's list for the next time the models are shown. */
+    private void refreshModels() {
+        Company company = Company.chosen(this);
+        android.content.Context app = getApplicationContext();
+        if (!company.google() && KeyVault.has(this, company)) new Thread(() -> company.refresh(app)).start();
+    }
+
     private void addModel() {
         Row[] r = new Row[1];
-        Runnable show = () -> {
-            Gemini.Model m = Gemini.model(options.getString("modelo", Gemini.AUTO));
-            r[0].value.setText(m == null ? L.t("Automático") : m.label);
-            r[0].about = m == null ? L.t("O Automático usa o melhor dos modelos rápidos e o faz pensar mais quando a pergunta é difícil. Se ele demorar ou ficar sem cota, outro responde.") : L.t(m.about) + " " + L.t("Se a cota dele acabar, o agente avisa. No Automático, outro modelo responde.");
+        String rest = L.t("Se a cota dele acabar, o agente avisa. No Automático, outro modelo responde.");
+        showModel = () -> {
+            Company company = Company.chosen(this);
+            String model = company.model(this);
+            Gemini.Model m = company.google() ? Gemini.model(model) : model.equals(Gemini.AUTO) ? null : company.entry(model);
+            r[0].value.setText(m == null ? L.t("Automático") : company.google() ? m.label : Company.brief(m.id));
+            r[0].about = m != null ? company.google() ? L.t(m.about) + " " + rest : rest
+                    : company.google() ? L.t("O Automático usa o melhor dos modelos rápidos e o faz pensar mais quando a pergunta é difícil. Se ele demorar ou ficar sem cota, outro responde.")
+                    : L.t("O Automático usa os modelos rápidos da %1$s. Se um falhar ou demorar, outro responde.", company.name);
         };
         r[0] = row(L.t("Modelo"), false, false, null, () -> {
-            int n = Gemini.MODELS.length;
+            Company company = Company.chosen(this);
+            java.util.List<String> ids = new ArrayList<>();
+            if (company.google()) for (Gemini.Model m : Gemini.MODELS) ids.add(m.id);
+            else ids.addAll(company.known(this));
+            if (ids.isEmpty()) ids.addAll(java.util.Arrays.asList(company.auto));
+            String chosen = company.model(this);
+            if (!company.google() && !chosen.equals(Gemini.AUTO) && !ids.contains(chosen)) ids.add(0, chosen);
+            int n = ids.size(), now = 0;
             String[] names = new String[n + 1], hints = new String[n + 1];
             names[0] = L.t("Automático");
             hints[0] = L.t("recomendado");
-            int now = 0;
             for (int i = 0; i < n; i++) {
-                names[i + 1] = Gemini.MODELS[i].label;
-                hints[i + 1] = L.t(Gemini.MODELS[i].hint);
-                if (Gemini.MODELS[i].id.equals(options.getString("modelo", Gemini.AUTO))) now = i + 1;
+                names[i + 1] = company.google() ? Gemini.MODELS[i].label : Company.brief(ids.get(i));
+                hints[i + 1] = company.google() ? L.t(Gemini.MODELS[i].hint) : "";
+                if (ids.get(i).equals(chosen)) now = i + 1;
             }
             sheet(L.t("Modelo"), null, names, hints, now, null, which -> {
-                options.edit().putString("modelo", which == 0 ? Gemini.AUTO : Gemini.MODELS[which - 1].id).commit();
-                show.run();
+                company.setModel(this, which == 0 ? Gemini.AUTO : ids.get(which - 1));
+                showModel.run();
                 Ui.swap(help, r[0].about, null);
             });
         });
-        show.run();
+        showModel.run();
     }
 
     private void addSpeech() {
@@ -364,7 +406,7 @@ public final class SettingsActivity extends Activity {
             // The calendar is not there; the switch still works.
         }
         agenda.about = (who.isEmpty() ? L.t("Usa a conta Google que já está nesta TV.") + " " : L.t("Conta: %1$s.", who) + " ")
-                + L.t("Pergunte: minha agenda de hoje, de amanhã ou da semana. A agenda é lida só aqui e não vai para o Gemini.");
+                + Company.chosen(this).in(L.t("Pergunte: minha agenda de hoje, de amanhã ou da semana. A agenda é lida só aqui e não vai para o Gemini."));
         agenda.track.to(on ? 1 : 0, animate);
         agendaHome.track.to(on && options.getBoolean(Agenda.HOME, false) ? 1 : 0, animate);
         agendaHome.setAlpha(on ? 1 : .45f);
@@ -384,20 +426,31 @@ public final class SettingsActivity extends Activity {
         r.track.to((s - Speed.MIN) / (Speed.MAX - Speed.MIN), animate);
     }
 
+    /** Write the rows again for the company in use. */
+    private Runnable showModel, showKey;
+
     private void addKeys() {
-        String terms = L.t("No plano grátis, o Google limita o uso por dia, usa as perguntas para melhorar os produtos dele e pessoas podem lê-las. Nas pesquisas, as palavras da busca vão para o Google Notícias e o Bing. Não fale dados pessoais.");
+        String googles = L.t("No plano grátis, o Google limita o uso por dia, usa as perguntas para melhorar os produtos dele e pessoas podem lê-las. Nas pesquisas, as palavras da busca vão para o Google Notícias e o Bing. Não fale dados pessoais.");
         Row[] r = new Row[2];
-        r[0] = row(L.t("Chave do Gemini"), false, false, terms, () -> {
-            if (!KeyVault.has(this)) return;
-            sheet(L.t("Apagar a chave do Gemini?"), L.t("O agente para de responder até você enviar outra pelo computador."),
+        r[0] = row("", false, false, null, () -> {
+            Company company = Company.chosen(this);
+            if (!KeyVault.has(this, company)) return;
+            sheet(company.in(L.t("Apagar a chave do Gemini?")), L.t("O agente para de responder até você enviar outra pelo computador."),
                     new String[] {L.t("Cancelar"), L.t("Apagar")}, null, 0, null, which -> {
                         if (which == 0) return;
-                        KeyVault.remove(this);
-                        r[0].value.setText(L.t("falta enviar"));
+                        KeyVault.remove(this, company);
+                        showKey.run();
                     });
         });
-        r[0].value.setText(KeyVault.has(this) ? L.t("guardada") : L.t("falta enviar"));
-        if (!KeyVault.has(this)) r[0].about = L.t("Envie a chave pelo computador, com o arquivo TROCAR-CHAVE.") + " " + terms;
+        showKey = () -> {
+            Company company = Company.chosen(this);
+            boolean has = KeyVault.has(this, company);
+            String terms = company.google() ? googles : L.t("As perguntas vão para a %1$s. Veja no site dela o que ela guarda e quanto cobra. Nas pesquisas, as palavras da busca vão para o Google Notícias e o Bing. Não fale dados pessoais.", company.name);
+            r[0].name.setText(company.in(L.t("Chave do Gemini")));
+            r[0].value.setText(has ? L.t("guardada") : L.t("falta enviar"));
+            r[0].about = has ? terms : L.t("Envie a chave pelo computador, com o arquivo TROCAR-CHAVE.") + " " + terms;
+        };
+        showKey.run();
         if (!KeyVault.hasOld(this)) return;
         r[1] = row(L.t("Chave antiga do Claude"), false, false, L.t("O agente não usa mais esta chave. Aperte OK para apagá-la desta TV."),
                 () -> sheet(L.t("Apagar a chave do Claude?"), L.t("Ela sai desta TV. No Claude Console ela continua existindo."),
@@ -449,7 +502,8 @@ public final class SettingsActivity extends Activity {
             item.addView(name);
             TextView hint = Ui.text(this, 14, Ui.MUTED, R.font.outfit_regular);
             if (hints != null) {
-                hint.setText(i == now ? hints[i] + ", " + L.t("em uso") : hints[i]);
+                hint.setText(i != now ? hints[i] : hints[i].isEmpty() ? L.t("em uso") : hints[i] + ", " + L.t("em uso"));
+                if (hint.length() == 0) hint.setVisibility(View.GONE);
                 item.addView(hint);
             }
             int plain = name.getCurrentTextColor();
@@ -468,15 +522,23 @@ public final class SettingsActivity extends Activity {
             if (i == now) first = item;
         }
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Ui.dp(this, 400), FILL, Gravity.END);
-        cover.addView(panel, lp);
+        // A company may have more models than fit on the screen.
+        ScrollView scroll = new ScrollView(this);
+        scroll.setBackgroundColor(0xFF161B26);
+        scroll.setFillViewport(true);
+        scroll.setFocusable(false);
+        scroll.setVerticalScrollBarEnabled(false);
+        panel.setPadding(Ui.dp(this, 36), Ui.dp(this, 40), Ui.dp(this, 36), Ui.dp(this, 40));
+        scroll.addView(panel, new ScrollView.LayoutParams(FILL, WRAP));
+        cover.addView(scroll, lp);
         rows.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         root.addView(cover, new FrameLayout.LayoutParams(FILL, FILL));
         sheet = cover;
         if (first != null) first.requestFocus();
         cover.setAlpha(0);
         cover.animate().alpha(1).setDuration(200);
-        panel.setTranslationX(Ui.dp(this, 140));
-        panel.animate().translationX(0).setDuration(420).setInterpolator(Ui.SETTLE);
+        scroll.setTranslationX(Ui.dp(this, 140));
+        scroll.animate().translationX(0).setDuration(420).setInterpolator(Ui.SETTLE);
     }
 
     private void closeSheet() {

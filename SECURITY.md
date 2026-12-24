@@ -12,7 +12,7 @@
 
 **Nunca publique**, nem em uma issue nem em uma foto:
 
-- a sua chave do Gemini;
+- a sua chave da IA;
 - o endereço IP da TV ou o código de pareamento;
 - o nome ou a senha do seu Wi-Fi;
 - a pasta `dados`, que o instalador cria no PC.
@@ -33,7 +33,7 @@ desligada quando não estiver instalando.
 
 **Never post**, in an issue or in a photo:
 
-- your Gemini key;
+- your AI key;
 - the TV's IP address or the pairing code;
 - your Wi-Fi's name or password;
 - the `dados` folder, which the installer creates on the PC.

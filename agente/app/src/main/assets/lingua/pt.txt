@@ -191,3 +191,11 @@ Na próxima semana
 Hoje
 Escrever
 Escreva a sua pergunta
+Empresa da IA
+De quem é a inteligência artificial que responde. Cada empresa tem a sua chave, enviada pelo computador com o arquivo TROCAR-CHAVE.
+chave guardada
+grátis, com limites
+paga
+O Automático usa os modelos rápidos da %1$s. Se um falhar ou demorar, outro responde.
+As perguntas vão para a %1$s. Veja no site dela o que ela guarda e quanto cobra. Nas pesquisas, as palavras da busca vão para o Google Notícias e o Bing. Não fale dados pessoais.
+A conta na %1$s está sem crédito. Escolha outra empresa ou outro modelo nas configurações do agente.
