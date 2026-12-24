@@ -32,6 +32,10 @@ final class Notes {
             ABOUT = Pattern.compile(ERASE + " (?:o |a |esse |essa |meu |minha )?" + ONE + "(?: (?:(?:de|do|da|dos|das|sobre|para|pra|que) )?(?:(?:o|a|os|as) )?(.+))?"),
             // Only what the person did: "já vou comprar", "já estou no mercado" and "já acabou o café" do not end a note.
             DONE = Pattern.compile("(?:eu )?ja (?!(?:sei|hei|oi|ai|ali|aqui|vai|foi|sai|cai) )([a-z]+(?:ei|i|iz)) (.+)");
+    /** "Me lembra de pagar a conta": for the AI, which has the timers and the notes. */
+    private static final Pattern REMIND = Pattern.compile("(?iu)^(?:(?:por favor|ei|ol[aá]|oi)[\\s,.!:-]+)*(?:me (?:lembra|lembre|lembrar)|(?:lembra|lembre|lembrar)[ -]me) (?:de|que|para|pra) (.+?)(?:[\\s,]+por favor)?[\\s.!]*$"),
+            /** The same in more words, on the plain sentence: what is asked to be told later, or kept. */
+            TELL = Pattern.compile("(?:(?:por favor|ei|ola|oi) )*(?:me (?:lembra|lembre|lembrar|avisa|avise|avisar|chama|chame)|(?:lembra|lembre|lembrar|avisa|avise|avisar) me) (?:de|do|da|dos|das|que|para|pra|em|daqui|dentro) .+|(?:.+ )?lembretes?(?: .+)?");
     private static final List<String> SMALL = Arrays.asList("o", "a", "os", "as", "um", "uma", "de", "do", "da", "dos", "das", "e", "no", "na", "nos", "nas",
             "para", "pra", "pro", "com", "em", "ao", "que", "meu", "minha", "sobre");
 
@@ -56,10 +60,38 @@ final class Notes {
         if (!m.matches() || question.trim().endsWith("?")) return null;
         String text = m.group(1).trim(), p = " " + Shortcuts.plain(text) + " ";
         // Appointments, timers and questions belong to others.
-        if (p.trim().isEmpty() || p.matches(" (?:ai|isso|isto|ai isso|uma coisa|algo) ") || p.matches(" (?:na |no |em )?(?:minha |meu )?(?:agenda|calendario) .*") || p.matches(".* (?:na|no) (?:minha |meu )?(?:agenda|calendario) ")
-                || p.matches(".* (?:em|daqui a|daqui|dentro de) (?:\\d+|[a-z]+(?: e [a-z]+)?) (?:min|minutos?|horas?)(?: .*)?")
-                || p.matches(" (?:em|daqui a|daqui) meia hora .*") || p.matches(" (?:qual|quais|quanto|quantos|quem|quando|onde|como|por que|porque|o que) .*")) return null;
-        return command(ADD, text);
+        return others(p) || later(p) ? null : command(ADD, text);
+    }
+
+    private static boolean others(String p) {
+        return p.trim().isEmpty() || p.matches(" (?:ai|isso|isto|ai isso|uma coisa|algo) ") || p.matches(" (?:na |no |em )?(?:minha |meu )?(?:agenda|calendario) .*") || p.matches(".* (?:na|no) (?:minha |meu )?(?:agenda|calendario) ")
+                || p.matches(" (?:qual|quais|quanto|quantos|quem|quando|onde|como|por que|porque|o que) .*");
+    }
+
+    private static boolean later(String p) {
+        return p.matches(".* (?:em|daqui a|daqui|dentro de) (?:\\d+|[a-z]+(?: e [a-z]+)?) (?:min|minutos?|horas?)(?: .*)?") || p.matches(" (?:em|daqui a|daqui) meia hora .*");
+    }
+
+    /** A note with a time in it, which the AI turns into a timer. Without a key there is no AI, and it is better kept than lost. */
+    static Shortcuts.Command timed(String question) {
+        String text = null;
+        if (!L.pt()) {
+            if (Phrases.later(question)) text = Phrases.noted(question);
+        } else {
+            Matcher m = WRITE.matcher(question.trim());
+            if (!m.matches()) m = REMIND.matcher(question.trim());
+            if (m.matches()) text = m.group(1).trim();
+            String p = text == null ? "" : " " + Shortcuts.plain(text) + " ";
+            if (others(p) || !later(p)) text = null;
+        }
+        return text == null ? null : command(ADD, text);
+    }
+
+    /** What the person asks to keep or to be reminded of is theirs: it is never looked up on the internet. */
+    static boolean own(String question) {
+        if (!L.pt()) return Phrases.mine(question) || Phrases.later(question) || Phrases.noted(question) != null;
+        return WRITE.matcher(question.trim()).matches() || TELL.matcher(Shortcuts.plain(question)).matches()
+                || (" " + Shortcuts.plain(question) + " ").matches(".* (?:me (?:lembra|lembre|lembrar|lembrasse|lembrava)|(?:lembra|lembre|lembrar) me) .*");
     }
 
     private static Shortcuts.Command command(String what, String text) {

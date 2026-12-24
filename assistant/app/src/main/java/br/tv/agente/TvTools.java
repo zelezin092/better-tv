@@ -140,7 +140,7 @@ final class TvTools implements Skills.Tools {
                 return open(new Intent(activity, LuckActivity.class));
             case "previsao_do_tempo": {
                 StringBuilder out = new StringBuilder();
-                try (Cursor c = activity.getContentResolver().query(Uri.parse("content://br.tv.clima.painel/turns"),
+                try (Cursor c = activity.getContentResolver().query(Uri.parse("content://br.tv.clima.painel/turns?itens=agora,amanha,chuva"),
                         null, null, null, null)) {
                     if (c == null) throw new IllegalStateException("o app Clima não respondeu");
                     while (c.moveToNext()) {

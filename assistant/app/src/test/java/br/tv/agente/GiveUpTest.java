@@ -118,6 +118,16 @@ public class GiveUpTest {
         assertTrue(ran.isEmpty());
     }
 
+    /** The search before the first request sends the words to Google News and Bing: not those of a note. */
+    @Test(timeout = 20_000) public void aNoteIsNotSearchedOnTheWay() throws Exception {
+        Gemini g = gemini(MODEL, n -> reply("{\"text\":\"Certo.\"}"));
+        g.city = new City("Recife", "Pernambuco, Brasil");
+        for (String s : new String[] {"anota pagar a conta de internet em 2 horas", "me lembra de ver o jogo hoje", "anota comprar pão perto de casa em 2 horas"}) g.ask("agora", s);
+        assertEquals("[]", ran.toString());
+        g.ask("agora", "quem ganhou o jogo hoje");
+        assertEquals("[" + Skills.SEARCH + "]", ran.toString());
+    }
+
     @Test public void whatIsOnlyReadStaysLonger() {
         assertEquals(2000, VoiceActivity.stays("Certo.", true));
         assertTrue(VoiceActivity.stays(new String(new char[400]), false) > 20_000);
