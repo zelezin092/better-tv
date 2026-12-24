@@ -256,7 +256,7 @@ adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
 
 ### Home screen
 
-- Panel under the clock: weather, tide, calendar, holidays, dollar rate, news and notes. The news can be about **your city**.
+- Panel under the clock: weather, tide, calendar, holidays, exchange rates, news and notes. The news can be about **your city**, and the holidays and money are your country's.
 - You choose what each button on the remote does. Power, volume, arrows and OK do not change.
 - Screensaver with 11 scenes. One of them is the **Window on Recife**, which follows the real time, moon and rain.
 - Fireworks from the remote's arrows and a countdown to New Year.
@@ -397,6 +397,8 @@ and assistant. Your other apps do not change.
 - **Calendar:** read only on the TV and never sent to the AI. It comes turned off.
 - **Notes:** they stay on the TV and only go to the AI company if you ask the AI a question about them.
 - **Weather and tide:** the chosen city goes to Open-Meteo.
+- **Holidays and money:** if you turn those lines on, the letters of your country go to [Nager.Date](https://date.nager.at/) and the ones of its money to
+  [AwesomeAPI](https://docs.awesomeapi.com.br/) or [Exchange Rate API](https://www.exchangerate-api.com). Brazil's holidays are already in the app.
 - **Finding your city:** only when no city was chosen yet, or when you ask for it, the TV contacts [GeoJS](https://www.geojs.io/), which guesses the
   city from your internet address. No GPS and no street address.
 - **Your city in the news and in the assistant:** its name goes to Google News if you choose the **My city** topic, and to the AI company along with
@@ -411,7 +413,7 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 - The translations were made by AI and were not reviewed by speakers of each language. The installer exists in English and
   Portuguese, and this guide in English, French, Portuguese and Spanish.
 - The voice in each language depends on the voices the TV has. In Arabic the texts change, but the screens still run from left to right.
-- Holidays and the dollar line are still Brazil's in any language.
+- Only holidays for the whole country are shown, not the ones of a state or city. A few countries, such as India, are not in the list used.
 - On other models, the remote's buttons may behave differently.
 - The quiz questions are written by AI and may contain mistakes.
 - The tide is an estimate. Do not use it to navigate.
@@ -429,8 +431,8 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 
 | Folder | What it is |
 |---|---|
-| [`launcher/`](launcher/) | The home screen, version 4.4.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | The assistant, version 4.3.2 |
+| [`launcher/`](launcher/) | The home screen, version 4.4.1, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | The assistant, version 4.4.0 |
 | [`weather/`](weather/) | Weather and tide, version 1.5.1, modified from Clean Your TV's Weather add-on |
 | [`apks/`](apks/) | The three apps already built, which the installer uses |
 | [`tools/`](tools/) | What the `INSTALL`, `CHANGE-KEY` and `UNDO` files run |

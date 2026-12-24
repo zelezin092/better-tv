@@ -55,8 +55,8 @@ Mehrere Notizen handeln davon, deshalb habe ich keine entfernt:
 Alle Notizen gelöscht.
 Alle Notizen löschen?
  Drück OK auf Löschen oder das Mikrofon und sag ja.
-Dollar bei R$ %1$.2f
-%1$s%2$.1f%% heute · Euro bei R$ %3$.2f
+Dollar bei %1$s
+%1$s%2$.1f%% heute
 Heute: %1$s
 %1$s ist morgen
 %1$s in %2$d Tagen
@@ -202,3 +202,6 @@ Das Konto bei %1$s hat kein Guthaben mehr. Wähle in den Einstellungen des Agent
 Meine Stadt verwenden
 Wird mit den Fragen gesendet, für Nachrichten und Orte in der Nähe. Es ist die Stadt aus der Wetter-App: %1$s.
 noch keine
+Euro bei %1$s
+Pfund bei %1$s
+US-Dollar bei %1$s

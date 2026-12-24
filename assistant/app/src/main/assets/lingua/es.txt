@@ -55,8 +55,8 @@ Más de una nota habla de eso, así que no quité ninguna:
 Borré todas las notas.
 ¿Borrar todas las notas?
  Pulsa OK en Borrar, o el micrófono y di sí.
-Dólar a R$ %1$.2f
-%1$s%2$.1f%% en el día · Euro a R$ %3$.2f
+Dólar a %1$s
+%1$s%2$.1f%% en el día
 Hoy: %1$s
 %1$s es mañana
 %1$s en %2$d días
@@ -202,3 +202,6 @@ La cuenta de %1$s no tiene crédito. Elige otra empresa u otro modelo en los aju
 Usar mi ciudad
 Se envía con las preguntas, para noticias y lugares cercanos. La ciudad es la de la app Clima: %1$s.
 ninguna todavía
+Euro a %1$s
+Libra a %1$s
+Dólar estadounidense a %1$s

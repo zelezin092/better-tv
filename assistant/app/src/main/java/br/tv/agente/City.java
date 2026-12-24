@@ -4,6 +4,7 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.Bundle;
 
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 /** The city chosen in the weather app: for the local headlines on Home and, unless turned off, for the questions. */
@@ -24,9 +25,25 @@ final class City {
     City(String name, String detail) { this(name, detail, ""); }
 
     City(String name, String detail, String country) {
-        this.country = country != null && country.matches("[A-Za-z]{2}") ? country.toUpperCase(java.util.Locale.ROOT) : "";
         this.name = clean(name);
         this.detail = clean(detail);
+        this.country = country != null && country.matches("[A-Za-z]{2}") ? country.toUpperCase(Locale.ROOT) : named(this.detail);
+    }
+
+    /** The letters of the country that "Pernambuco, Brasil" ends with: cities chosen before 1.5.1 came without them. */
+    private static String named(String detail) {
+        String last = detail.substring(detail.lastIndexOf(',') + 1).trim();
+        if (last.isEmpty()) return "";
+        for (Locale in : new Locale[] {L.locale(), Locale.getDefault(), Locale.ENGLISH, new Locale("pt", "BR")}) {
+            for (String c : Locale.getISOCountries()) if (new Locale("", c).getDisplayCountry(in).equalsIgnoreCase(last)) return c;
+        }
+        return "";
+    }
+
+    /** Whose holidays and money to show: the city's country, else the one the TV was set up for, else Brazil. */
+    static String country(City city, Locale tv) {
+        if (city != null && !city.country.isEmpty()) return city.country;
+        return tv.getCountry().matches("[A-Z]{2}") ? tv.getCountry() : "BR";
     }
 
     private static String clean(String s) {

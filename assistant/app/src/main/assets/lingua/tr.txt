@@ -55,8 +55,8 @@ Birden fazla not bundan söz ediyor, bu yüzden hiçbirini silmedim:
 Tüm notları sildim.
 Tüm notlar silinsin mi?
  Sil düğmesinde OK'a bas ya da mikrofona basıp evet de.
-Dolar: R$ %1$.2f
-Günlük %1$s%2$.1f%% · Euro: R$ %3$.2f
+Dolar: %1$s
+Günlük %1$s%2$.1f%%
 Bugün: %1$s
 %1$s yarın
 %1$s: %2$d gün sonra
@@ -202,3 +202,6 @@ Sorular %1$s şirketine gider. Neleri sakladığına ve ücretine sitesinden bak
 Şehrimi kullan
 Yakındaki haberler ve yerler için sorularla birlikte gönderilir. Şehir, Hava Durumu uygulamasındaki şehirdir: %1$s.
 henüz yok
+Euro: %1$s
+Sterlin: %1$s
+ABD doları: %1$s

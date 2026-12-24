@@ -48,9 +48,9 @@
     <string name="panel_agenda">Takvim</string>
     <string name="panel_agenda_help">Bugünün ve yarının etkinlikleri. Önce asistan ayarlarından Google Takvim ve Ana ekranda takvim seçeneklerini aç.</string>
     <string name="panel_holiday">Sonraki tatil</string>
-    <string name="panel_holiday_help">Brezilya\'daki bir sonraki resmî tatile kaç gün kaldığı.</string>
+    <string name="panel_holiday_help">Ülkenizdeki bir sonraki resmî tatile kaç gün kaldığı.</string>
     <string name="panel_money">Dolar ve euro</string>
-    <string name="panel_money_help">Real cinsinden fiyat, yarım saatte bir okunur.</string>
+    <string name="panel_money_help">Ülkenizin para birimiyle fiyat, yarım saatte bir okunur.</string>
     <string name="panel_news">Haberler</string>
     <string name="panel_news_help">Kaç Google Haberler başlığının sırayla görüneceği. En solda hiç yok.</string>
     <string name="panel_topic">Haber konusu</string>

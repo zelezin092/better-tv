@@ -263,7 +263,7 @@ adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
 
 ### Écran d'accueil
 
-- Panneau sous l'horloge : météo, marée, agenda, jours fériés, cours du dollar, actualités et notes. Les actualités peuvent porter sur **votre ville**.
+- Panneau sous l'horloge : météo, marée, agenda, jours fériés, taux de change, actualités et notes. Les actualités peuvent porter sur **votre ville** ; les jours fériés et la monnaie sont ceux de votre pays.
 - Vous choisissez ce que fait chaque bouton de la télécommande. Marche/arrêt, volume, flèches et OK ne changent pas.
 - Écran de veille avec 11 scènes. L'une d'elles est la **Fenêtre sur Recife**, qui suit l'heure, la lune et la pluie réelles.
 - Feux d'artifice avec les flèches de la télécommande et compte à rebours du Nouvel An.
@@ -407,6 +407,8 @@ l'assistant d'avant. Vos autres applications ne changent pas.
 - **Agenda :** lu uniquement sur la TV et jamais envoyé à l'IA. Il est désactivé au départ.
 - **Notes :** elles restent sur la TV et ne vont à l'entreprise d'IA que si vous posez à l'IA une question à leur sujet.
 - **Météo et marée :** la ville choisie va à Open-Meteo.
+- **Jours fériés et monnaie :** si vous activez ces lignes, les lettres de votre pays vont à [Nager.Date](https://date.nager.at/) et celles de sa monnaie à
+  [AwesomeAPI](https://docs.awesomeapi.com.br/) ou [Exchange Rate API](https://www.exchangerate-api.com). Les jours fériés du Brésil sont déjà dans l'application.
 - **Recherche de votre ville :** seulement quand aucune ville n'a encore été choisie, ou à votre demande, la TV contacte
   [GeoJS](https://www.geojs.io/), qui déduit la ville de votre adresse internet. Pas de GPS ni d'adresse postale.
 - **Votre ville dans les actualités et l'assistant :** son nom va à Google Actualités si vous choisissez le thème **Ma ville**, et à l'entreprise d'IA
@@ -420,7 +422,7 @@ Vous avez trouvé un problème de sécurité ? Voir [SECURITY.md](SECURITY.md) (
 - Les traductions ont été faites par une IA et n'ont pas été relues par des personnes parlant chaque langue. L'installateur existe en anglais et en
   portugais, et ce guide en anglais, français, portugais et espagnol.
 - La voix dans chaque langue dépend des voix présentes sur la TV. En arabe, les textes changent, mais les écrans restent orientés de gauche à droite.
-- Les jours fériés et la ligne du dollar restent ceux du Brésil dans toutes les langues.
+- Seuls les jours fériés de tout le pays apparaissent, pas ceux d'une région ou d'une ville. Quelques pays, comme l'Inde, manquent dans la liste utilisée.
 - Sur d'autres modèles, les boutons de la télécommande peuvent se comporter autrement.
 - Les questions du quiz sont écrites par une IA et peuvent contenir des erreurs.
 - La marée est une estimation. Ne l'utilisez pas pour naviguer.
@@ -440,8 +442,8 @@ Vous avez trouvé un problème de sécurité ? Voir [SECURITY.md](SECURITY.md) (
 
 | Dossier | Contenu |
 |---|---|
-| [`launcher/`](launcher/) | L'écran d'accueil, version 4.4.0, modifié à partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | L'assistant, version 4.3.2 |
+| [`launcher/`](launcher/) | L'écran d'accueil, version 4.4.1, modifié à partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | L'assistant, version 4.4.0 |
 | [`weather/`](weather/) | Météo et marée, version 1.5.1, modifiée à partir de l'extension Weather de Clean Your TV |
 | [`apks/`](apks/) | Les trois applications déjà compilées, utilisées par l'installateur |
 | [`tools/`](tools/) | Ce que lancent les fichiers `INSTALL`, `CHANGE-KEY` et `UNDO` |

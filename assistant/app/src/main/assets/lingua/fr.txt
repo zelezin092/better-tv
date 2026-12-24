@@ -55,8 +55,8 @@ Plusieurs notes en parlent, je n'en ai donc retiré aucune :
 J'ai effacé toutes les notes.
 Effacer toutes les notes ?
  Appuyez sur OK sur Effacer, ou sur le micro et dites oui.
-Dollar à %1$.2f R$
-%1$s%2$.1f %% ce jour · Euro à %3$.2f R$
+Dollar à %1$s
+%1$s%2$.1f %% ce jour
 Aujourd'hui : %1$s
 %1$s, c'est demain
 %1$s dans %2$d jours
@@ -202,3 +202,6 @@ Le compte %1$s n'a plus de crédit. Choisissez une autre entreprise ou un autre 
 Utiliser ma ville
 Envoyée avec les questions, pour les actualités et les lieux proches. La ville est celle de l'app Météo : %1$s.
 aucune pour l'instant
+Euro à %1$s
+Livre à %1$s
+Dollar américain à %1$s

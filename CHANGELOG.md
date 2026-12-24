@@ -1,8 +1,9 @@
 # Changes
 
-## December 2026 (home screen 4.4.0, assistant 4.3.2, weather 1.5.1)
+## December 2026 (home screen 4.4.1, assistant 4.4.0, weather 1.5.1)
 
 **New**
+- Holidays and exchange rates follow the country of your city. They were always Brazil's before.
 - The TV finds your city from the internet address, instead of starting in Recife. The city can be changed in the Weather app.
 - News about your city in the panel under the clock, with the **My city** topic.
 - The assistant knows your city: "news in my city" and "near me" work. It can be turned off in the agent settings.
@@ -20,7 +21,7 @@
 
 **Fixed**
 - City news came out empty or generic outside the country of the chosen language, such as Toronto with the TV in English. They now come from the
-  edition of the city's own country. A city chosen before this version has to be chosen again for that.
+  edition of the city's own country.
 - The installer broke an option and failed to install the assistant on Android 11 or newer.
 - The installer said it would open the Gemini key site and did not.
 - The assistant got stuck on devices with no speech voice installed.

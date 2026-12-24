@@ -202,9 +202,9 @@
     <string name="panel_agenda">Agenda</string>
     <string name="panel_agenda_help">Compromissos de hoje e de amanhã. Antes, ligue Agenda do Google e Agenda na tela inicial nas configurações do agente.</string>
     <string name="panel_holiday">Próximo feriado</string>
-    <string name="panel_holiday_help">Quantos dias faltam para o próximo feriado nacional.</string>
+    <string name="panel_holiday_help">Quantos dias faltam para o próximo feriado nacional do seu país.</string>
     <string name="panel_money">Dólar e euro</string>
-    <string name="panel_money_help">A cotação em reais, atualizada a cada meia hora.</string>
+    <string name="panel_money_help">A cotação na moeda do seu país, atualizada a cada meia hora.</string>
     <string name="panel_news">Notícias</string>
     <string name="panel_news_help">Quantas manchetes do Google Notícias entram no rodízio. Toda para a esquerda, nenhuma.</string>
     <string name="panel_topic">Assunto das notícias</string>

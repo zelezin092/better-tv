@@ -208,9 +208,9 @@
     <string name="panel_agenda">Agenda</string>
     <string name="panel_agenda_help">Today\'s and tomorrow\'s events. First turn on Google agenda and Agenda on Home in the agent\'s settings.</string>
     <string name="panel_holiday">Next holiday</string>
-    <string name="panel_holiday_help">How many days until the next national holiday in Brazil.</string>
+    <string name="panel_holiday_help">How many days until the next national holiday in your country.</string>
     <string name="panel_money">Dollar and euro</string>
-    <string name="panel_money_help">The price in reais, read every half hour.</string>
+    <string name="panel_money_help">The price in your country\'s money, read every half hour.</string>
     <string name="panel_news">News</string>
     <string name="panel_news_help">How many Google News headlines take a turn. At the far left there are none.</string>
     <string name="panel_topic">News topic</string>

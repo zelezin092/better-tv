@@ -48,9 +48,9 @@
     <string name="panel_agenda">Календарь</string>
     <string name="panel_agenda_help">События на сегодня и завтра. Сначала включите «Google Календарь» и «Календарь на главном экране» в настройках агента.</string>
     <string name="panel_holiday">Ближайший праздник</string>
-    <string name="panel_holiday_help">Сколько дней до следующего национального праздника Бразилии.</string>
+    <string name="panel_holiday_help">Сколько дней до следующего национального праздника вашей страны.</string>
     <string name="panel_money">Доллар и евро</string>
-    <string name="panel_money_help">Курс в реалах, обновляется каждые полчаса.</string>
+    <string name="panel_money_help">Курс в валюте вашей страны, обновляется каждые полчаса.</string>
     <string name="panel_news">Новости</string>
     <string name="panel_news_help">Сколько заголовков Google Новостей показывать. Крайнее левое положение — ни одного.</string>
     <string name="panel_topic">Тема новостей</string>

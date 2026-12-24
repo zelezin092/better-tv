@@ -48,9 +48,9 @@
     <string name="panel_agenda">캘린더</string>
     <string name="panel_agenda_help">오늘과 내일의 일정입니다. 먼저 도우미 설정에서 Google 캘린더와 홈 화면에 캘린더 표시를 켜세요.</string>
     <string name="panel_holiday">다음 공휴일</string>
-    <string name="panel_holiday_help">브라질의 다음 공휴일까지 남은 날입니다.</string>
+    <string name="panel_holiday_help">거주 국가의 다음 공휴일까지 남은 날입니다.</string>
     <string name="panel_money">달러와 유로</string>
-    <string name="panel_money_help">헤알 기준 가격이며 30분마다 읽습니다.</string>
+    <string name="panel_money_help">거주 국가의 통화 기준 가격이며 30분마다 읽습니다.</string>
     <string name="panel_news">뉴스</string>
     <string name="panel_news_help">Google 뉴스 제목을 몇 개 보여 줄지입니다. 맨 왼쪽은 표시 안 함입니다.</string>
     <string name="panel_topic">뉴스 주제</string>

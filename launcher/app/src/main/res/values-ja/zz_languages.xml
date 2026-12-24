@@ -48,9 +48,9 @@
     <string name="panel_agenda">カレンダー</string>
     <string name="panel_agenda_help">今日と明日の予定です。先にアシスタントの設定で「Google カレンダー」と「ホーム画面にカレンダー」をオンにしてください。</string>
     <string name="panel_holiday">次の祝日</string>
-    <string name="panel_holiday_help">ブラジルの次の祝日までの日数です。</string>
+    <string name="panel_holiday_help">お住まいの国の次の祝日までの日数です。</string>
     <string name="panel_money">ドルとユーロ</string>
-    <string name="panel_money_help">レアルでの価格です。30分ごとに読み取ります。</string>
+    <string name="panel_money_help">お住まいの国の通貨での価格です。30分ごとに読み取ります。</string>
     <string name="panel_news">ニュース</string>
     <string name="panel_news_help">Google ニュースの見出しをいくつ出すかです。左端では何も出ません。</string>
     <string name="panel_topic">ニュースのテーマ</string>

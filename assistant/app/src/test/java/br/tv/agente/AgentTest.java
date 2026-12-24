@@ -248,7 +248,7 @@ public class AgentTest {
         assertEquals(2, n.size());
         assertEquals("Chuva - e sol - no Rio|G1", String.join("|", n.get(0)));
         assertEquals("Dois & dois|", String.join("|", n.get(1)));
-        assertEquals("Dólar a R$ 5,65|−0,3% no dia · Euro a R$ 6,03", String.join("|", Painel.money(5.6453, -.2526, 6.0267)));
+        assertEquals("Dólar a R$ 5,65|−0,3% no dia · Euro a R$ 6,03", String.join("|", Painel.money("BRL", 5.6453, -.2526, 6.0267)));
         assertEquals("Natal em 2 dias|sexta-feira, 25 de dezembro", String.join("|", Painel.holiday(java.time.LocalDate.of(2026, 12, 23))));
         assertEquals("Ano-Novo em 6 dias", Painel.holiday(java.time.LocalDate.of(2026, 12, 26))[0]);
         assertEquals("Hoje: Carnaval", Painel.holiday(java.time.LocalDate.of(2027, 2, 9))[0]);

@@ -61,8 +61,8 @@ More than one note is about that, so I removed none:
 I erased all the notes.
 Erase all the notes?
  Press OK on Erase, or press the microphone and say yes.
-Dollar at R$ %1$.2f
-%1$s%2$.1f%% today · Euro at R$ %3$.2f
+Dollar at %1$s
+%1$s%2$.1f%% today
 Today: %1$s
 @60
 %1$s is tomorrow
@@ -222,6 +222,9 @@ The %1$s account is out of credit. Choose another company or another model in th
 Use my city
 Sent with the questions, for news and places nearby. The city is the one in the Weather app: %1$s.
 none yet
+Euro at %1$s
+Pound at %1$s
+US dollar at %1$s
 [F]
 up|volume up|turn it up|turn up the volume|turn the volume up|louder
 down|volume down|turn it down|turn down the volume|turn the volume down|quieter|lower the volume

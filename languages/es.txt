@@ -61,8 +61,8 @@ Más de una nota habla de eso, así que no quité ninguna:
 Borré todas las notas.
 ¿Borrar todas las notas?
  Pulsa OK en Borrar, o el micrófono y di sí.
-Dólar a R$ %1$.2f
-%1$s%2$.1f%% en el día · Euro a R$ %3$.2f
+Dólar a %1$s
+%1$s%2$.1f%% en el día
 Hoy: %1$s
 @60
 %1$s es mañana
@@ -222,6 +222,9 @@ La cuenta de %1$s no tiene crédito. Elige otra empresa u otro modelo en los aju
 Usar mi ciudad
 Se envía con las preguntas, para noticias y lugares cercanos. La ciudad es la de la app Clima: %1$s.
 ninguna todavía
+Euro a %1$s
+Libra a %1$s
+Dólar estadounidense a %1$s
 [C]
 %1$s · ahora
 %1$s · mañana
@@ -303,10 +306,10 @@ Cuánto calor se siente, el viento y la calidad del aire.
 Agenda
 Los eventos de hoy y de mañana. Primero activa Agenda de Google y Agenda en la pantalla de inicio en la configuración del agente.
 Próximo feriado
-Cuántos días faltan para el próximo feriado nacional de Brasil.
+Cuántos días faltan para el próximo feriado nacional de tu país.
 Dólar y euro
 @50
-El precio en reales, leído cada media hora.
+El precio en la moneda de tu país, leído cada media hora.
 Noticias
 Cuántos titulares de Google Noticias se turnan. A la izquierda del todo no hay ninguno.
 Tema de las noticias

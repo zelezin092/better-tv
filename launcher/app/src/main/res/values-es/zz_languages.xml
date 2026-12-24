@@ -48,9 +48,9 @@
     <string name="panel_agenda">Agenda</string>
     <string name="panel_agenda_help">Los eventos de hoy y de mañana. Primero activa Agenda de Google y Agenda en la pantalla de inicio en la configuración del agente.</string>
     <string name="panel_holiday">Próximo feriado</string>
-    <string name="panel_holiday_help">Cuántos días faltan para el próximo feriado nacional de Brasil.</string>
+    <string name="panel_holiday_help">Cuántos días faltan para el próximo feriado nacional de tu país.</string>
     <string name="panel_money">Dólar y euro</string>
-    <string name="panel_money_help">El precio en reales, leído cada media hora.</string>
+    <string name="panel_money_help">El precio en la moneda de tu país, leído cada media hora.</string>
     <string name="panel_news">Noticias</string>
     <string name="panel_news_help">Cuántos titulares de Google Noticias se turnan. A la izquierda del todo no hay ninguno.</string>
     <string name="panel_topic">Tema de las noticias</string>

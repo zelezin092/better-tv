@@ -48,9 +48,9 @@
     <string name="panel_agenda">Kalender</string>
     <string name="panel_agenda_help">Termine von heute und morgen. Schalte zuerst in den Einstellungen des Agenten Google Kalender und Kalender auf dem Startbildschirm ein.</string>
     <string name="panel_holiday">Nächster Feiertag</string>
-    <string name="panel_holiday_help">Wie viele Tage bis zum nächsten nationalen Feiertag in Brasilien.</string>
+    <string name="panel_holiday_help">Wie viele Tage bis zum nächsten nationalen Feiertag in deinem Land.</string>
     <string name="panel_money">Dollar und Euro</string>
-    <string name="panel_money_help">Der Preis in Real, jede halbe Stunde gelesen.</string>
+    <string name="panel_money_help">Der Preis in der Währung deines Landes, jede halbe Stunde gelesen.</string>
     <string name="panel_news">Nachrichten</string>
     <string name="panel_news_help">Wie viele Schlagzeilen von Google News sich abwechseln. Ganz links sind es keine.</string>
     <string name="panel_topic">Nachrichtenthema</string>

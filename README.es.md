@@ -257,7 +257,7 @@ adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
 
 ### Pantalla de inicio
 
-- Panel bajo el reloj: tiempo, marea, agenda, feriados, cotización del dólar, noticias y notas. Las noticias pueden ser de **tu ciudad**.
+- Panel bajo el reloj: tiempo, marea, agenda, feriados, cotización de monedas, noticias y notas. Las noticias pueden ser de **tu ciudad**, y los feriados y la moneda son los de tu país.
 - Tú eliges qué hace cada botón del control. Encendido, volumen, flechas y OK no cambian.
 - Protector de pantalla con 11 escenas. Una de ellas es la **Ventana a Recife**, que sigue la hora, la luna y la lluvia reales.
 - Fuegos artificiales con las flechas del control y cuenta atrás para Año Nuevo.
@@ -400,6 +400,8 @@ apps no cambian.
 - **Agenda:** se lee solo en la TV y nunca se envía a la IA. Viene desactivada.
 - **Notas:** se quedan en la TV y solo van a la empresa de IA si le haces a la IA una pregunta sobre ellas.
 - **Tiempo y marea:** la ciudad elegida va a Open-Meteo.
+- **Feriados y moneda:** si activas esas líneas, las letras de tu país van a [Nager.Date](https://date.nager.at/) y las de su moneda a
+  [AwesomeAPI](https://docs.awesomeapi.com.br/) o [Exchange Rate API](https://www.exchangerate-api.com). Los feriados de Brasil ya están en la app.
 - **Encontrar tu ciudad:** solo cuando todavía no se eligió ninguna ciudad, o cuando lo pides, la TV consulta [GeoJS](https://www.geojs.io/), que deduce la
   ciudad por tu dirección de internet. Sin GPS y sin la dirección de tu casa.
 - **Tu ciudad en las noticias y en el asistente:** su nombre va a Google Noticias si eliges el tema **Mi ciudad**, y a la empresa de IA junto con tus
@@ -413,7 +415,7 @@ apps no cambian.
 - Las traducciones las hizo una IA y no las revisaron hablantes de cada idioma. El instalador existe en inglés y portugués, y esta guía en inglés, francés,
   portugués y español.
 - La voz en cada idioma depende de las voces que tenga la TV. En árabe cambian los textos, pero las pantallas siguen yendo de izquierda a derecha.
-- Los feriados y la línea del dólar siguen siendo los de Brasil en cualquier idioma.
+- Solo aparecen los feriados de todo el país, no los de una región o ciudad. Algunos países, como India, no están en la lista usada.
 - En otros modelos, los botones del control pueden comportarse de otra forma.
 - Las preguntas del quiz las escribe una IA y pueden tener errores.
 - La marea es una estimación. No la uses para navegar.
@@ -431,8 +433,8 @@ apps no cambian.
 
 | Carpeta | Qué es |
 |---|---|
-| [`launcher/`](launcher/) | La pantalla de inicio, versión 4.4.0, modificada a partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | El asistente, versión 4.3.2 |
+| [`launcher/`](launcher/) | La pantalla de inicio, versión 4.4.1, modificada a partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | El asistente, versión 4.4.0 |
 | [`weather/`](weather/) | Tiempo y marea, versión 1.5.1, modificada a partir del complemento Weather de Clean Your TV |
 | [`apks/`](apks/) | Las tres apps ya compiladas, que usa el instalador |
 | [`tools/`](tools/) | Lo que ejecutan los archivos `INSTALL`, `CHANGE-KEY` y `UNDO` |

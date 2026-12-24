@@ -61,8 +61,8 @@ Più di una nota ne parla, quindi non ne ho tolta nessuna:
 Ho cancellato tutte le note.
 Cancellare tutte le note?
  Premi OK su Cancella, oppure il microfono e di' sì.
-Dollaro a R$ %1$.2f
-%1$s%2$.1f%% oggi · Euro a R$ %3$.2f
+Dollaro a %1$s
+%1$s%2$.1f%% oggi
 Oggi: %1$s
 @60
 %1$s è domani
@@ -222,6 +222,9 @@ L'account di %1$s non ha più credito. Scegli un'altra azienda o un altro modell
 Usa la mia città
 Inviata con le domande, per notizie e luoghi vicini. La città è quella dell'app Meteo: %1$s.
 ancora nessuna
+Euro a %1$s
+Sterlina a %1$s
+Dollaro USA a %1$s
 [C]
 %1$s · adesso
 %1$s · domani
@@ -303,10 +306,10 @@ Quanto caldo si percepisce, il vento e la qualità dell'aria.
 Agenda
 Gli impegni di oggi e di domani. Prima attiva Google Calendar e Agenda nella schermata Home nelle impostazioni dell'agente.
 Prossima festività
-Quanti giorni mancano alla prossima festività nazionale in Brasile.
+Quanti giorni mancano alla prossima festività nazionale del tuo Paese.
 Dollaro ed euro
 @50
-Il prezzo in real, letto ogni mezz'ora.
+Il prezzo nella valuta del tuo Paese, letto ogni mezz'ora.
 Notizie
 Quanti titoli di Google News si alternano. Tutto a sinistra non ce n'è nessuno.
 Tema delle notizie

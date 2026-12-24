@@ -61,8 +61,8 @@ Birden fazla not bundan söz ediyor, bu yüzden hiçbirini silmedim:
 Tüm notları sildim.
 Tüm notlar silinsin mi?
  Sil düğmesinde OK'a bas ya da mikrofona basıp evet de.
-Dolar: R$ %1$.2f
-Günlük %1$s%2$.1f%% · Euro: R$ %3$.2f
+Dolar: %1$s
+Günlük %1$s%2$.1f%%
 Bugün: %1$s
 @60
 %1$s yarın
@@ -222,6 +222,9 @@ Sorular %1$s şirketine gider. Neleri sakladığına ve ücretine sitesinden bak
 Şehrimi kullan
 Yakındaki haberler ve yerler için sorularla birlikte gönderilir. Şehir, Hava Durumu uygulamasındaki şehirdir: %1$s.
 henüz yok
+Euro: %1$s
+Sterlin: %1$s
+ABD doları: %1$s
 [C]
 %1$s · şimdi
 %1$s · yarın
@@ -303,10 +306,10 @@ Hissedilen sıcaklık, rüzgâr ve hava kalitesi.
 Takvim
 Bugünün ve yarının etkinlikleri. Önce asistan ayarlarından Google Takvim ve Ana ekranda takvim seçeneklerini aç.
 Sonraki tatil
-Brezilya'daki bir sonraki resmî tatile kaç gün kaldığı.
+Ülkenizdeki bir sonraki resmî tatile kaç gün kaldığı.
 Dolar ve euro
 @50
-Real cinsinden fiyat, yarım saatte bir okunur.
+Ülkenizin para birimiyle fiyat, yarım saatte bir okunur.
 Haberler
 Kaç Google Haberler başlığının sırayla görüneceği. En solda hiç yok.
 Haber konusu

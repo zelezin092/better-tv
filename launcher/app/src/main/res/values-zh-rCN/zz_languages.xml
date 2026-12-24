@@ -48,9 +48,9 @@
     <string name="panel_agenda">日历</string>
     <string name="panel_agenda_help">今天和明天的日程。请先在助手设置中打开“Google 日历”和“在主屏幕显示日历”。</string>
     <string name="panel_holiday">下一个节日</string>
-    <string name="panel_holiday_help">距离巴西下一个全国性节日还有多少天。</string>
+    <string name="panel_holiday_help">距离您所在国家下一个全国性节日还有多少天。</string>
     <string name="panel_money">美元和欧元</string>
-    <string name="panel_money_help">以雷亚尔计价，每半小时读取一次。</string>
+    <string name="panel_money_help">以您所在国家的货币计价，每半小时读取一次。</string>
     <string name="panel_news">新闻</string>
     <string name="panel_news_help">轮流显示多少条 Google 新闻标题。最左边表示不显示。</string>
     <string name="panel_topic">新闻主题</string>

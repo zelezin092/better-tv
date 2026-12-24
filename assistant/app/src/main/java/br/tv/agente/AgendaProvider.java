@@ -34,8 +34,10 @@ public final class AgendaProvider extends ContentProvider {
         try {
             L.load(c);
             String items = "," + (uri.getQueryParameter("itens") == null ? Agenda.TOOL : uri.getQueryParameter("itens")) + ",";
-            if (items.contains(",feriado,")) add(out, L.t("Próximo feriado"), 0xFFBA8CFF, Painel.holiday(LocalDate.now()), "feriado");
-            if (items.contains(",dolar,")) for (String[] r : Painel.money()) add(out, L.t("Cotação"), 0xFF7BD88F, r, "dolar");
+            City city = items.contains(",feriado,") || items.contains(",dolar,") || items.contains(",noticias,") ? City.of(c) : null;
+            String country = City.country(city, android.content.res.Resources.getSystem().getConfiguration().getLocales().get(0));
+            if (items.contains(",feriado,")) for (String[] r : Painel.holidays(country, LocalDate.now())) add(out, L.t("Próximo feriado"), 0xFFBA8CFF, r, "feriado");
+            if (items.contains(",dolar,")) for (String[] r : Painel.money(country)) add(out, L.t("Cotação"), 0xFF7BD88F, r, "dolar");
             if (items.contains(",noticias,")) {
                 int most = 3;
                 try {
@@ -44,8 +46,7 @@ public final class AgendaProvider extends ContentProvider {
                     // Not said: three.
                 }
                 String topic = uri.getQueryParameter("assunto");
-                City city = Painel.LOCAL.equals(topic) ? City.of(c) : null;
-                String top = city == null ? L.t("Notícias") : L.t("Notícias") + " · " + city.name;
+                String top = city == null || !Painel.LOCAL.equals(topic) ? L.t("Notícias") : L.t("Notícias") + " · " + city.name;
                 for (String[] r : Painel.news(topic, most, city)) add(out, top, 0xFFFF6B6B, r, "noticias");
             }
             if (items.contains(",bilhetes,")) {

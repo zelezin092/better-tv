@@ -48,9 +48,9 @@
     <string name="panel_agenda">Agenda</string>
     <string name="panel_agenda_help">Les rendez-vous d\'aujourd\'hui et de demain. Activez d\'abord Agenda Google et Agenda sur l\'accueil dans les paramètres de l\'agent.</string>
     <string name="panel_holiday">Prochain jour férié</string>
-    <string name="panel_holiday_help">Combien de jours avant le prochain jour férié national au Brésil.</string>
+    <string name="panel_holiday_help">Combien de jours avant le prochain jour férié national de votre pays.</string>
     <string name="panel_money">Dollar et euro</string>
-    <string name="panel_money_help">Le prix en réaux, relevé toutes les demi-heures.</string>
+    <string name="panel_money_help">Le prix dans la monnaie de votre pays, relevé toutes les demi-heures.</string>
     <string name="panel_news">Actualités</string>
     <string name="panel_news_help">Combien de titres de Google Actualités se relaient. Tout à gauche, il n\'y en a aucun.</string>
     <string name="panel_topic">Thème des actualités</string>

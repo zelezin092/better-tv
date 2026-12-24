@@ -50,4 +50,38 @@ public class CityTest {
         assertEquals("", new City("Toronto", "", "x&hl=1").country);
         assertEquals("", new City("Toronto", "", null).country);
     }
+
+    @Test public void knowsTheCountry() {
+        assertEquals("BR", recife.country);
+        assertEquals("CA", new City("Toronto", "Ontário, Canadá").country);
+        assertEquals("CA", new City("Toronto", "Ontario, Canada").country);
+        assertEquals("", new City("Atlantis", "Nowhere").country);
+        java.util.Locale us = java.util.Locale.US;
+        assertEquals("BR", City.country(recife, us));
+        assertEquals("US", City.country(null, us));
+        assertEquals("US", City.country(new City("Atlantis", ""), us));
+        assertEquals("BR", City.country(null, new java.util.Locale("pt")));
+    }
+
+    @Test public void moneyOfEachCountry() {
+        assertEquals("CAD", Painel.currency("CA"));
+        assertEquals("EUR", Painel.currency("DE"));
+        assertEquals("USD", Painel.currency("zz9"));
+        assertEquals("USD", Painel.currency("AQ"));
+        assertEquals("Dólar americano a CA$ 1,43|−0,2% no dia · Euro a CA$ 1,54", String.join("|", Painel.money("CAD", 1.434, -.18, 1.536)));
+        assertEquals("Euro a US$ 1,07|Libra a US$ 1,28", String.join("|", Painel.money("USD", 1.0703, Double.NaN, 1.2793)));
+        assertEquals("Dólar americano a € 0,93|+0,1% no dia · Libra a € 1,20", String.join("|", Painel.money("EUR", .934, .1, 1.195)));
+        assertTrue(Painel.money("IDR", 18433.2, .1, 19700)[0].endsWith("18.433"));
+    }
+
+    @Test public void holidaysForTheWholeCountry() throws Exception {
+        String json = "[{\"date\":\"2027-02-15\",\"localName\":\"Family Day\",\"name\":\"Family Day\",\"global\":false,\"counties\":[\"CA-ON\"],\"types\":[\"Public\"]},"
+                + "{\"date\":\"2027-07-01\",\"localName\":\"Canada Day\",\"name\":\"Canada Day\",\"global\":true,\"counties\":null,\"types\":[\"Public\"]},"
+                + "{\"date\":\"2027-09-30\",\"localName\":\"X\",\"name\":\"X\",\"global\":true,\"counties\":null,\"types\":[\"Bank\"]},"
+                + "{\"date\":\"2027-12-25\",\"localName\":\"Christmas Day\",\"name\":\"Christmas Day\",\"global\":true,\"counties\":null,\"types\":[\"Public\"]}]";
+        assertEquals("{2027-07-01=Canada Day, 2027-12-25=Natal}", Painel.holidays(json, "CA").toString());
+        String boxing = "[{\"date\":\"2027-12-27\",\"localName\":\"Boxing Day\",\"name\":\"St. Stephen's Day\",\"global\":true,\"types\":[\"Public\"]}]";
+        assertEquals("{2027-12-27=Boxing Day}", Painel.holidays(boxing, "GB").toString());
+        assertEquals("Natal em 2 dias", Painel.holidays("BR", java.time.LocalDate.of(2026, 12, 23)).get(0)[0]);
+    }
 }

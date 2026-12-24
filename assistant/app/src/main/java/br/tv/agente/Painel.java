@@ -1,18 +1,22 @@
 package br.tv.agente;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Currency;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** What the agent can add to the line under the clock on Home: headlines, the dollar and the next holiday. */
+/** What the agent can add to the line under the clock on Home: headlines, the exchange rates and the next holiday. */
 final class Painel {
     /** The topic of the owner's own city, which the weather app knows. */
     static final String LOCAL = "LOCAL";
@@ -26,14 +30,21 @@ final class Painel {
         String of = "";
     }
 
-    private static final Kept NEWS = new Kept(), MONEY = new Kept();
+    private static final Kept NEWS = new Kept(), MONEY = new Kept(), HOLIDAYS = new Kept();
+
+    /** The holidays there is a word for in every language. */
+    private static final Map<String, String> KNOWN = Map.of("New Year's Day", "Ano-Novo", "Good Friday", "Sexta-feira Santa", "Easter Sunday", "Páscoa",
+            "Corpus Christi", "Corpus Christi", "Christmas Day", "Natal", "Labour Day", "Dia do Trabalho");
+
+    /** Where the local name is already English, and truer than the general one: Boxing Day, not St. Stephen's Day. */
+    private static final List<String> ENGLISH = List.of("US", "CA", "GB", "IE", "AU", "NZ", "ZA", "NG", "JM", "BB", "BS", "SG");
 
     private interface Source { List<String[]> read() throws Exception; }
 
     private Painel() { }
 
     /** Each {headline, detail}. Old news stay up to two hours when the internet is gone. */
-    private static List<String[]> keep(Kept k, String of, Source source) {
+    private static List<String[]> keep(Kept k, String of, long fresh, Source source) {
         synchronized (k) {
             long now = System.currentTimeMillis();
             if (!k.of.equals(of)) {
@@ -41,14 +52,14 @@ final class Painel {
                 k.rows = new ArrayList<>();
                 k.asked = k.read = 0;
             }
-            boolean old = Math.abs(now - k.read) > FRESH;
+            boolean old = Math.abs(now - k.read) > fresh;
             if (old && Math.abs(now - k.asked) > RETRY) {
                 k.asked = now;
                 try {
                     k.rows = source.read();
                     k.read = now;
                 } catch (Exception offline) {
-                    if (Math.abs(now - k.read) > 4 * FRESH) k.rows = new ArrayList<>();
+                    if (Math.abs(now - k.read) > 4 * fresh) k.rows = new ArrayList<>();
                 }
             }
             return k.rows;
@@ -59,11 +70,11 @@ final class Painel {
     static List<String[]> news(String topic, int most, City city) {
         if (LOCAL.equals(topic)) {
             if (city == null) return new ArrayList<>();
-            List<String[]> near = keep(NEWS, city + L.code(), () -> local(city));
+            List<String[]> near = keep(NEWS, city + L.code(), FRESH, () -> local(city));
             return near.subList(0, Math.max(0, Math.min(most, near.size())));
         }
         String section = topic != null && topic.matches("[A-Z]{3,20}") ? "/headlines/section/topic/" + topic : "";
-        List<String[]> all = keep(NEWS, section + L.code(), () -> headlines(
+        List<String[]> all = keep(NEWS, section + L.code(), FRESH, () -> headlines(
                 Search.fetch("https://news.google.com/rss" + section + "?" + L.news()), 5));
         return all.subList(0, Math.max(0, Math.min(most, all.size())));
     }
@@ -106,22 +117,98 @@ final class Painel {
         return out;
     }
 
-    static List<String[]> money() {
-        return keep(MONEY, L.code(), () -> {
-            JSONObject r = new JSONObject(Search.fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL"));
-            JSONObject d = r.getJSONObject("USDBRL"), e = r.getJSONObject("EURBRL");
+    /** What a country pays with, or the US dollar when nobody knows. */
+    static String currency(String country) {
+        try {
+            Currency c = Currency.getInstance(new Locale("", country));
+            return c == null ? "USD" : c.getCurrencyCode();
+        } catch (IllegalArgumentException unknown) {
+            return "USD";
+        }
+    }
+
+    /** The two currencies worth following from this one. */
+    static String[] followed(String own) {
+        return own.equals("USD") ? new String[] {"EUR", "GBP"} : own.equals("EUR") ? new String[] {"USD", "GBP"} : new String[] {"USD", "EUR"};
+    }
+
+    static List<String[]> money(String country) {
+        String own = currency(country);
+        return keep(MONEY, own + L.code(), FRESH, () -> {
+            String[] f = followed(own);
+            double first, change = Double.NaN, second;
+            try {
+                JSONObject r = new JSONObject(Search.fetch("https://economia.awesomeapi.com.br/json/last/" + f[0] + "-" + own + "," + f[1] + "-" + own));
+                JSONObject d = r.getJSONObject(f[0] + own);
+                first = d.getDouble("bid");
+                change = d.optDouble("pctChange");
+                second = r.getJSONObject(f[1] + own).getDouble("bid");
+            } catch (java.io.IOException | org.json.JSONException notThere) {
+                // It has the larger currencies only. This one has nearly all, once a day and without the change.
+                JSONObject r = new JSONObject(Search.fetch("https://open.er-api.com/v6/latest/" + own)).getJSONObject("rates");
+                first = 1 / r.getDouble(f[0]);
+                second = 1 / r.getDouble(f[1]);
+            }
             List<String[]> out = new ArrayList<>();
-            out.add(money(d.getDouble("bid"), d.optDouble("pctChange", 0), e.getDouble("bid")));
+            out.add(money(own, first, change, second));
             return out;
         });
     }
 
-    static String[] money(double dollar, double change, double euro) {
-        return new String[] {L.t("Dólar a R$ %1$.2f", dollar),
-                L.t("%1$s%2$.1f%% no dia · Euro a R$ %3$.2f", change < 0 ? "−" : "+", Math.abs(change), euro)};
+    /** change: in %, or NaN when it is not known. */
+    static String[] money(String own, double first, double change, double second) {
+        String[] f = followed(own);
+        String moved = Double.isNaN(change) ? "" : L.t("%1$s%2$.1f%% no dia", change < 0 ? "−" : "+", Math.abs(change)) + " · ";
+        return new String[] {priced(f[0], own, first), moved + priced(f[1], own, second)};
     }
 
-    /** The next national holiday, today included. */
+    private static String priced(String what, String own, double price) {
+        NumberFormat n = NumberFormat.getCurrencyInstance(L.locale());
+        n.setCurrency(Currency.getInstance(own));
+        // Whole numbers where one dollar is thousands, and cents even for the yen.
+        n.setMinimumFractionDigits(price >= 1000 ? 0 : 2);
+        n.setMaximumFractionDigits(price >= 1000 ? 0 : 2);
+        String p = n.format(price).replace('\u00a0', ' ');
+        switch (what) {
+            case "EUR": return L.t("Euro a %1$s", p);
+            case "GBP": return L.t("Libra a %1$s", p);
+            // In Canada or Australia, "dollar" alone is their own.
+            default: return own.equals("BRL") ? L.t("Dólar a %1$s", p) : L.t("Dólar americano a %1$s", p);
+        }
+    }
+
+    /** The next national holiday of a country. Brazil's are known here; the others come from Nager.Date, twice a day. */
+    static List<String[]> holidays(String country, LocalDate today) {
+        if (country.equals("BR")) return List.<String[]>of(holiday(today));
+        return keep(HOLIDAYS, country + L.code() + today, 24 * FRESH, () -> {
+            TreeMap<LocalDate, String> all = new TreeMap<>();
+            // Next year's only when this one has no more.
+            for (int y = today.getYear(); y <= today.getYear() + 1 && all.ceilingKey(today) == null; y++) {
+                all.putAll(holidays(Search.fetch("https://date.nager.at/api/v3/PublicHolidays/" + y + "/" + country), country));
+            }
+            List<String[]> out = new ArrayList<>();
+            if (all.ceilingKey(today) != null) out.add(next(all, today));
+            return out;
+        });
+    }
+
+    /** Only the ones for the whole country: which region the city is in is not known in a way that can be matched. */
+    static TreeMap<LocalDate, String> holidays(String json, String country) throws org.json.JSONException {
+        boolean english = ENGLISH.contains(country), theirs = false;
+        for (Locale l : Locale.getAvailableLocales()) theirs |= l.getCountry().equals(country) && l.getLanguage().equals(L.code());
+        TreeMap<LocalDate, String> all = new TreeMap<>();
+        JSONArray days = new JSONArray(json);
+        for (int i = 0; i < days.length(); i++) {
+            JSONObject d = days.getJSONObject(i);
+            if (!d.optBoolean("global") || !String.valueOf(d.optJSONArray("types")).contains("Public")) continue;
+            String name = d.getString("name"), ours = KNOWN.get(name);
+            all.putIfAbsent(LocalDate.parse(d.getString("date")), ours != null ? L.t(ours)
+                    : english || theirs && !L.code().equals("en") ? d.optString("localName", name) : name);
+        }
+        return all;
+    }
+
+    /** Brazil's next national holiday, today included. */
     static String[] holiday(LocalDate today) {
         TreeMap<LocalDate, String> all = new TreeMap<>();
         for (int y = today.getYear(); y <= today.getYear() + 1; y++) {
@@ -140,9 +227,14 @@ final class Painel {
             all.put(LocalDate.of(y, 11, 20), "Consciência Negra");
             all.put(LocalDate.of(y, 12, 25), "Natal");
         }
+        all.replaceAll((day, name) -> L.t(name));
+        return next(all, today);
+    }
+
+    private static String[] next(TreeMap<LocalDate, String> all, LocalDate today) {
         LocalDate day = all.ceilingKey(today);
         long left = ChronoUnit.DAYS.between(today, day);
-        String name = L.t(all.get(day));
+        String name = all.get(day);
         return new String[] {left == 0 ? L.t("Hoje: %1$s", name) : left == 1 ? L.t("%1$s é amanhã", name) : L.t("%1$s em %2$d dias", name, left),
                 L.date(day)};
     }

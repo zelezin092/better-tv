@@ -53,6 +53,20 @@ public final class SetupReceiver extends BroadcastReceiver {
                                 + " ms; " + g.timing + "=> " + said;
                         break;
                     }
+                    case "br.tv.agente.PAINEL": {
+                        // The lines Home would get in another country and language; nothing chosen by the owner changes.
+                        String country = String.valueOf(intent.getStringExtra("pais"));
+                        StringBuilder lines = new StringBuilder();
+                        try {
+                            L.set(java.util.Locale.forLanguageTag(String.valueOf(intent.getStringExtra("lingua"))), n -> context.getAssets().open("lingua/" + n));
+                            for (String[] r : Painel.money(country)) lines.append(String.join(" | ", r)).append(" || ");
+                            for (String[] r : Painel.holidays(country, java.time.LocalDate.now())) lines.append(String.join(" | ", r));
+                        } finally {
+                            L.load(context);
+                        }
+                        out = lines.toString();
+                        break;
+                    }
                     default: out = "?";
                 }
             } catch (Throwable e) {

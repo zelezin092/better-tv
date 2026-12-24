@@ -48,9 +48,9 @@
     <string name="panel_agenda">Agenda</string>
     <string name="panel_agenda_help">Gli impegni di oggi e di domani. Prima attiva Google Calendar e Agenda nella schermata Home nelle impostazioni dell\'agente.</string>
     <string name="panel_holiday">Prossima festività</string>
-    <string name="panel_holiday_help">Quanti giorni mancano alla prossima festività nazionale in Brasile.</string>
+    <string name="panel_holiday_help">Quanti giorni mancano alla prossima festività nazionale del tuo Paese.</string>
     <string name="panel_money">Dollaro ed euro</string>
-    <string name="panel_money_help">Il prezzo in real, letto ogni mezz\'ora.</string>
+    <string name="panel_money_help">Il prezzo nella valuta del tuo Paese, letto ogni mezz\'ora.</string>
     <string name="panel_news">Notizie</string>
     <string name="panel_news_help">Quanti titoli di Google News si alternano. Tutto a sinistra non ce n\'è nessuno.</string>
     <string name="panel_topic">Tema delle notizie</string>

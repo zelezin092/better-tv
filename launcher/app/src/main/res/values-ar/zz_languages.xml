@@ -48,9 +48,9 @@
     <string name="panel_agenda">التقويم</string>
     <string name="panel_agenda_help">مواعيد اليوم والغد. شغّل أولًا تقويم Google والتقويم على الشاشة الرئيسية من إعدادات المساعد.</string>
     <string name="panel_holiday">العطلة القادمة</string>
-    <string name="panel_holiday_help">كم يومًا يبقى على العطلة الوطنية القادمة في البرازيل.</string>
+    <string name="panel_holiday_help">كم يومًا يبقى على العطلة الوطنية القادمة في بلدك.</string>
     <string name="panel_money">الدولار واليورو</string>
-    <string name="panel_money_help">السعر بالريال البرازيلي، يُقرأ كل نصف ساعة.</string>
+    <string name="panel_money_help">السعر بعملة بلدك، يُقرأ كل نصف ساعة.</string>
     <string name="panel_news">الأخبار</string>
     <string name="panel_news_help">كم عنوانًا من أخبار Google يتناوب. في أقصى اليسار لا يظهر أي عنوان.</string>
     <string name="panel_topic">موضوع الأخبار</string>
