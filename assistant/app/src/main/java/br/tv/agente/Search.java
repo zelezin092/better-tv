@@ -36,6 +36,11 @@ final class Search {
                 + "(?:n?esse|n?este) (?:ano|mes)|(?:n?essa|n?esta) semana|202[5-9]|pesquis\\w+|internet) .*");
     }
 
+    /** A question about where the person is, which only a search can answer. The weather app knows its part. */
+    static boolean local(String question) {
+        return City.here(question) && !(" " + Shortcuts.plain(question) + " ").matches(".* (?:chov\\w+|chuva|temperatura|previsao|clima|que horas|weather|rain) .*");
+    }
+
     /** What to look for: the question with the year in place of "this year", which a search engine cannot place. */
     static String words(String question, int year) {
         return question.replaceAll("(?iu)\\b(?:d|n)?es[st]e ano\\b", String.valueOf(year))

@@ -88,4 +88,6 @@
     <string name="tide_then_high_tomorrow">Then high tomorrow around %1$s</string>
     <string name="tide_then_low_tomorrow">Then low tomorrow around %1$s</string>
     <string name="tide_estimate">Estimate</string>
+    <string name="pick_find">Find my city</string>
+    <string name="pick_not_found">Could not find your city. Type its name.</string>
 </resources>

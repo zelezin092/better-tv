@@ -23,6 +23,8 @@
     <string name="tide_then_high_tomorrow">次の満潮 明日%1$sごろ</string>
     <string name="tide_then_low_tomorrow">次の干潮 明日%1$sごろ</string>
     <string name="tide_estimate">推定</string>
+    <string name="pick_find">自分の都市を探す</string>
+    <string name="pick_not_found">都市を特定できませんでした。名前を入力してください。</string>
     <string name="app_name">天気</string>
     <string name="feels_like">体感 %1$d°</string>
     <string name="humidity">湿度 %1$d%%</string>

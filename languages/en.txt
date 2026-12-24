@@ -219,6 +219,9 @@ paid
 Automatic uses the fast models from %1$s. If one fails or is slow, another answers.
 Questions go to %1$s. See on its website what it keeps and what it charges. In searches, the search words go to Google News and Bing. Do not say personal data.
 The %1$s account is out of credit. Choose another company or another model in the agent settings.
+Use my city
+Sent with the questions, for news and places nearby. The city is the one in the Weather app: %1$s.
+none yet
 [F]
 up|volume up|turn it up|turn up the volume|turn the volume up|louder
 down|volume down|turn it down|turn down the volume|turn the volume down|quieter|lower the volume

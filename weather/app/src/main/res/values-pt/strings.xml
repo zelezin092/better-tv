@@ -85,4 +85,6 @@
     <string name="tide_then_high_tomorrow">Depois, alta amanhã por volta %1$s</string>
     <string name="tide_then_low_tomorrow">Depois, baixa amanhã por volta %1$s</string>
     <string name="tide_estimate">Estimativa</string>
+    <string name="pick_find">Descobrir minha cidade</string>
+    <string name="pick_not_found">Não consegui descobrir a sua cidade. Escreva o nome dela.</string>
 </resources>

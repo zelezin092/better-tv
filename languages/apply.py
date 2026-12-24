@@ -67,7 +67,7 @@ for f in sorted(glob.glob('languages/*.txt')):
             if k not in base: fail(lang, 'name', k); continue
             if marks(base[k]) != marks(t): fail(lang, app, k, base[k], '=>', t)
             if k not in have: out[k] = t
-        if app == 'launcher' and len(topics) != 9: fail(lang, 'topics', len(topics))
+        if app == 'launcher' and len(topics) != 10: fail(lang, 'topics', len(topics))
         os.makedirs(d, exist_ok=True)
         body = ''.join(f'    <string name="{k}">{xml(v)}</string>\n' for k, v in out.items())
         if topics: body += '    <string-array name="panel_topics">\n' + ''.join(f'        <item>{xml(t)}</item>\n' for t in topics) + '    </string-array>\n'

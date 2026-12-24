@@ -23,4 +23,6 @@
     <string name="tide_then_high_tomorrow">Luego alta mañana hacia las %1$s</string>
     <string name="tide_then_low_tomorrow">Luego baja mañana hacia las %1$s</string>
     <string name="tide_estimate">Estimación</string>
+    <string name="pick_find">Encontrar mi ciudad</string>
+    <string name="pick_not_found">No se pudo encontrar tu ciudad. Escribe su nombre.</string>
 </resources>

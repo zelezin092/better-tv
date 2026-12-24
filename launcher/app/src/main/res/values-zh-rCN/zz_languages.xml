@@ -183,6 +183,7 @@
     <string name="good_forenoon">上午好</string>
     <string-array name="panel_topics">
         <item>头条</item>
+        <item>我的城市</item>
         <item>巴西</item>
         <item>国际</item>
         <item>体育</item>

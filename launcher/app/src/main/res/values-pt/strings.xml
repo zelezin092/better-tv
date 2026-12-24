@@ -225,6 +225,7 @@
     <string name="panel_item_waiting">Nada para mostrar agora.</string>
     <string-array name="panel_topics">
         <item>Principais</item>
+        <item>Minha cidade</item>
         <item>Brasil</item>
         <item>Mundo</item>
         <item>Esportes</item>

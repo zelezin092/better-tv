@@ -199,3 +199,6 @@ anahtar kayıtlı
 Otomatik, %1$s şirketinin hızlı modellerini kullanır. Biri yanıt vermez veya gecikirse diğeri yanıtlar.
 Sorular %1$s şirketine gider. Neleri sakladığına ve ücretine sitesinden bakın. Aramalarda kelimeler Google Haberler ve Bing'e gider. Kişisel bilgi söylemeyin.
 %1$s hesabında kredi kalmadı. Asistan ayarlarından başka bir şirket veya model seçin.
+Şehrimi kullan
+Yakındaki haberler ve yerler için sorularla birlikte gönderilir. Şehir, Hava Durumu uygulamasındaki şehirdir: %1$s.
+henüz yok

@@ -4,7 +4,7 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
-    <!-- The only permission: Open-Meteo, for the place search, the weather and the air quality. -->
+    <!-- The only permission: Open-Meteo, for the place search, the weather and the air quality, and GeoJS, for the city of the connection. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- The language chosen in the launcher. -->
@@ -18,7 +18,7 @@
         android:supportsRtl="false"
         android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
 
-        <!-- Read by the launcher copy (game_day): the line under the clock. Only the forecast, nothing private. -->
+        <!-- Read by the launcher copy (game_day): the line under the clock. Only the forecast and the city's name. -->
         <meta-data android:name="com.gathin.tvhome.games" android:value="br.tv.clima.painel" />
         <provider android:name=".HomeProvider" android:authorities="br.tv.clima.painel" android:exported="true" />
 

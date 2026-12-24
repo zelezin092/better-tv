@@ -219,6 +219,9 @@ payant
 Automatique utilise les modèles rapides de %1$s. Si l'un échoue ou tarde, un autre répond.
 Les questions vont à %1$s. Voyez sur son site ce qu'elle garde et ce qu'elle facture. Pour les recherches, les mots vont à Google Actualités et à Bing. Ne dites pas de données personnelles.
 Le compte %1$s n'a plus de crédit. Choisissez une autre entreprise ou un autre modèle dans les réglages de l'agent.
+Utiliser ma ville
+Envoyée avec les questions, pour les actualités et les lieux proches. La ville est celle de l'app Météo : %1$s.
+aucune pour l'instant
 [C]
 %1$s · maintenant
 %1$s · demain
@@ -245,6 +248,8 @@ Puis basse vers %1$s
 Puis haute demain vers %1$s
 Puis basse demain vers %1$s
 Estimation
+Trouver ma ville
+Impossible de trouver votre ville. Saisissez son nom.
 [CX]
 weather_settings=Paramètres de la météo
 settings_done=Terminé
@@ -453,7 +458,7 @@ Chaîne surprise
 Langue
 Pour l'accueil, la météo et l'agent vocal. L'agent écoute et parle aussi dans cette langue.
 Comme la TV
-À la une|Brésil|Monde|Sports|Économie|Technologie|Divertissement|Science|Santé
+À la une|Ma ville|Brésil|Monde|Sports|Économie|Technologie|Divertissement|Science|Santé
 [X]
 wallpaper_names=Montagnes au crépuscule|Côte dorée|Lac au clair de lune|Aurore|Dunes|Au-dessus des nuages|Lac miroir|Collines de thé|Lueur alpine|Lumières de la ville|Montgolfières à l’aube|Mousson|Côte du phare|Vallée d’automne
 good_forenoon=Bonjour

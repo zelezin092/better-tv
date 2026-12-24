@@ -196,7 +196,7 @@ Aperte o botão **Início** do controle. A sua TV deve ficar parecida com esta:
 
 Agora:
 
-- Abra o app **Clima** e escolha a sua cidade.
+- Abra o app **Clima** e confira a cidade. Ela é descoberta pelo endereço da sua internet e pode ser uma vizinha: **Trocar cidade** corrige.
 - **Trocou o assistente?** Aperte o botão do microfone, permita o uso e diga "aumenta o volume".
 - **Android 9, ou não trocou?** Abra o app **Agente** pela lista de apps e peça a mesma coisa.
 - **Fire TV?** Abra o app **Agente**, escolha **Escrever** e peça "abre o YouTube".
@@ -254,7 +254,7 @@ adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
 
 ### Tela inicial
 
-- Painel embaixo do relógio: clima, maré, agenda, feriados, dólar, notícias e bilhetes.
+- Painel embaixo do relógio: clima, maré, agenda, feriados, dólar, notícias e bilhetes. As notícias podem ser da **sua cidade**.
 - Você escolhe o que cada botão do controle faz. Desligar, volume, setas e OK não mudam.
 - Proteção de tela com 11 cenas. Uma delas é a **Janela do Recife**, que segue a hora, a lua e a chuva de verdade.
 - Fogos de artifício pelas setas do controle e contagem regressiva para o Ano-Novo.
@@ -306,6 +306,10 @@ testes com respostas simuladas, sem uma chave real.
 ### Clima
 
 Tempo agora, próximos dias e maré em cidades do litoral. Não precisa de conta.
+
+A cidade é descoberta sozinha na primeira vez, e **Trocar cidade → Descobrir minha cidade** procura de novo. A mesma cidade serve às notícias locais
+da tela inicial (**Configurações do launcher → Painel do relógio → Assunto das notícias → Minha cidade**) e ao assistente, então "quais as notícias da
+minha cidade?" funciona.
 
 ### 12 línguas
 
@@ -359,9 +363,10 @@ faturamento. Também dá para usar [outras empresas](#outras-empresas-de-ia), al
 
 </details>
 
-<details><summary><b>O clima mostra Recife</b></summary>
+<details><summary><b>O clima mostra a cidade errada</b></summary>
 
-É a cidade que vem de fábrica. Abra o app **Clima** na TV e escolha a sua.
+A cidade é deduzida do endereço da sua internet, e alguns provedores respondem por outra. Abra o app **Clima** na TV, escolha
+**Trocar cidade** e escreva a sua. As notícias e o assistente acompanham.
 
 </details>
 
@@ -391,6 +396,10 @@ de antes. Seus outros apps não mudam.
 - **Agenda:** lida só na TV e nunca enviada à IA. Vem desligada.
 - **Bilhetes:** ficam na TV e só vão à empresa da IA se você fizer à IA uma pergunta sobre eles.
 - **Clima e maré:** a cidade escolhida vai para o Open-Meteo.
+- **Descobrir a cidade:** só quando nenhuma cidade foi escolhida ainda, ou quando você pede, a TV consulta o [GeoJS](https://www.geojs.io/), que deduz
+  a cidade pelo endereço da sua internet. Sem GPS e sem o seu endereço de casa.
+- **A sua cidade nas notícias e no assistente:** o nome dela vai para o Google Notícias se você escolher o assunto **Minha cidade**, e para a empresa
+  de IA junto com as perguntas. A segunda parte se desliga em **Configurações do agente → Usar a minha cidade**.
 
 Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 
@@ -418,9 +427,9 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 
 | Pasta | O que é |
 |---|---|
-| [`launcher/`](launcher/) | A tela inicial, versão 4.3.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | O assistente, versão 4.2.0 |
-| [`weather/`](weather/) | Clima e maré, versão 1.4.1, modificado do complemento Weather do Clean Your TV |
+| [`launcher/`](launcher/) | A tela inicial, versão 4.4.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | O assistente, versão 4.3.0 |
+| [`weather/`](weather/) | Clima e maré, versão 1.5.0, modificado do complemento Weather do Clean Your TV |
 | [`apks/`](apks/) | Os três apps já compilados, que o instalador usa |
 | [`tools/`](tools/) | O que os arquivos `INSTALAR`, `TROCAR-CHAVE` e `DESFAZER` executam |
 | [`languages/`](languages/) | As traduções, um arquivo por língua |

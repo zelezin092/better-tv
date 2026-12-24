@@ -142,6 +142,9 @@ final class Gemini {
     }
 
     /** Blocks. Returns the sentence to show and say; problems come back as a sentence too. */
+    /** Where the person is, when they let the questions carry it. */
+    City city;
+
     synchronized String ask(String when, String question) { return ask(when, question, () -> false); }
 
     /** stopped: true once the person gave up on this question; from then on nothing more is sent and no tool runs. */
@@ -152,10 +155,11 @@ final class Gemini {
         searched = false;
         hard = hard(question);
         try {
-            JSONObject asked = message("user", new JSONObject().put("text", "[" + when + "] " + question));
+            String head = "[" + when + (city == null ? "" : "; cidade da pessoa: " + city) + "] ";
+            JSONObject asked = message("user", new JSONObject().put("text", head + question));
             JSONObject sent = asked;
-            String found = Search.fresh(question) ? searchNow(question) : null;
-            if (found != null) sent = message("user", new JSONObject().put("text", "[" + when + "] " + question
+            String found = Search.fresh(question) || city != null && Search.local(question) ? searchNow(question) : null;
+            if (found != null) sent = message("user", new JSONObject().put("text", head + question
                     + "\n\nResultados de uma pesquisa feita agora na internet:\n" + found));
             String answer = loop(sent, order(choice));
             if (answer == null || stopped.getAsBoolean()) return L.t("Não consegui terminar essa resposta. Tente perguntar de outro jeito.");
@@ -219,7 +223,7 @@ final class Gemini {
 
     /** Saves the trip in which the model only says that it wants to search. Null when the search failed. */
     private String searchNow(String question) throws JSONException {
-        JSONObject r = run(new JSONObject().put("name", Skills.SEARCH).put("args", new JSONObject().put("busca", Search.words(question, java.time.Year.now().getValue()))
+        JSONObject r = run(new JSONObject().put("name", Skills.SEARCH).put("args", new JSONObject().put("busca", Search.words(city == null ? question : city.in(question), java.time.Year.now().getValue()))
                 .put("periodo", Search.period(question)))).getJSONObject("response");
         return r.has("output") ? r.getString("output") : null;
     }

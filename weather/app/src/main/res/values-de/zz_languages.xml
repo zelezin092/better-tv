@@ -23,4 +23,6 @@
     <string name="tide_then_high_tomorrow">Dann Hochwasser morgen gegen %1$s</string>
     <string name="tide_then_low_tomorrow">Dann Niedrigwasser morgen gegen %1$s</string>
     <string name="tide_estimate">Schätzung</string>
+    <string name="pick_find">Meine Stadt finden</string>
+    <string name="pick_not_found">Deine Stadt wurde nicht gefunden. Gib ihren Namen ein.</string>
 </resources>

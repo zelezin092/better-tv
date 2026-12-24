@@ -66,7 +66,6 @@ public final class WeatherActivity extends Activity {
         super.onCreate(state);
         setContentView(R.layout.activity_weather);
         place = getSharedPreferences(PREFS, MODE_PRIVATE);
-        HomeProvider.seed(place);
         options = getSharedPreferences("options", MODE_PRIVATE);
         readOptions();
         root = findViewById(R.id.root);
@@ -76,10 +75,6 @@ public final class WeatherActivity extends Activity {
         changeCity.setOnClickListener(v -> pickCity());
         findViewById(R.id.weatherSettings).setOnClickListener(v -> settings());
         changeCity.requestFocus();
-        if (!place.contains("name")) {
-            message.setText(R.string.pick_first);
-            pickCity();
-        }
     }
 
     @Override
@@ -87,6 +82,7 @@ public final class WeatherActivity extends Activity {
         super.onResume();
         resumed = true;
         if (place.contains("name")) refresh();
+        else find(true);
     }
 
     @Override
@@ -307,6 +303,7 @@ public final class WeatherActivity extends Activity {
                 .setTitle(R.string.pick_title)
                 .setView(box)
                 .setPositiveButton(R.string.pick_search, (d, w) -> search(name.getText().toString()))
+                .setNeutralButton(R.string.pick_find, (d, w) -> find(false))
                 .create();
         name.setOnEditorActionListener((v, action, event) -> {
             if (action != EditorInfo.IME_ACTION_SEARCH) return false;
@@ -316,6 +313,45 @@ public final class WeatherActivity extends Activity {
         });
         dialog.show();
         name.requestFocus();
+    }
+
+    /** The city this connection seems to be in. first: nobody has picked one yet, so it is kept without asking. */
+    private void find(boolean first) {
+        if (!resumed) return;
+        int search = ++searchId;
+        if (first) message.setText(R.string.loading);
+        io.execute(() -> {
+            Forecast.Place found;
+            try {
+                found = Forecast.locate();
+            } catch (Exception e) {
+                found = null;
+            }
+            Forecast.Place here = found;
+            main.post(() -> {
+                if (isDestroyed() || !resumed || search != searchId) return;
+                if (here == null) {
+                    if (first) message.setText(R.string.pick_first);
+                    Toast.makeText(this, R.string.pick_not_found, Toast.LENGTH_LONG).show();
+                    pickCity();
+                } else if (first) {
+                    take(here);
+                } else {
+                    choose(java.util.Collections.singletonList(here));
+                }
+            });
+        });
+    }
+
+    private void take(Forecast.Place p) {
+        HomeProvider.keep(place, p);
+        HomeProvider.changed(this);
+        lastReport = null;
+        shown = false;
+        content.setVisibility(View.INVISIBLE);
+        message.setVisibility(View.VISIBLE);
+        message.setText(R.string.loading);
+        refresh();
     }
 
     private void search(String typed) {
@@ -355,21 +391,7 @@ public final class WeatherActivity extends Activity {
         }
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(R.string.pick_title)
-                .setItems(rows, (d, which) -> {
-                    Forecast.Place p = places.get(which);
-                    place.edit()
-                            .putString("name", p.name)
-                            .putLong("lat", Double.doubleToRawLongBits(p.latitude))
-                            .putLong("lon", Double.doubleToRawLongBits(p.longitude))
-                            .apply();
-                    HomeProvider.changed(this);
-                    lastReport = null;
-                    shown = false;
-                    content.setVisibility(View.INVISIBLE);
-                    message.setVisibility(View.VISIBLE);
-                    message.setText(R.string.loading);
-                    refresh();
-                })
+                .setItems(rows, (d, which) -> take(places.get(which)))
                 .show();
     }
 }

@@ -219,6 +219,9 @@ a pagamento
 Automatico usa i modelli veloci di %1$s. Se uno fallisce o tarda, risponde un altro.
 Le domande vanno a %1$s. Guarda sul suo sito cosa conserva e quanto costa. Nelle ricerche, le parole vanno a Google News e Bing. Non dire dati personali.
 L'account di %1$s non ha più credito. Scegli un'altra azienda o un altro modello nelle impostazioni dell'agente.
+Usa la mia città
+Inviata con le domande, per notizie e luoghi vicini. La città è quella dell'app Meteo: %1$s.
+ancora nessuna
 [C]
 %1$s · adesso
 %1$s · domani
@@ -245,6 +248,8 @@ Poi bassa verso le %1$s
 Poi alta domani verso le %1$s
 Poi bassa domani verso le %1$s
 Stima
+Trova la mia città
+Impossibile trovare la tua città. Scrivi il nome.
 [L]
 Quante app stanno in ogni riga. Meno app significa riquadri più grandi.
 Quante righe di app si vedono sotto la principale prima di scorrere.
@@ -442,7 +447,7 @@ Canale a sorpresa
 Lingua
 Per la Home, il meteo e l'agente vocale. L'agente ascolta e parla anche in questa lingua.
 Come la TV
-In primo piano|Brasile|Mondo|Sport|Economia|Tecnologia|Intrattenimento|Scienza|Salute
+In primo piano|La mia città|Brasile|Mondo|Sport|Economia|Tecnologia|Intrattenimento|Scienza|Salute
 [X]
 wallpaper_names=Montagne al crepuscolo|Costa dorata|Lago al chiaro di luna|Aurora|Dune|Sopra le nuvole|Lago a specchio|Colline di tè|Bagliore alpino|Luci della città|Mongolfiere all’alba|Monsone|Costa del faro|Valle d’autunno
 [F]

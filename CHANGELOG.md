@@ -1,8 +1,11 @@
 # Changes
 
-## December 2026 (home screen 4.3.0, assistant 4.2.0, weather 1.4.1)
+## December 2026 (home screen 4.4.0, assistant 4.3.0, weather 1.5.0)
 
 **New**
+- The TV finds your city from the internet address, instead of starting in Recife. The city can be changed in the Weather app.
+- News about your city in the panel under the clock, with the **My city** topic.
+- The assistant knows your city: "news in my city" and "near me" work. It can be turned off in the agent settings.
 - More devices: the installer now accepts Android TV and Google TV from Android 9 on, and Android 8 with home screen and weather only. Only the
   Xiaomi TV Stick 4K, 1st generation, was tested for real.
 - A path of its own for Fire TV with Fire OS 7 and 8, not yet tested on a real device.

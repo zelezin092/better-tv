@@ -523,6 +523,7 @@ public final class VoiceActivity extends Activity {
             String answer, model = "";
             try {
                 Gemini b = brain();
+                b.city = City.asked(this);
                 answer = b.ask(when, question, () -> mine != turn);
                 lastUse = SystemClock.elapsedRealtime();
                 android.util.Log.i("Agente", "tempo: respondeu em " + (lastUse - asked) + " ms; " + b.timing);

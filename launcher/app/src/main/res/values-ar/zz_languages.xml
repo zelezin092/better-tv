@@ -194,6 +194,7 @@
     <string name="last_opened">آخر فتح %1$s</string>
     <string-array name="panel_topics">
         <item>أهم الأخبار</item>
+        <item>مدينتي</item>
         <item>البرازيل</item>
         <item>العالم</item>
         <item>الرياضة</item>

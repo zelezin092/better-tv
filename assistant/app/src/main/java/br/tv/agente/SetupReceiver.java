@@ -45,6 +45,7 @@ public final class SetupReceiver extends BroadcastReceiver {
                                 modelo == null ? Gemini.AUTO : modelo, (name, input) -> name.equals(Skills.SEARCH)
                                 ? Search.run(String.valueOf(input.get("busca")), String.valueOf(input.get("periodo"))) : "ok");
                         g.forced = intent.getStringExtra("nivel");
+                        g.city = City.asked(context);
                         g.warm();
                         long t1 = android.os.SystemClock.elapsedRealtime();
                         String said = g.ask(VoiceActivity.now(), String.valueOf(intent.getStringExtra("pergunta")));

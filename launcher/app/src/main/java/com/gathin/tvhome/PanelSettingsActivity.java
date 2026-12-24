@@ -23,7 +23,7 @@ import java.util.Map;
 
 /** Local change: the line under the clock. What takes a turn there, for how long and how it changes, with a live preview. */
 public final class PanelSettingsActivity extends LauncherSettingsActivity {
-    private static final String[] TOPICS = {"", "NATION", "WORLD", "SPORTS", "BUSINESS", "TECHNOLOGY", "ENTERTAINMENT", "SCIENCE", "HEALTH"};
+    private static final String[] TOPICS = {"", "LOCAL", "NATION", "WORLD", "SPORTS", "BUSINESS", "TECHNOLOGY", "ENTERTAINMENT", "SCIENCE", "HEALTH"};
 
     private int turn;
     private final Handler main = new Handler(Looper.getMainLooper());

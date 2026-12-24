@@ -379,6 +379,21 @@ public final class SettingsActivity extends Activity {
 
     /** The calendar of the Google account on this TV. Both start off: what is in it shows to whoever is watching. */
     private void addAgenda() {
+        Row[] city = new Row[1];
+        city[0] = row(L.t("Usar a minha cidade"), true, false, aboutCity(null), () -> {
+            boolean on = !City.on(this);
+            options.edit().putBoolean(City.ON, on).commit();
+            city[0].track.to(on ? 1 : 0, true);
+        });
+        city[0].track.to(City.on(this) ? 1 : 0, false);
+        // The weather app may have to start before it answers.
+        new Thread(() -> {
+            City here = City.of(this);
+            if (here != null) runOnUiThread(() -> {
+                city[0].about = aboutCity(here);
+                if (city[0].isFocused()) Ui.swap(help, city[0].about, null);
+            });
+        }).start();
         agenda = row(L.t("Agenda do Google"), true, false, "", () -> {
             if (Agenda.on(this)) setAgenda(false);
             else if (Agenda.allowed(this)) setAgenda(true);
@@ -390,6 +405,10 @@ public final class SettingsActivity extends Activity {
             showAgenda(true);
         });
         showAgenda(false);
+    }
+
+    private static String aboutCity(City here) {
+        return L.t("Vai junto com as perguntas, para notícias e lugares de perto. A cidade é a do app Clima: %1$s.", here == null ? L.t("nenhuma ainda") : here.name);
     }
 
     private void setAgenda(boolean on) {

@@ -23,4 +23,6 @@
     <string name="tide_then_high_tomorrow">Затем прилив завтра около %1$s</string>
     <string name="tide_then_low_tomorrow">Затем отлив завтра около %1$s</string>
     <string name="tide_estimate">Оценка</string>
+    <string name="pick_find">Найти мой город</string>
+    <string name="pick_not_found">Не удалось определить ваш город. Введите его название.</string>
 </resources>

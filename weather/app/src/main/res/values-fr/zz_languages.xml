@@ -23,6 +23,8 @@
     <string name="tide_then_high_tomorrow">Puis haute demain vers %1$s</string>
     <string name="tide_then_low_tomorrow">Puis basse demain vers %1$s</string>
     <string name="tide_estimate">Estimation</string>
+    <string name="pick_find">Trouver ma ville</string>
+    <string name="pick_not_found">Impossible de trouver votre ville. Saisissez son nom.</string>
     <string name="weather_settings">Paramètres de la météo</string>
     <string name="settings_done">Terminé</string>
     <string name="setting_units">Unité de température</string>

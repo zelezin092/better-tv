@@ -182,6 +182,7 @@
     <string name="wallpaper_names">Montagne al crepuscolo|Costa dorata|Lago al chiaro di luna|Aurora|Dune|Sopra le nuvole|Lago a specchio|Colline di tè|Bagliore alpino|Luci della città|Mongolfiere all’alba|Monsone|Costa del faro|Valle d’autunno</string>
     <string-array name="panel_topics">
         <item>In primo piano</item>
+        <item>La mia città</item>
         <item>Brasile</item>
         <item>Mondo</item>
         <item>Sport</item>

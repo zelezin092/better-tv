@@ -130,6 +130,40 @@ final class Forecast {
         return out;
     }
 
+    /** How far, in degrees, a place of the same name may be from where the connection says it is. */
+    private static final double NEAR = 1;
+
+    /**
+     * The city this connection seems to be in, or null when nobody knows. GeoJS tells it from the internet address
+     * alone, so it can be a neighbouring one: the owner can always pick another.
+     */
+    static Place locate() throws IOException, JSONException {
+        JSONObject r = get("https://get.geojs.io/v1/ip/geo.json");
+        String city = r.optString("city").trim();
+        double lat = r.optDouble("latitude"), lon = r.optDouble("longitude");
+        if (city.isEmpty() || Double.isNaN(lat) || Double.isNaN(lon)) return null;
+        // The same place as the search has it: named in the TV's language and with the city's own coordinates.
+        Place known = nearest(search(city), lat, lon);
+        if (known != null) return known;
+        String region = r.optString("region"), country = r.optString("country");
+        return new Place(city, region.isEmpty() || country.isEmpty() ? region + country : region + ", " + country, lat, lon);
+    }
+
+    /** The closest of these places, or null when all of them are far: many cities share a name. */
+    static Place nearest(List<Place> places, double lat, double lon) {
+        Place best = null;
+        double least = NEAR;
+        for (Place p : places) {
+            double across = Math.abs(p.longitude - lon);
+            double d = Math.hypot(p.latitude - lat, Math.min(across, 360 - across) * Math.cos(Math.toRadians(lat)));
+            if (d <= least) {
+                least = d;
+                best = p;
+            }
+        }
+        return best;
+    }
+
     /** Days after today to show: the option, kept between {@link #MIN_DAYS} and {@link #MAX_DAYS}. */
     static int forecastDays(int wanted) {
         return Math.max(MIN_DAYS, Math.min(MAX_DAYS, wanted));

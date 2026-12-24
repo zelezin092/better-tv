@@ -23,6 +23,8 @@
     <string name="tide_then_high_tomorrow">随后明天涨潮约 %1$s</string>
     <string name="tide_then_low_tomorrow">随后明天退潮约 %1$s</string>
     <string name="tide_estimate">估算</string>
+    <string name="pick_find">查找我的城市</string>
+    <string name="pick_not_found">找不到您的城市。请输入城市名称。</string>
     <string name="app_name">天气</string>
     <string name="feels_like">体感 %1$d°</string>
     <string name="humidity">湿度 %1$d%%</string>

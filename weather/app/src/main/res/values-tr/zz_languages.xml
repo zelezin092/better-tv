@@ -23,4 +23,6 @@
     <string name="tide_then_high_tomorrow">Sonra yarın yükselme yaklaşık %1$s</string>
     <string name="tide_then_low_tomorrow">Sonra yarın alçalma yaklaşık %1$s</string>
     <string name="tide_estimate">Tahmini</string>
+    <string name="pick_find">Şehrimi bul</string>
+    <string name="pick_not_found">Şehriniz bulunamadı. Adını yazın.</string>
 </resources>

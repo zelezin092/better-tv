@@ -183,6 +183,7 @@
     <string name="good_forenoon">Buenos días</string>
     <string-array name="panel_topics">
         <item>Principales</item>
+        <item>Mi ciudad</item>
         <item>Brasil</item>
         <item>Mundo</item>
         <item>Deportes</item>

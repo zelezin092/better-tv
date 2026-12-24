@@ -28,14 +28,40 @@ public final class HomeProvider extends ContentProvider {
     private Forecast.Report seaOf;
     private long fetchedAt;
     private long lastTry;
+    private long lastLook;
     private String placeKey = "";
 
-    /** The first city, until another is picked in the app. */
-    static void seed(SharedPreferences place) {
-        if (place.contains("name")) return;
-        place.edit().putString("name", "Recife")
-                .putLong("lat", Double.doubleToRawLongBits(-8.05389))
-                .putLong("lon", Double.doubleToRawLongBits(-34.88111)).apply();
+    static void keep(SharedPreferences place, Forecast.Place p) {
+        place.edit().putString("name", p.name).putString("detail", p.detail)
+                .putLong("lat", Double.doubleToRawLongBits(p.latitude))
+                .putLong("lon", Double.doubleToRawLongBits(p.longitude)).apply();
+    }
+
+    /** Before anyone picks a city, the one the connection seems to be in; asked for at most every ten minutes. */
+    private boolean placed(SharedPreferences place) {
+        if (place.contains("name")) return true;
+        long now = System.currentTimeMillis();
+        if (Math.abs(now - lastLook) < 10 * MINUTE) return false;
+        lastLook = now;
+        try {
+            Forecast.Place p = Forecast.locate();
+            // Picked in the app meanwhile: that one stays.
+            if (p != null && !place.contains("name")) keep(place, p);
+        } catch (java.io.IOException | org.json.JSONException | RuntimeException offline) {
+            return false;
+        }
+        return place.contains("name");
+    }
+
+    /** "city": the name and, when known, the region and country of the chosen place, for the assistant and its local news. */
+    @Override
+    public android.os.Bundle call(String method, String arg, android.os.Bundle extras) {
+        if (!"city".equals(method)) return null;
+        SharedPreferences place = getContext().getSharedPreferences("place", Context.MODE_PRIVATE);
+        android.os.Bundle out = new android.os.Bundle();
+        out.putString("name", place.getString("name", ""));
+        out.putString("detail", place.getString("detail", ""));
+        return out;
     }
 
     /** The city or the weather changed in the app: a launcher on screen asks again, one off screen asks when it is back. */
@@ -67,7 +93,13 @@ public final class HomeProvider extends ContentProvider {
     public synchronized Cursor query(Uri uri, String[] projection, String selection, String[] args, String sort) {
         Context ctx = Language.wrap(getContext());
         SharedPreferences place = ctx.getSharedPreferences("place", Context.MODE_PRIVATE);
-        seed(place);
+        if (!placed(place)) {
+            long ms = System.currentTimeMillis();
+            MatrixCursor none = new MatrixCursor(COLUMNS);
+            none.addRow(java.util.Arrays.copyOf(new Object[] {ctx.getString(R.string.app_name), "", ms - 1000, ms + MINUTE, 0xFF90A4AE, "", 20,
+                    ctx.getString(R.string.pick_first), "", "agora"}, COLUMNS.length));
+            return none;
+        }
         double lat = Double.longBitsToDouble(place.getLong("lat", 0));
         double lon = Double.longBitsToDouble(place.getLong("lon", 0));
         String name = place.getString("name", "");

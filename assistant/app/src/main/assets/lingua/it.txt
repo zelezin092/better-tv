@@ -199,3 +199,6 @@ a pagamento
 Automatico usa i modelli veloci di %1$s. Se uno fallisce o tarda, risponde un altro.
 Le domande vanno a %1$s. Guarda sul suo sito cosa conserva e quanto costa. Nelle ricerche, le parole vanno a Google News e Bing. Non dire dati personali.
 L'account di %1$s non ha più credito. Scegli un'altra azienda o un altro modello nelle impostazioni dell'agente.
+Usa la mia città
+Inviata con le domande, per notizie e luoghi vicini. La città è quella dell'app Meteo: %1$s.
+ancora nessuna

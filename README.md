@@ -196,7 +196,7 @@ Press the **Home** button on the remote. Your TV should look a bit like this, in
 
 Now:
 
-- Open the **Weather** app and choose your city.
+- Open the **Weather** app and check the city. It is found from your internet address and can be a neighbouring one: **Change city** fixes it.
 - **Changed the assistant?** Press the microphone button, allow it, and say "volume up".
 - **Android 9, or did not change it?** Open the **Agente** app from the list of apps and ask the same.
 - **Fire TV?** Open the **Agente** app, choose **Type** and ask "open YouTube".
@@ -254,7 +254,7 @@ adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
 
 ### Home screen
 
-- Panel under the clock: weather, tide, calendar, holidays, dollar rate, news and notes.
+- Panel under the clock: weather, tide, calendar, holidays, dollar rate, news and notes. The news can be about **your city**.
 - You choose what each button on the remote does. Power, volume, arrows and OK do not change.
 - Screensaver with 11 scenes. One of them is the **Window on Recife**, which follows the real time, moon and rain.
 - Fireworks from the remote's arrows and a countdown to New Year.
@@ -306,6 +306,9 @@ answers, without a real key.
 ### Weather
 
 The weather now, the next days, and the tide in coastal cities. No account needed.
+
+The city is found by itself the first time, and **Change city → Find my city** looks for it again. The same city serves the local news on the home
+screen (**Launcher settings → Line under the clock → News topic → My city**) and the assistant, so "what is the news in my city?" works.
 
 ### 12 languages
 
@@ -359,9 +362,10 @@ billing on. [Other companies](#other-ai-companies) work too, some of them paid. 
 
 </details>
 
-<details><summary><b>The weather shows Recife</b></summary>
+<details><summary><b>The weather shows the wrong city</b></summary>
 
-That is the city it comes with. Open the **Weather** app on the TV and choose yours.
+The city is guessed from your internet address, and some providers answer from another one. Open the **Weather** app on the TV, choose
+**Change city** and type yours. The news and the assistant follow it.
 
 </details>
 
@@ -391,6 +395,10 @@ and assistant. Your other apps do not change.
 - **Calendar:** read only on the TV and never sent to the AI. It comes turned off.
 - **Notes:** they stay on the TV and only go to the AI company if you ask the AI a question about them.
 - **Weather and tide:** the chosen city goes to Open-Meteo.
+- **Finding your city:** only when no city was chosen yet, or when you ask for it, the TV contacts [GeoJS](https://www.geojs.io/), which guesses the
+  city from your internet address. No GPS and no street address.
+- **Your city in the news and in the assistant:** its name goes to Google News if you choose the **My city** topic, and to the AI company along with
+  your questions. Turn the second off in **Agent settings → Use my city**.
 
 Found a security problem? See [SECURITY.md](SECURITY.md).
 
@@ -419,9 +427,9 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 
 | Folder | What it is |
 |---|---|
-| [`launcher/`](launcher/) | The home screen, version 4.3.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | The assistant, version 4.2.0 |
-| [`weather/`](weather/) | Weather and tide, version 1.4.1, modified from Clean Your TV's Weather add-on |
+| [`launcher/`](launcher/) | The home screen, version 4.4.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | The assistant, version 4.3.0 |
+| [`weather/`](weather/) | Weather and tide, version 1.5.0, modified from Clean Your TV's Weather add-on |
 | [`apks/`](apks/) | The three apps already built, which the installer uses |
 | [`tools/`](tools/) | What the `INSTALL`, `CHANGE-KEY` and `UNDO` files run |
 | [`languages/`](languages/) | The translations, one file per language |

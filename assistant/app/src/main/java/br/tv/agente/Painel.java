@@ -14,6 +14,8 @@ import java.util.regex.Pattern;
 
 /** What the agent can add to the line under the clock on Home: headlines, the dollar and the next holiday. */
 final class Painel {
+    /** The topic of the owner's own city, which the weather app knows. */
+    static final String LOCAL = "LOCAL";
     private static final long FRESH = 30 * 60_000L, RETRY = 5 * 60_000L;
     private static final Pattern ITEM = Pattern.compile("<item>(.*?)</item>", Pattern.DOTALL);
 
@@ -54,12 +56,31 @@ final class Painel {
     }
 
     /** topic: a section of Google News, such as SPORTS, or empty for the main headlines. */
-    static List<String[]> news(String topic, int most) {
+    static List<String[]> news(String topic, int most, City city) {
+        if (LOCAL.equals(topic)) {
+            if (city == null) return new ArrayList<>();
+            List<String[]> near = keep(NEWS, city + L.code(), () -> local(city));
+            return near.subList(0, Math.max(0, Math.min(most, near.size())));
+        }
         String section = topic != null && topic.matches("[A-Z]{3,20}") ? "/headlines/section/topic/" + topic : "";
         List<String[]> all = keep(NEWS, section + L.code(), () -> headlines(
                 Search.fetch("https://news.google.com/rss" + section + "?" + L.news()), 5));
         return all.subList(0, Math.max(0, Math.min(most, all.size())));
     }
+
+    /** Google News has a page for the larger cities; for the others, what was written about them this week. */
+    private static List<String[]> local(City city) throws Exception {
+        List<String[]> out = new ArrayList<>();
+        try {
+            out = headlines(Search.fetch("https://news.google.com/rss/headlines/section/geo/" + encoded(city.search()) + "?" + L.news()), 5);
+        } catch (java.io.IOException none) {
+            // The search below may still answer.
+        }
+        return !out.isEmpty() ? out : headlines(Search.fetch("https://news.google.com/rss/search?q="
+                + encoded('"' + city.name + '"' + city.search().substring(city.name.length()) + " when:7d") + "&" + L.news()), 5);
+    }
+
+    private static String encoded(String s) throws Exception { return java.net.URLEncoder.encode(s, "UTF-8").replace("+", "%20"); }
 
     static List<String[]> headlines(String feed, int most) {
         List<String[]> out = new ArrayList<>();

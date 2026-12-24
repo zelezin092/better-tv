@@ -182,6 +182,7 @@
     <string name="wallpaper_names">夕暮れの山々|黄金の海岸|月夜の湖|オーロラ|砂丘|雲の上|鏡の湖|茶畑の丘|アルプスの夕映え|街の灯り|朝焼けの気球|モンスーン|灯台の海岸|秋の谷</string>
     <string-array name="panel_topics">
         <item>トップ</item>
+        <item>自分の都市</item>
         <item>ブラジル</item>
         <item>国際</item>
         <item>スポーツ</item>

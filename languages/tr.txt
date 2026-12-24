@@ -219,6 +219,9 @@ anahtar kayıtlı
 Otomatik, %1$s şirketinin hızlı modellerini kullanır. Biri yanıt vermez veya gecikirse diğeri yanıtlar.
 Sorular %1$s şirketine gider. Neleri sakladığına ve ücretine sitesinden bakın. Aramalarda kelimeler Google Haberler ve Bing'e gider. Kişisel bilgi söylemeyin.
 %1$s hesabında kredi kalmadı. Asistan ayarlarından başka bir şirket veya model seçin.
+Şehrimi kullan
+Yakındaki haberler ve yerler için sorularla birlikte gönderilir. Şehir, Hava Durumu uygulamasındaki şehirdir: %1$s.
+henüz yok
 [C]
 %1$s · şimdi
 %1$s · yarın
@@ -245,6 +248,8 @@ Sonra alçalma yaklaşık %1$s
 Sonra yarın yükselme yaklaşık %1$s
 Sonra yarın alçalma yaklaşık %1$s
 Tahmini
+Şehrimi bul
+Şehriniz bulunamadı. Adını yazın.
 [L]
 Her satıra kaç uygulama sığacağı. Daha az uygulama, daha büyük kutular demektir.
 Kaydırmadan önce ana satırın altında kaç uygulama satırı görüneceği.
@@ -442,7 +447,7 @@ Sürpriz kanal
 Dil
 Ana ekran, hava durumu ve sesli asistan için. Asistan da bu dilde dinler ve konuşur.
 TV ile aynı
-Öne çıkanlar|Brezilya|Dünya|Spor|Ekonomi|Teknoloji|Eğlence|Bilim|Sağlık
+Öne çıkanlar|Şehrim|Brezilya|Dünya|Spor|Ekonomi|Teknoloji|Eğlence|Bilim|Sağlık
 [X]
 wallpaper_names=Alacakaranlıkta dağlar|Altın sahil|Ay ışığında göl|Kuzey ışıkları|Kumullar|Bulutların üstünde|Ayna göl|Çay tepeleri|Alp parıltısı|Şehir ışıkları|Gün doğumunda balonlar|Muson|Deniz feneri kıyısı|Sonbahar vadisi
 [F]

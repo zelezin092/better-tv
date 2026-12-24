@@ -109,4 +109,15 @@ public class ForecastTest {
         assertEquals(2, r.after(r.date(at("2026-12-25T02:59:00Z"))).size());
         assertEquals(d24.plusDays(2), r.after(r.date(at("2026-12-25T03:01:00Z"))).get(0).date);
     }
+
+    @Test
+    public void findsTheRightCityAmongNamesakes() {
+        Forecast.Place brazil = new Forecast.Place("Recife", "Pernambuco, Brasil", -8.05, -34.88), other = new Forecast.Place("Recife", "Bahia, Brasil", -12.9, -38.4);
+        assertEquals(brazil, Forecast.nearest(java.util.Arrays.asList(other, brazil), -8.0009, -34.8687));
+        org.junit.Assert.assertNull(Forecast.nearest(java.util.Collections.singletonList(other), -8.0, -34.9));
+        org.junit.Assert.assertNull(Forecast.nearest(java.util.Collections.emptyList(), 0, 0));
+        // Across the date line, two places can be neighbours.
+        Forecast.Place fiji = new Forecast.Place("Taveuni", "Fiji", -16.8, -179.97);
+        assertEquals(fiji, Forecast.nearest(java.util.Collections.singletonList(fiji), -16.8, 179.95));
+    }
 }

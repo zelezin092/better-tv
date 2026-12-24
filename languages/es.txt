@@ -219,6 +219,9 @@ de pago
 El Automático usa los modelos rápidos de %1$s. Si uno falla o tarda, responde otro.
 Las preguntas van a %1$s. Mira en su sitio qué guarda y cuánto cobra. En las búsquedas, las palabras van a Google Noticias y Bing. No digas datos personales.
 La cuenta de %1$s no tiene crédito. Elige otra empresa u otro modelo en los ajustes del agente.
+Usar mi ciudad
+Se envía con las preguntas, para noticias y lugares cercanos. La ciudad es la de la app Clima: %1$s.
+ninguna todavía
 [C]
 %1$s · ahora
 %1$s · mañana
@@ -245,6 +248,8 @@ Luego baja hacia las %1$s
 Luego alta mañana hacia las %1$s
 Luego baja mañana hacia las %1$s
 Estimación
+Encontrar mi ciudad
+No se pudo encontrar tu ciudad. Escribe su nombre.
 [L]
 Cuántas apps caben en cada fila. Menos apps significa cuadros más grandes.
 Cuántas filas de apps aparecen debajo de la principal antes de bajar.
@@ -442,7 +447,7 @@ Canal sorpresa
 Idioma
 Para la pantalla de inicio, el clima y el agente de voz. El agente también escucha y habla en este idioma.
 El mismo de la TV
-Principales|Brasil|Mundo|Deportes|Economía|Tecnología|Entretenimiento|Ciencia|Salud
+Principales|Mi ciudad|Brasil|Mundo|Deportes|Economía|Tecnología|Entretenimiento|Ciencia|Salud
 [X]
 wallpaper_names=Montañas al anochecer|Costa dorada|Lago a la luz de la luna|Aurora|Dunas|Sobre las nubes|Lago espejo|Colinas de té|Resplandor alpino|Luces de la ciudad|Globos al amanecer|Monzón|Costa del faro|Valle de otoño
 good_forenoon=Buenos días

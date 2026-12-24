@@ -183,6 +183,7 @@
     <string name="good_forenoon">Guten Vormittag</string>
     <string-array name="panel_topics">
         <item>Schlagzeilen</item>
+        <item>Meine Stadt</item>
         <item>Brasilien</item>
         <item>Welt</item>
         <item>Sport</item>

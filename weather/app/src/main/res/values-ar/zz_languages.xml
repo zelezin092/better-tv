@@ -23,6 +23,8 @@
     <string name="tide_then_high_tomorrow">ثم المد غدًا نحو %1$s</string>
     <string name="tide_then_low_tomorrow">ثم الجزر غدًا نحو %1$s</string>
     <string name="tide_estimate">تقدير</string>
+    <string name="pick_find">العثور على مدينتي</string>
+    <string name="pick_not_found">تعذّر العثور على مدينتك. اكتب اسمها.</string>
     <string name="app_name">الطقس</string>
     <string name="feels_like">المحسوسة %1$d°</string>
     <string name="humidity">الرطوبة %1$d%%</string>

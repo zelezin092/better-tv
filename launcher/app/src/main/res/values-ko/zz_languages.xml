@@ -183,6 +183,7 @@
     <string name="good_forenoon">좋은 아침입니다</string>
     <string-array name="panel_topics">
         <item>주요 뉴스</item>
+        <item>내 도시</item>
         <item>브라질</item>
         <item>세계</item>
         <item>스포츠</item>

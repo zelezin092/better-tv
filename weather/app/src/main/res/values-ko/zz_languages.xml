@@ -23,4 +23,6 @@
     <string name="tide_then_high_tomorrow">다음 만조 내일 약 %1$s</string>
     <string name="tide_then_low_tomorrow">다음 간조 내일 약 %1$s</string>
     <string name="tide_estimate">추정</string>
+    <string name="pick_find">내 도시 찾기</string>
+    <string name="pick_not_found">도시를 찾을 수 없습니다. 이름을 입력하세요.</string>
 </resources>

@@ -182,6 +182,7 @@
     <string name="wallpaper_names">Alacakaranlıkta dağlar|Altın sahil|Ay ışığında göl|Kuzey ışıkları|Kumullar|Bulutların üstünde|Ayna göl|Çay tepeleri|Alp parıltısı|Şehir ışıkları|Gün doğumunda balonlar|Muson|Deniz feneri kıyısı|Sonbahar vadisi</string>
     <string-array name="panel_topics">
         <item>Öne çıkanlar</item>
+        <item>Şehrim</item>
         <item>Brezilya</item>
         <item>Dünya</item>
         <item>Spor</item>

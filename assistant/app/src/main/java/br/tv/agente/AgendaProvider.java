@@ -43,7 +43,10 @@ public final class AgendaProvider extends ContentProvider {
                 } catch (NumberFormatException e) {
                     // Not said: three.
                 }
-                for (String[] r : Painel.news(uri.getQueryParameter("assunto"), most)) add(out, L.t("Notícias"), 0xFFFF6B6B, r, "noticias");
+                String topic = uri.getQueryParameter("assunto");
+                City city = Painel.LOCAL.equals(topic) ? City.of(c) : null;
+                String top = city == null ? L.t("Notícias") : L.t("Notícias") + " · " + city.name;
+                for (String[] r : Painel.news(topic, most, city)) add(out, top, 0xFFFF6B6B, r, "noticias");
             }
             if (items.contains(",bilhetes,")) {
                 java.util.List<String> notes = Notes.load(c);

@@ -199,3 +199,6 @@ de pago
 El Automático usa los modelos rápidos de %1$s. Si uno falla o tarda, responde otro.
 Las preguntas van a %1$s. Mira en su sitio qué guarda y cuánto cobra. En las búsquedas, las palabras van a Google Noticias y Bing. No digas datos personales.
 La cuenta de %1$s no tiene crédito. Elige otra empresa u otro modelo en los ajustes del agente.
+Usar mi ciudad
+Se envía con las preguntas, para noticias y lugares cercanos. La ciudad es la de la app Clima: %1$s.
+ninguna todavía

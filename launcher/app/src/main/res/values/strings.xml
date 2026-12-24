@@ -231,6 +231,7 @@
     <string name="panel_item_waiting">Nothing to show now.</string>
     <string-array name="panel_topics">
         <item>Top stories</item>
+        <item>My city</item>
         <item>Brazil</item>
         <item>World</item>
         <item>Sports</item>
