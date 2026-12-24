@@ -230,6 +230,14 @@ Una volta al giorno la TV chiede a GitHub se è uscita una nuova versione e lo s
 Nuova versione di better-tv
 Apri INSTALL sul computer per aggiornare.
 Aggiornamento
+Testa.
+Croce.
+Probabilità di pioggia oggi: %1$s%%.
+Probabilità di pioggia domani: %1$s%%.
+Massima di %1$s, minima di %2$s.
+Ultima lettura, di al massimo 3 ore fa. %1$s
+Il meteo non è disponibile adesso. Controlla che l'app Meteo sia installata e si apra.
+Il meteo sta impiegando troppo tempo. Riprova tra un minuto.
 [C]
 %1$s · adesso
 %1$s · domani
@@ -472,6 +480,14 @@ tomorrow|la mia agenda di domani|la mia agenda domani|cosa ho domani|che cosa ho
 nextweek|la mia agenda della prossima settimana|cosa ho la prossima settimana|che cosa ho la prossima settimana|i miei impegni della prossima settimana
 week|la mia agenda della settimana|la mia agenda di questa settimana|cosa ho questa settimana|che cosa ho questa settimana|i miei prossimi impegni
 today|la mia agenda|la mia agenda di oggi|la mia agenda oggi|agenda|cosa ho oggi|che cosa ho oggi|ho qualcosa oggi|i miei impegni di oggi
+time|che ora è|che ora è adesso|che ore sono|che ore sono adesso|dimmi l'ora|dimmi che ore sono|mi dici l'ora|mi dici che ore sono|sai che ore sono
+date|che giorno è|che giorno è oggi|oggi che giorno è|che data è oggi|qual è la data|qual è la data di oggi|data di oggi|la data di oggi|quanti ne abbiamo oggi|che giorno della settimana è|che giorno della settimana è oggi
+weather|meteo|il meteo|che tempo fa|che tempo fa oggi|che tempo fa adesso|che tempo fa fuori|che tempo farà oggi|com'è il tempo|com'è il tempo oggi|il tempo oggi|il tempo di oggi|meteo oggi|meteo di oggi|il meteo oggi|il meteo di oggi|previsioni meteo|previsioni del tempo|previsioni del tempo per oggi|quanti gradi ci sono|quanti gradi ci sono fuori|che temperatura c'è|che temperatura c'è fuori|qual è la temperatura|piove|piove adesso|sta piovendo|sta piovendo adesso
+forecast|che tempo farà domani|che tempo fa domani|com'è il tempo domani|come sarà il tempo domani|il tempo domani|il tempo di domani|meteo domani|meteo di domani|meteo per domani|il meteo domani|il meteo di domani|il meteo per domani|previsioni meteo per domani|previsioni del tempo per domani|previsioni del tempo di domani|che temperatura farà domani
+rain|pioverà|pioverà oggi|oggi pioverà|oggi piove|piove oggi|probabilità di pioggia|probabilità di pioggia oggi|qual è la probabilità di pioggia|qual è la probabilità di pioggia oggi|c'è rischio di pioggia|c'è rischio di pioggia oggi
+rainnext|pioverà domani|domani pioverà|domani piove|piove domani|probabilità di pioggia domani|probabilità di pioggia per domani|qual è la probabilità di pioggia domani|c'è rischio di pioggia domani
+coin|lancia una moneta|tira una moneta|lanciare una moneta|lancio della moneta|testa o croce|fai testa o croce|facciamo testa o croce
+dice|lancia un dado|lancia il dado|tira un dado|tira il dado|lanciare un dado|tirare un dado
 off|spegni la tv tra # minuti|spegni la televisione tra # minuti|spegni la tv fra # minuti
 warn|avvisami tra # minuti|avvisami fra # minuti|timer di # minuti|imposta un timer di # minuti|metti un timer di # minuti|timer # minuti
 left|quanto manca|quanto tempo manca|quanto manca al timer
@@ -491,6 +507,11 @@ fresh|notizi|titoli|punteggio|risultato|chi ha vinto|prezzo|quanto costa|cambio|
 known| piove|pioggia| meteo |temperatura|che tempo fa |che tempo farà|com'è il tempo|il tempo oggi|il tempo domani|che giorno è oggi|data di oggi
 later| tra un'ora | tra # ore | tra #min | tra due ore | tra tre ore | tra quattro ore | tra cinque ore | tra sei ore | tra sette ore | tra otto ore | tra nove ore | tra dieci ore | fra un'ora | fra # ore | fra #min | fra due ore | fra tre ore | fra quattro ore | fra cinque ore | fra sei ore | fra sette ore | fra otto ore | fra nove ore | fra dieci ore | tra mezz'ora| tra mezzora| tra un quarto d'ora| tra # minut| tra un minuto| tra pochi minuti| tra qualche minuto| tra due minuti| tra tre minuti| tra quattro minuti| tra cinque minuti| tra sei minuti| tra sette minuti| tra otto minuti| tra nove minuti| tra dieci minuti| tra quindici minuti| tra venti minuti| tra trenta minuti| fra mezz'ora| fra mezzora| fra un quarto d'ora| fra # minut| fra un minuto| fra pochi minuti| fra qualche minuto| fra due minuti| fra tre minuti| fra quattro minuti| fra cinque minuti| fra sei minuti| fra sette minuti| fra otto minuti| fra nove minuti| fra dieci minuti| fra quindici minuti| fra venti minuti| fra trenta minuti
 mine|ricordami|ricordarmi|mi ricordi
+sum|quanto fa *|quanto fanno *|quanto è *|calcola *|* quanto fa|* fa quanto|* uguale|* è uguale a
+plus|più
+minus|meno
+times|per|moltiplicato per
+over|diviso|diviso per
 [N]
 Caffè con la moka|Pane fatto in casa|Stretching del mattino|Uccelli del mondo|Mercati di strada|Orto in casa|Jazz del mattino|Cartoni animati classici|Passeggiata nel bosco 4K|Yoga facile|Focaccia|Alba in spiaggia 4K|Chitarra acustica|Curiosità sugli animali|Giro in bici in città 4K
 Come è fatto|Ricetta torta semplice|Trucchi di magia spiegati|Scienza in casa|Viaggio in treno cabina 4K|Origami facili|Città storiche|Barriera corallina 4K|I gol più belli|Progetti di falegnameria|Strumenti musicali rari|Decollo aereo cabina|Domino gigante|Cuccioli teneri|Pittura di paesaggi

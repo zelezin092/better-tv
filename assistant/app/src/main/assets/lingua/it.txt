@@ -210,3 +210,11 @@ Una volta al giorno la TV chiede a GitHub se è uscita una nuova versione e lo s
 Nuova versione di better-tv
 Apri INSTALL sul computer per aggiornare.
 Aggiornamento
+Testa.
+Croce.
+Probabilità di pioggia oggi: %1$s%%.
+Probabilità di pioggia domani: %1$s%%.
+Massima di %1$s, minima di %2$s.
+Ultima lettura, di al massimo 3 ore fa. %1$s
+Il meteo non è disponibile adesso. Controlla che l'app Meteo sia installata e si apra.
+Il meteo sta impiegando troppo tempo. Riprova tra un minuto.

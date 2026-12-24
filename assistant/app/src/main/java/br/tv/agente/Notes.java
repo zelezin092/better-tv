@@ -91,7 +91,7 @@ final class Notes {
     static boolean own(String question) {
         if (!L.pt()) return Phrases.mine(question) || Phrases.later(question) || Phrases.noted(question) != null;
         return WRITE.matcher(question.trim()).matches() || TELL.matcher(Shortcuts.plain(question)).matches()
-                || (" " + Shortcuts.plain(question) + " ").matches(".* (?:me (?:lembra|lembre|lembrar|lembrasse|lembrava)|(?:lembra|lembre|lembrar) me) .*");
+                || (" " + Shortcuts.plain(question) + " ").matches(".* (?:me (?:lembra|lembre|lembrar|lembrasse|lembrava)|(?:lembra|lembre|lembrar) me|nao (?:me deix(?:a|e|ar|em)|deix(?:a|e) eu) esquecer) .*");
     }
 
     private static Shortcuts.Command command(String what, String text) {

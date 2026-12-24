@@ -210,3 +210,11 @@ Einmal am Tag fragt der Fernseher bei GitHub nach einer neuen Version und meldet
 Neue Version von better-tv
 Zum Aktualisieren INSTALL am Computer öffnen.
 Update
+Kopf.
+Zahl.
+Regenwahrscheinlichkeit heute: %1$s%%.
+Regenwahrscheinlichkeit morgen: %1$s%%.
+Höchstens %1$s, mindestens %2$s.
+Letzte Messung, bis zu 3 Stunden alt. %1$s
+Das Wetter ist gerade nicht verfügbar. Prüfe, ob die Wetter-App installiert ist und sich öffnet.
+Das Wetter braucht zu lange. Versuche es in einer Minute noch einmal.

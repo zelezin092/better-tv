@@ -230,6 +230,14 @@ Una vez al día, la TV pregunta a GitHub si salió una versión nueva y avisa en
 Versión nueva de better-tv
 Abre INSTALL en el ordenador para actualizar.
 Actualización
+Cara.
+Cruz.
+Probabilidad de lluvia hoy: %1$s%%.
+Probabilidad de lluvia mañana: %1$s%%.
+Máxima de %1$s, mínima de %2$s.
+Última lectura, de hasta 3 horas atrás. %1$s
+El tiempo no está disponible ahora. Comprueba que la app del tiempo está instalada y se abre.
+El tiempo tarda demasiado en llegar. Inténtalo de nuevo en un minuto.
 [C]
 %1$s · ahora
 %1$s · mañana
@@ -473,6 +481,14 @@ tomorrow|mi agenda de mañana|mi agenda mañana|qué tengo mañana|tengo algo ma
 nextweek|mi agenda de la próxima semana|mi agenda de la semana que viene|qué tengo la próxima semana|qué tengo la semana que viene
 week|mi agenda de la semana|mi agenda de esta semana|mi agenda esta semana|qué tengo esta semana|mis próximos eventos
 today|mi agenda|mi agenda de hoy|mi agenda hoy|agenda|qué tengo hoy|tengo algo hoy|mis eventos de hoy
+time|qué hora es|qué hora es ahora|qué horas son|dime la hora|dime qué hora es|me dices la hora|sabes qué hora es
+date|qué día es|qué día es hoy|hoy qué día es|qué fecha es|qué fecha es hoy|cuál es la fecha|cuál es la fecha de hoy|fecha de hoy|la fecha de hoy|a qué día estamos|a qué día estamos hoy|en qué día estamos|qué día de la semana es|qué día de la semana es hoy
+weather|clima|el clima|qué tiempo hace|qué tiempo hace hoy|qué tiempo hace ahora|qué tiempo hará hoy|qué tiempo va a hacer hoy|cómo está el tiempo|cómo está el tiempo hoy|cómo está el clima|cómo está el clima hoy|cómo estará el tiempo hoy|cómo estará el clima hoy|el tiempo hoy|el clima hoy|el clima de hoy|clima de hoy|clima hoy|pronóstico del tiempo|pronóstico del tiempo para hoy|qué temperatura hace|qué temperatura hace hoy|qué temperatura hay|cuál es la temperatura|cuántos grados hace|está lloviendo|está lloviendo ahora
+forecast|qué tiempo hará mañana|qué tiempo hace mañana|qué tiempo va a hacer mañana|cómo estará el tiempo mañana|cómo está el tiempo mañana|cómo va a estar el tiempo mañana|cómo estará el clima mañana|cómo está el clima mañana|cómo va a estar el clima mañana|el tiempo mañana|el tiempo para mañana|el clima mañana|el clima de mañana|el clima para mañana|clima mañana|clima de mañana|clima para mañana|pronóstico del tiempo para mañana|qué temperatura hará mañana
+rain|va a llover|va a llover hoy|hoy va a llover|lloverá|lloverá hoy|llueve hoy|probabilidad de lluvia|probabilidad de lluvia hoy|cuál es la probabilidad de lluvia|cuál es la probabilidad de lluvia hoy|hay probabilidad de lluvia|hay probabilidad de lluvia hoy
+rainnext|va a llover mañana|mañana va a llover|lloverá mañana|mañana lloverá|llueve mañana|mañana llueve|probabilidad de lluvia mañana|probabilidad de lluvia para mañana|cuál es la probabilidad de lluvia mañana|hay probabilidad de lluvia mañana
+coin|lanza una moneda|lanza una moneda al aire|tira una moneda|tira una moneda al aire|echa una moneda|lanzar una moneda|tirar una moneda|cara o cruz
+dice|tira un dado|tira el dado|lanza un dado|lanza el dado|echa un dado|tirar un dado|lanzar un dado
 off|apaga la tv en # minutos|apaga la tele en # minutos|apagar la tv en # minutos|apaga el televisor en # minutos
 warn|avísame en # minutos|recuérdame en # minutos|temporizador de # minutos|pon un temporizador de # minutos|pon un temporizador de # minutos|alarma en # minutos
 left|cuánto falta|cuánto tiempo falta|cuánto queda|cuánto le queda al temporizador
@@ -492,6 +508,11 @@ fresh|noticia|titular|marcador|resultado|quién ganó|precio|cuánto cuesta|cuá
 known| llov| lluev| lluvia |temperatura|pronóstico del tiempo| clima |cómo está el tiempo|cómo estará el tiempo|el tiempo hoy|el tiempo mañana|qué tiempo hace|qué tiempo hará|qué tiempo va a hacer|qué día es hoy|a qué día estamos|fecha de hoy
 later| en #min | dentro de #min | en # minuto| en # hora| en una hora| en media hora| en hora y media| en un cuarto de hora| en unos minutos| en un minuto| en dos minuto| en tres minuto| en cuatro minuto| en cinco minuto| en seis minuto| en siete minuto| en ocho minuto| en nueve minuto| en diez minuto| en quince minuto| en veinte minuto| en treinta minuto| en dos hora| en tres hora| en cuatro hora| en cinco hora| en seis hora| en siete hora| en ocho hora| en nueve hora| en diez hora| dentro de # minuto| dentro de # hora| dentro de una hora| dentro de media hora| dentro de hora y media| dentro de un cuarto de hora| dentro de unos minutos| dentro de un minuto| dentro de dos minuto| dentro de tres minuto| dentro de cuatro minuto| dentro de cinco minuto| dentro de seis minuto| dentro de siete minuto| dentro de ocho minuto| dentro de nueve minuto| dentro de diez minuto| dentro de quince minuto| dentro de veinte minuto| dentro de treinta minuto| dentro de dos hora| dentro de tres hora| dentro de cuatro hora| dentro de cinco hora| dentro de seis hora| dentro de siete hora| dentro de ocho hora| dentro de nueve hora| dentro de diez hora
 mine|recuérdame|recuérdeme|me recuerdes|me recuerde |me recuerdas|recordarme|acuérdame
+sum|cuánto es *|cuánto son *|cuántos son *|cuánto da *|calcula *|* cuánto es|* cuánto da|* es igual a
+plus|más
+minus|menos
+times|por|multiplicado por
+over|entre|dividido entre|dividido por
 [N]
 Café filtrado|Pan casero|Estiramiento matinal|Aves del mundo|Mercados callejeros|Huerto en casa|Jazz de la mañana|Dibujos animados clásicos|Caminata por el bosque 4K|Yoga fácil|Arepas|Amanecer en la playa 4K|Guitarra acústica|Curiosidades de animales|Paseo en bicicleta por la ciudad 4K
 Cómo se hace|Receta de pastel sencillo|Trucos de magia explicados|Ciencia en casa|Viaje en tren cabina 4K|Origami fácil|Ciudades históricas|Arrecife de coral 4K|Los mejores goles|Proyectos de carpintería|Instrumentos musicales raros|Despegue de avión cabina|Dominó gigante|Crías de animales tiernas|Pintura de paisajes

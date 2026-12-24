@@ -210,3 +210,11 @@ Once a day the TV asks GitHub whether a new version is out and says so on the ho
 New version of better-tv
 Open INSTALL on the computer to update.
 Update
+Heads.
+Tails.
+Chance of rain today: %1$s%%.
+Chance of rain tomorrow: %1$s%%.
+High of %1$s, low of %2$s.
+Last reading, up to 3 hours old. %1$s
+The weather is unavailable right now. Check that the Weather app is installed and opens.
+The weather is taking too long to arrive. Try again in a minute.

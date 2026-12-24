@@ -210,3 +210,11 @@ Una vez al día, la TV pregunta a GitHub si salió una versión nueva y avisa en
 Versión nueva de better-tv
 Abre INSTALL en el ordenador para actualizar.
 Actualización
+Cara.
+Cruz.
+Probabilidad de lluvia hoy: %1$s%%.
+Probabilidad de lluvia mañana: %1$s%%.
+Máxima de %1$s, mínima de %2$s.
+Última lectura, de hasta 3 horas atrás. %1$s
+El tiempo no está disponible ahora. Comprueba que la app del tiempo está instalada y se abre.
+El tiempo tarda demasiado en llegar. Inténtalo de nuevo en un minuto.

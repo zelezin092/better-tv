@@ -230,6 +230,14 @@ Einmal am Tag fragt der Fernseher bei GitHub nach einer neuen Version und meldet
 Neue Version von better-tv
 Zum Aktualisieren INSTALL am Computer öffnen.
 Update
+Kopf.
+Zahl.
+Regenwahrscheinlichkeit heute: %1$s%%.
+Regenwahrscheinlichkeit morgen: %1$s%%.
+Höchstens %1$s, mindestens %2$s.
+Letzte Messung, bis zu 3 Stunden alt. %1$s
+Das Wetter ist gerade nicht verfügbar. Prüfe, ob die Wetter-App installiert ist und sich öffnet.
+Das Wetter braucht zu lange. Versuche es in einer Minute noch einmal.
 [C]
 %1$s · jetzt
 %1$s · morgen
@@ -473,6 +481,14 @@ tomorrow|mein kalender morgen|mein kalender für morgen|was habe ich morgen|habe
 nextweek|mein kalender nächste woche|mein kalender für nächste woche|was habe ich nächste woche|meine termine nächste woche
 week|mein kalender diese woche|mein kalender für diese woche|was habe ich diese woche|meine termine diese woche|meine nächsten termine
 today|mein kalender|mein kalender heute|mein kalender für heute|kalender|was habe ich heute|habe ich heute etwas|meine termine|meine termine heute|meine termine für heute
+time|wie spät ist es|wie spät ist es jetzt|wie spät haben wir es|wie viel uhr ist es|wie viel uhr ist es jetzt|wieviel uhr ist es|sag mir die uhrzeit|sag mir wie spät es ist|weißt du wie spät es ist|uhrzeit|aktuelle uhrzeit
+date|welcher tag ist heute|welcher tag ist es|welcher wochentag ist heute|welchen tag haben wir|welchen tag haben wir heute|welches datum ist heute|welches datum haben wir|welches datum haben wir heute|was ist heute für ein tag|der wievielte ist heute|den wievielten haben wir heute|heutiges datum|datum von heute
+weather|wetter|das wetter|wie ist das wetter|wie ist das wetter heute|wie ist das wetter jetzt|wie ist heute das wetter|wie wird das wetter|wie wird das wetter heute|wie wird heute das wetter|wetter heute|das wetter heute|das wetter von heute|wetterbericht|wettervorhersage|wettervorhersage für heute|wie warm ist es|wie warm ist es draußen|wie kalt ist es|wie kalt ist es draußen|wie viel grad sind es|wie viel grad hat es|wie hoch ist die temperatur|welche temperatur haben wir|regnet es|regnet es gerade|regnet es jetzt
+forecast|wie wird das wetter morgen|wie wird morgen das wetter|wie ist das wetter morgen|wie ist morgen das wetter|wetter morgen|wetter für morgen|das wetter morgen|das wetter für morgen|das wetter von morgen|wettervorhersage morgen|wettervorhersage für morgen|wetterbericht für morgen|wie warm wird es morgen|wie kalt wird es morgen
+rain|wird es regnen|wird es heute regnen|regnet es heute|gibt es heute regen|regenwahrscheinlichkeit|regenwahrscheinlichkeit heute|regenwahrscheinlichkeit für heute|wie hoch ist die regenwahrscheinlichkeit|wie hoch ist die regenwahrscheinlichkeit heute
+rainnext|wird es morgen regnen|regnet es morgen|gibt es morgen regen|regenwahrscheinlichkeit morgen|regenwahrscheinlichkeit für morgen|wie hoch ist die regenwahrscheinlichkeit morgen
+coin|wirf eine münze|wirf mal eine münze|eine münze werfen|münze werfen|münzwurf|kopf oder zahl
+dice|würfeln|würfle|würfle mal|würfel mal|wirf einen würfel|wirf den würfel|einen würfel werfen
 off|schalte den fernseher in # minuten aus|fernseher in # minuten ausschalten|mach den fernseher in # minuten aus
 warn|erinnere mich in # minuten|timer # minuten|timer auf # minuten|stell einen timer auf # minuten|stelle einen timer auf # minuten|stell einen timer für # minuten|stelle einen timer für # minuten
 left|wie lange noch|wie viel zeit bleibt|wie viel zeit ist noch übrig|wie lange läuft der timer noch
@@ -491,7 +507,12 @@ yes|ja|ja bitte|klar|bestätigen|löschen|alle löschen|mach das
 fresh|nachrichten|schlagzeile|spielstand|ergebnis|wer hat gewonnen|preis|wie viel kostet|was kostet|kurs|bitcoin|aktuell|neueste|letzte|heute|gestern|diese woche|dieses jahr|erscheint|internet
 known| wetter| regnet| regnen| regen |regenschirm| schneit| schneien|temperatur|welcher tag ist heute|welchen tag haben|welches datum
 later| in #min | in # minute| in # stunde| in einer halben stunde| in einer viertelstunde| in einer dreiviertelstunde| in eineinhalb stunden| in anderthalb stunden| in ein paar minuten| in einer minute| in zwei minute| in drei minute| in vier minute| in fünf minute| in sechs minute| in sieben minute| in acht minute| in neun minute| in zehn minute| in fünfzehn minute| in zwanzig minute| in dreißig minute| in einer stunde| in zwei stunde| in drei stunde| in vier stunde| in fünf stunde| in sechs stunde| in sieben stunde| in acht stunde| in neun stunde| in zehn stunde
-mine|erinnere mich|erinner mich|mich erinnern|mich daran|mich bitte daran|mich heute an|mich morgen an
+mine|erinnere mich|erinner mich|mich erinnern|mich daran|mich bitte daran|erinnerst du mich| an * erinnern
+sum|was ist *|was ergibt *|was macht *|wie viel ist *|wie viel sind *|wie viel ergibt *|wieviel ist *|wieviel sind *|berechne *|rechne *|* ist gleich
+plus|plus
+minus|minus|weniger
+times|mal|multipliziert mit
+over|durch|geteilt durch|dividiert durch
 [N]
 Filterkaffee|Brot selber backen|Dehnen am Morgen|Vögel der Welt|Wochenmärkte|Gemüsegarten zu Hause|Jazz am Morgen|Klassische Zeichentrickfilme|Waldspaziergang 4K|Yoga für Anfänger|Pfannkuchen|Sonnenaufgang am Strand 4K|Akustikgitarre|Wissenswertes über Tiere|Fahrradtour durch die Stadt 4K
 Wie wird das gemacht|Einfaches Kuchenrezept|Zaubertricks erklärt|Experimente zu Hause|Führerstandsmitfahrt 4K|Einfaches Origami|Historische Städte|Korallenriff 4K|Schönste Fußballtore|Holzarbeiten|Seltene Musikinstrumente|Flugzeugstart Cockpit|Riesen-Domino|Süße Tierbabys|Landschaftsmalerei

@@ -230,6 +230,14 @@ Once a day the TV asks GitHub whether a new version is out and says so on the ho
 New version of better-tv
 Open INSTALL on the computer to update.
 Update
+Heads.
+Tails.
+Chance of rain today: %1$s%%.
+Chance of rain tomorrow: %1$s%%.
+High of %1$s, low of %2$s.
+Last reading, up to 3 hours old. %1$s
+The weather is unavailable right now. Check that the Weather app is installed and opens.
+The weather is taking too long to arrive. Try again in a minute.
 [F]
 up|volume up|turn it up|turn up the volume|turn the volume up|louder
 down|volume down|turn it down|turn down the volume|turn the volume down|quieter|lower the volume
@@ -243,6 +251,14 @@ tomorrow|my calendar tomorrow|my calendar for tomorrow|what's on my calendar tom
 nextweek|my calendar next week|my calendar for next week|what's on my calendar next week|what do i have next week|my schedule next week
 week|my calendar this week|my calendar for this week|my calendar for the week|what's on my calendar this week|what do i have this week|my upcoming events|my schedule this week
 today|my calendar|my calendar today|my calendar for today|calendar|what's on my calendar|what's on my calendar today|what do i have today|do i have anything today|my events today|my schedule|my schedule today
+time|what time is it|what time is it now|what time is it right now|what's the time|what's the time now|what is the time|tell me the time|tell me what time it is|do you know what time it is|current time
+date|what day is today|what day is it|what day is it today|what's the date|what's the date today|what's today's date|what is the date|what is the date today|what is today's date|today's date|what date is it|what date is it today|what day of the week is it|what day of the week is it today
+weather|weather|the weather|what's the weather|what's the weather today|what's the weather now|what's the weather right now|what's the weather like|what's the weather like today|what is the weather|what is the weather today|what is the weather like|what is the weather like today|how's the weather|how's the weather today|how is the weather|how is the weather today|weather today|today's weather|weather forecast|what's the weather forecast|what's the weather forecast for today|what's the temperature|what's the temperature outside|what is the temperature|what is the temperature outside|how hot is it outside|how cold is it outside|is it raining|is it raining now|is it raining outside
+forecast|what's the weather tomorrow|what's the weather for tomorrow|what's the weather like tomorrow|what's the weather going to be tomorrow|what's the weather going to be like tomorrow|what is the weather tomorrow|what is the weather for tomorrow|what is the weather like tomorrow|how's the weather tomorrow|how is the weather tomorrow|what will the weather be tomorrow|what will the weather be like tomorrow|weather tomorrow|weather for tomorrow|tomorrow's weather|weather forecast for tomorrow|what's the weather forecast for tomorrow|what's the temperature tomorrow
+rain|will it rain|will it rain today|is it going to rain|is it going to rain today|chance of rain|chance of rain today|what's the chance of rain|what's the chance of rain today|what is the chance of rain today|what are the chances of rain|what are the chances of rain today
+rainnext|will it rain tomorrow|is it going to rain tomorrow|chance of rain tomorrow|what's the chance of rain tomorrow|what is the chance of rain tomorrow|what are the chances of rain tomorrow
+coin|flip a coin|flip a coin for me|toss a coin|toss a coin for me|throw a coin|coin flip|coin toss|heads or tails
+dice|roll a die|roll a dice|roll the die|roll the dice|roll dice|throw a dice|throw the dice
 off|turn off the tv in # minutes|turn the tv off in # minutes|switch off the tv in # minutes|sleep timer # minutes|sleep timer for # minutes
 warn|set a timer for # minutes|set a # minute timer|# minute timer|timer for # minutes|timer # minutes|remind me in # minutes|tell me in # minutes
 left|how much time is left|how long is left|how much time is left on the timer|how long is left on the timer
@@ -261,7 +277,12 @@ yes|yes|yes please|sure|confirm|erase|erase them|erase all|delete them|go ahead
 fresh|news|headline|score|result|who won|price|how much is|stock|bitcoin|exchange rate|latest|current|recent|today|yesterday|this week|this year|release date|internet
 known|weather|temperature| it rain| raining | rainy | rain today| rain tomorrow|chance of rain|an umbrella|will it snow|what day is today|what day is it|what's the date|today's date
 later| in #min | in # minute| in # hour| in a minute| in an hour| in half an hour| in a quarter of an hour| in a few minutes| in a couple of minutes| in a couple of hours| in one minute| in two minute| in three minute| in four minute| in five minute| in six minute| in seven minute| in eight minute| in nine minute| in ten minute| in fifteen minute| in twenty minute| in thirty minute| in one hour| in two hour| in three hour| in four hour| in five hour| in six hour| in seven hour| in eight hour| in nine hour| in ten hour
-mine|remind me
+mine|remind me|don't let me forget|do not let me forget
+sum|what is *|what's *|how much is *|calculate *|what does * equal|* equals|* equals what
+plus|plus
+minus|minus
+times|times|multiplied by
+over|divided by
 [N]
 Pour-over coffee|Homemade bread|Morning stretch|Birds of the world|Street markets|Vegetable garden at home|Morning jazz|Classic cartoons|Forest walk 4K|Easy yoga|Pancakes|Beach sunrise 4K|Acoustic guitar|Animal facts|City bike ride 4K
 How it's made|Simple cake recipe|Magic tricks explained|Science at home|Train cab ride 4K|Easy origami|Historic cities|Coral reef 4K|Best football goals|Woodworking projects|Rare musical instruments|Airplane takeoff cockpit|Giant dominoes|Cute baby animals|Landscape painting

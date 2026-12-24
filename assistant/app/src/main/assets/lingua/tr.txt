@@ -210,3 +210,11 @@ TV günde bir kez GitHub'a yeni sürüm çıkıp çıkmadığını sorar ve ana 
 better-tv'nin yeni sürümü
 Güncellemek için bilgisayarda INSTALL dosyasını açın.
 Güncelleme
+Tura.
+Yazı.
+Bugün yağmur ihtimali: %%%1$s.
+Yarın yağmur ihtimali: %%%1$s.
+En yüksek %1$s, en düşük %2$s.
+Son ölçüm, en fazla 3 saat önce. %1$s
+Hava durumu şu anda alınamıyor. Hava Durumu uygulamasının yüklü olduğunu ve açıldığını kontrol edin.
+Hava durumunun gelmesi çok uzun sürüyor. Bir dakika sonra tekrar deneyin.

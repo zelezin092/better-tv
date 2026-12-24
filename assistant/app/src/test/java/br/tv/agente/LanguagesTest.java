@@ -70,7 +70,7 @@ public class LanguagesTest {
             use(l[0]);
             for (String line : L.phrases()) {
                 String[] all = line.split("\\|");
-                if (java.util.Arrays.asList("fresh", "known", "later", "mine").contains(all[0])) continue;
+                if (Phrases.PIECES.contains(all[0])) continue;
                 for (int i = 1; i < all.length; i++) {
                     String said = all[i].replace("#", "12").replace("*", "Netflix"), at = l[0] + " " + all[0] + ": " + said;
                     if (all[0].equals("yes")) {
@@ -100,6 +100,14 @@ public class LanguagesTest {
             case "tomorrow": return Agenda.TOOL + " {quando=amanha";
             case "week": return Agenda.TOOL + " {quando=semana";
             case "nextweek": return Agenda.TOOL + " {quando=" + Agenda.NEXT;
+            case "time": return Quick.TOOL + " {tipo=" + Quick.TIME + "}";
+            case "date": return Quick.TOOL + " {tipo=" + Quick.DATE + "}";
+            case "weather": return Quick.TOOL + " {tipo=" + Quick.WEATHER + "}";
+            case "forecast": return Quick.TOOL + " {tipo=" + Quick.FORECAST + "}";
+            case "rain": return Quick.TOOL + " {tipo=" + Quick.RAIN + "}";
+            case "rainnext": return Quick.TOOL + " {tipo=" + Quick.RAIN_NEXT + "}";
+            case "coin": return Quick.TOOL + " {tipo=" + Quick.COIN + "}";
+            case "dice": return Quick.TOOL + " {tipo=" + Quick.DICE + "}";
             case "warn": return Countdown.TOOL + " {acao=" + Countdown.WARN;
             case "off": return Countdown.TOOL + " {acao=" + Countdown.OFF;
             case "left": return Countdown.TOOL + " {acao=" + Countdown.LEFT;
@@ -146,7 +154,7 @@ public class LanguagesTest {
             use(l[0]);
             for (String line : L.phrases()) {
                 String[] all = line.split("\\|");
-                if (java.util.Arrays.asList("open", "fresh", "known", "later", "mine").contains(all[0])) continue;
+                if (all[0].equals("open") || Phrases.PIECES.contains(all[0])) continue;
                 for (int i = 1; i < all.length; i++) {
                     if (!all[i].contains("*")) continue;
                     Shortcuts.Command c = Shortcuts.of(all[i].replace("*", "Netflix"), APPS);

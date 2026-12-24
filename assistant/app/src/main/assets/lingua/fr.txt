@@ -210,3 +210,11 @@ Une fois par jour, la TV demande à GitHub si une nouvelle version est sortie et
 Nouvelle version de better-tv
 Ouvrez INSTALL sur l'ordinateur pour mettre à jour.
 Mise à jour
+Face.
+Pile.
+Risque de pluie aujourd'hui : %1$s %%.
+Risque de pluie demain : %1$s %%.
+Maximum %1$s, minimum %2$s.
+Dernier relevé, vieux de 3 heures au plus. %1$s
+La météo n'est pas disponible pour le moment. Vérifiez que l'app Météo est installée et s'ouvre.
+La météo met trop de temps à arriver. Réessayez dans une minute.

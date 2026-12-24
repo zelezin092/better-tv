@@ -109,7 +109,7 @@ public class AgentTest {
     @Test public void anythingElseGoesToTheAi() {
         for (String s : new String[] {"Abre o YouTube e procura receita de bolo", "não abre a Netflix", "abre o google play",
                 "abre o Globoplay", "aumenta o volume para 20", "como aumenta o volume", "qual o próximo jogo do Sport",
-                "para que serve o sal", "para", "qual a música mais ouvida", "abre a janela", "", "vai chover amanhã"}) {
+                "para que serve o sal", "para", "qual a música mais ouvida", "abre a janela", ""}) {
             assertEquals(s, "IA", direct(s));
         }
     }

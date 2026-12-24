@@ -210,3 +210,11 @@ Uma vez por dia, a TV pergunta ao GitHub se saiu uma versão nova e avisa na tel
 Versão nova do better-tv
 Abra o INSTALL no computador para atualizar.
 Atualização
+Cara.
+Coroa.
+Chance de chuva hoje: %1$s%%.
+Chance de chuva amanhã: %1$s%%.
+Máxima de %1$s, mínima de %2$s.
+Última leitura, de até 3 horas atrás. %1$s
+O clima não está disponível agora. Veja se o app Clima está instalado e abre.
+O clima está demorando para chegar. Tente de novo daqui a um minuto.

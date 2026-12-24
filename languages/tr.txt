@@ -230,6 +230,14 @@ TV günde bir kez GitHub'a yeni sürüm çıkıp çıkmadığını sorar ve ana 
 better-tv'nin yeni sürümü
 Güncellemek için bilgisayarda INSTALL dosyasını açın.
 Güncelleme
+Tura.
+Yazı.
+Bugün yağmur ihtimali: %%%1$s.
+Yarın yağmur ihtimali: %%%1$s.
+En yüksek %1$s, en düşük %2$s.
+Son ölçüm, en fazla 3 saat önce. %1$s
+Hava durumu şu anda alınamıyor. Hava Durumu uygulamasının yüklü olduğunu ve açıldığını kontrol edin.
+Hava durumunun gelmesi çok uzun sürüyor. Bir dakika sonra tekrar deneyin.
 [C]
 %1$s · şimdi
 %1$s · yarın
@@ -472,6 +480,14 @@ tomorrow|yarınki takvimim|yarın takvimimde ne var|yarın neyim var|yarınki et
 nextweek|gelecek haftaki takvimim|gelecek hafta neyim var|haftaya neyim var|gelecek haftaki programım
 week|bu haftaki takvimim|haftalık takvimim|bu hafta neyim var|yaklaşan etkinliklerim|bu haftaki programım
 today|takvimim|bugünkü takvimim|takvim|bugün takvimimde ne var|bugün neyim var|bugünkü etkinliklerim|bugünkü programım
+time|saat kaç|saat kaç oldu|şu an saat kaç|şimdi saat kaç|saati söyle|bana saati söyle|saatin kaç olduğunu söyle
+date|bugün günlerden ne|günlerden ne|bugün hangi gün|bugün hangi gündeyiz|hangi gündeyiz|bugün ayın kaçı|ayın kaçı|bugünün tarihi|bugünün tarihi ne|bugünün tarihi nedir
+weather|hava durumu|hava durumu nasıl|hava durumunu söyle|hava nasıl|hava bugün nasıl|bugün hava nasıl|bugün hava nasıl olacak|şu an hava nasıl|dışarıda hava nasıl|bugün hava durumu|bugün hava durumu nasıl|bugünkü hava durumu|bugünün hava durumu|hava kaç derece|bugün hava kaç derece|şu an hava kaç derece|dışarısı kaç derece|yağmur yağıyor mu|şu an yağmur yağıyor mu
+forecast|yarın hava nasıl|yarın hava nasıl olacak|hava yarın nasıl|hava yarın nasıl olacak|yarın hava durumu|yarın hava durumu nasıl|yarınki hava durumu|yarınki hava durumu nasıl|yarının hava durumu|yarın hava kaç derece|yarın hava kaç derece olacak
+rain|yağmur yağacak mı|bugün yağmur yağacak mı|bugün yağmur yağar mı|bugün yağmur var mı|yağmur var mı|yağmur ihtimali|bugün yağmur ihtimali|yağmur yağma ihtimali|bugün yağmur yağma ihtimali
+rainnext|yarın yağmur yağacak mı|yarın yağmur yağar mı|yarın yağmur var mı|yarın yağmur ihtimali|yarın yağmur yağma ihtimali
+coin|yazı tura|yazı tura at|yazı tura atalım|yazı mı tura mı|bozuk para at
+dice|zar at|bir zar at|zar atar mısın|zar salla
 off|# dakika sonra televizyonu kapat|# dakika sonra tv yi kapat|televizyonu # dakika sonra kapat|tv yi # dakika sonra kapat
 warn|# dakika sonra haber ver|# dakika sonra hatırlat|# dakikalık zamanlayıcı|# dakikalık zamanlayıcı kur|zamanlayıcı # dakika
 left|ne kadar kaldı|kaç dakika kaldı|zamanlayıcıda ne kadar kaldı
@@ -491,6 +507,11 @@ fresh|haber|skor|sonuç|kim kazandı|fiyat|ne kadar eder|kaç para|kur|dolar|bit
 known| hava durumu| hava nasıl| hava kaç derece| hava sıcak| hava soğuk|yağmur yağ|yağmur var|yağmurlu|sıcaklık|günlerden ne|bugün ayın kaçı
 later|# dakika sonra|#dk sonra|# saat sonra| yarım saat sonra| çeyrek saat sonra| bir buçuk saat sonra| birkaç dakika sonra| bir dakika sonra| iki dakika sonra| üç dakika sonra| dört dakika sonra| beş dakika sonra| altı dakika sonra| yedi dakika sonra| sekiz dakika sonra| dokuz dakika sonra| on dakika sonra| on beş dakika sonra| yirmi dakika sonra| otuz dakika sonra| bir saat sonra| iki saat sonra| üç saat sonra| dört saat sonra| beş saat sonra| altı saat sonra| yedi saat sonra| sekiz saat sonra| dokuz saat sonra| on saat sonra
 mine|hatırlat
+sum|* kaç eder|* kaç yapar|* kaç|* kaçtır|* ne eder|* eşittir|* hesapla|hesapla *
+plus|artı
+minus|eksi
+times|çarpı|kere
+over|bölü
 [N]
 Filtre kahve|Ev yapımı ekmek|Sabah esnemesi|Dünyanın kuşları|Sokak pazarları|Evde sebze bahçesi|Sabah cazı|Klasik çizgi filmler|Orman yürüyüşü 4K|Kolay yoga|Menemen tarifi|Sahilde gün doğumu 4K|Akustik gitar|Hayvanlar hakkında ilginç bilgiler|Şehirde bisiklet turu 4K
 Nasıl yapılır|Kolay kek tarifi|Sihirbazlık sırları|Evde bilim deneyleri|Tren kabin yolculuğu 4K|Kolay origami|Tarihi şehirler|Mercan resifi 4K|En güzel goller|Ahşap projeleri|Nadir müzik aletleri|Uçak kalkışı kokpit|Dev domino|Sevimli yavru hayvanlar|Manzara resmi yapımı

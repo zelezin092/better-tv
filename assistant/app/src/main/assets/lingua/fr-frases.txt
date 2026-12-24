@@ -10,6 +10,14 @@ tomorrow|mon agenda de demain|mon agenda demain|qu'est-ce que j'ai demain|j'ai q
 nextweek|mon agenda de la semaine prochaine|mon agenda la semaine prochaine|qu'est-ce que j'ai la semaine prochaine|j'ai quoi la semaine prochaine
 week|mon agenda de la semaine|mon agenda cette semaine|qu'est-ce que j'ai cette semaine|j'ai quoi cette semaine|mes prochains rendez-vous
 today|mon agenda|mon agenda d'aujourd'hui|mon agenda aujourd'hui|agenda|qu'est-ce que j'ai aujourd'hui|j'ai quoi aujourd'hui|mes rendez-vous d'aujourd'hui
+time|quelle heure est-il|quelle heure est-il maintenant|quelle heure il est|il est quelle heure|dis-moi l'heure|dis-moi quelle heure il est|donne-moi l'heure|tu as l'heure|est-ce que tu as l'heure
+date|quel jour on est|quel jour on est aujourd'hui|quel jour est-on|quel jour sommes-nous|quel jour sommes-nous aujourd'hui|on est quel jour|on est quel jour aujourd'hui|quelle date sommes-nous|quelle date on est|quelle est la date|quelle est la date d'aujourd'hui|quelle est la date du jour|on est le combien|on est le combien aujourd'hui|date d'aujourd'hui|la date d'aujourd'hui
+weather|météo|la météo|quel temps fait-il|quel temps fait-il aujourd'hui|quel temps fait-il maintenant|quel temps fait-il dehors|quel temps il fait|quel temps fera-t-il aujourd'hui|il fait quel temps|il fait quel temps aujourd'hui|météo du jour|la météo du jour|météo aujourd'hui|la météo aujourd'hui|météo d'aujourd'hui|la météo d'aujourd'hui|quelle est la météo|quelle est la météo aujourd'hui|quelle est la météo du jour|quelle est la météo d'aujourd'hui|le temps aujourd'hui|prévisions météo|quelle est la température|quelle température fait-il|quelle température il fait|il fait combien de degrés|combien de degrés fait-il|est-ce qu'il pleut|est-ce qu'il pleut maintenant
+forecast|quel temps fera-t-il demain|quel temps fait-il demain|quel temps va-t-il faire demain|quel temps il fera demain|il fera quel temps demain|il fait quel temps demain|météo demain|météo de demain|météo pour demain|la météo demain|la météo de demain|la météo pour demain|quelle est la météo demain|quelle est la météo de demain|quelle est la météo pour demain|le temps demain|prévisions météo pour demain|quelle température fera-t-il demain
+rain|est-ce qu'il va pleuvoir|est-ce qu'il va pleuvoir aujourd'hui|va-t-il pleuvoir|va-t-il pleuvoir aujourd'hui|il va pleuvoir|il va pleuvoir aujourd'hui|est-ce qu'il pleut aujourd'hui|est-ce qu'il pleuvra aujourd'hui|risque de pluie|risque de pluie aujourd'hui|probabilité de pluie|probabilité de pluie aujourd'hui|quel est le risque de pluie|quel est le risque de pluie aujourd'hui|quelle est la probabilité de pluie|quelle est la probabilité de pluie aujourd'hui
+rainnext|est-ce qu'il va pleuvoir demain|va-t-il pleuvoir demain|il va pleuvoir demain|demain il va pleuvoir|est-ce qu'il pleut demain|est-ce qu'il pleuvra demain|il pleut demain|risque de pluie demain|risque de pluie pour demain|probabilité de pluie demain|probabilité de pluie pour demain|quel est le risque de pluie demain|quelle est la probabilité de pluie demain
+coin|lance une pièce|lance une pièce en l'air|jette une pièce|lancer une pièce|pile ou face|joue à pile ou face|on joue à pile ou face
+dice|lance un dé|lance le dé|jette un dé|jette le dé|lancer un dé
 off|éteins la tv dans # minutes|éteins la télé dans # minutes|éteindre la tv dans # minutes
 warn|préviens-moi dans # minutes|minuteur de # minutes|mets un minuteur de # minutes|minuteur # minutes|rappelle-moi dans # minutes
 left|combien de temps reste-t-il|il reste combien de temps|combien de temps il reste
@@ -29,3 +37,8 @@ fresh|actualité|nouvelles|score|résultat|qui a gagné|prix|combien coûte|cour
 known| pleuvoir| pleut | pleuvra| pluie | météo |température|quel temps fait|quel temps fera|quel temps va|le temps aujourd'hui|le temps demain|quel jour on est|quel jour sommes|on est quel jour|date d'aujourd'hui
 later| dans #min | dans #h | dans # minute| dans # heure| dans une demi-heure| dans un quart d'heure| dans quelques minutes| dans une minute| dans deux minute| dans trois minute| dans quatre minute| dans cinq minute| dans six minute| dans sept minute| dans huit minute| dans neuf minute| dans dix minute| dans quinze minute| dans vingt minute| dans trente minute| dans une heure| dans deux heure| dans trois heure| dans quatre heure| dans cinq heure| dans six heure| dans sept heure| dans huit heure| dans neuf heure| dans dix heure
 mine|rappelle-moi|rappelez-moi|me rappeler|me rappelles
+sum|combien font *|combien fait *|combien ça fait *|calcule *|quel est le résultat de *|* ça fait combien|* font combien|* fait combien|* égale|* égal
+plus|plus
+minus|moins
+times|fois|multiplié par
+over|divisé par

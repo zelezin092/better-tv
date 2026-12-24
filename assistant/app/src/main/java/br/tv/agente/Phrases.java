@@ -11,7 +11,8 @@ import java.util.regex.Pattern;
 /**
  * The plain commands in the languages other than Portuguese, from assets/lingua/xx-frases.txt. Each line is a job and the
  * whole sentences for it: "youtube|search * on youtube". * is any text and # a number. What is not there goes to Gemini.
- * "fresh", "known" and "later" are not jobs but pieces to look for in a sentence; a space at the start or the end of one counts.
+ * The lines of PIECES are not jobs: most are pieces to look for in a sentence, where a space at the start or the end counts;
+ * "sum" is what can be around a sum, and the four after it the words between its numbers, all for {@link Quick}.
  */
 final class Phrases {
     private static final class Form {
@@ -36,7 +37,7 @@ final class Phrases {
         }
     }
 
-    private static final List<String> PIECES = List.of("fresh", "known", "later", "mine");
+    static final List<String> PIECES = List.of("fresh", "known", "later", "mine", "sum", "plus", "minus", "times", "over");
     /** "Anota qué día viene": without its accent it would look like "anota que". */
     private static final Pattern WHAT = Pattern.compile("(?iu)^\\P{L}*\\p{L}+\\s+qué(?!\\p{L})");
     private static List<String> from = List.of();
@@ -78,7 +79,27 @@ final class Phrases {
             Shortcuts.Command c = command(f.job, m.groupCount() == 0 ? "" : m.group(1).trim(), question, apps);
             if (c != null) return c;
         }
-        return null;
+        return Quick.sum(question);
+    }
+
+    /** What is around a sum, with a 1 in its place. */
+    static boolean sum(String around) {
+        for (Form f : forms()) {
+            Matcher m = f.job.equals("sum") ? f.pattern.matcher(around) : null;
+            // Only the 1: "what is minus 5 plus 3" is another sum.
+            if (m != null && m.matches() && m.group(1).trim().equals("1")) return true;
+        }
+        return false;
+    }
+
+    /** The words of one of the lists, as {@link #plain} leaves them. */
+    static List<String> words(String job) {
+        List<String> out = new ArrayList<>();
+        for (String line : L.phrases()) {
+            String[] all = line.split("\\|");
+            if (all[0].equals(job)) for (int i = 1; i < all.length; i++) out.add(plain(all[i]));
+        }
+        return out;
     }
 
     /** What the sentence asks to write down, with a time in it or not; null when it is not a note. */
@@ -130,6 +151,14 @@ final class Phrases {
             case "tomorrow": return new Shortcuts.Command(Agenda.TOOL, "quando", "amanha", "");
             case "week": return new Shortcuts.Command(Agenda.TOOL, "quando", "semana", "");
             case "nextweek": return new Shortcuts.Command(Agenda.TOOL, "quando", Agenda.NEXT, "");
+            case "time": return Quick.command(Quick.TIME);
+            case "date": return Quick.command(Quick.DATE);
+            case "weather": return Quick.command(Quick.WEATHER);
+            case "forecast": return Quick.command(Quick.FORECAST);
+            case "rain": return Quick.command(Quick.RAIN);
+            case "rainnext": return Quick.command(Quick.RAIN_NEXT);
+            case "coin": return Quick.command(Quick.COIN);
+            case "dice": return Quick.command(Quick.DICE);
             case "warn": return timer(Countdown.WARN, part);
             case "off": return timer(Countdown.OFF, part);
             case "left": return timer(Countdown.LEFT, "0");

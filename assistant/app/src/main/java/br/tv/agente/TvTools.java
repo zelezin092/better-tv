@@ -124,6 +124,8 @@ final class TvTools implements Skills.Tools {
                 return Agenda.answer(activity, text(in, "quando"));
             case Countdown.TOOL:
                 return Countdown.run(activity, text(in, "acao"), String.valueOf(in.get("minutos")));
+            case Quick.TOOL:
+                return Quick.run(activity, text(in, "tipo"), String.valueOf(in.get("resposta")));
             case Notes.TOOL: {
                 // Erasing all of them is only for the panel, which asks first.
                 String what = text(in, "acao"), about = in.get("texto") == null ? "" : String.valueOf(in.get("texto"));

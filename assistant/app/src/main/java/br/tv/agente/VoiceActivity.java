@@ -471,9 +471,14 @@ public final class VoiceActivity extends Activity {
                     if (!asks) shown = Notes.run(this, Notes.CLEAR, "");
                 } else if (c != null) {
                     // The app that was playing gets the sound back before it is told to play or pause.
-                    timer = c.tool.equals(Countdown.TOOL) || c.tool.equals(Notes.TOOL);
+                    timer = c.tool.equals(Countdown.TOOL) || c.tool.equals(Notes.TOOL) || c.tool.equals(Quick.TOOL);
                     own = timer || c.tool.equals(Agenda.TOOL);
                     if (!own) audio.abandonAudioFocusRequest(focus);
+                    if (c.tool.equals(Quick.TOOL) && Quick.slow(c.input.get("tipo"))) main.post(() -> {
+                        if (mine != turn || isDestroyed()) return;
+                        show(L.t("Pensando"));
+                        wave.mode(WaveView.THINK);
+                    });
                     String result = new TvTools(this, () -> opening = true, () -> { }).run(c.tool, c.input);
                     shown = own ? result : c.shown;
                     // Kept as a note because there is no AI to set the timer: it must not look as if the TV would warn.
