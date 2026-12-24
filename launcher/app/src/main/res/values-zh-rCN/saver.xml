@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saver_change">更换场景间隔</string>
+    <string name="saver_change_help">仅在选择“给我惊喜”时：会自动换成另一个场景。</string>
+    <string name="saver_night">夜间</string>
+    <string name="saver_night_help">在这段时间里，黑色背景上只有一个暗淡的时钟。电视保持开启。</string>
+    <string name="saver_night_hours">%1$s 至 %2$s</string>
+</resources>

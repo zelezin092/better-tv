@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saver_change">장면 바꾸는 간격</string>
+    <string name="saver_change_help">‘깜짝 선택’일 때만: 다른 장면으로 저절로 바뀝니다.</string>
+    <string name="saver_night">밤에는</string>
+    <string name="saver_night_help">이 시간에는 검은 화면에 어두운 시계만 나옵니다. TV는 켜져 있습니다.</string>
+    <string name="saver_night_hours">%1$s~%2$s</string>
+</resources>

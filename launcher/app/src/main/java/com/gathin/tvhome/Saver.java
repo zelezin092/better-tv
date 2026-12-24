@@ -8,10 +8,18 @@ import java.util.Random;
 /** Local change: what the owner chose for the screensaver, in SaverSettingsActivity. */
 final class Saver {
     static final String SCENE = "saver_scene", COLOUR = "saver_colour", SPEED = "saver_speed", LIGHT = "saver_light",
-            CLOCK = "saver_clock", SIZE = "saver_clock_size", WEATHER = "saver_weather", IDLE = "saver_idle_minutes";
+            CLOCK = "saver_clock", SIZE = "saver_clock_size", WEATHER = "saver_weather", IDLE = "saver_idle_minutes",
+            CHANGE = "saver_change_minutes", NIGHT = "saver_night";
     static final String SURPRISE = "SURPRISE";
     /** Minutes without a key on Home; 0 is never. */
     static final int[] MINUTES = {0, 1, 2, 3, 5, 10, 15, 30};
+    /** Minutes until "Surprise me" brings another scene in by itself; 0 is never. */
+    static final int[] CHANGES = {0, 5, 10, 20, 30, 60};
+    private static final int CHANGE_STARTS = 20;
+    /** The night on offer: the hour it begins and the hour it is over. The first is no night at all. */
+    static final int[][] NIGHTS = {{0, 0}, {22, 6}, {23, 7}, {0, 8}};
+    /** How much of the light the night takes away, at the least. */
+    private static final float NIGHT_SHADE = .8f;
     static final int[] LIGHTS = {40, 60, 80, 100};
     static final float[] SPEEDS = {.55f, 1, 1.7f}, SIZES = {.7f, 1, 1.3f};
     /** 0 is the scene's own colours. */
@@ -52,6 +60,8 @@ final class Saver {
     final Scene scene;
     final int colour, light;
     final float speed, size;
+    /** Minutes, as in CHANGES, and a place in NIGHTS. */
+    final int change, night;
 
     /** themes: what the theme asks for, until the owner picks a scene. */
     Saver(SharedPreferences p, Scene themes) {
@@ -64,6 +74,8 @@ final class Saver {
         clock = p.getBoolean(CLOCK, true);
         size = SIZES[within(p.getInt(SIZE, 1), SIZES.length)];
         weather = p.getBoolean(WEATHER, true);
+        change = Math.max(0, p.getInt(CHANGE, CHANGE_STARTS));
+        night = within(p.getInt(NIGHT, 0), NIGHTS.length);
     }
 
     static Scene themes(Config c) { return c.clockWallpaper ? Scene.WALLPAPER : c.clockGlow ? Scene.GLOW : Scene.BLACK; }
@@ -81,14 +93,42 @@ final class Saver {
         return Scene.values()[i < kinds - 1 ? i : i + random.nextInt(Scene.values().length - i)];
     }
 
+    /** Another surprise, never the one on screen. */
+    static Scene next(Random random, Scene now) {
+        Scene s;
+        do s = surprise(random); while (s == now);
+        return s;
+    }
+
+    /** Whether this minute of the day is in the night of that choice; most nights go past midnight. */
+    static boolean night(int minuteOfDay, int choice) {
+        int[] hours = NIGHTS[within(choice, NIGHTS.length)];
+        int from = hours[0] * 60, to = hours[1] * 60;
+        return from <= to ? minuteOfDay >= from && minuteOfDay < to : minuteOfDay >= from || minuteOfDay < to;
+    }
+
+    /**
+     * The scene to put in place of the one on screen, or null to leave it: black when the night begins, the owner's when it
+     * is over, and another surprise when this one has had its minutes.
+     */
+    Scene due(Random random, Scene now, boolean wasNight, boolean isNight, int minutes) {
+        if (isNight != wasNight) return isNight ? Scene.BLACK : surprise ? next(random, now) : scene;
+        return surprise && !isNight && change > 0 && minutes >= change ? next(random, now) : null;
+    }
+
+    /** How dark the shade over everything is, from 0 to 1. */
+    float shade(boolean isNight) { return Math.max(1 - light / 100f, isNight ? NIGHT_SHADE : 0); }
+
     static int within(int i, int count) { return Math.max(0, Math.min(count - 1, i)); }
 
     static int minutes(SharedPreferences p, int themes) { return Math.max(0, p.getInt(IDLE, themes)); }
 
     /** The place on the slider that is nearest from below. */
-    static int minutesAt(int minutes) {
+    static int minutesAt(int minutes) { return at(MINUTES, minutes); }
+
+    static int at(int[] places, int minutes) {
         int at = 0;
-        while (at < MINUTES.length - 1 && MINUTES[at + 1] <= minutes) at++;
+        while (at < places.length - 1 && places[at + 1] <= minutes) at++;
         return at;
     }
 }

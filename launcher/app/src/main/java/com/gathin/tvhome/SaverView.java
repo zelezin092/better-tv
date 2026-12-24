@@ -86,6 +86,7 @@ final class SaverView extends View implements Choreographer.FrameCallback {
         tints = new PorterDuffColorFilter[own.length];
         for (int i = 0; i < own.length; i++) tints[i] = new PorterDuffColorFilter(own[i], PorterDuff.Mode.SRC_IN);
         if (scene.window()) river().look(colour, scene.town);
+        else if (river != null && !river.example) river = null;   // its houses are 3 MB, for nothing until the next window
         invalidate();
         ask();
     }

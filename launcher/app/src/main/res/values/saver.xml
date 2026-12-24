@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saver_change">Change scene every</string>
+    <string name="saver_change_help">Only with Surprise me: another scene comes in by itself.</string>
+    <string name="saver_night">At night</string>
+    <string name="saver_night_help">In these hours, only a dim clock on black. The TV stays on.</string>
+    <string name="saver_night_hours">%1$s to %2$s</string>
+</resources>

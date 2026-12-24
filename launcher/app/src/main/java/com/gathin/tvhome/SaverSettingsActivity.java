@@ -16,6 +16,9 @@ import android.widget.TextClock;
 import android.widget.TextView;
 
 import java.io.File;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.function.IntFunction;
 
 /** Local change: the screensaver's scene, colours, clock and when it starts, with a live preview. */
 public final class SaverSettingsActivity extends LauncherSettingsActivity {
@@ -26,6 +29,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
 
     private Saver.Scene themes = Saver.Scene.GLOW;
     private int themesMinutes;
+    private String clockFormat;
     private File wallpaper;
     private SaverView view;
     private ImageView picture;
@@ -41,6 +45,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
     void fill(Config config) {
         themes = Saver.themes(config);
         themesMinutes = config.homeIdleClockMinutes;
+        clockFormat = config.clockFormat;
         if (!config.wallpapers.isEmpty()) wallpaper = config.wallpapers.get(0);
         // Left and Right try the scenes one after the other; OK shows them all.
         Row scene = row(R.string.saver_scene, 0, R.string.saver_scene_help, () -> sceneName(sceneAt()), () -> {
@@ -54,11 +59,14 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
             if (e.getAction() == KeyEvent.ACTION_DOWN) pickScene(Math.floorMod(sceneAt() + step(key), count));
             return true;
         });
+        slider(R.string.saver_change, R.string.saver_change_help, Saver.CHANGES.length, () -> Saver.at(Saver.CHANGES, saver().change),
+                i -> choices.edit().putInt(Saver.CHANGE, Saver.CHANGES[i]).apply(), () -> saver().change == 0 ? getString(R.string.off) : minutes(saver().change));
         list(R.string.saver_colour, R.string.saver_colour_help, Saver.COLOUR, 0, COLOURS);
         list(R.string.saver_speed, R.string.saver_speed_help, Saver.SPEED, 1, SPEEDS);
         slider(R.string.saver_light, R.string.saver_light_help, Saver.LIGHTS.length,
                 () -> Saver.within(choices.getInt(Saver.LIGHT, Saver.LIGHTS.length - 1), Saver.LIGHTS.length),
                 i -> choices.edit().putInt(Saver.LIGHT, i).apply(), () -> saver().light + "%");
+        list(R.string.saver_night, R.string.saver_night_help, Saver.NIGHT, 0, Saver.NIGHTS.length, this::nightName);
         toggle(R.string.saver_clock, R.string.saver_clock_help, () -> saver().clock ? 1 : 0,
                 () -> choices.edit().putBoolean(Saver.CLOCK, !saver().clock).apply());
         list(R.string.saver_clock_size, R.string.saver_clock_size_help, Saver.SIZE, 1, SIZES);
@@ -66,10 +74,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
                 () -> choices.edit().putBoolean(Saver.WEATHER, !saver().weather).apply());
         slider(R.string.saver_idle, R.string.saver_idle_help, Saver.MINUTES.length,
                 () -> Saver.minutesAt(Saver.minutes(choices, themesMinutes)),
-                i -> choices.edit().putInt(Saver.IDLE, Saver.MINUTES[i]).apply(), () -> {
-                    int m = Saver.minutes(choices, themesMinutes);
-                    return m == 0 ? getString(R.string.saver_never) : m + " min";
-                });
+                i -> choices.edit().putInt(Saver.IDLE, Saver.MINUTES[i]).apply(), () -> minutes(Saver.minutes(choices, themesMinutes)));
         row(R.string.saver_try, 0, R.string.saver_try_help, null, () -> open(new Intent(this, ClockActivity.class)));
         row(R.string.fireworks_label, 0, R.string.fireworks_help, null, () -> open(new Intent(this, FireworksActivity.class)));
         toggle(R.string.virada_label, R.string.virada_help, () -> Virada.on(choices) ? 1 : 0,
@@ -106,11 +111,26 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
         refresh();
     }
 
+    private String minutes(int m) { return m == 0 ? getString(R.string.saver_never) : m + " min"; }
+
+    private String nightName(int i) {
+        return i == 0 ? getString(R.string.off) : getString(R.string.saver_night_hours, hour(Saver.NIGHTS[i][0]), hour(Saver.NIGHTS[i][1]));
+    }
+
+    private String hour(int h) {
+        return LocalTime.of(h, 0).format(DateTimeFormatter.ofPattern(ClockFormat.is24(this, clockFormat) ? "HH:mm" : "h:mm a",
+                getResources().getConfiguration().getLocales().get(0)));
+    }
+
     private void list(int label, int help, String key, int starts, int[] names) {
-        row(label, 0, help, () -> getString(names[Saver.within(choices.getInt(key, starts), names.length)]), () -> {
-            String[] n = new String[names.length];
-            for (int i = 0; i < n.length; i++) n[i] = getString(names[i]);
-            sheet(label, null, n, Saver.within(choices.getInt(key, starts), names.length), i -> {
+        list(label, help, key, starts, names.length, i -> getString(names[i]));
+    }
+
+    private void list(int label, int help, String key, int starts, int count, IntFunction<String> name) {
+        row(label, 0, help, () -> name.apply(Saver.within(choices.getInt(key, starts), count)), () -> {
+            String[] n = new String[count];
+            for (int i = 0; i < n.length; i++) n[i] = name.apply(i);
+            sheet(label, null, n, Saver.within(choices.getInt(key, starts), count), i -> {
                 choices.edit().putInt(key, i).apply();
                 changed();
                 refresh();

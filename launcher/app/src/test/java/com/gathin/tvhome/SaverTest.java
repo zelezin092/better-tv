@@ -1,11 +1,124 @@
 package com.gathin.tvhome;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+
+import android.content.SharedPreferences;
 
 import org.junit.Test;
 
+import java.lang.reflect.Proxy;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+
 public class SaverTest {
+    /** What the owner chose, as {key, value, key, value...}; the rest is as it comes. */
+    private static Saver saver(Object... choices) {
+        Map<Object, Object> saved = new HashMap<>();
+        for (int i = 0; i < choices.length; i += 2) saved.put(choices[i], choices[i + 1]);
+        return new Saver((SharedPreferences) Proxy.newProxyInstance(SaverTest.class.getClassLoader(), new Class<?>[] {SharedPreferences.class},
+                (proxy, method, args) -> saved.getOrDefault(args[0], args[1])), Saver.Scene.GLOW);
+    }
+
+    @Test public void theNextSurpriseIsNeverTheOneOnScreen() {
+        int rounds = 20_000, windows = 0, others = 0;
+        Set<Saver.Scene> seen = EnumSet.noneOf(Saver.Scene.class);
+        Random random = new Random(11);
+        Saver.Scene now = Saver.Scene.BLACK;
+        for (int i = 0; i < rounds; i++) {
+            Saver.Scene next = Saver.next(random, now);
+            assertNotEquals(now, next);
+            seen.add(next);
+            if (!now.window()) {
+                others++;
+                if (next.window()) windows++;
+            }
+            now = next;
+        }
+        assertEquals(Saver.Scene.values().length, seen.size());
+        assertEquals(1.0 / Saver.Scene.RECIFE.ordinal(), windows / (double) others, .01);   // one kind among those left
+    }
+
+    @Test public void theNightBeginsAndEndsOnItsHour() {
+        int[][] nights = {{1, 22 * 60, 6 * 60}, {2, 23 * 60, 7 * 60}, {3, 0, 8 * 60}};
+        for (int[] n : nights) {
+            assertTrue(Saver.night(n[1], n[0]) && Saver.night(n[2] - 1, n[0]));
+            assertFalse(Saver.night(Math.floorMod(n[1] - 1, 1440), n[0]) || Saver.night(n[2], n[0]));
+            int minutes = 0;
+            for (int m = 0; m < 1440; m++) if (Saver.night(m, n[0])) minutes++;
+            assertEquals(8 * 60, minutes);
+        }
+        assertTrue(Saver.night(23 * 60 + 59, 1) && Saver.night(0, 1) && Saver.night(23 * 60 + 59, 2) && Saver.night(0, 2));
+        assertFalse(Saver.night(23 * 60 + 59, 3));
+        for (int m = 0; m < 1440; m++) assertFalse(Saver.night(m, 0));
+    }
+
+    @Test public void withoutChoicesThereIsNoNightAndASurpriseLastsTwentyMinutes() {
+        Saver s = saver();
+        assertEquals(0, s.night);
+        assertEquals(20, s.change);
+        assertEquals(0, s.shade(false), 0);
+        assertNull(s.due(new Random(1), s.scene, false, false, 10_000));   // the scene that was picked stays
+    }
+
+    @Test public void valuesOutOfRangeAreBroughtBack() {
+        assertEquals(0, saver(Saver.CHANGE, -5).change);
+        assertEquals(0, saver(Saver.NIGHT, -1).night);
+        assertEquals(Saver.NIGHTS.length - 1, saver(Saver.NIGHT, 99).night);
+        assertFalse(Saver.night(12 * 60, -1));
+        assertTrue(Saver.night(60, 99));
+        for (int i = 0; i < Saver.CHANGES.length; i++) assertEquals(i, Saver.at(Saver.CHANGES, Saver.CHANGES[i]));
+        assertEquals(0, Saver.at(Saver.CHANGES, 1));
+        assertEquals(2, Saver.at(Saver.CHANGES, 19));
+        assertEquals(Saver.CHANGES.length - 1, Saver.at(Saver.CHANGES, 500));
+    }
+
+    @Test public void theNightIsDimWhateverTheBrightness() {
+        float[] day = {.6f, .4f, .2f, 0}, night = {.8f, .8f, .8f, .8f};
+        for (int i = 0; i < Saver.LIGHTS.length; i++) {
+            assertEquals(day[i], saver(Saver.LIGHT, i).shade(false), .001f);
+            assertEquals(night[i], saver(Saver.LIGHT, i).shade(true), .001f);
+        }
+    }
+
+    /** Three days without a key, minute by minute as ClockScene does; how many times the scene changed. */
+    private static int days(Saver s, int choice) {
+        Random random = new Random(5);
+        Saver.Scene now = s.now(random);
+        boolean night = false;
+        int minutes = 0, changes = 0;
+        for (int m = 12 * 60; m < 12 * 60 + 3 * 1440; m++) {
+            boolean dark = Saver.night(m % 1440, choice);
+            Saver.Scene next = s.due(random, now, night, dark, minutes);
+            if (next != null) {
+                if (!dark) assertNotEquals(now, next);
+                now = next;
+                night = dark;
+                minutes = 0;
+                changes++;
+            }
+            if (dark) assertEquals(Saver.Scene.BLACK, now);
+            else if (!s.surprise) assertEquals(s.scene, now);
+            minutes++;
+        }
+        return changes;
+    }
+
+    @Test public void daysOfScenesAndNights() {
+        assertEquals(6, days(saver(Saver.SCENE, "SNOW", Saver.NIGHT, 1), 1));
+        assertEquals(0, days(saver(Saver.SCENE, "SNOW"), 0));
+        assertEquals(0, days(saver(Saver.SCENE, Saver.SURPRISE, Saver.CHANGE, 0), 0));
+        assertEquals(6, days(saver(Saver.SCENE, Saver.SURPRISE, Saver.CHANGE, 0, Saver.NIGHT, 3), 3));
+        assertEquals(3 * 72 - 1, days(saver(Saver.SCENE, Saver.SURPRISE), 0));
+        assertEquals(3 * 288 - 1, days(saver(Saver.SCENE, Saver.SURPRISE, Saver.CHANGE, 5), 0));
+    }
+
     @Test public void anUnknownSceneFollowsTheTheme() {
         assertEquals(Saver.Scene.SNOW, Saver.named("SNOW", Saver.Scene.GLOW));
         assertEquals(Saver.Scene.GLOW, Saver.named("", Saver.Scene.GLOW));

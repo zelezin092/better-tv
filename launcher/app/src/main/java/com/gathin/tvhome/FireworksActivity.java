@@ -24,13 +24,11 @@ public final class FireworksActivity extends Activity {
     private static final int PREVIEW_SECONDS = 15;
 
     private final Handler main = new Handler(Looper.getMainLooper());
-    private final Runnable idle = this::finish, tick = this::count;
+    private final Runnable idle = this::finish;
+    /** One or the other: the fireworks of the remote, or the countdown. */
     private FireworksView sky;
-    private TextView words, number;
-    private boolean virada;
-    /** Added to the clock; only the preview has one. */
-    private Duration shift = Duration.ZERO;
-    private boolean counted, back;
+    private ViradaView virada;
+    private boolean back;
 
     @Override
     protected void attachBaseContext(android.content.Context base) {
@@ -42,47 +40,36 @@ public final class FireworksActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);   // it always ends by itself
-        FrameLayout screen = new FrameLayout(this);
-        screen.setBackgroundColor(0xFF000000);
-        sky = new FireworksView(this);
-        screen.addView(sky);
-        virada = getIntent().getBooleanExtra(VIRADA, false);
-        if (virada && getIntent().getBooleanExtra(PREVIEW, false)) {
-            LocalDateTime now = LocalDateTime.now();
-            shift = Duration.between(now, LocalDateTime.of(now.getYear() + 1, 1, 1, 0, 0).minusSeconds(PREVIEW_SECONDS));
-        }
-        number = text(170, R.font.outfit_extralight);
-        screen.addView(number, place(Gravity.CENTER, 0));
-        words = text(virada ? 44 : 20, virada ? R.font.outfit_light : R.font.outfit_regular);
-        screen.addView(words, virada ? place(Gravity.CENTER, 0) : place(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL, 44));
-        if (!virada) {
-            words.setTextColor(0xB3FFFFFF);
-            words.setText(R.string.fireworks_hint);
-            words.animate().alpha(0).setStartDelay(HINT_MS).setDuration(600);
+        FrameLayout screen;
+        if (getIntent().getBooleanExtra(VIRADA, false)) {
+            Duration shift = Duration.ZERO;
+            if (getIntent().getBooleanExtra(PREVIEW, false)) {
+                LocalDateTime now = LocalDateTime.now();
+                shift = Duration.between(now, LocalDateTime.of(now.getYear() + 1, 1, 1, 0, 0).minusSeconds(PREVIEW_SECONDS));
+            }
+            screen = virada = new ViradaView(this, shift, this::finish);
+        } else {
+            screen = new FrameLayout(this);
+            screen.setBackgroundColor(0xFF000000);
+            sky = new FireworksView(this);
+            screen.addView(sky);
+            TextView hint = ViradaView.text(this, 20, R.font.outfit_regular);
+            hint.setTextColor(0xB3FFFFFF);
+            hint.setText(R.string.fireworks_hint);
+            hint.animate().alpha(0).setStartDelay(HINT_MS).setDuration(600);
+            FrameLayout.LayoutParams low = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+            low.bottomMargin = Math.round(44 * getResources().getDisplayMetrics().density);
+            screen.addView(hint, low);
         }
         setContentView(screen);
         screen.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE);
     }
 
-    private TextView text(int size, int font) {
-        TextView t = new TextView(this);
-        t.setTextSize(size);
-        t.setTextColor(0xF2FFFFFF);
-        t.setTypeface(getResources().getFont(font));
-        t.setGravity(Gravity.CENTER);
-        return t;
-    }
-
-    private FrameLayout.LayoutParams place(int gravity, int bottom) {
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, gravity);
-        lp.bottomMargin = Math.round(bottom * getResources().getDisplayMetrics().density);
-        return lp;
-    }
-
     @Override
     protected void onResume() {
         super.onResume();
-        if (virada) count();
+        if (virada != null) virada.start();
         else main.postDelayed(idle, IDLE_MS);
     }
 
@@ -90,33 +77,9 @@ public final class FireworksActivity extends Activity {
     protected void onPause() {
         super.onPause();
         main.removeCallbacksAndMessages(null);
-        sky.auto(false);
-        sky.stop();
+        if (virada != null) virada.stop();
+        else sky.stop();
         finish();
-    }
-
-    /** Puts on screen what the time asks for, and comes back when that changes. */
-    private void count() {
-        main.removeCallbacks(tick);
-        Virada v = Virada.at(LocalDateTime.now().plus(shift));
-        if (v.phase == Virada.Phase.NONE) {
-            finish();
-            return;
-        }
-        boolean big = v.phase == Virada.Phase.NUMBERS;
-        number.setText(big ? String.valueOf(v.number) : "");
-        words.setText(big ? "" : getString(v.phase == Virada.Phase.PARTY ? R.string.virada_happy : R.string.virada_minute, v.year));
-        if (big) {
-            number.setScaleX(1.25f);
-            number.setScaleY(1.25f);
-            number.setAlpha(.2f);
-            number.animate().scaleX(1).scaleY(1).alpha(1).setDuration(350);
-        } else if (v.phase == Virada.Phase.PARTY && !counted) {
-            counted = true;
-            sky.auto(true);
-            sky.launch(Bursts.Kind.BIG, 0);
-        }
-        main.postDelayed(tick, v.nextMs);
     }
 
     @Override
@@ -141,7 +104,7 @@ public final class FireworksActivity extends Activity {
     }
 
     private boolean set(boolean first, Bursts.Kind kind, int side) {
-        if (!first || virada) return true;
+        if (!first || virada != null) return true;
         sky.launch(kind, side);
         main.removeCallbacks(idle);
         main.postDelayed(idle, IDLE_MS);

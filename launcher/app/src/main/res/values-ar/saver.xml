@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saver_change">تغيير المشهد كل</string>
+    <string name="saver_change_help">مع «فاجئني» فقط: يظهر مشهد آخر من تلقاء نفسه.</string>
+    <string name="saver_night">ليلًا</string>
+    <string name="saver_night_help">في هذه الساعات تظهر ساعة خافتة فقط على خلفية سوداء. يبقى التلفاز مشغّلًا.</string>
+    <string name="saver_night_hours">%1$s إلى %2$s</string>
+</resources>

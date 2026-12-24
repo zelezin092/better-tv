@@ -10,8 +10,8 @@ import java.time.Month;
 final class Virada {
     static final String ON = "virada_on", SHOWN = "virada_shown";
     static final int PARTY_SECONDS = 60, BIG_FROM = 10;
-    /** The longest wait: a callback counts the processor's time, and over days that and a clock put right part ways. */
-    private static final long LOOK_AGAIN_MS = 3_600_000;
+    /** The longest wait: a callback counts the processor's time, and the network may put the clock right in the last hour. */
+    private static final long LOOK_AGAIN_MS = 60_000;
 
     enum Phase { NONE, MINUTE, NUMBERS, PARTY }
 

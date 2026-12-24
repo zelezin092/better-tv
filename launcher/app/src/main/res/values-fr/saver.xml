@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saver_change">Changer de scène toutes les</string>
+    <string name="saver_change_help">Seulement avec « Surprenez-moi » : une autre scène arrive toute seule.</string>
+    <string name="saver_night">La nuit</string>
+    <string name="saver_night_help">À ces heures, juste une horloge peu lumineuse sur fond noir. La TV reste allumée.</string>
+    <string name="saver_night_hours">%1$s à %2$s</string>
+</resources>

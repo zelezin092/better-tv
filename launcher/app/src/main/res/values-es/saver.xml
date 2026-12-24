@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saver_change">Cambiar de escena cada</string>
+    <string name="saver_change_help">Solo con “Sorpréndeme”: otra escena entra por sí sola.</string>
+    <string name="saver_night">De noche</string>
+    <string name="saver_night_help">En esas horas, solo un reloj tenue sobre negro. La TV sigue encendida.</string>
+    <string name="saver_night_hours">%1$s a %2$s</string>
+</resources>

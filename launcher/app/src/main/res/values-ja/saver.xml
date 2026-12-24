@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saver_change">シーンを変える間隔</string>
+    <string name="saver_change_help">「おまかせ」のときだけ、別のシーンに自動で変わります。</string>
+    <string name="saver_night">夜間</string>
+    <string name="saver_night_help">この時間は、黒い画面に暗い時計だけが出ます。テレビはついたままです。</string>
+    <string name="saver_night_hours">%1$s～%2$s</string>
+</resources>

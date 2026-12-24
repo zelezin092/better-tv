@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saver_change">Szene wechseln alle</string>
+    <string name="saver_change_help">Nur mit „Überrasch mich“: Eine andere Szene kommt von selbst.</string>
+    <string name="saver_night">Nachts</string>
+    <string name="saver_night_help">In diesen Stunden nur eine schwache Uhr auf Schwarz. Der Fernseher bleibt an.</string>
+    <string name="saver_night_hours">%1$s bis %2$s</string>
+</resources>

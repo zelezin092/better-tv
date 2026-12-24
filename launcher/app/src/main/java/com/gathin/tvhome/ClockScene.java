@@ -6,6 +6,7 @@ import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Handler;
 import android.os.Looper;
@@ -18,6 +19,7 @@ import android.widget.TextView;
 
 import java.io.File;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
@@ -77,13 +79,24 @@ final class ClockScene {
     private String weatherFrom = "";
     private GameDay source;
     private boolean window;
+    /** Local change: what is on screen now, for how many minutes, and whether it is there for the night (Saver.due). */
+    private Saver.Scene scene;
+    private int sceneMinutes;
+    private boolean night;
+    /** clock_glow, for the times the scene is the wallpaper. */
+    private boolean themeGlow;
+    /** Local change: black under the clock while one scene gives way to another, and the shade over everything. */
+    private View cover, shade;
 
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
             moveClock();
-            shiftGlow();
-            advanceWallpaper();
+            sceneMinutes++;
+            if (!look(true)) {
+                shiftGlow();
+                advanceWallpaper();
+            }
             driftWallpaper();
             if (source != null && source.old()) source.read();
             handler.postDelayed(this, MOVE_MS);
@@ -105,6 +118,11 @@ final class ClockScene {
     }
 
     void start() {
+        if (saver != null) {
+            look(false);   // the hour may have come since the scene was chosen, or while it was stopped
+            cover.setAlpha(0f);
+            shade.setAlpha(saver.shade(night));
+        }
         content.setAlpha(0f);
         content.post(() -> {
             placeClock();
@@ -114,11 +132,12 @@ final class ClockScene {
         handler.postDelayed(tick, MOVE_MS);
         clockRefresh.start();
         if (moving != null) moving.start();
-        if ((weather != null || window) && source == null) {
+        // A window's sky follows the weather, even with the line under the clock off; a surprise may be one later.
+        if (source == null && !weatherFrom.isEmpty() && (weather != null || saver.surprise || saver.scene.window())) {
             source = GameDay.weather(ctx, weatherFrom, handler, this::showWeather);
             if (source != null) source.start();
         }
-        if (wallpaperFile != null && !wallpaperShown) loadWallpaper();
+        if (scene == Saver.Scene.WALLPAPER && wallpaperFile != null && !wallpaperShown) loadWallpaper();
     }
 
     void stop() {
@@ -128,6 +147,10 @@ final class ClockScene {
         if (source != null) source.shutdown();
         source = null;
         content.animate().cancel();
+        if (saver != null) {
+            cover.animate().cancel();
+            shade.animate().cancel();
+        }
         wallpaperGeneration++;   // a decode still running must not attach its picture to a stopped scene
     }
 
@@ -146,10 +169,9 @@ final class ClockScene {
             return;
         }
         // clock_glow false: plain black behind the clock (OLED); the clock itself still moves every minute.
-        Saver.Scene scene = choose(ctx, cfg);
-        glowOff = scene != Saver.Scene.GLOW && (scene != Saver.Scene.WALLPAPER || !cfg.clockGlow);
-        if (glowOff) ambient.setBackground(null);
-        if (scene != Saver.Scene.WALLPAPER) return;
+        themeGlow = cfg.clockGlow;
+        choose(ctx, cfg);
+        if (!saver.surprise && saver.scene != Saver.Scene.WALLPAPER) return;
         // What Home plays, and Config puts the single wallpaper in it when a theme has no collection.
         // Reading cfg.wallpaper first held the screensaver on wallpaper.jpg while Home rotated.
         if (cfg.wallpapers.isEmpty()) {
@@ -191,28 +213,20 @@ final class ClockScene {
         ambient.setTranslationY(SaverView.driftY(edgeY));
     }
 
-    /** Local change: puts the owner's choices on screen and says which scene it is this time. */
-    private Saver.Scene choose(Context ctx, Config cfg) {
+    /** Local change: puts the owner's choices on screen, once, and the first scene. */
+    private void choose(Context ctx, Config cfg) {
         this.ctx = ctx;
         saver = new Saver(ctx.getSharedPreferences(Config.SETTINGS_NAME, Context.MODE_PRIVATE), Saver.themes(cfg));
-        Saver.Scene scene = saver.now(random);
+        weatherFrom = cfg.gameDay;
         FrameLayout screen = (FrameLayout) ambient.getParent();
-        if (scene.moves) {
-            moving = new SaverView(ctx);
-            moving.show(scene, saver.colour, saver.speed);
-            screen.addView(moving, 1);
-            // Its sky follows the weather, even with the line under the clock off.
-            window = scene.window() && !cfg.gameDay.isEmpty();
-            weatherFrom = cfg.gameDay;
-        }
+        cover = black(screen, 1);
         if (saver.colour != 0) setGlow(saver.colour);
         content.setPivotX(0);
         content.setPivotY(0);
         content.setScaleX(saver.size);
         content.setScaleY(saver.size);
         if (!saver.clock) content.setVisibility(View.GONE);
-        else if (saver.weather && !cfg.gameDay.isEmpty()) {
-            weatherFrom = cfg.gameDay;
+        else if (saver.weather && !weatherFrom.isEmpty()) {
             weather = new TextView(ctx);
             weather.setTextSize(20);
             weather.setTextColor(0xB3FFFFFF);
@@ -222,12 +236,81 @@ final class ClockScene {
             weather.setVisibility(View.GONE);
             ((LinearLayout) content).addView(weather);
         }
-        if (saver.light < 100) {
-            View shade = new View(ctx);
-            shade.setBackgroundColor((255 * (100 - saver.light) / 100) << 24);
-            screen.addView(shade);
+        shade = black(screen, -1);
+        boolean dark = dark();
+        dress(dark ? Saver.Scene.BLACK : saver.now(random), dark);
+        shade.setAlpha(saver.shade(dark));
+    }
+
+    /** A black view over the whole screen that does not show yet; with no alpha it is not drawn either. */
+    private View black(FrameLayout screen, int at) {
+        View v = new View(ctx);
+        v.setBackgroundColor(0xFF000000);
+        v.setAlpha(0f);
+        v.forceHasOverlappingRendering(false);   // one colour: Android must not make a layer of the screen's size for it in every frame
+        screen.addView(v, at);
+        return v;
+    }
+
+    private boolean dark() { return Saver.night(LocalTime.now().toSecondOfDay() / 60, saver.night); }
+
+    /** Local change: the scene this minute asks for, if it is not the one on screen: at nightfall, in the morning, or another surprise. */
+    private boolean look(boolean gently) {
+        if (saver == null) return false;
+        boolean dark = dark();
+        Saver.Scene next = saver.due(random, scene, night, dark, sceneMinutes);
+        if (next == null) return false;
+        if (gently) change(next, dark);
+        else dress(next, dark);
+        return true;
+    }
+
+    /** One scene fades to black and the next comes out of it, while the clock is on its way to its new place (moveClock). */
+    private void change(Saver.Scene next, boolean dark) {
+        shade.animate().alpha(saver.shade(dark)).setDuration(900);
+        cover.animate().alpha(1f).setStartDelay(0).setDuration(900).withEndAction(() -> {
+            dress(next, dark);
+            if (moving != null) moving.start();
+            if (next == Saver.Scene.WALLPAPER && wallpaperFile != null) {
+                nextPicture();
+                loadWallpaper();   // takes the black away when the picture is there
+            } else uncover();
+        });
+    }
+
+    /** After a moment: the first frame of a window takes long to paint, and does it under the black. */
+    private void uncover() {
+        if (cover.getAlpha() > 0) cover.animate().alpha(0f).setStartDelay(300).setDuration(1200);
+    }
+
+    /** Puts a scene behind the clock in place of the one before, whose pictures go; the wallpaper is left to be loaded. */
+    private void dress(Saver.Scene next, boolean dark) {
+        scene = next;
+        night = dark;
+        sceneMinutes = 0;
+        window = next.window() && !weatherFrom.isEmpty();
+        glowOff = next != Saver.Scene.GLOW && (next != Saver.Scene.WALLPAPER || !themeGlow);
+        wallpaperGeneration++;
+        wallpaperShown = false;
+        showPicture(null);
+        ambient.setBackground(glowOff ? null : glow);
+        if (next.moves && moving == null) {
+            moving = new SaverView(ctx);
+            ((FrameLayout) ambient.getParent()).addView(moving, 1);
         }
-        return scene;
+        if (moving != null) {
+            moving.show(next, saver.colour, saver.speed);   // a still one ends its frames
+            moving.setVisibility(next.moves ? View.VISIBLE : View.GONE);
+        }
+        if (weather != null && night) weather.setVisibility(View.GONE);
+        showWeather();
+    }
+
+    /** The one before gives its memory back at once: left to the collector, several could wait for it over the days. */
+    private void showPicture(Drawable picture) {
+        Drawable old = ambient.getDrawable();
+        ambient.setImageDrawable(picture);
+        if (old instanceof BitmapDrawable) ((BitmapDrawable) old).getBitmap().recycle();
     }
 
     private void showWeather() {
@@ -235,7 +318,7 @@ final class ClockScene {
         for (GameDay.Turn t : GameDay.merge(source.turns(), null, System.currentTimeMillis())) {
             if (!t.kind.equals(Panel.Item.NOW.kind) || t.headline.isEmpty()) continue;
             if (window && t.code >= 0) moving.river().weather(t.code, t.sunrise, t.sunset);
-            if (weather == null) return;
+            if (weather == null || night) return;   // at night, only the clock
             weather.setText(t.headline);
             weather.setVisibility(View.VISIBLE);
             return;
@@ -253,17 +336,19 @@ final class ClockScene {
         int generation = ++wallpaperGeneration;
         new Thread(() -> {
             Bitmap bmp = darkened(decode(file, w, h, deep), shade);
-            if (bmp == null) return;
             handler.post(() -> {
                 if (generation != wallpaperGeneration || wallpaperShown) {
-                    bmp.recycle();   // stopped meanwhile (or already shown): this picture was never attached
+                    if (bmp != null) bmp.recycle();   // stopped meanwhile (or already shown): this picture was never attached
                     return;
                 }
-                wallpaperShown = true;
-                // As the image, not the background: a background is stretched to the view, so a picture of
-                // another shape than the screen would be distorted. centerCrop scales and crops it like Home.
-                ambient.setBackground(null);
-                ambient.setImageDrawable(new BitmapDrawable(res, bmp));
+                if (bmp != null) {
+                    wallpaperShown = true;
+                    // As the image, not the background: a background is stretched to the view, so a picture of
+                    // another shape than the screen would be distorted. centerCrop scales and crops it like Home.
+                    ambient.setBackground(null);
+                    showPicture(new BitmapDrawable(res, bmp));
+                }
+                uncover();
             });
         }, "clock-wallpaper").start();
     }
@@ -313,17 +398,22 @@ final class ClockScene {
 
     /** Step to the next picture once its turn is up; the tick already runs every minute. */
     private void advanceWallpaper() {
-        if (rotation == null || rotationMs <= 0 || rotation.size() < 2) return;
+        if (scene != Saver.Scene.WALLPAPER || rotation == null || rotationMs <= 0 || rotation.size() < 2) return;
         shownMs += MOVE_MS;
-        if (shownMs < rotationMs) return;
+        if (shownMs >= rotationMs && nextPicture()) loadWallpaper();
+    }
+
+    /** False when there is no other one to show now. */
+    private boolean nextPicture() {
+        if (rotationMs <= 0 || rotation.size() < 2) return false;
         shownMs = 0;
         // The same pick as Home's, so a shuffled collection stays shuffled and wallpaper_moods still
         // decides what may show at this hour.
         File next = WallpaperRotation.pick(playable(), wallpaperFile.getName(), order, random);
-        if (next.equals(wallpaperFile)) return;   // a mood group of one
+        if (next.equals(wallpaperFile)) return false;   // a mood group of one
         wallpaperFile = next;
         wallpaperShown = false;
-        loadWallpaper();
+        return true;
     }
 
     /** WallpaperPlayer's filter: the pictures wallpaper_moods allows at this hour, or all of them. */

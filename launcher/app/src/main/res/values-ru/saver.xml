@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saver_change">Менять сцену каждые</string>
+    <string name="saver_change_help">Только с вариантом «Удиви меня»: другая сцена появляется сама.</string>
+    <string name="saver_night">Ночью</string>
+    <string name="saver_night_help">В эти часы — только тусклые часы на чёрном. Телевизор остаётся включённым.</string>
+    <string name="saver_night_hours">%1$s – %2$s</string>
+</resources>

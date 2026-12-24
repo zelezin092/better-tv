@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saver_change">Trocar de cena a cada</string>
+    <string name="saver_change_help">Só com a cena “Surpresa a cada vez”: outra entra sozinha.</string>
+    <string name="saver_night">À noite</string>
+    <string name="saver_night_help">Nesse horário, só um relógio bem fraco no preto. A TV continua ligada.</string>
+    <string name="saver_night_hours">%1$s às %2$s</string>
+</resources>

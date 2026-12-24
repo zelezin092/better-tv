@@ -70,6 +70,28 @@ public class ViradaTest {
         assertTrue(end.toString(), end.isBefore(LocalDateTime.parse("2026-12-31T23:59:02")));
     }
 
+    /** Up again after a power cut, with the wrong time until the network answers: it is asked again within the minute. */
+    @Test public void aClockPutRightLateStillGetsTheCountdown() {
+        for (String wrong : new String[] {"2020-01-01T00:05:00", "2026-12-31T21:10:00", "2027-03-01T12:00:00"}) {
+            long wait = Virada.wait(LocalDateTime.parse(wrong), true);
+            assertTrue(wait > 0 && wait <= 60_000);
+            assertTrue(Virada.at(followed(LocalDateTime.parse("2026-12-31T23:58:45").plus(Duration.ofMillis(wait)), 1)).starts(true, 0));
+        }
+    }
+
+    /** A screensaver that comes up in the last minute, then goes on after the party. */
+    @Test public void afterThePartyItWaitsForTheNextYear() {
+        Virada v = at("2026-12-31T23:59:20");
+        assertTrue(v.starts(true, 2026));
+        assertFalse(at("2026-12-31T23:59:40").starts(true, v.year));
+        LocalDateTime over = LocalDateTime.parse("2026-12-31T23:59:20");
+        while (Virada.at(over).phase != Virada.Phase.NONE) over = over.plus(Duration.ofMillis(Virada.at(over).nextMs));
+        assertEquals(LocalDateTime.parse("2027-01-01T00:01:00"), over);
+        assertFalse(Virada.at(over).starts(true, v.year));
+        assertTrue(Virada.wait(over, true) > 0);
+        assertTrue(at("2027-12-31T23:59:00").starts(true, v.year));
+    }
+
     @Test public void theWaitEndsAtTheNextOne() {
         LocalDateTime now = LocalDateTime.parse("2026-12-23T20:00:00");
         assertEquals(LocalDateTime.parse("2026-12-31T23:59:00"), followed(now, 1));

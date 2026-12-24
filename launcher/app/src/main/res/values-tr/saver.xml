@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saver_change">Sahne değiştirme aralığı</string>
+    <string name="saver_change_help">Yalnızca “Beni şaşırt” seçiliyken: başka bir sahne kendiliğinden gelir.</string>
+    <string name="saver_night">Geceleri</string>
+    <string name="saver_night_help">Bu saatlerde siyah üzerinde yalnızca sönük bir saat olur. TV açık kalır.</string>
+    <string name="saver_night_hours">%1$s - %2$s</string>
+</resources>
