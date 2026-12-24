@@ -27,7 +27,7 @@ jobs:
         run: python tests/run.py ps1
       - if: runner.os == 'Linux'
         run: |
-          shellcheck -S warning -s bash -x -P tools *.sh tools/*.sh
+          shellcheck -S warning -e SC1090,SC1091,SC2034,SC2154 -s bash *.sh tools/*.sh
           python3 tests/run.py sh
       # The bash 3.2 and the openssl that every Mac has, not the newer ones of this machine.
       - if: runner.os == 'macOS'

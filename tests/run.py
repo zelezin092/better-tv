@@ -180,6 +180,7 @@ def check_texts():
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
     kinds = [a for a in sys.argv[1:] if a in ('ps1', 'sh')] or (['ps1'] if WINDOWS else ['sh'])
     words = [a for a in sys.argv[1:] if a not in ('ps1', 'sh')]
     with ThreadPoolExecutor(max(4, os.cpu_count() or 4)) as pool:
