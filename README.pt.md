@@ -20,7 +20,7 @@ Sem root e com um instalador que faz perguntas simples.</p>
 
 > [!IMPORTANT]
 > **Este projeto é vibecoded.** O assistente, o instalador, esta página e as mudanças nos outros dois apps foram escritos por
-> inteligência artificial, o Claude Code, guiada por uma pessoa que não é programadora.
+> inteligência artificial, o Claude Code.
 >
 > - Foi testado em **um único aparelho**: Xiaomi TV Stick 4K de 1ª geração, com Android 11.
 > - Os três apps foram abertos e conferidos nessa TV. O **instalador** do Windows também rodou nela, mas só por cima dos apps que
