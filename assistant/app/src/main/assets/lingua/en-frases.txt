@@ -26,3 +26,6 @@ settings|open settings|open the settings|settings|tv settings|open the tv settin
 open|open *|launch *|start *|go to *
 yes|yes|yes please|sure|confirm|erase|erase them|erase all|delete them|go ahead
 fresh|news|headline|score|result|who won|price|how much is|stock|bitcoin|exchange rate|latest|current|recent|today|yesterday|this week|this year|release date|internet
+known|weather|temperature| it rain| raining | rainy | rain today| rain tomorrow|chance of rain|an umbrella|will it snow|what day is today|what day is it|what's the date|today's date
+later| in #min | in # minute| in # hour| in a minute| in an hour| in half an hour| in a quarter of an hour| in a few minutes| in a couple of minutes| in a couple of hours| in one minute| in two minute| in three minute| in four minute| in five minute| in six minute| in seven minute| in eight minute| in nine minute| in ten minute| in fifteen minute| in twenty minute| in thirty minute| in one hour| in two hour| in three hour| in four hour| in five hour| in six hour| in seven hour| in eight hour| in nine hour| in ten hour
+mine|remind me

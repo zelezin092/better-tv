@@ -36,6 +36,8 @@ import java.util.concurrent.Executors;
 public final class VoiceActivity extends Activity {
     private static final int ASK_MIC = 1, SPEAK_SCREEN = 2;
     private static final long NEW_SUBJECT_MS = 10 * 60_000L;
+    /** A recogniser at work reports something, if only the noise, many times in this long. */
+    private static final long GONE_MS = 20_000;
     private static final Locale BR = new Locale("pt", "BR");
 
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -48,6 +50,9 @@ public final class VoiceActivity extends Activity {
     private boolean leaving;
     private ScrollView scroll;
     private SpeechRecognizer ears;
+    /** When the recogniser last reported anything. Up to Android 11, one whose app was closed just goes quiet. */
+    private long heardFrom;
+    private final Runnable watch = this::watch;
     private TextToSpeech voice;
     private boolean voiceReady, voiceless;
     private String pendingSpeech;
@@ -273,15 +278,19 @@ public final class VoiceActivity extends Activity {
         prepare();
         ears = SpeechRecognizer.createSpeechRecognizer(this);
         ears.setRecognitionListener(new RecognitionListener() {
-            @Override public void onReadyForSpeech(Bundle b) { }
-            @Override public void onBeginningOfSpeech() { }
-            @Override public void onRmsChanged(float v) { if (mine == turn) wave.beat((v + 1) / 10); }
-            @Override public void onBufferReceived(byte[] b) { }
-            @Override public void onEndOfSpeech() { }
+            @Override public void onReadyForSpeech(Bundle b) { alive(); }
+            @Override public void onBeginningOfSpeech() { alive(); }
+            @Override public void onRmsChanged(float v) {
+                alive();
+                if (mine == turn) wave.beat((v + 1) / 10);
+            }
+            @Override public void onBufferReceived(byte[] b) { alive(); }
+            @Override public void onEndOfSpeech() { alive(); }
             @Override public void onEvent(int t, Bundle b) { }
 
             @Override
             public void onPartialResults(Bundle b) {
+                alive();
                 String s = best(b);
                 if (mine == turn && !s.isEmpty()) heard.setText(s);
             }
@@ -309,6 +318,17 @@ public final class VoiceActivity extends Activity {
             }
         });
         ears.startListening(speechIntent().putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true));
+        alive();
+        main.postDelayed(watch, GONE_MS);
+    }
+
+    private void alive() { heardFrom = SystemClock.elapsedRealtime(); }
+
+    /** While it listens; dropEars() ends it. Without this the panel would say "Pode falar" for ever, with the video still paused. */
+    private void watch() {
+        long left = heardFrom + GONE_MS - SystemClock.elapsedRealtime();
+        if (left > 0) main.postDelayed(watch, left);
+        else idle(L.t("Não entendi. Aperte OK em Falar para tentar de novo."));
     }
 
     /** The question typed with the TV's own keyboard. */
@@ -438,7 +458,7 @@ public final class VoiceActivity extends Activity {
             boolean own = false, timer = false, asks = false, notes = erase;
             Shortcuts.Command c = null;
             try {
-                c = erase ? null : Shortcuts.of(question, TvTools.known(this), Notes.load(this));
+                c = erase ? null : Shortcuts.of(question, TvTools.known(this), Notes.load(this), KeyVault.has(this));
                 notes |= c != null && c.tool.equals(Notes.TOOL);
                 if (erase) {
                     own = timer = true;
@@ -456,6 +476,8 @@ public final class VoiceActivity extends Activity {
                     if (!own) audio.abandonAudioFocusRequest(focus);
                     String result = new TvTools(this, () -> opening = true, () -> { }).run(c.tool, c.input);
                     shown = own ? result : c.shown;
+                    // Kept as a note because there is no AI to set the timer: it must not look as if the TV would warn.
+                    if (Notes.ADD.equals(c.input.get("acao")) && !KeyVault.has(this) && Notes.timed(question) != null) shown += " " + noKey();
                 }
             } catch (Exception e) {
                 android.util.Log.w("Agente", "comando direto falhou: " + e.getClass().getSimpleName());
@@ -506,12 +528,14 @@ public final class VoiceActivity extends Activity {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM 'de' yyyy, HH:mm", BR));
     }
 
+    private String noKey() { return Company.chosen(this).in(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo CHANGE-KEY.")); }
+
     private void askAi(String question) {
         dropEars();
         heard.setText(question);
         // The plain commands got here without it: only the AI needs the key.
         if (!KeyVault.has(this)) {
-            idle(Company.chosen(this).in(L.t("Falta a chave do Gemini. Envie pelo computador, com o arquivo CHANGE-KEY.")));
+            idle(noKey());
             return;
         }
         show(L.t("Pensando"));
@@ -601,6 +625,7 @@ public final class VoiceActivity extends Activity {
     private boolean erasing() { return SystemClock.elapsedRealtime() < eraseUntil; }
 
     private void dropEars() {
+        main.removeCallbacks(watch);
         try {
             if (ears != null) ears.destroy();
         } catch (RuntimeException e) {

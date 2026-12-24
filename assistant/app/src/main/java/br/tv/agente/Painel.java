@@ -184,7 +184,12 @@ final class Painel {
             TreeMap<LocalDate, String> all = new TreeMap<>();
             // Next year's only when this one has no more.
             for (int y = today.getYear(); y <= today.getYear() + 1 && all.ceilingKey(today) == null; y++) {
-                all.putAll(holidays(Search.fetch("https://date.nager.at/api/v3/PublicHolidays/" + y + "/" + country), country));
+                try {
+                    all.putAll(holidays(Search.fetch("https://date.nager.at/api/v3/PublicHolidays/" + y + "/" + country), country));
+                } catch (java.io.IOException e) {
+                    // A country it does not have, such as India: an answer too, or it would be asked again every few minutes.
+                    if (!"HTTP 204".equals(e.getMessage()) && !"HTTP 404".equals(e.getMessage())) throw e;
+                }
             }
             List<String[]> out = new ArrayList<>();
             if (all.ceilingKey(today) != null) out.add(next(all, today));

@@ -11,14 +11,18 @@ import java.util.regex.Pattern;
 /**
  * The plain commands in the languages other than Portuguese, from assets/lingua/xx-frases.txt. Each line is a job and the
  * whole sentences for it: "youtube|search * on youtube". * is any text and # a number. What is not there goes to Gemini.
+ * "fresh", "known" and "later" are not jobs but pieces to look for in a sentence; a space at the start or the end of one counts.
  */
 final class Phrases {
     private static final class Form {
         final String job;
         final Pattern pattern;
+        /** "anota que *", where the "que" is not part of the note. */
+        final boolean that;
 
         Form(String job, String phrase) {
             this.job = job;
+            that = phrase.endsWith(" que *");
             StringBuilder p = new StringBuilder();
             Matcher m = Pattern.compile("[*#]|[^*#]+").matcher(phrase);
             while (m.find()) {
@@ -32,6 +36,9 @@ final class Phrases {
         }
     }
 
+    private static final List<String> PIECES = List.of("fresh", "known", "later", "mine");
+    /** "Anota qué día viene": without its accent it would look like "anota que". */
+    private static final Pattern WHAT = Pattern.compile("(?iu)^\\P{L}*\\p{L}+\\s+qué(?!\\p{L})");
     private static List<String> from = List.of();
     private static List<Form> forms = List.of();
 
@@ -49,6 +56,8 @@ final class Phrases {
             List<Form> out = new ArrayList<>();
             for (String line : now) {
                 String[] all = line.split("\\|");
+                // The longest first: "search for * on youtube" before "search * on youtube", which would look for "for cats".
+                java.util.Arrays.sort(all, 1, all.length, java.util.Comparator.comparing(String::length).reversed());
                 for (int i = 1; i < all.length; i++) out.add(new Form(all[0], all[i]));
             }
             forms = out;
@@ -61,11 +70,23 @@ final class Phrases {
     static Shortcuts.Command of(String question, String apps) {
         String s = plain(question);
         for (Form f : forms()) {
-            if (f.job.equals("fresh") || f.job.equals("yes")) continue;
+            if (PIECES.contains(f.job) || f.job.equals("yes")) continue;
             Matcher m = f.pattern.matcher(s);
-            if (!m.matches()) continue;
+            if (!m.matches() || f.that && WHAT.matcher(question).find()) continue;
+            // "Remind me to take out the cake in 10 minutes" is for a timer, and a note never warns.
+            if (f.job.equals("note") && later(question)) return null;
             Shortcuts.Command c = command(f.job, m.groupCount() == 0 ? "" : m.group(1).trim(), question, apps);
             if (c != null) return c;
+        }
+        return null;
+    }
+
+    /** What the sentence asks to write down, with a time in it or not; null when it is not a note. */
+    static String noted(String question) {
+        String s = plain(question);
+        for (Form f : forms()) {
+            Matcher m = f.pattern.matcher(s);
+            if (f.job.equals("note") && m.matches() && !(f.that && WHAT.matcher(question).find())) return Shortcuts.own(question, m.group(1).trim());
         }
         return null;
     }
@@ -77,9 +98,20 @@ final class Phrases {
     }
 
     /** A word in it says that the answer changes with time. */
-    static boolean fresh(String question) {
+    static boolean fresh(String question) { return has("fresh", question); }
+
+    /** The weather, the hour or the day, which this TV knows without a search. */
+    static boolean known(String question) { return has("known", question); }
+
+    /** "In 10 minutes", "in half an hour". */
+    static boolean later(String question) { return has("later", question); }
+
+    /** "Remind me", wherever it is in the sentence. */
+    static boolean mine(String question) { return has("mine", question); }
+
+    private static boolean has(String job, String question) {
         String s = " " + plain(question) + " ";
-        for (Form f : forms()) if (f.job.equals("fresh") && f.pattern.matcher(s).find()) return true;
+        for (Form f : forms()) if (f.job.equals(job) && f.pattern.matcher(s).find()) return true;
         return false;
     }
 

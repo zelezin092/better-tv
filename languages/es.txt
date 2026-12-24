@@ -474,7 +474,7 @@ nextweek|mi agenda de la próxima semana|mi agenda de la semana que viene|qué t
 week|mi agenda de la semana|mi agenda de esta semana|mi agenda esta semana|qué tengo esta semana|mis próximos eventos
 today|mi agenda|mi agenda de hoy|mi agenda hoy|agenda|qué tengo hoy|tengo algo hoy|mis eventos de hoy
 off|apaga la tv en # minutos|apaga la tele en # minutos|apagar la tv en # minutos|apaga el televisor en # minutos
-warn|avísame en # minutos|temporizador de # minutos|pon un temporizador de # minutos|pon un temporizador de # minutos|alarma en # minutos
+warn|avísame en # minutos|recuérdame en # minutos|temporizador de # minutos|pon un temporizador de # minutos|pon un temporizador de # minutos|alarma en # minutos
 left|cuánto falta|cuánto tiempo falta|cuánto queda|cuánto le queda al temporizador
 cancel|cancela el temporizador|cancela los temporizadores|para el temporizador|no apagues la tv
 notes|mis notas|lee mis notas|muestra mis notas|cuáles son mis notas|lee las notas
@@ -489,6 +489,9 @@ settings|abre la configuración|abre los ajustes|configuración|ajustes|configur
 open|abre la app *|abre *|abrir *|inicia *|ve a *
 yes|sí|sí por favor|claro|confirmo|borra|bórralas|borrar|borra todo|adelante
 fresh|noticia|titular|marcador|resultado|quién ganó|precio|cuánto cuesta|cuánto está|cotización|bitcoin|último|última|actual|reciente|hoy|ayer|esta semana|este año|estreno|internet
+known| llov| lluev| lluvia |temperatura|pronóstico del tiempo| clima |cómo está el tiempo|cómo estará el tiempo|el tiempo hoy|el tiempo mañana|qué tiempo hace|qué tiempo hará|qué tiempo va a hacer|qué día es hoy|a qué día estamos|fecha de hoy
+later| en #min | dentro de #min | en # minuto| en # hora| en una hora| en media hora| en hora y media| en un cuarto de hora| en unos minutos| en un minuto| en dos minuto| en tres minuto| en cuatro minuto| en cinco minuto| en seis minuto| en siete minuto| en ocho minuto| en nueve minuto| en diez minuto| en quince minuto| en veinte minuto| en treinta minuto| en dos hora| en tres hora| en cuatro hora| en cinco hora| en seis hora| en siete hora| en ocho hora| en nueve hora| en diez hora| dentro de # minuto| dentro de # hora| dentro de una hora| dentro de media hora| dentro de hora y media| dentro de un cuarto de hora| dentro de unos minutos| dentro de un minuto| dentro de dos minuto| dentro de tres minuto| dentro de cuatro minuto| dentro de cinco minuto| dentro de seis minuto| dentro de siete minuto| dentro de ocho minuto| dentro de nueve minuto| dentro de diez minuto| dentro de quince minuto| dentro de veinte minuto| dentro de treinta minuto| dentro de dos hora| dentro de tres hora| dentro de cuatro hora| dentro de cinco hora| dentro de seis hora| dentro de siete hora| dentro de ocho hora| dentro de nueve hora| dentro de diez hora
+mine|recuérdame|recuérdeme|me recuerdes|me recuerde |me recuerdas|recordarme|acuérdame
 [N]
 Café filtrado|Pan casero|Estiramiento matinal|Aves del mundo|Mercados callejeros|Huerto en casa|Jazz de la mañana|Dibujos animados clásicos|Caminata por el bosque 4K|Yoga fácil|Arepas|Amanecer en la playa 4K|Guitarra acústica|Curiosidades de animales|Paseo en bicicleta por la ciudad 4K
 Cómo se hace|Receta de pastel sencillo|Trucos de magia explicados|Ciencia en casa|Viaje en tren cabina 4K|Origami fácil|Ciudades históricas|Arrecife de coral 4K|Los mejores goles|Proyectos de carpintería|Instrumentos musicales raros|Despegue de avión cabina|Dominó gigante|Crías de animales tiernas|Pintura de paisajes

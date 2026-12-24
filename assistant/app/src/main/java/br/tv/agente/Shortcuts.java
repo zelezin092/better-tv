@@ -57,6 +57,12 @@ final class Shortcuts {
         return part;
     }
 
+    /** key: whether there is an AI for what is not understood here. */
+    static Command of(String question, String apps, java.util.List<String> notes, boolean key) {
+        Command c = of(question, apps, notes);
+        return c != null || key ? c : Notes.timed(question);
+    }
+
     /** notes are the person's own, for "já comprei café". */
     static Command of(String question, String apps, java.util.List<String> notes) {
         if (!L.pt()) return Phrases.of(question, apps);
@@ -119,7 +125,8 @@ final class Shortcuts {
             int cut = line.lastIndexOf(" = ");
             if (cut < 0) continue;
             String label = line.substring(0, cut).trim(), pkg = line.substring(cut + 3).trim(), name = plain(label);
-            if (name.replaceAll("[ +]", "").equals(wanted.replaceAll("[ +]", ""))) {
+            // "Disney+" is said "Disney" or "Disney Plus".
+            if (name.replaceAll("[ +]", "").equals(wanted.replaceAll("[ +]", "")) || name.replace("+", "plus").replace(" ", "").equals(wanted.replace("+", "plus").replace(" ", ""))) {
                 return new Command("abrir_app", "pacote", pkg, L.t("Abrindo %1$s.", label));
             }
             if ((" " + name + " ").contains(" " + wanted + " ")) {

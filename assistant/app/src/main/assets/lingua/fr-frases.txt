@@ -26,3 +26,6 @@ settings|ouvre les paramètres|paramètres|ouvre les réglages|réglages|paramè
 open|ouvre l'application *|ouvre l'appli *|ouvre *|lance *|va sur *
 yes|oui|oui s'il te plaît|d'accord|bien sûr|confirme|efface|efface tout|efface-les|vas-y
 fresh|actualité|nouvelles|score|résultat|qui a gagné|prix|combien coûte|cours du|taux de change|bitcoin|dernier|dernière|actuel|récent|aujourd'hui|hier|cette semaine|cette année|sortie|internet
+known| pleuvoir| pleut | pleuvra| pluie | météo |température|quel temps fait|quel temps fera|quel temps va|le temps aujourd'hui|le temps demain|quel jour on est|quel jour sommes|on est quel jour|date d'aujourd'hui
+later| dans #min | dans #h | dans # minute| dans # heure| dans une demi-heure| dans un quart d'heure| dans quelques minutes| dans une minute| dans deux minute| dans trois minute| dans quatre minute| dans cinq minute| dans six minute| dans sept minute| dans huit minute| dans neuf minute| dans dix minute| dans quinze minute| dans vingt minute| dans trente minute| dans une heure| dans deux heure| dans trois heure| dans quatre heure| dans cinq heure| dans six heure| dans sept heure| dans huit heure| dans neuf heure| dans dix heure
+mine|rappelle-moi|rappelez-moi|me rappeler|me rappelles

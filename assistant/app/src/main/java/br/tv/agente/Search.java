@@ -27,7 +27,8 @@ final class Search {
 
     /** A question whose answer changes with time, so it is worth searching before the model asks for it. */
     static boolean fresh(String question) {
-        if (!L.pt()) return Phrases.fresh(question);
+        if (Notes.own(question)) return false;
+        if (!L.pt()) return Phrases.fresh(question) && !Phrases.known(question);
         String q = " " + Shortcuts.plain(question) + " ";
         if (q.matches(".* (?:chov\\w+|chuva|temperatura|previsao|clima|que horas|que dia|youtube|volume) .*")) return false;
         return q.matches(".* (?:noticias?|manchetes?|placar|resultados?|jogos?|jogou|partida|campeonato|tabela|rodada|"
@@ -38,7 +39,7 @@ final class Search {
 
     /** A question about where the person is, which only a search can answer. The weather app knows its part. */
     static boolean local(String question) {
-        return City.here(question) && !(" " + Shortcuts.plain(question) + " ").matches(".* (?:chov\\w+|chuva|temperatura|previsao|clima|que horas|weather|rain) .*");
+        return City.here(question) && !Notes.own(question) && !Phrases.known(question) && !(" " + Shortcuts.plain(question) + " ").matches(".* (?:chov\\w+|chuva|temperatura|previsao|clima|que horas|weather|rain) .*");
     }
 
     /** What to look for: the question with the year in place of "this year", which a search engine cannot place. */
@@ -57,10 +58,14 @@ final class Search {
         String q = URLEncoder.encode(words, "UTF-8");
         String recent = "hoje".equals(period) ? "+when:1d" : "semana".equals(period) ? "+when:7d" : "";
         String market = "&cc=" + L.country() + "&setlang=" + L.speech();
-        String[] names = {"Notícias (título, veículo e data)", "Notícias com resumo", "Páginas da web"};
-        String[] urls = {"https://news.google.com/rss/search?" + L.news() + "&q=" + q + recent,
+        return ask("https://news.google.com/rss/search?" + L.news() + "&q=" + q + recent,
                 "https://www.bing.com/news/search?format=rss" + market + "&q=" + q,
-                "https://www.bing.com/search?format=rss" + market + "&q=" + q};
+                "https://www.bing.com/search?format=rss" + market + "&q=" + q);
+    }
+
+    /** All the sources at once, in the order of names. */
+    static String ask(String... urls) throws Exception {
+        String[] names = {"Notícias (título, veículo e data)", "Notícias com resumo", "Páginas da web"};
         String[] found = new String[urls.length];
         CountDownLatch left = new CountDownLatch(urls.length);
         for (int i = 0; i < urls.length; i++) {
@@ -81,7 +86,7 @@ final class Search {
         long start = System.nanoTime(), enough = 0;
         while (!left.await(40, TimeUnit.MILLISECONDS)) {
             long now = System.nanoTime();
-            if (enough == 0 && left.getCount() == 1) enough = now;
+            if (enough == 0 && enough(found)) enough = now;
             if (now - start > PATIENCE * 1_000_000 || enough != 0 && now - enough > GRACE * 1_000_000) break;
         }
         StringBuilder out = new StringBuilder();
@@ -94,6 +99,19 @@ final class Search {
         }
         if (!any) throw new IOException("a pesquisa na internet não respondeu");
         return out.length() == 0 ? "A pesquisa não achou nada." : out.toString();
+    }
+
+    /** Two answered and one of them found something. A source that failed is no reason to hurry the others. */
+    private static boolean enough(String[] found) {
+        int answered = 0;
+        boolean some = false;
+        synchronized (found) {
+            for (String f : found) {
+                if (f != null) answered++;
+                some |= f != null && !f.isEmpty();
+            }
+        }
+        return answered >= 2 && some;
     }
 
     /** The first items of a feed, one per line. */
