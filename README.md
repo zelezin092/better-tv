@@ -19,7 +19,7 @@ No root, and an installer that asks simple questions.</p>
 
 > [!IMPORTANT]
 > **This project is vibecoded.** The assistant, the installer, this page and the changes to the other two apps were written by
-> artificial intelligence, Claude Code, guided by a person who is not a programmer.
+> artificial intelligence, Claude Code.
 >
 > - It was tested on **one single device**: a Xiaomi TV Stick 4K, 1st generation, with Android 11.
 > - The three apps were opened and checked on that TV. The **installer** was only tested with simulated devices.
