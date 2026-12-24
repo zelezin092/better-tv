@@ -207,11 +207,13 @@ Se algo falhar no meio, abra o `INSTALL` de novo. Repetir não estraga nada.
 
 ### Os três arquivos
 
-| Arquivo | Em inglês | Para que serve |
-|---|---|---|
+| Arquivo | Para que serve |
+|---|---|
 | `INSTALL` | Coloca tudo na TV |
-| `TROCAR-CHAVE` | Coloca ou troca a chave do assistente, ou muda de empresa |
+| `TROCAR-CHAVE` | Coloca ou troca a chave do assistente, ou muda de empresa. `CHANGE-KEY` é o mesmo, em inglês |
 | `UNDO` | Tira tudo e devolve a tela e o assistente de antes |
+
+O instalador fala português quando o Windows está em português; nos outros casos, inglês.
 
 Guarde a pasta do projeto no PC. A subpasta `data`, criada pelo instalador, lembra como a sua TV era antes. Não mande essa subpasta para
 ninguém.
@@ -406,7 +408,8 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 ## Limites
 
 - Testado em um único aparelho, com Android 11. Para Android 8, 11, 13 e Fire OS 7 e 8, o instalador só foi ensaiado com um aparelho simulado.
-- As traduções foram feitas por IA e não passaram pela revisão de quem fala cada língua. O instalador e este guia existem em português e inglês.
+- As traduções foram feitas por IA e não passaram pela revisão de quem fala cada língua. O instalador existe em português e inglês,
+  e este guia em inglês, francês, português e espanhol.
 - A voz em cada língua depende das vozes que a TV tem. Em árabe, os textos mudam, mas as telas continuam da esquerda para a direita.
 - Feriados e a linha do dólar continuam sendo os do Brasil em qualquer língua.
 - Em outros modelos, os botões do controle podem se comportar diferente.
