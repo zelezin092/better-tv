@@ -40,10 +40,11 @@ public class CompanyTest {
     }
 
     private String listen(Script script) throws Exception {
-        server = new ServerSocket(0, 20, InetAddress.getLoopbackAddress());
+        // Its own variable: a thread that is still ending must not answer for the next server.
+        ServerSocket mine = server = new ServerSocket(0, 20, InetAddress.getLoopbackAddress());
         Thread t = new Thread(() -> {
             while (true) {
-                try (Socket s = server.accept()) {
+                try (Socket s = mine.accept()) {
                     InputStream in = s.getInputStream();
                     StringBuilder head = new StringBuilder();
                     while (head.indexOf("\r\n\r\n") < 0) head.append((char) in.read());
@@ -58,13 +59,13 @@ public class CompanyTest {
                     s.getOutputStream().write(("HTTP/1.1 " + a.substring(0, 3) + " x\r\nContent-Length: " + out.length + "\r\nConnection: close\r\n\r\n").getBytes());
                     s.getOutputStream().write(out);
                 } catch (Exception closed) {
-                    if (server.isClosed()) return;
+                    if (mine.isClosed()) return;
                 }
             }
         });
         t.setDaemon(true);
         t.start();
-        return "http://127.0.0.1:" + server.getLocalPort();
+        return "http://127.0.0.1:" + mine.getLocalPort();
     }
 
     private Gemini talk(Company c, String model, Script script) throws Exception {

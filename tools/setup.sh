@@ -112,7 +112,7 @@ public_key() {
 }
 
 send_key() {
-    local line n id name site starts never cost out numbers modulus exponent plain good box
+    local n id name site starts never cost out numbers modulus exponent plain good box
     title 'Voice assistant key'
     say "The key is a password that lets the assistant use one company's artificial intelligence. Some are free."
     say 'With the free ones, do not add a card or turn billing on. Volume, opening apps, timers and notes work without the key.'
