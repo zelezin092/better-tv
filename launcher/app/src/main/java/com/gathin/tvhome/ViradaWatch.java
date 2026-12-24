@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 
 /**
  * Local change: opens the countdown from Home or from its clock, and from nowhere else: it only runs between their
- * onResume() and onPause(), so it can never come up over an app. One callback, for the next 31 December at 23:59.
+ * onResume() and onPause(), so it can never come up over an app. It looks again at least once an hour until 31 December at 23:59.
  */
 final class ViradaWatch {
     private final Activity activity;

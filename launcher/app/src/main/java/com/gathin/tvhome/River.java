@@ -37,6 +37,8 @@ final class River {
     private int windows, width, height, colour, code = -1, sunrise = -1, sunset = -1;
     private long shown = Long.MIN_VALUE;
     private RiverSky now;
+    /** The sky the houses were last painted under; null when they must be painted again whatever it is. */
+    private RiverSky painted;
     /** Null is Recife. */
     private Skyline.Town town;
     private float moonX, moonY;
@@ -53,6 +55,7 @@ final class River {
     void look(int colour, Skyline.Town town) {
         this.colour = colour;
         this.town = town;
+        painted = null;
         shown = Long.MIN_VALUE;
     }
 
@@ -186,6 +189,7 @@ final class River {
         height = h;
         float u = w / 960f;
         if (houses != null) houses.recycle();
+        painted = null;
         houses = Bitmap.createBitmap(w, Math.max(1, Math.round(h * TALL)), Bitmap.Config.ARGB_8888);
         for (int i = 0; i < STARS; i++) {
             stars[i * 2] = a[i] * w;
@@ -223,7 +227,9 @@ final class River {
         moonX = width * (.12f + .76f * path);
         moonY = shore - height * .6f * (float) Math.sin(Math.PI * path);
         if (moonUp) moonShape(phase, r);
-        paintHouses(u);
+        // For most of the day and of the night nothing changes on them, and painting them holds up a frame.
+        if (!now.paintsLike(painted)) paintHouses(u);
+        painted = now;
     }
 
     /** The lit half circle and the edge of the shadow; near the equator the moon lies on its back. */

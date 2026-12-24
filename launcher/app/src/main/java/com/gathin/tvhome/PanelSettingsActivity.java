@@ -38,6 +38,8 @@ public final class PanelSettingsActivity extends LauncherSettingsActivity {
     private TextView top, headline, detail;
     private View bar, time;
     private String focusedKind = "";
+    /** Between onStart and onStop. A source may still answer after that, and must not set the turns going again. */
+    private boolean onScreen;
 
     @Override int title() { return R.string.panel_label; }
 
@@ -225,7 +227,7 @@ public final class PanelSettingsActivity extends LauncherSettingsActivity {
 
     /** The option in focus shows its own line; anywhere else they take turns as on Home. */
     private void showTurn(boolean move) {
-        if (card == null || panel == null) return;
+        if (card == null || panel == null || !onScreen) return;
         main.removeCallbacks(next);
         time.animate().cancel();
         List<GameDay.Turn> all = source == null ? new ArrayList<>() : GameDay.merge(source.turns(), null, System.currentTimeMillis());
@@ -280,6 +282,7 @@ public final class PanelSettingsActivity extends LauncherSettingsActivity {
     @Override
     protected void onStart() {
         super.onStart();
+        onScreen = true;
         if (source != null) source.start();
         showTurn(false);
     }
@@ -287,7 +290,9 @@ public final class PanelSettingsActivity extends LauncherSettingsActivity {
     @Override
     protected void onStop() {
         super.onStop();
+        onScreen = false;
         main.removeCallbacks(next);
+        if (time != null) time.animate().cancel();
         if (source != null) source.stop();
     }
 

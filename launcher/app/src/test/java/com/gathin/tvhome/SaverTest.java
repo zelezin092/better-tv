@@ -32,6 +32,21 @@ public class SaverTest {
         assertEquals(1.0 / kinds, windows / (double) rounds, .01);
     }
 
+    /** Every place in reach is visited, a pixel at a time and never past the part that was painted. */
+    @Test public void aStillPictureMovesSlowlyAndStaysInsideItsEdge() {
+        long start = 1_798_142_400_000L;
+        for (int minutes : new int[] {90, 64}) {
+            java.util.Set<Integer> seen = new java.util.HashSet<>();
+            for (long s = 0; s < minutes * 60L; s += 10) {
+                int now = SaverView.drift(start + s * 1000, minutes, 19), next = SaverView.drift(start + s * 1000 + 10_000, minutes, 19);
+                assertTrue(Math.abs(now) <= 19 && Math.abs(next - now) <= 1);
+                seen.add(now);
+            }
+            assertEquals(39, seen.size());
+        }
+        assertEquals(0, SaverView.drift(start, 90, 0));
+    }
+
     @Test public void savedPlacesStayInTheList() {
         assertEquals(0, Saver.within(-3, 4));
         assertEquals(3, Saver.within(9, 4));

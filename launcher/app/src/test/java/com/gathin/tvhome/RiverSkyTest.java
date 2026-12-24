@@ -40,6 +40,19 @@ public class RiverSkyTest {
         }
     }
 
+    /** The houses are only painted again when they would look different, and always when they would. */
+    @Test public void theHousesAreLeftAloneWhileNothingChanges() {
+        int again = 0;
+        for (int m = 0; m < 1440; m++) {
+            RiverSky a = at(m, 0), b = at((m + 1) % 1440, 0);
+            boolean same = a.dark == b.dark && a.lit == b.lit && java.util.Arrays.equals(a.colours, b.colours);
+            assertEquals(m + "", same, b.paintsLike(a));
+            if (!same) again++;
+        }
+        assertTrue("" + again, again > 200 && again < 600);
+        assertTrue(!at(720, 61).paintsLike(at(720, 0)) && !at(720, 0).paintsLike(null));
+    }
+
     @Test public void withoutHoursItUsesRecifes() {
         assertEquals(at(UP, 0).colours[2], new RiverSky(UP, -1, -1, 0).colours[2]);
         assertEquals(at(UP, 0).colours[2], new RiverSky(UP, 900, 300, 0).colours[2]);

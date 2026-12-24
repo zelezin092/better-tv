@@ -58,6 +58,8 @@ final class ClockScene {
     private File wallpaperFile;
     private int wallpaperShade;
     private Resources wallpaperRes;
+    /** Local change: how far a picture that stays for good goes past each side of the screen, to move a little (SaverView.drift). */
+    private int edgeX, edgeY;
     /** One number per decode request: a result whose number is no longer the current one is dropped. Main thread only. */
     private int wallpaperGeneration;
     /** clock_wallpaper with a collection: the pictures, how long each lasts, and how the next one is picked. */
@@ -82,6 +84,7 @@ final class ClockScene {
             moveClock();
             shiftGlow();
             advanceWallpaper();
+            driftWallpaper();
             if (source != null && source.old()) source.read();
             handler.postDelayed(this, MOVE_MS);
         }
@@ -170,6 +173,22 @@ final class ClockScene {
         trueColor = cfg.wallpaperTrueColor;
         wallpaperShade = (cfg.clockWallpaperDim * 255 / 100) << 24;
         wallpaperRes = ctx.getResources();
+        if (wallpaperFile != null && (rotation.size() < 2 || rotationMs <= 0)) {
+            DisplayMetrics dm = wallpaperRes.getDisplayMetrics();
+            edgeX = Math.round(dm.widthPixels * SaverView.EDGE);
+            edgeY = Math.round(dm.heightPixels * SaverView.EDGE);
+            FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) ambient.getLayoutParams();
+            lp.setMargins(-edgeX, -edgeY, -edgeX, -edgeY);
+            ambient.setLayoutParams(lp);
+            driftWallpaper();
+        }
+    }
+
+    /** Local change: one picture for days would burn in, so it moves by a pixel or two a minute; a collection changes by itself. */
+    private void driftWallpaper() {
+        if (edgeX == 0) return;
+        ambient.setTranslationX(SaverView.driftX(edgeX));
+        ambient.setTranslationY(SaverView.driftY(edgeY));
     }
 
     /** Local change: puts the owner's choices on screen and says which scene it is this time. */

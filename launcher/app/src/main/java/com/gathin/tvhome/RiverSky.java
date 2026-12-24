@@ -50,6 +50,11 @@ final class RiverSky {
         sun = (minute - sunrise) / (float) (sunset - sunrise);
     }
 
+    /** Whether what stands under this sky looks just as it did under that one. */
+    boolean paintsLike(RiverSky o) {
+        return o != null && dark == o.dark && lit == o.lit && cloud == o.cloud && java.util.Arrays.equals(colours, o.colours);
+    }
+
     private static float share(int minute, int from, int to) { return Math.max(0, Math.min(1, (minute - from) / (float) (to - from))); }
 
     private static float night(int minute, int sunrise, int sunset) {

@@ -17,6 +17,7 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.animation.Interpolator;
 import android.view.animation.PathInterpolator;
 import android.widget.FrameLayout;
@@ -302,6 +303,16 @@ public class LauncherSettingsActivity extends Activity {
             });
         }
 
+        /** A screen reader says "on" or "off" by itself: the switch is only a drawing. */
+        @Override
+        public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
+            super.onInitializeAccessibilityNodeInfo(info);
+            if (track == null || track.slider || place == null) return;
+            info.setClassName(android.widget.Switch.class.getName());
+            info.setCheckable(true);
+            info.setChecked(place.getAsInt() > 0);
+        }
+
         void show(boolean animate) {
             if (words != null) value.setText(words.get());
             if (track != null) track.to(place.getAsInt() / (float) (places - 1), animate && ms(1) > 0);
@@ -423,6 +434,7 @@ public class LauncherSettingsActivity extends Activity {
             int which = i, plain = i == now && about == null ? LIGHT : PAPER;
             TextView item = text(18, plain, R.font.outfit_regular);
             item.setText(names[i]);
+            item.setSelected(plain == LIGHT);   // said by a screen reader; the colour is all there is to see
             item.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);   // "English" in an Arabic list too
             item.setSingleLine();
             item.setEllipsize(android.text.TextUtils.TruncateAt.END);

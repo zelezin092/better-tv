@@ -10,6 +10,8 @@ import java.time.Month;
 final class Virada {
     static final String ON = "virada_on", SHOWN = "virada_shown";
     static final int PARTY_SECONDS = 60, BIG_FROM = 10;
+    /** The longest wait: a callback counts the processor's time, and over days that and a clock put right part ways. */
+    private static final long LOOK_AGAIN_MS = 3_600_000;
 
     enum Phase { NONE, MINUTE, NUMBERS, PARTY }
 
@@ -50,7 +52,7 @@ final class Virada {
     static long wait(LocalDateTime now, boolean on) {
         if (!on) return -1;
         Virada v = at(now);
-        return v.phase == Phase.NONE ? v.nextMs : v.phase == Phase.PARTY ? v.nextMs + 1000 : 60_000;
+        return v.phase == Phase.NONE ? Math.min(v.nextMs, LOOK_AGAIN_MS) : v.phase == Phase.PARTY ? v.nextMs + 1000 : 60_000;
     }
 
     static boolean on(SharedPreferences p) { return p.getBoolean(ON, true); }

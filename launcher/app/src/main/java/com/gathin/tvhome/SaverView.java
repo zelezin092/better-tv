@@ -140,6 +140,19 @@ final class SaverView extends View implements Choreographer.FrameCallback {
         return (h & 0xFFFFFF) / (float) 0x1000000;
     }
 
+    /** How much wider and taller than the screen a still picture is made on each side, as a share of it. */
+    static final float EDGE = .01f;
+
+    /**
+     * How far a still picture is moved now, in whole pixels so that it stays sharp, from -edge to edge and back once in
+     * these minutes: a screensaver on for days must not leave its outlines on the panel.
+     */
+    static int drift(long ms, int minutes, int edge) { return Math.round(edge * sin(ms / 60_000.0 / minutes)); }
+
+    static int driftX(int edge) { return drift(System.currentTimeMillis(), 90, edge); }
+
+    static int driftY(int edge) { return drift(System.currentTimeMillis(), 64, edge); }
+
     private void light(Canvas canvas, float x, float y, float w, float h, int tint, float alpha) {
         glow.setColorFilter(tints[tint % tints.length]);
         glow.setAlpha(Math.round(255 * Math.max(0, Math.min(1, alpha))));
@@ -161,7 +174,12 @@ final class SaverView extends View implements Choreographer.FrameCallback {
             case RAIN: rain(canvas, w, h, u); break;
             case FIREWORKS: fireworks(canvas, w, h, u); break;
             case RECIFE: case SAO_PAULO: case NEW_YORK: case TORONTO: case PARIS: case LONDON: case TOKYO:
-                river().draw(canvas, getWidth(), getHeight(), seconds, a, b, c, d); break;
+                int right = Math.round(w * EDGE), down = Math.round(h * EDGE);
+                canvas.save();
+                canvas.translate(driftX(right) - right, driftY(down) - down);
+                river().draw(canvas, getWidth() + 2 * right, getHeight() + 2 * down, seconds, a, b, c, d);
+                canvas.restore();
+                break;
             default:
         }
     }
