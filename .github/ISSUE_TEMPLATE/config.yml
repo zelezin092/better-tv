@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Falha de segurança · Security flaw
+  - name: Security flaw
     url: https://github.com/Arthur-dev123/better-tv/security
-    about: Avise em particular, nunca em uma issue pública. · Report it privately, never in a public issue.
+    about: Report it privately, never in a public issue.

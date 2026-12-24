@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-if not exist "ferramentas\desfazer.ps1" goto zip
-powershell -NoProfile -ExecutionPolicy Bypass -File "ferramentas\desfazer.ps1" 
+if not exist "tools\undo.ps1" goto zip
+powershell -NoProfile -ExecutionPolicy Bypass -File "tools\undo.ps1" -Portuguese
 echo.
 pause
 exit /b

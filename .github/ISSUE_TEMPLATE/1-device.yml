@@ -1,0 +1,59 @@
+name: It worked / did not work on my device
+description: Tell us how it went on your stick, box or TV.
+title: "[Device] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public.** Do not write, or show in photos, the AI key, the IP address, the pairing code, the Wi-Fi name or your account.
+  - type: input
+    id: model
+    attributes:
+      label: Device
+      description: Brand, model and generation or year.
+      placeholder: Xiaomi TV Stick 4K, 1st gen
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System version
+      description: On the TV, in Settings, About.
+      placeholder: Android 11, Fire OS 7...
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How did it go?
+      options:
+        - Everything worked
+        - Part of it worked
+        - It did not work
+    validations:
+      required: true
+  - type: checkboxes
+    id: parts
+    attributes:
+      label: What worked
+      options:
+        - label: Connecting the PC to the TV
+        - label: Home screen
+        - label: Home button opens the new screen
+        - label: Weather
+        - label: Assistant by voice
+        - label: Assistant by typing
+        - label: Timers and remote buttons
+        - label: UNDO
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: If there was an error, copy the installer's sentence, without the IP address.
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before sending
+      options:
+        - label: I checked there is no key, IP, code or Wi-Fi name here.
+          required: true

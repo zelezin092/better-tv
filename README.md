@@ -1,449 +1,450 @@
 <h1 align="center">better-tv</h1>
 
-<p align="center"><b>Uma tela inicial bonita, clima e um assistente de voz para o seu TV stick com Android.</b><br>
-Sem root e com um instalador que faz perguntas simples.</p>
+<p align="center"><b>A beautiful home screen, weather and a voice assistant for your Android TV stick.</b><br>
+No root, and an installer that asks simple questions.</p>
 
-<p align="center"><b>Português</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>English</b> · <a href="README.pt.md">Português</a></p>
 
 <p align="center">
-<a href="#funciona-no-meu-aparelho">Funciona no meu?</a> ·
-<a href="#instalar">Instalar</a> ·
-<a href="#o-que-ele-faz">O que ele faz</a> ·
-<a href="#dúvidas-comuns">Dúvidas</a> ·
-<a href="#privacidade">Privacidade</a> ·
-<a href="#limites">Limites</a> ·
-<a href="CHANGELOG.md">Novidades</a>
+<a href="#does-it-work-on-my-device">Does it work on mine?</a> ·
+<a href="#install">Install</a> ·
+<a href="#what-it-does">What it does</a> ·
+<a href="#common-questions">Questions</a> ·
+<a href="#privacy">Privacy</a> ·
+<a href="#limits">Limits</a> ·
+<a href="CHANGELOG.md">Changes</a>
 </p>
 
-![better-tv: a tela inicial nova e a proteção de tela Janela do Recife](imagens/capa.jpg)
+![better-tv: the new home screen and the Window on Recife screensaver](images/cover.jpg)
 
 > [!IMPORTANT]
-> **Este projeto é vibecoded.** O assistente, o instalador, esta página e as mudanças nos outros dois apps foram escritos por
-> inteligência artificial, o Claude Code, guiada por uma pessoa que não é programadora.
+> **This project is vibecoded.** The assistant, the installer, this page and the changes to the other two apps were written by
+> artificial intelligence, Claude Code, guided by a person who is not a programmer.
 >
-> - Foi testado em **um único aparelho**: Xiaomi TV Stick 4K de 1ª geração, com Android 11.
-> - Os três apps foram abertos e conferidos nessa TV. O **instalador** só foi testado com aparelhos simulados.
-> - Pode ter erros. **Use por sua conta e risco.**
-> - Não gostou? O arquivo **`DESFAZER`** tira os apps e devolve a tela e o assistente de antes.
+> - It was tested on **one single device**: a Xiaomi TV Stick 4K, 1st generation, with Android 11.
+> - The three apps were opened and checked on that TV. The **installer** was only tested with simulated devices.
+> - It may have bugs. **Use it at your own risk.**
+> - Don't like it? The **`UNDO`** file removes the apps and brings back the previous screen and assistant.
 
-## Funciona no meu aparelho?
+## Does it work on my device?
 
-| Aparelho | Funciona? | O que esperar |
+| Device | Does it work? | What to expect |
 |---|---|---|
-| **Xiaomi TV Stick 4K, 1ª geração** (Android 11) | ✅ Testado | Tudo |
-| Outros com **Android TV ou Google TV, Android 9 ou mais novo**. Exemplos: Mi TV Stick, Chromecast com Google TV, onn, Realme, TCL | 🟡 Deve funcionar, não testado | Tudo, mas alguns com Google TV não deixam trocar a tela inicial. No Android 9, o assistente abre pela lista de apps, e não pelo botão do microfone |
-| Android TV com **Android 8** | 🟡 Deve funcionar em parte, não testado | Só tela inicial e clima, sem assistente |
-| **Fire TV com Fire OS 7 ou 8** | 🟡 Deve funcionar em parte, não testado | Tela inicial, clima e assistente com pergunta **escrita**. Veja [os limites do Fire TV](#fire-tv) |
-| Caixinhas com Android comum, sem Android TV | 🟡 Talvez, em parte | O instalador pergunta antes de continuar |
-| Fire TV com **Fire OS 6 ou mais antigo** | ❌ Não | O Android dele é antigo demais |
-| Fire TV com **Vega OS**: Fire TV Stick 4K Select (2025) e Fire TV Stick HD (2026) | ❌ Não | Não roda apps de Android. A versão do software começa com 1 |
-| Roku, Apple TV, TVs Samsung (Tizen) e LG (webOS) | ❌ Não | Não usam Android |
+| **Xiaomi TV Stick 4K, 1st generation** (Android 11) | ✅ Tested | Everything |
+| Others with **Android TV or Google TV, Android 9 or newer**. Examples: Mi TV Stick, Chromecast with Google TV, onn, Realme, TCL | 🟡 Should work, not tested | Everything, but some with Google TV do not let the home screen be changed. On Android 9 the assistant opens from the list of apps, not from the microphone button |
+| Android TV with **Android 8** | 🟡 Should partly work, not tested | Home screen and weather only, no assistant |
+| **Fire TV with Fire OS 7 or 8** | 🟡 Should partly work, not tested | Home screen, weather and assistant with **typed** questions. See [the Fire TV limits](#fire-tv) |
+| Boxes with plain Android, without Android TV | 🟡 Maybe, in part | The installer asks before going on |
+| Fire TV with **Fire OS 6 or older** | ❌ No | Its Android is too old |
+| Fire TV with **Vega OS**: Fire TV Stick 4K Select (2025) and Fire TV Stick HD (2026) | ❌ No | It does not run Android apps. Its software version starts with 1 |
+| Roku, Apple TV, Samsung (Tizen) and LG (webOS) TVs | ❌ No | They do not use Android |
 
-**Como ver a versão:** na TV, abra **Configurações → Sistema → Sobre**. Em alguns aparelhos é **Configurações → Preferências do
-dispositivo → Sobre**. No Fire TV é **Configurações → Minha Fire TV → Sobre**.
+**How to see the version:** on the TV, open **Settings → System → About**. On some devices it is **Settings → Device Preferences → About**. On a
+Fire TV it is **Settings → My Fire TV → About**.
 
-Usou em outro aparelho? [Conte se funcionou](https://github.com/Arthur-dev123/better-tv/issues/new/choose). Isso ajuda muito.
+Used it on another device? [Tell us if it worked](https://github.com/Arthur-dev123/better-tv/issues/new/choose). It helps a lot.
 
-## Instalar
+## Install
 
-Leva uns 15 minutos. Não precisa saber programar nem usar cabo. Você vai precisar de:
+It takes about 15 minutes. You do not need to know how to program or use a cable. You will need:
 
-- um **PC com Windows** (tem Mac ou Linux? Veja [este caminho](#mac-e-linux));
-- o **controle da TV**;
-- o PC e a TV **no mesmo Wi-Fi**.
+- a **Windows PC** (on Mac or Linux? See [this way](#mac-and-linux));
+- the **TV remote**;
+- the PC and the TV **on the same Wi-Fi**.
 
-As imagens são ilustrações com números de exemplo. Na sua TV, os nomes podem mudar um pouco.
+The pictures are drawings with example numbers. On your TV, names may differ a little.
 
-### 1. Baixe no PC
+### 1. Download it on the PC
 
-No alto desta página, clique no botão verde **Code** e depois em **Download ZIP**.
+At the top of [the project page](https://github.com/Arthur-dev123/better-tv), click the green **Code** button and then **Download ZIP**.
 
-![Página do projeto: primeiro clique em Code, segundo clique em Download ZIP](imagens/instalar/1-baixar.jpg)
+![Project page: first click on Code, second click on Download ZIP](images/install/1-download.jpg)
 
-### 2. Extraia e abra o INSTALAR
+### 2. Extract it and open INSTALL
 
-1. Clique com o botão direito no arquivo baixado e escolha **Extrair tudo**.
-2. Abra a pasta que apareceu. Se dentro dela houver outra pasta com o mesmo nome, abra essa também.
-3. Dê dois cliques em **INSTALAR**.
+1. Right-click the downloaded file and choose **Extract All**.
+2. Open the folder that appears. If there is another folder with the same name inside it, open that one too.
+3. Double-click **INSTALL**.
 
-![Extrair o ZIP com o botão direito e abrir o INSTALAR com dois cliques](imagens/instalar/2-extrair.jpg)
+![Right-click the ZIP to extract it and double-click INSTALL](images/install/2-extract.jpg)
 
-O Windows pode mostrar um aviso azul, porque o arquivo veio da internet. Se você confia no projeto, clique em **Mais informações** e
-depois em **Executar assim mesmo**.
+Windows may show a blue warning, because the file came from the internet. If you trust the project, click **More info** and then **Run
+anyway**.
 
-![Aviso do Windows: clicar em Mais informações e em Executar assim mesmo](imagens/instalar/2-aviso-do-windows.jpg)
+![Windows warning: click More info and then Run anyway](images/install/2-windows-warning.jpg)
 
-### 3. Responda às duas primeiras perguntas
+### 3. Answer the first two questions
 
-Abre uma janela preta com texto. É normal. Para responder, digite **S** (sim) ou **N** (não) e aperte **Enter**.
+A black window with text opens. That is normal. To answer, type **Y** (yes) or **N** (no) and press **Enter**.
 
-1. **Posso baixar agora?** É um programa gratuito do Google, de uns 8 MB, que faz o PC conversar com a TV. Digite **S**. Só aparece na primeira vez.
-2. **O aparelho é um Fire TV, da Amazon?** Digite **S** se for. Para qualquer outro, digite **N**.
+1. **Download it now?** This is a free program from Google, about 8 MB, that lets the PC talk to the TV. Type **Y**. It only appears the first time.
+2. **Is the device an Amazon Fire TV?** Type **Y** if it is. For anything else, type **N**.
 
-![Janela do instalador perguntando se o aparelho é um Fire TV](imagens/instalar/3-e-fire-tv.jpg)
+![Installer window asking whether the device is a Fire TV](images/install/3-is-it-fire-tv.jpg)
 
-Daqui em diante, siga só o caminho do seu aparelho:
+From here on, follow only the path for your device:
 
-| Caminho | Para quem |
+| Path | Who it is for |
 |---|---|
-| **A** | Android TV ou Google TV que tem a opção **Depuração por Wi-Fi** |
-| **B** | Android TV ou Google TV que só tem **Depuração USB** |
+| **A** | Android TV or Google TV that has the **Wireless debugging** option |
+| **B** | Android TV or Google TV that only has **USB debugging** |
 | **C** | Fire TV |
 
-Não sabe se é A ou B? Você descobre no próximo passo.
+Not sure if it is A or B? You find out in the next step.
 
-### 4. Na TV, ligue a depuração
+### 4. On the TV, turn on debugging
 
-"Depuração" é a permissão que deixa o PC instalar apps na TV. Ela vem escondida. No fim, o instalador oferece desligar.
+"Debugging" is the permission that lets the PC install apps on the TV. It comes hidden. At the end, the installer offers to turn it off.
 
-#### Caminhos A e B: Android TV e Google TV
+#### Paths A and B: Android TV and Google TV
 
-1. Abra **Configurações → Sistema → Sobre**.
-2. Desça até **Versão do SO do Android TV** (ou **Build**, ou **Número da versão**) e aperte OK **7 vezes seguidas**.
+1. Open **Settings → System → About**.
+2. Go down to **Android TV OS build** (or **Build**, or **Build number**) and press OK **7 times in a row**.
 
-![Tela Sobre da TV: apertar OK sete vezes na versão do sistema](imagens/instalar/4-modo-desenvolvedor.jpg)
+![About screen on the TV: press OK seven times on the system build](images/install/4-developer-mode.jpg)
 
-3. Aperte **Voltar** uma vez e entre em **Opções do desenvolvedor**.
-4. Desça na lista e veja qual opção a sua TV tem. No PC, digite **1** ou **2**. Se aparecerem as duas, escolha **1**.
+3. Press **Back** once and open **Developer options**.
+4. Go down the list and see which option your TV has. On the PC, type **1** or **2**. If both are there, choose **1**.
 
-![Opções do desenvolvedor: com Depuração por Wi-Fi digite 1, só com Depuração USB digite 2](imagens/instalar/4-qual-opcao.jpg)
+![Developer options: with Wireless debugging type 1, with only USB debugging type 2](images/install/4-which-option.jpg)
 
-#### Caminho C: Fire TV
+#### Path C: Fire TV
 
-1. Abra **Configurações → Minha Fire TV → Sobre**.
-2. Olhe a **Versão do software**. Se disser **Vega OS** ou começar com **1**, pare aqui: esse modelo não aceita apps de Android.
-3. No primeiro item da lista, o nome do aparelho, aperte o botão do meio **7 vezes**.
-4. Aperte **Voltar**, entre em **Opções do desenvolvedor** e ligue **Depuração ADB**.
+1. Open **Settings → My Fire TV → About**.
+2. Look at **Software Version**. If it says **Vega OS** or starts with **1**, stop here: that model does not run Android apps.
+3. On the first item in the list, the device's name, press the centre button **7 times**.
+4. Press **Back**, open **Developer options** and turn on **ADB debugging**.
 
-![Fire TV: apertar sete vezes no nome do aparelho e ligar a Depuração ADB](imagens/instalar/4-fire-tv.jpg)
+![Fire TV: press seven times on the device's name and turn on ADB debugging](images/install/4-fire-tv.jpg)
 
-### 5. Conecte o PC à TV
+### 5. Connect the PC to the TV
 
-#### Caminho A: você digitou 1
+#### Path A: you typed 1
 
-1. Na TV, entre em **Depuração por Wi-Fi** e ligue a chavinha.
-2. Escolha **Parear o dispositivo com um código de pareamento** e deixe essa tela aberta.
+1. On the TV, open **Wireless debugging** and turn the switch on.
+2. Choose **Pair device with pairing code** and leave that screen open.
 
-![Tela Depuração por Wi-Fi: ligar a chavinha e abrir o código de pareamento](imagens/instalar/5-depuracao-wifi.jpg)
+![Wireless debugging screen: turn the switch on and open the pairing code](images/install/5-wireless-debugging.jpg)
 
-3. No PC, digite o **Endereço IP e porta**, com os dois pontos. Depois digite o **código de 6 números**.
+3. On the PC, type the **IP address & Port**, colon included. Then type the **6-digit code**.
 
-![Digitar no PC o endereço e o código que aparecem na TV](imagens/instalar/5-codigo.jpg)
+![Type on the PC the address and the code shown on the TV](images/install/5-code.jpg)
 
-Se o PC pedir **outro endereço**, aperte Voltar uma vez na TV e digite o que aparece na tela **Depuração por Wi-Fi**. O final é
-diferente do primeiro.
+If the PC asks for **another address**, press Back once on the TV and type the one shown on the **Wireless debugging** screen. Its end is
+different from the first one.
 
-#### Caminho B: você digitou 2
+#### Path B: you typed 2
 
-1. Na TV, ligue **Depuração USB**. Não precisa de cabo.
-2. Veja o endereço IP da TV em **Configurações → Rede e Internet → (o seu Wi-Fi)** e digite no PC.
-3. Olhe para a TV: marque **Sempre permitir** e escolha **Permitir**.
+1. On the TV, turn on **USB debugging**. No cable is needed.
+2. Find the TV's IP address in **Settings → Network & Internet → (your Wi-Fi)** and type it on the PC.
+3. Look at the TV: tick **Always allow** and choose **Allow**.
 
-![Digitar o endereço IP no PC e escolher Permitir na TV](imagens/instalar/5-permissao.jpg)
+![Type the IP address on the PC and choose Allow on the TV](images/install/5-permission.jpg)
 
-#### Caminho C: Fire TV
+#### Path C: Fire TV
 
-1. Veja o endereço IP em **Configurações → Minha Fire TV → Sobre → Rede** e digite no PC.
-2. Olhe para a TV: marque **Sempre permitir** e escolha **OK**.
+1. Find the IP address in **Settings → My Fire TV → About → Network** and type it on the PC.
+2. Look at the TV: tick **Always allow** and choose **OK**.
 
-![Fire TV: endereço IP na tela Rede, digitado no PC, e a permissão na TV](imagens/instalar/5-fire-tv.jpg)
+![Fire TV: IP address on the Network screen, typed on the PC, and the permission on the TV](images/install/5-fire-tv.jpg)
 
-### 6. Responda às perguntas
+### 6. Answer the questions
 
-Confira se o nome que aparece é o do seu aparelho. O instalador coloca os apps e pergunta antes de ligar cada coisa.
+Check that the name shown is your device's. The installer puts the apps in and asks before turning each thing on.
 
-#### Caminhos A e B: Android TV e Google TV
+#### Paths A and B: Android TV and Google TV
 
-![Perguntas do instalador: confirmar a TV, ligar os botões e trocar o assistente](imagens/instalar/6-perguntas.jpg)
+![Installer questions: confirm the TV, turn on the buttons and change the assistant](images/install/6-questions.jpg)
 
-Se a TV perguntar qual tela inicial usar, escolha **Início** e depois **Sempre**.
+If the TV asks which home screen to use, choose **Home** and then **Always**.
 
-Algumas perguntas dependem do Android: a de trocar o assistente só aparece do Android 10 em diante.
+Some questions depend on the Android version: the one about changing the assistant only appears from Android 10 on.
 
-#### Caminho C: Fire TV
+#### Path C: Fire TV
 
-O instalador pede um teste: abra um app qualquer na TV e aperte o botão **Início** (a casinha). A tela da Amazon aparece primeiro, e a nova
-tenta abrir logo depois. No PC, responda se ela apareceu.
+The installer asks for a test: open any app on the TV and press the **Home** button (the little house). Amazon's screen comes up first, and the
+new one tries to open right after it. On the PC, answer whether it came up.
 
-![Fire TV: apertar o botão Início e responder se a tela nova apareceu](imagens/instalar/6-fire-tv.jpg)
+![Fire TV: press the Home button and answer whether the new screen came up](images/install/6-fire-tv.jpg)
 
-Não apareceu? Digite **N**. Abra a tela nova pela lista de apps, com o nome **Início**. O resto funciona.
+It did not come up? Type **N**. Open the new screen from the list of apps, where it is called **Home**. The rest works.
 
-### 7. Coloque a chave do assistente (opcional)
+### 7. Add the assistant's key (optional)
 
-**Android 8?** Este passo não aparece, porque o assistente não funciona nele. Vá para o passo 8.
+**Android 8?** This step does not appear, because the assistant does not work on it. Go to step 8.
 
-A chave é uma senha que deixa o assistente usar a inteligência artificial de uma empresa. **Na dúvida, escolha 1, o Gemini, do Google: é grátis.**
-Veja [as outras empresas](#outras-empresas-de-ia).
+The key is a password that lets the assistant use one company's artificial intelligence. **If in doubt, choose 1, Gemini, by Google: it is free.**
+See [the other companies](#other-ai-companies).
 
-1. Digite o número da empresa. O instalador abre o site dela. Para o Gemini, é <https://aistudio.google.com/apikey>. Entre com a sua conta.
-2. Clique em **Criar chave de API** e copie a chave. **Não coloque cartão nem ative faturamento.**
-3. Volte para a janela do instalador, clique nela com o botão direito do mouse para colar e aperte **Enter**.
+1. Type the number of the company. The installer opens its site. For Gemini it is <https://aistudio.google.com/apikey>. Sign in with your account.
+2. Click **Create API key** and copy the key. **Do not add a card or turn billing on.**
+3. Go back to the installer window, right-click in it to paste, and press **Enter**.
 
-![Criar a chave no site do Google e colar na janela do instalador](imagens/instalar/7-chave.jpg)
+![Create the key on Google's site and paste it into the installer window](images/install/7-key.jpg)
 
-Não quer agora? Digite **N**. Volume, abrir apps, timers e bilhetes funcionam sem a chave. Para colocar depois, abra o `TROCAR-CHAVE`.
+Not now? Type **N**. Volume, opening apps, timers and notes work without the key. To add it later, open `CHANGE-KEY`.
 
-### 8. Feche a porta e aproveite
+### 8. Close the door and enjoy
 
-O instalador oferece desligar a depuração. Responda **S**: ela só serve para instalar.
+The installer offers to turn debugging off. Answer **Y**: it was only needed to install.
 
-![O instalador desliga a depuração e mostra Pronto](imagens/instalar/8-fechar.jpg)
+![The installer turns debugging off and shows Done](images/install/8-close.jpg)
 
-Aperte o botão **Início** do controle. A sua TV deve ficar parecida com esta:
+Press the **Home** button on the remote. Your TV should look a bit like this, in your TV's language:
 
-![Tela inicial pronta, com relógio, agenda e apps](imagens/inicio.jpg)
+![Finished home screen, with clock, weather and apps](images/home.jpg)
 
-Agora:
+Now:
 
-- Abra o app **Clima** e escolha a sua cidade.
-- **Trocou o assistente?** Aperte o botão do microfone, permita o uso e diga "aumenta o volume".
-- **Android 9, ou não trocou?** Abra o app **Agente** pela lista de apps e peça a mesma coisa.
-- **Fire TV?** Abra o app **Agente**, escolha **Escrever** e peça "abre o YouTube".
-- Faltou algum app na tela nova? Aperte o botão de quadradinhos, no alto, e adicione. É comum em Fire TV e em caixinhas.
-- Para mudar a língua ou a aparência, abra **Configurações do launcher**, no alto da tela. "Launcher" é o nome técnico da tela inicial.
+- Open the **Weather** app and choose your city.
+- **Changed the assistant?** Press the microphone button, allow it, and say "volume up".
+- **Android 9, or did not change it?** Open the **Agente** app from the list of apps and ask the same.
+- **Fire TV?** Open the **Agente** app, choose **Type** and ask "open YouTube".
+- Is an app missing from the new screen? Press the button with little squares, at the top, and add it. This is common on Fire TV and on boxes.
+- To change the language or the look, open **Launcher settings**, at the top of the screen. "Launcher" is the technical name for the home
+  screen.
 
-Se algo falhar no meio, abra o `INSTALAR` de novo. Repetir não estraga nada.
+If something fails halfway, open `INSTALL` again. Repeating it does no harm.
 
-### Os três arquivos
+### The three files
 
-| Arquivo | Em inglês | Para que serve |
+| File | In Portuguese | What it is for |
 |---|---|---|
-| `INSTALAR` | `INSTALL` | Coloca tudo na TV |
-| `TROCAR-CHAVE` | `CHANGE-KEY` | Coloca ou troca a chave do assistente, ou muda de empresa |
-| `DESFAZER` | `UNDO` | Tira tudo e devolve a tela e o assistente de antes |
+| `INSTALL` | `INSTALAR` | Puts everything on the TV |
+| `CHANGE-KEY` | `TROCAR-CHAVE` | Adds or changes the assistant's key, or changes company |
+| `UNDO` | `DESFAZER` | Removes everything and brings back the previous screen and assistant |
 
-Guarde a pasta do projeto no PC. A subpasta `dados`, criada pelo instalador, lembra como a sua TV era antes. Não mande essa subpasta para
-ninguém.
+Keep the project folder on the PC. The `data` subfolder, created by the installer, remembers how your TV was before. Do not send that
+subfolder to anyone.
 
-### O que o instalador faz na TV
+### What the installer does on the TV
 
-- Instala os apps: tela inicial, clima e assistente. **Não apaga nem desativa nada** que já existe.
-- Pergunta antes de ligar os botões do controle, trocar o assistente e desligar a depuração.
-- Baixa no PC um programa do Google (`platform-tools`), se você autorizar. Ele fica só na pasta do projeto.
+- Installs the apps: home screen, weather and assistant. It **does not delete or disable anything** that is already there.
+- Asks before turning on the remote buttons, changing the assistant and turning debugging off.
+- Downloads a Google program (`platform-tools`) to the PC, if you allow it. It stays in the project folder only.
 
-### Mac e Linux
+### Mac and Linux
 
-<details><summary><b>Instalar pelo terminal, com o seu próprio adb</b></summary>
+<details><summary><b>Install from the terminal, with your own adb</b></summary>
 
-O instalador com perguntas é só para Windows. No Mac e no Linux, você precisa do `adb`, que vem no
-[platform-tools do Google](https://developer.android.com/studio/releases/platform-tools). Ligue a depuração na TV (passo 4), abra o terminal na
-pasta do projeto e use:
+The installer that asks questions is for Windows only. On Mac and Linux you need `adb`, which comes in
+[Google's platform-tools](https://developer.android.com/studio/releases/platform-tools). Turn on debugging on the TV (step 4), open the terminal
+in the project folder and use:
 
 ```sh
 adb connect 192.168.1.50:5555
-adb install -r prontos/clima.apk
-adb install -r prontos/launcher.apk
-adb install -r --force-queryable prontos/agente.apk
+adb install -r apks/weather.apk
+adb install -r apks/launcher.apk
+adb install -r --force-queryable apks/assistant.apk
 adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
 ```
 
-- Troque o endereço pelo da sua TV.
-- Se a TV usa **Depuração por Wi-Fi**, rode antes `adb pair` com o endereço da tela do código. Depois, no `adb connect`, use o endereço e a
-  porta da tela **Depuração por Wi-Fi**.
-- No Android 9 e 10, tire o `--force-queryable`. No Android 8, não instale o `agente.apk`.
-- No Fire TV, pule a última linha: ele não deixa trocar a tela inicial.
-- Por este caminho não dá para enviar a chave da IA, que depende da ferramenta do Windows. Volume, abrir apps, timers e bilhetes não
-  precisam dela.
-- Para os timers e os botões, ligue na TV **Configurações → Sistema → Acessibilidade → Botões do controle**.
-- No fim, desligue a depuração na TV.
+- Replace the address with your TV's.
+- If the TV uses **Wireless debugging**, first run `adb pair` with the address from the code screen. Then, in `adb connect`, use the address and
+  port from the **Wireless debugging** screen.
+- On Android 9 and 10, leave out `--force-queryable`. On Android 8, do not install `assistant.apk`.
+- On a Fire TV, skip the last line: it does not let the home screen be changed.
+- This way cannot send the AI key, which depends on the Windows tool. Volume, opening apps, timers and notes do not need it.
+- For the timers and the buttons, turn on **Settings → System → Accessibility → Remote buttons** on the TV.
+- At the end, turn debugging off on the TV.
 
 </details>
 
-## O que ele faz
+## What it does
 
-### Tela inicial
+### Home screen
 
-- Painel embaixo do relógio: clima, maré, agenda, feriados, dólar, notícias e bilhetes.
-- Você escolhe o que cada botão do controle faz. Desligar, volume, setas e OK não mudam.
-- Proteção de tela com 11 cenas. Uma delas é a **Janela do Recife**, que segue a hora, a lua e a chuva de verdade.
-- Fogos de artifício pelas setas do controle e contagem regressiva para o Ano-Novo.
+- Panel under the clock: weather, tide, calendar, holidays, dollar rate, news and notes.
+- You choose what each button on the remote does. Power, volume, arrows and OK do not change.
+- Screensaver with 11 scenes. One of them is the **Window on Recife**, which follows the real time, moon and rain.
+- Fireworks from the remote's arrows and a countdown to New Year.
 
 | | |
 |---|---|
-| ![Proteção de tela Janela do Recife, à noite](imagens/janela-do-recife.jpg) | ![Fogos de artifício com a frase Feliz 2027](imagens/virada.jpg) |
-| ![Ajustes do painel do relógio](imagens/painel.jpg) | ![Ajustes da proteção de tela](imagens/protecao-de-tela.jpg) |
+| ![Window on Recife screensaver, by day](images/window-on-recife.jpg) | ![Fireworks with the words Happy 2027](images/new-year.jpg) |
+| ![Settings of the line under the clock](images/clock-panel.jpg) | ![Screensaver settings](images/screensaver.jpg) |
 
-### Assistente
+### Assistant
 
-Na TV, o app se chama **Agente**. Fale pelo botão do microfone. No Fire TV, e em aparelhos onde o microfone não pode ser usado, o botão **Falar** vira **Escrever**
-e você digita.
+On the TV, the app is called **Agente**, in every language. Speak with the microphone button. On a Fire TV, and on devices where the microphone cannot be
+used, the **Talk** button becomes **Type** and you write.
 
-| Peça | O que acontece | Precisa da chave? |
+| Ask | What happens | Needs the key? |
 |---|---|---|
-| "aumenta o volume", "abre o YouTube" | Faz na hora, sem usar IA | Não |
-| "me avisa em 12 minutos", "desliga a TV em meia hora" | Timer por cima de qualquer app | Não |
-| "anota comprar café" | Bilhete na tela inicial | Não |
-| "canal da sorte" | Uma busca surpresa no YouTube | Não |
-| "desafio sobre futebol" | Jogo de perguntas para dois times | Sim |
-| "conta uma história sobre uma jangada" | História narrada no escuro | Sim |
-| qualquer outra pergunta | Resposta da IA escolhida, com pesquisa de notícias se precisar | Sim |
+| "volume up", "open YouTube" | Done at once, without AI | No |
+| "remind me in 12 minutes", "turn off the TV in 30 minutes" | A timer on top of any app | No |
+| "write down buy coffee" | A note on the home screen | No |
+| "lucky channel" | A surprise search on YouTube | No |
+| "quiz about football" | A question game for two teams | Yes |
+| "tell me a story about a sailboat" | A story told in the dark | Yes |
+| any other question | An answer from the chosen AI, with a news search if needed | Yes |
 
 | | |
 |---|---|
-| ![Jogo de perguntas para dois times](imagens/desafio.jpg) | ![Fim da história: o assistente pergunta se deve desligar a TV](imagens/historia.jpg) |
+| ![Question game for two teams](images/quiz.jpg) | ![List of AI companies in the assistant's settings](images/ai-company.jpg) |
 
-### Outras empresas de IA
+### Other AI companies
 
-O assistente vem pronto para o Gemini e aceita chaves de outras empresas. Abra o `TROCAR-CHAVE`, escolha a empresa e cole a chave dela. As
-chaves ficam guardadas juntas: para trocar entre elas, abra o app **Agente** e use **Configurações → Empresa da IA**.
+The assistant is ready for Gemini and accepts keys from other companies. Open `CHANGE-KEY`, choose the company and paste its key. The keys are
+kept side by side: to switch between them, open the **Agente** app and use **Settings → AI company**.
 
-| Empresa | Custo | Onde criar a chave |
+| Company | Cost | Where to create the key |
 |---|---|---|
-| **Gemini, do Google** (recomendada) | Grátis, com limites | <https://aistudio.google.com/apikey> |
-| NVIDIA | Grátis, com limites | <https://build.nvidia.com/settings/api-keys> |
-| Groq | Grátis, com limites | <https://console.groq.com/keys> |
-| OpenRouter | Só os modelos grátis aparecem na TV | <https://openrouter.ai/settings/keys> |
-| Cerebras | Paga; dá um crédito inicial | <https://cloud.cerebras.ai> |
-| Mistral | Paga | <https://console.mistral.ai/api-keys> |
-| OpenAI | Paga | <https://platform.openai.com/api-keys> |
-| DeepSeek | Paga | <https://platform.deepseek.com/api_keys> |
-| xAI | Paga | <https://console.x.ai> |
+| **Gemini, by Google** (recommended) | Free, with limits | <https://aistudio.google.com/apikey> |
+| NVIDIA | Free, with limits | <https://build.nvidia.com/settings/api-keys> |
+| Groq | Free, with limits | <https://console.groq.com/keys> |
+| OpenRouter | Only the free models appear on the TV | <https://openrouter.ai/settings/keys> |
+| Cerebras | Paid; gives some credit to start | <https://cloud.cerebras.ai> |
+| Mistral | Paid | <https://console.mistral.ai/api-keys> |
+| OpenAI | Paid | <https://platform.openai.com/api-keys> |
+| DeepSeek | Paid | <https://platform.deepseek.com/api_keys> |
+| xAI | Paid | <https://console.x.ai> |
 
-Conferido em dezembro de 2026; preços e limites mudam, então veja o site de cada uma. **Só o Gemini foi usado de verdade.** As outras passaram em
-testes com respostas simuladas, sem uma chave real.
+Checked in December 2026; prices and limits change, so see each site. **Only Gemini was really used.** The others passed tests with simulated
+answers, without a real key.
 
-### Clima
+### Weather
 
-Tempo agora, próximos dias e maré em cidades do litoral. Não precisa de conta.
+The weather now, the next days, and the tide in coastal cities. No account needed.
 
-### 12 línguas
+### 12 languages
 
-Em **Configurações do launcher → Idioma · Language**, uma escolha só muda a tela inicial, o clima e o assistente, que passa a ouvir e falar
-nela: português, inglês, espanhol, árabe, chinês simplificado, coreano, japonês, francês, alemão, italiano, russo e turco. **O mesmo da TV**
-segue a língua do aparelho.
+In **Launcher settings → Language**, a single choice changes the home screen, the weather and the assistant, which then listens and speaks in it:
+Portuguese, English, Spanish, Arabic, Simplified Chinese, Korean, Japanese, French, German, Italian, Russian and Turkish. **Same as the TV**
+follows the device's language.
 
-## Dúvidas comuns
+## Common questions
 
-<details><summary><b>Onde ficam as "Opções do desenvolvedor"?</b></summary>
+<details><summary><b>Where are the "Developer options"?</b></summary>
 
-Elas vêm escondidas. Na TV, abra **Configurações → Sistema → Sobre** (em alguns aparelhos, **Preferências do dispositivo → Sobre**), desça até
-**Versão do SO do Android TV** e aperte OK **7 vezes**. Depois aperte Voltar: a opção aparece na lista. No Fire TV, aperte 7 vezes no nome do
-aparelho, em **Minha Fire TV → Sobre**.
-
-</details>
-
-<details><summary><b>"A TV não respondeu" ou "não parece ser uma TV"</b></summary>
-
-Confira o Wi-Fi, o endereço e se a depuração continua ligada. Se nunca responder, o aparelho pode não aceitar instalação pela rede: feche a janela,
-nada foi mudado. O instalador também recusa aparelhos que dizem ter telefone, para não mexer num celular por engano. Algumas caixinhas caem nessa
-regra e não podem ser usadas.
+They come hidden. On the TV, open **Settings → System → About** (on some devices, **Device Preferences → About**), go down to **Android TV OS
+build** and press OK **7 times**. Then press Back: the option appears in the list. On a Fire TV, press 7 times on the device's name, in **My Fire
+TV → About**.
 
 </details>
 
-<details><summary><b>O que é o "endereço IP"?</b></summary>
+<details><summary><b>"The TV did not answer" or "does not look like a TV"</b></summary>
 
-É o número da sua TV dentro do seu Wi-Fi, como `192.168.1.50`. Com **Depuração por Wi-Fi**, ele aparece na própria tela da TV, com um final
-depois dos dois pontos, como `192.168.1.50:37123`. Digite tudo, e use o número que está na **sua** TV.
-
-</details>
-
-<details><summary><b>O código não funcionou</b></summary>
-
-O código e o final do endereço mudam toda vez que a tela é aberta. Deixe a tela aberta enquanto digita. Se fechou, abra de novo e use os
-números novos. Confira também se o PC não está na rede de visitantes ou com VPN ligada.
+Check the Wi-Fi, the address, and that debugging is still on. If it never answers, the device may not accept installation over the network: close the
+window, nothing was changed. The installer also refuses devices that say they have a telephone, so that it never touches a phone by mistake. Some boxes
+fall under that rule and cannot be used.
 
 </details>
 
-<details><summary><b>O botão Início ainda abre a tela antiga</b></summary>
+<details><summary><b>What is the "IP address"?</b></summary>
 
-Alguns aparelhos com Google TV só aceitam a tela deles. O instalador avisa quando isso acontece. A tela nova continua na lista de apps, com o
-nome **Início**, e o assistente e o clima funcionam do mesmo jeito. No Fire TV, veja [os limites](#fire-tv).
-
-</details>
-
-<details><summary><b>O que é a "chave"? É paga?</b></summary>
-
-É uma senha que libera uma inteligência artificial para o assistente. A do Gemini, do Google, é grátis: não coloque cartão nem ative
-faturamento. Também dá para usar [outras empresas](#outras-empresas-de-ia), algumas pagas. Não mande a chave para ninguém. Ao colar, é normal ver só `***`.
+It is your TV's number inside your Wi-Fi, like `192.168.1.50`. With **Wireless debugging**, it is shown on the TV screen itself, with an ending
+after a colon, like `192.168.1.50:37123`. Type all of it, and use the number on **your** TV.
 
 </details>
 
-<details><summary><b>O clima mostra Recife</b></summary>
+<details><summary><b>The code did not work</b></summary>
 
-É a cidade que vem de fábrica. Abra o app **Clima** na TV e escolha a sua.
-
-</details>
-
-<details><summary><b>Quero trocar a chave ou desfazer, e a TV não conecta</b></summary>
-
-No fim da instalação a depuração é desligada, por segurança. O `TROCAR-CHAVE` e o `DESFAZER` mostram como ligar de novo. São os passos 4 e 5
-desta página.
+The code and the end of the address change every time the screen is opened. Leave the screen open while you type. If you closed it, open it again
+and use the new numbers. Also check that the PC is not on the guest network or using a VPN.
 
 </details>
 
-<details><summary><b>Como eu volto ao que era antes?</b></summary>
+<details><summary><b>The Home button still opens the old screen</b></summary>
 
-Abra o `DESFAZER` no PC e siga as perguntas. Ele tira os três apps, com a chave, os bilhetes e os ajustes deles, e devolve a tela e o assistente
-de antes. Seus outros apps não mudam.
+Some devices with Google TV only accept their own screen. The installer tells you when that happens. The new screen stays in the list of apps,
+where it is called **Home**, and the assistant and the weather work just the same. For Fire TV, see [the limits](#fire-tv).
 
 </details>
 
-## Privacidade
+<details><summary><b>What is the "key"? Does it cost money?</b></summary>
 
-- **Chave da IA:** é criptografada no PC para a sua TV e fica guardada só nela. Não há chave neste repositório.
-- **Tela inicial:** não tem acesso à internet. Para os timers e os botões, ela usa a Acessibilidade da TV, que mostra a ela os toques do
-  controle e qual app abriu. Isso fica só na TV.
-- **Perguntas:** as que precisam de IA vão para a empresa escolhida, e cada uma tem as suas regras. Na cota grátis do Gemini, o Google pode usar o conteúdo para melhorar os produtos dele, e
-  pessoas podem ler. Não diga informações pessoais.
-- **Pesquisas do assistente:** as palavras da busca vão para o Google Notícias e o Bing.
-- **Voz:** quem transforma a fala em texto é o serviço de voz que já vem na TV.
-- **Agenda:** lida só na TV e nunca enviada à IA. Vem desligada.
-- **Bilhetes:** ficam na TV e só vão à empresa da IA se você fizer à IA uma pergunta sobre eles.
-- **Clima e maré:** a cidade escolhida vai para o Open-Meteo.
+It is a password that opens an artificial intelligence to the assistant. The one for Gemini, by Google, is free: do not add a card or turn
+billing on. [Other companies](#other-ai-companies) work too, some of them paid. Do not send the key to anyone. When you paste it, seeing only `***` is normal.
 
-Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
+</details>
 
-## Limites
+<details><summary><b>The weather shows Recife</b></summary>
 
-- Testado em um único aparelho, com Android 11. Para Android 8, 11, 13 e Fire OS 7 e 8, o instalador só foi ensaiado com um aparelho simulado.
-- As traduções foram feitas por IA e não passaram pela revisão de quem fala cada língua. O instalador e este guia existem em português e inglês.
-- A voz em cada língua depende das vozes que a TV tem. Em árabe, os textos mudam, mas as telas continuam da esquerda para a direita.
-- Feriados e a linha do dólar continuam sendo os do Brasil em qualquer língua.
-- Em outros modelos, os botões do controle podem se comportar diferente.
-- As perguntas do desafio são feitas por IA e podem ter erro.
-- A maré é uma estimativa. Não use para navegar.
-- Se a TV for reiniciada ou ficar sem energia, o "desliga em X minutos" é descartado: o relógio pode voltar errado.
-- A tela inicial passa do limite de 640 KB do projeto original.
+That is the city it comes with. Open the **Weather** app on the TV and choose yours.
+
+</details>
+
+<details><summary><b>I want to change the key or undo, and the TV does not connect</b></summary>
+
+At the end of the installation debugging is turned off, for safety. `CHANGE-KEY` and `UNDO` show how to turn it on again. It is steps 4 and 5 of
+this page.
+
+</details>
+
+<details><summary><b>How do I go back to how it was?</b></summary>
+
+Open `UNDO` on the PC and follow the questions. It removes the three apps, with their key, notes and settings, and brings back the previous screen
+and assistant. Your other apps do not change.
+
+</details>
+
+## Privacy
+
+- **AI key:** it is encrypted on the PC for your TV and kept only there. There is no key in this repository.
+- **Home screen:** it has no internet access. For the timers and the buttons it uses the TV's Accessibility, which shows it the remote's key
+  presses and which app opened. This stays on the TV.
+- **Questions:** the ones that need AI go to the chosen company, and each has its own rules. On Gemini's free quota, Google may use the content to improve its products, and people may read
+  it. Do not say personal information.
+- **The assistant's searches:** the search words go to Google News and Bing.
+- **Voice:** speech is turned into text by the speech service that comes with the TV.
+- **Calendar:** read only on the TV and never sent to the AI. It comes turned off.
+- **Notes:** they stay on the TV and only go to the AI company if you ask the AI a question about them.
+- **Weather and tide:** the chosen city goes to Open-Meteo.
+
+Found a security problem? See [SECURITY.md](SECURITY.md).
+
+## Limits
+
+- Tested on a single device, with Android 11. For Android 8, 11 and 13 and Fire OS 7 and 8, the installer was only rehearsed with a simulated
+  device.
+- The translations were made by AI and were not reviewed by speakers of each language. The installer and this guide exist in Portuguese and
+  English.
+- The voice in each language depends on the voices the TV has. In Arabic the texts change, but the screens still run from left to right.
+- Holidays and the dollar line are still Brazil's in any language.
+- On other models, the remote's buttons may behave differently.
+- The quiz questions are written by AI and may contain mistakes.
+- The tide is an estimate. Do not use it to navigate.
+- If the TV restarts or loses power, "turn off in X minutes" is dropped: the clock may come back wrong.
+- The home screen is over the original project's 640 KB limit.
 
 ### Fire TV
 
-- O botão Início sempre abre a tela da Amazon. A tela nova tenta aparecer logo depois, pela Acessibilidade.
-- Os relatos sobre programas parecidos são diferentes entre si. Em alguns modelos, isso pode não funcionar. Nesse caso, abra **Início** pela
-  lista de apps.
-- Uma atualização da Amazon pode desligar isso. Se acontecer, abra o `INSTALAR` de novo.
-- O microfone do controle é da Alexa, e o botão dele não pode ser trocado. No app **Agente**, escolha **Escrever** e digite.
+- The Home button always opens Amazon's screen. The new screen tries to appear right after it, through Accessibility.
+- Reports on similar programs differ from one another. On some models this may not work. If so, open **Home** from the list of apps.
+- An Amazon update may turn this off. If that happens, open `INSTALL` again.
+- The remote's microphone belongs to Alexa, and its button cannot be changed. In the **Agente** app, choose **Type** and write.
 
-## Para quem programa
+## For programmers
 
-| Pasta | O que é |
+| Folder | What it is |
 |---|---|
-| [`launcher/`](launcher/) | A tela inicial, versão 4.3.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`agente/`](agente/) | O assistente, versão 4.2.0 |
-| [`clima/`](clima/) | Clima e maré, versão 1.4.1, modificado do complemento Weather do Clean Your TV |
-| [`prontos/`](prontos/) | Os três apps já compilados, que o instalador usa |
-| [`ferramentas/`](ferramentas/) | O que os arquivos `INSTALAR`, `TROCAR-CHAVE` e `DESFAZER` executam |
-| [`linguas/`](linguas/) | As traduções, um arquivo por língua |
-| [`tema/`](tema/) | Os papéis de parede e a configuração de tela das fotos |
+| [`launcher/`](launcher/) | The home screen, version 4.3.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | The assistant, version 4.2.0 |
+| [`weather/`](weather/) | Weather and tide, version 1.4.1, modified from Clean Your TV's Weather add-on |
+| [`apks/`](apks/) | The three apps already built, which the installer uses |
+| [`tools/`](tools/) | What the `INSTALL`, `CHANGE-KEY` and `UNDO` files run |
+| [`languages/`](languages/) | The translations, one file per language |
+| [`theme/`](theme/) | The wallpapers and the screen setup shown in the photos |
 
-Os APKs da pasta `prontos/` saem deste código. Para gerar os seus, com JDK 17 (`JAVA_HOME`) e Android SDK 34 (`ANDROID_HOME`):
+The APKs in `apks/` come from this code. To build your own, with JDK 17 (`JAVA_HOME`) and Android SDK 34 (`ANDROID_HOME`):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File ferramentas\compilar.ps1
+powershell -ExecutionPolicy Bypass -File tools\build.ps1
 ```
 
-Compile os três no mesmo PC: o timer e a agenda só aceitam apps com a mesma assinatura. Pelo mesmo motivo, quem já tem os prontos precisa do
-`DESFAZER` antes de instalar os próprios.
+Build all three on the same PC: the timer and the calendar only accept apps with the same signature. For the same reason, if you already have the
+ready-made ones, run `UNDO` before installing your own.
 
-Quer ajudar, mesmo sem programar? Veja [CONTRIBUTING.md](CONTRIBUTING.md).
+Want to help, even without programming? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Créditos e licença
+## Credits and licence
 
-Código sob a [licença MIT](LICENSE).
+Code under the [MIT licence](LICENSE).
 
-- Launcher e papéis de parede (tema `scenes`): [Clean Your TV](https://github.com/Gathin23/cleanyourtv), de Gathin e colaboradores.
-- Clima: complemento Weather, de [@Sumyabazar1](https://github.com/Sumyabazar1). Dados: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
-- Fonte Outfit: SIL Open Font License 1.1 ([texto](launcher/FONT-LICENSE-OFL.txt)).
-- Ícones Fluent Emoji: [licença](launcher/ICONS-LICENSE-FLUENT-EMOJI.txt).
+- Launcher and wallpapers (`scenes` theme): [Clean Your TV](https://github.com/Gathin23/cleanyourtv), by Gathin and contributors.
+- Weather: the Weather add-on, by [@Sumyabazar1](https://github.com/Sumyabazar1). Data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
+- Outfit font: SIL Open Font License 1.1 ([text](launcher/FONT-LICENSE-OFL.txt)).
+- Fluent Emoji icons: [licence](launcher/ICONS-LICENSE-FLUENT-EMOJI.txt).
 
-Feito com o Claude Code. Netflix, YouTube, Gemini, NVIDIA, Fire TV e as outras marcas são dos seus donos. Este projeto não tem ligação com elas.
+Made with Claude Code. Netflix, YouTube, Gemini, NVIDIA, Fire TV and the other brands belong to their owners. This project is not connected to them.

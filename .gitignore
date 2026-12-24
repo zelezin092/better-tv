@@ -1,19 +1,21 @@
-# Compilação
+# Build
 build/
 .gradle/
 local.properties
 *.apk
-!prontos/*.apk
+!apks/*.apk
 *.log
 .idea/
 *.iml
 
-# Nunca publicar: chaves, senhas e dados da sua TV
+# Never publish: keys, passwords and your TV's data
 *.jks
 *.keystore
 *.p12
 adbkey*
+data/
 dados/
 __pycache__/
 backup/
+tv-copy*/
 copia-tv*/

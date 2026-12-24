@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-if not exist "ferramentas\assistente.ps1" goto zip
-powershell -NoProfile -ExecutionPolicy Bypass -File "ferramentas\assistente.ps1" -Ingles
+if not exist "tools\setup.ps1" goto zip
+powershell -NoProfile -ExecutionPolicy Bypass -File "tools\setup.ps1"
 echo.
 pause
 exit /b

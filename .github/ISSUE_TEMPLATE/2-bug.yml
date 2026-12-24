@@ -1,0 +1,54 @@
+name: Bug
+description: A bug in the installer, home screen, weather, assistant or a translation.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public.** Do not write, or show in photos, the AI key, the IP address, the pairing code, the Wi-Fi name or your account. Security flaw? Use the Security tab.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where?
+      options:
+        - Installer
+        - Home screen
+        - Assistant
+        - Weather
+        - Translation
+        - Guide
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: And what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repeat
+    attributes:
+      label: How to repeat it
+      placeholder: |
+        1. I opened...
+        2. I pressed...
+  - type: input
+    id: device
+    attributes:
+      label: Device and system version
+      placeholder: Xiaomi TV Stick 4K, Android 11
+    validations:
+      required: true
+  - type: textarea
+    id: sentence
+    attributes:
+      label: Installer's sentence, if any
+      description: Remove the IP address before pasting.
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Before sending
+      options:
+        - label: I checked there is no key, IP, code or Wi-Fi name here.
+          required: true
