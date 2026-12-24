@@ -18,8 +18,13 @@ final class City {
             + "|(?:en |de )?mi ciudad|cerca de (?:mí|aquí)|(?:dans |de )?ma ville|près (?:de chez moi|d['’]ici)"
             + "|(?:in )?meiner stadt|in meiner nähe|(?:nella |della )?mia città|vicino a me|qui vicino)(?!\\p{L})");
     final String name, detail;
+    /** Two letters, such as "CA", or "" when it is not known. */
+    final String country;
 
-    City(String name, String detail) {
+    City(String name, String detail) { this(name, detail, ""); }
+
+    City(String name, String detail, String country) {
+        this.country = country != null && country.matches("[A-Za-z]{2}") ? country.toUpperCase(java.util.Locale.ROOT) : "";
         this.name = clean(name);
         this.detail = clean(detail);
     }
@@ -33,7 +38,7 @@ final class City {
     static City of(Context c) {
         try {
             Bundle b = c.getContentResolver().call(Uri.parse(WEATHER), "city", null, null);
-            City here = b == null ? null : new City(b.getString("name"), b.getString("detail"));
+            City here = b == null ? null : new City(b.getString("name"), b.getString("detail"), b.getString("country"));
             return here == null || here.name.isEmpty() ? null : here;
         } catch (RuntimeException e) {
             return null;

@@ -69,15 +69,26 @@ final class Painel {
     }
 
     /** Google News has a page for the larger cities; for the others, what was written about them this week. */
-    private static List<String[]> local(City city) throws Exception {
-        List<String[]> out = new ArrayList<>();
-        try {
-            out = headlines(Search.fetch("https://news.google.com/rss/headlines/section/geo/" + encoded(city.search()) + "?" + L.news()), 5);
-        } catch (java.io.IOException none) {
-            // The search below may still answer.
+    static List<String[]> local(City city) throws Exception {
+        for (String edition : editions(city.country)) {
+            try {
+                List<String[]> out = headlines(Search.fetch("https://news.google.com/rss/headlines/section/geo/" + encoded(city.search()) + "?" + edition), 5);
+                if (!out.isEmpty()) return out;
+            } catch (java.io.IOException none) {
+                // The next one, or the search below, may still answer.
+            }
         }
-        return !out.isEmpty() ? out : headlines(Search.fetch("https://news.google.com/rss/search?q="
+        return headlines(Search.fetch("https://news.google.com/rss/search?q="
                 + encoded('"' + city.name + '"' + city.search().substring(city.name.length()) + " when:7d") + "&" + L.news()), 5);
+    }
+
+    /**
+     * Where the city's page is looked for. Only the city's own country has it: first in the language of the TV (French
+     * in Montreal), then in the country's main one, which Google picks when no language is asked for.
+     */
+    static List<String> editions(String country) {
+        if (country.isEmpty() || country.equals(L.country())) return List.of(L.news());
+        return List.of("hl=" + L.code() + "&gl=" + country + "&ceid=" + country + ":" + L.code(), "gl=" + country);
     }
 
     private static String encoded(String s) throws Exception { return java.net.URLEncoder.encode(s, "UTF-8").replace("+", "%20"); }

@@ -3,7 +3,7 @@
 <p align="center"><b>Uma tela inicial bonita, clima e um assistente de voz para o seu TV stick com Android.</b><br>
 Sem root e com um instalador que faz perguntas simples.</p>
 
-<p align="center"><a href="README.md">English</a> · <b>Português</b></p>
+<p align="center"><a href="README.md">English</a> · <a href="README.fr.md">Français</a> · <b>Português</b> · <a href="README.es.md">Español</a></p>
 
 <p align="center">
 <a href="#funciona-no-meu-aparelho">Funciona no meu?</a> ·
@@ -24,7 +24,7 @@ Sem root e com um instalador que faz perguntas simples.</p>
 > - Foi testado em **um único aparelho**: Xiaomi TV Stick 4K de 1ª geração, com Android 11.
 > - Os três apps foram abertos e conferidos nessa TV. O **instalador** só foi testado com aparelhos simulados.
 > - Pode ter erros. **Use por sua conta e risco.**
-> - Não gostou? O arquivo **`DESFAZER`** tira os apps e devolve a tela e o assistente de antes.
+> - Não gostou? O arquivo **`UNDO`** tira os apps e devolve a tela e o assistente de antes.
 
 ## Funciona no meu aparelho?
 
@@ -60,13 +60,13 @@ No alto desta página, clique no botão verde **Code** e depois em **Download ZI
 
 ![Página do projeto: primeiro clique em Code, segundo clique em Download ZIP](images/install/pt/1-download.jpg)
 
-### 2. Extraia e abra o INSTALAR
+### 2. Extraia e abra o INSTALL
 
 1. Clique com o botão direito no arquivo baixado e escolha **Extrair tudo**.
 2. Abra a pasta que apareceu. Se dentro dela houver outra pasta com o mesmo nome, abra essa também.
-3. Dê dois cliques em **INSTALAR**.
+3. Dê dois cliques em **INSTALL**.
 
-![Extrair o ZIP com o botão direito e abrir o INSTALAR com dois cliques](images/install/pt/2-extract.jpg)
+![Extrair o ZIP com o botão direito e abrir o INSTALL com dois cliques](images/install/pt/2-extract.jpg)
 
 O Windows pode mostrar um aviso azul, porque o arquivo veio da internet. Se você confia no projeto, clique em **Mais informações** e
 depois em **Executar assim mesmo**.
@@ -203,15 +203,15 @@ Agora:
 - Faltou algum app na tela nova? Aperte o botão de quadradinhos, no alto, e adicione. É comum em Fire TV e em caixinhas.
 - Para mudar a língua ou a aparência, abra **Configurações do launcher**, no alto da tela. "Launcher" é o nome técnico da tela inicial.
 
-Se algo falhar no meio, abra o `INSTALAR` de novo. Repetir não estraga nada.
+Se algo falhar no meio, abra o `INSTALL` de novo. Repetir não estraga nada.
 
 ### Os três arquivos
 
 | Arquivo | Em inglês | Para que serve |
 |---|---|---|
-| `INSTALAR` | `INSTALL` | Coloca tudo na TV |
-| `TROCAR-CHAVE` | `CHANGE-KEY` | Coloca ou troca a chave do assistente, ou muda de empresa |
-| `DESFAZER` | `UNDO` | Tira tudo e devolve a tela e o assistente de antes |
+| `INSTALL` | Coloca tudo na TV |
+| `TROCAR-CHAVE` | Coloca ou troca a chave do assistente, ou muda de empresa |
+| `UNDO` | Tira tudo e devolve a tela e o assistente de antes |
 
 Guarde a pasta do projeto no PC. A subpasta `data`, criada pelo instalador, lembra como a sua TV era antes. Não mande essa subpasta para
 ninguém.
@@ -372,14 +372,14 @@ A cidade é deduzida do endereço da sua internet, e alguns provedores respondem
 
 <details><summary><b>Quero trocar a chave ou desfazer, e a TV não conecta</b></summary>
 
-No fim da instalação a depuração é desligada, por segurança. O `TROCAR-CHAVE` e o `DESFAZER` mostram como ligar de novo. São os passos 4 e 5
+No fim da instalação a depuração é desligada, por segurança. O `TROCAR-CHAVE` e o `UNDO` mostram como ligar de novo. São os passos 4 e 5
 desta página.
 
 </details>
 
 <details><summary><b>Como eu volto ao que era antes?</b></summary>
 
-Abra o `DESFAZER` no PC e siga as perguntas. Ele tira os três apps, com a chave, os bilhetes e os ajustes deles, e devolve a tela e o assistente
+Abra o `UNDO` no PC e siga as perguntas. Ele tira os três apps, com a chave, os bilhetes e os ajustes deles, e devolve a tela e o assistente
 de antes. Seus outros apps não mudam.
 
 </details>
@@ -420,7 +420,7 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 - O botão Início sempre abre a tela da Amazon. A tela nova tenta aparecer logo depois, pela Acessibilidade.
 - Os relatos sobre programas parecidos são diferentes entre si. Em alguns modelos, isso pode não funcionar. Nesse caso, abra **Início** pela
   lista de apps.
-- Uma atualização da Amazon pode desligar isso. Se acontecer, abra o `INSTALAR` de novo.
+- Uma atualização da Amazon pode desligar isso. Se acontecer, abra o `INSTALL` de novo.
 - O microfone do controle é da Alexa, e o botão dele não pode ser trocado. No app **Agente**, escolha **Escrever** e digite.
 
 ## Para quem programa
@@ -428,10 +428,10 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 | Pasta | O que é |
 |---|---|
 | [`launcher/`](launcher/) | A tela inicial, versão 4.4.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | O assistente, versão 4.3.0 |
-| [`weather/`](weather/) | Clima e maré, versão 1.5.0, modificado do complemento Weather do Clean Your TV |
+| [`assistant/`](assistant/) | O assistente, versão 4.3.1 |
+| [`weather/`](weather/) | Clima e maré, versão 1.5.1, modificado do complemento Weather do Clean Your TV |
 | [`apks/`](apks/) | Os três apps já compilados, que o instalador usa |
-| [`tools/`](tools/) | O que os arquivos `INSTALAR`, `TROCAR-CHAVE` e `DESFAZER` executam |
+| [`tools/`](tools/) | O que os arquivos `INSTALL`, `TROCAR-CHAVE` e `UNDO` executam |
 | [`languages/`](languages/) | As traduções, um arquivo por língua |
 | [`theme/`](theme/) | Os papéis de parede e a configuração de tela das fotos |
 
@@ -442,7 +442,7 @@ powershell -ExecutionPolicy Bypass -File tools\build.ps1
 ```
 
 Compile os três no mesmo PC: o timer e a agenda só aceitam apps com a mesma assinatura. Pelo mesmo motivo, quem já tem os prontos precisa do
-`DESFAZER` antes de instalar os próprios.
+`UNDO` antes de instalar os próprios.
 
 Quer ajudar, mesmo sem programar? Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 

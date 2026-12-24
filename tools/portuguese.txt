@@ -146,7 +146,7 @@ This device does not say it is an Android TV. Is it a box plugged into a TV?
 Este aparelho não se apresenta como Android TV. Ele é uma caixinha ligada na TV?
 
 Some parts may not work on it. UNDO puts it back as it was.
-Nele, algumas partes podem não funcionar. O DESFAZER volta como era.
+Nele, algumas partes podem não funcionar. O UNDO volta como era.
 
 Is this your TV?
 É esta a sua TV?
@@ -194,10 +194,10 @@ New home screen
 Tela inicial nova
 
 The TV already has another version of the {0} app, made by someone else. Run UNDO, then INSTALL.
-Já existe outra versão do app {0} na TV, feita por outra pessoa. Rode o DESFAZER e depois o INSTALAR.
+Já existe outra versão do app {0} na TV, feita por outra pessoa. Rode o UNDO e depois o INSTALL.
 
 The TV's protection stopped the {0} app. If the TV shows a message, answer it; then open INSTALL again.
-A proteção da TV barrou o app {0}. Olhe se há um aviso na TV e responda a ele; depois abra o INSTALAR de novo.
+A proteção da TV barrou o app {0}. Olhe se há um aviso na TV e responda a ele; depois abra o INSTALL de novo.
 
 The TV is out of space. Uninstall an app you do not use and try again.
 A TV está sem espaço. Desinstale um app que você não usa e tente de novo.
@@ -230,7 +230,7 @@ Did the new screen come up, even if Amazon's flashed first?
 Apareceu a tela nova, mesmo que a da Amazon pisque antes?
 
 New home screen. An Amazon update may turn this off; if so, open INSTALL again.
-Tela inicial nova. Uma atualização da Amazon pode desligar isso; se acontecer, abra o INSTALAR de novo.
+Tela inicial nova. Uma atualização da Amazon pode desligar isso; se acontecer, abra o INSTALL de novo.
 
 This Fire TV did not allow it. Open the new screen from the list of apps, where it is called "Home". Everything else works.
 Este Fire TV não deixou. Abra a tela nova pela lista de apps, com o nome "Início". O resto funciona.
@@ -254,7 +254,7 @@ key presses and notices which app opened. This stays on the TV: the launcher has
 toques do controle e percebe qual app abriu. Isso fica só na TV: o launcher não tem acesso à internet.
 
 Left off. You can turn it on later by opening INSTALL again.
-Desligado. Dá para ligar depois abrindo o INSTALAR de novo.
+Desligado. Dá para ligar depois abrindo o INSTALL de novo.
 
 Buttons and timers.
 Botões e timers.
@@ -302,7 +302,7 @@ That does not look like the whole {0} key. Copy it again on the site.
 Isso não parece a chave inteira da {0}. Copie de novo no site.
 
 The TV did not keep the key. If its assistant is an old one, open INSTALL to update it.
-A TV não guardou a chave. Se o assistente dela for antigo, abra o INSTALAR para atualizar.
+A TV não guardou a chave. Se o assistente dela for antigo, abra o INSTALL para atualizar.
 
 Kept, but {0} has not accepted it yet. If the key is new, wait a minute; if not, copy it again.
 Guardada, mas {0} ainda não aceitou. Se a chave é nova, espere um minuto; senão, copie de novo.
@@ -338,7 +338,7 @@ This puts a new home screen, the weather and a voice assistant on your TV.
 Vou colocar na sua TV uma tela inicial nova, o clima e um assistente de voz.
 
 Nothing already on it is deleted, and UNDO puts it back as it was. Keep the TV on and the remote at hand.
-Nada que já existe nela é apagado, e o DESFAZER volta como era. Deixe a TV ligada e o controle na mão.
+Nada que já existe nela é apagado, e o UNDO volta como era. Deixe a TV ligada e o controle na mão.
 
 A file is missing from the "apks" folder. Download the project again and extract everything.
 Falta um arquivo na pasta "apks". Baixe o projeto de novo e extraia tudo.
@@ -350,7 +350,7 @@ This Android is older than 9. The home screen and the weather will be installed;
 Este Android é mais antigo que o 9. Vou colocar a tela inicial e o clima; o assistente não funciona nele.
 
 The assistant is not on this TV yet. Open INSTALL.
-O assistente ainda não está nesta TV. Abra o INSTALAR.
+O assistente ainda não está nesta TV. Abra o INSTALL.
 
 Turn everything on
 Ligar tudo
@@ -371,7 +371,7 @@ Pronto
 - Para personalizar, use "Configurações do launcher", no alto da tela inicial.
 
 - Changed your mind? Open UNDO.
-- Mudou de ideia? Abra o DESFAZER.
+- Mudou de ideia? Abra o UNDO.
 
 This removes the new home screen, the weather and the assistant, and brings back the previous screen and assistant.
 Vou tirar a tela inicial nova, o clima e o assistente, e devolver a tela e o assistente de antes.

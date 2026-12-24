@@ -40,7 +40,13 @@ final class Forecast {
         final double latitude;
         final double longitude;
 
-        Place(String name, String detail, double latitude, double longitude) {
+        /** Two letters, such as "CA", or "": local news are looked for in the country's own edition. */
+        final String country;
+
+        Place(String name, String detail, double latitude, double longitude) { this(name, detail, latitude, longitude, ""); }
+
+        Place(String name, String detail, double latitude, double longitude, String country) {
+            this.country = country;
             this.name = name;
             this.detail = detail;
             this.latitude = latitude;
@@ -125,7 +131,8 @@ final class Forecast {
             StringBuilder detail = new StringBuilder(r.optString("admin1"));
             String country = r.optString("country");
             if (!country.isEmpty()) detail.append(detail.length() > 0 ? ", " : "").append(country);
-            out.add(new Place(r.getString("name"), detail.toString(), r.getDouble("latitude"), r.getDouble("longitude")));
+            out.add(new Place(r.getString("name"), detail.toString(), r.getDouble("latitude"), r.getDouble("longitude"),
+                    r.optString("country_code")));
         }
         return out;
     }
@@ -146,7 +153,8 @@ final class Forecast {
         Place known = nearest(search(city), lat, lon);
         if (known != null) return known;
         String region = r.optString("region"), country = r.optString("country");
-        return new Place(city, region.isEmpty() || country.isEmpty() ? region + country : region + ", " + country, lat, lon);
+        return new Place(city, region.isEmpty() || country.isEmpty() ? region + country : region + ", " + country, lat, lon,
+                r.optString("country_code"));
     }
 
     /** The closest of these places, or null when all of them are far: many cities share a name. */

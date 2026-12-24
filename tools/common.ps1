@@ -9,9 +9,9 @@ $HOMEKEY = "$LAUNCHER/$LAUNCHER.HomeKeyService"   # Fire TV only: brings the new
 $script:fire = $false
 # $script:program is adb.exe. It cannot be called $script:adb: that would be the same variable as the -Adb parameter of whoever loads this file.
 
-# The texts in the code are in English. With -Portuguese, each one is looked up in portuguese.txt: a line in English, the one below in Portuguese.
+# The texts in the code are in English. With -Portuguese, or when Windows itself is in Portuguese, each one is looked up in portuguese.txt: a line in English, the one below in Portuguese.
 $texts = @{}
-if ($Portuguese) {
+if ($Portuguese -or (Get-UICulture).TwoLetterISOLanguageName -eq 'pt') {
     $lines = @(Get-Content -Encoding UTF8 (Join-Path $PSScriptRoot 'portuguese.txt') | Where-Object { $_ })
     for ($i = 0; $i + 1 -lt $lines.Count; $i += 2) { $texts[$lines[$i].Trim()] = $lines[$i + 1].Trim() }
 }

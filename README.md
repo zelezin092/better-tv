@@ -3,7 +3,7 @@
 <p align="center"><b>A beautiful home screen, weather and a voice assistant for your Android TV stick.</b><br>
 No root, and an installer that asks simple questions.</p>
 
-<p align="center"><b>English</b> · <a href="README.pt.md">Português</a></p>
+<p align="center"><b>English</b> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.es.md">Español</a></p>
 
 <p align="center">
 <a href="#does-it-work-on-my-device">Does it work on mine?</a> ·
@@ -208,11 +208,13 @@ If something fails halfway, open `INSTALL` again. Repeating it does no harm.
 
 ### The three files
 
-| File | In Portuguese | What it is for |
-|---|---|---|
-| `INSTALL` | `INSTALAR` | Puts everything on the TV |
-| `CHANGE-KEY` | `TROCAR-CHAVE` | Adds or changes the assistant's key, or changes company |
-| `UNDO` | `DESFAZER` | Removes everything and brings back the previous screen and assistant |
+| File | What it is for |
+|---|---|
+| `INSTALL` | Puts everything on the TV |
+| `CHANGE-KEY` | Adds or changes the assistant's key, or changes company. `TROCAR-CHAVE` is the same, in Portuguese |
+| `UNDO` | Removes everything and brings back the previous screen and assistant |
+
+The installer speaks English, or Portuguese when Windows is in Portuguese.
 
 Keep the project folder on the PC. The `data` subfolder, created by the installer, remembers how your TV was before. Do not send that
 subfolder to anyone.
@@ -406,8 +408,8 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 
 - Tested on a single device, with Android 11. For Android 8, 11 and 13 and Fire OS 7 and 8, the installer was only rehearsed with a simulated
   device.
-- The translations were made by AI and were not reviewed by speakers of each language. The installer and this guide exist in Portuguese and
-  English.
+- The translations were made by AI and were not reviewed by speakers of each language. The installer exists in English and
+  Portuguese, and this guide in English, French, Portuguese and Spanish.
 - The voice in each language depends on the voices the TV has. In Arabic the texts change, but the screens still run from left to right.
 - Holidays and the dollar line are still Brazil's in any language.
 - On other models, the remote's buttons may behave differently.
@@ -428,8 +430,8 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 | Folder | What it is |
 |---|---|
 | [`launcher/`](launcher/) | The home screen, version 4.4.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | The assistant, version 4.3.0 |
-| [`weather/`](weather/) | Weather and tide, version 1.5.0, modified from Clean Your TV's Weather add-on |
+| [`assistant/`](assistant/) | The assistant, version 4.3.1 |
+| [`weather/`](weather/) | Weather and tide, version 1.5.1, modified from Clean Your TV's Weather add-on |
 | [`apks/`](apks/) | The three apps already built, which the installer uses |
 | [`tools/`](tools/) | What the `INSTALL`, `CHANGE-KEY` and `UNDO` files run |
 | [`languages/`](languages/) | The translations, one file per language |

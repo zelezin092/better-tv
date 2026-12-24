@@ -38,4 +38,4 @@ signature. If the TV already has the ready-made apps, run `UNDO` before installi
 - One change per pull request, with a sentence saying what it solves.
 - Say which device you tested on. If you did not test, say that too.
 - Used AI? That is fine, this project does too. Just say so.
-- If an installer text or a step changes, update `README.md` and `README.pt.md` together.
+- If an installer text or a step changes, update `README.md`, `README.fr.md`, `README.pt.md` and `README.es.md` together.

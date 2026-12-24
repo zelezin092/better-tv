@@ -32,7 +32,7 @@ public final class HomeProvider extends ContentProvider {
     private String placeKey = "";
 
     static void keep(SharedPreferences place, Forecast.Place p) {
-        place.edit().putString("name", p.name).putString("detail", p.detail)
+        place.edit().putString("name", p.name).putString("detail", p.detail).putString("country", p.country)
                 .putLong("lat", Double.doubleToRawLongBits(p.latitude))
                 .putLong("lon", Double.doubleToRawLongBits(p.longitude)).apply();
     }
@@ -53,7 +53,7 @@ public final class HomeProvider extends ContentProvider {
         return place.contains("name");
     }
 
-    /** "city": the name and, when known, the region and country of the chosen place, for the assistant and its local news. */
+    /** "city": the name and, when known, the region, the country and its two letters, of the chosen place, for the assistant and its local news. */
     @Override
     public android.os.Bundle call(String method, String arg, android.os.Bundle extras) {
         if (!"city".equals(method)) return null;
@@ -61,6 +61,7 @@ public final class HomeProvider extends ContentProvider {
         android.os.Bundle out = new android.os.Bundle();
         out.putString("name", place.getString("name", ""));
         out.putString("detail", place.getString("detail", ""));
+        out.putString("country", place.getString("country", ""));
         return out;
     }
 

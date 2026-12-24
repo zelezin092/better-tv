@@ -1,6 +1,6 @@
 # Changes
 
-## December 2026 (home screen 4.4.0, assistant 4.3.0, weather 1.5.0)
+## December 2026 (home screen 4.4.0, assistant 4.3.1, weather 1.5.1)
 
 **New**
 - The TV finds your city from the internet address, instead of starting in Recife. The city can be changed in the Weather app.
@@ -14,9 +14,12 @@
 - The assistant accepts keys from other AI companies: NVIDIA, Groq, OpenRouter, Cerebras, Mistral, OpenAI, DeepSeek and xAI. Only Gemini was
   used with a real key.
 - Volume, opening apps, timers and notes work without the Gemini key.
-- The project is in English now: folders, scripts and documents. The guide and the installer also exist in Portuguese.
+- The project is in English now: folders, scripts and documents. The guide also exists in French, Portuguese and Spanish.
+- `INSTALL` and `UNDO` speak Portuguese by themselves when Windows is in Portuguese, so `INSTALAR` and `DESFAZER` are gone.
 
 **Fixed**
+- City news came out empty or generic outside the country of the chosen language, such as Toronto with the TV in English. They now come from the
+  edition of the city's own country. A city chosen before this version has to be chosen again for that.
 - The installer broke an option and failed to install the assistant on Android 11 or newer.
 - The installer said it would open the Gemini key site and did not.
 - The assistant got stuck on devices with no speech voice installed.

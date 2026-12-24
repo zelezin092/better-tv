@@ -39,4 +39,15 @@ public class CityTest {
         assertEquals(80, new City(new String(new char[300]).replace('\0', 'x'), "").name.length());
         assertEquals("Recife, Pernambuco, Brasil", recife.toString());
     }
+
+    @Test public void localNewsComeFromTheCitysOwnCountry() {
+        java.util.List<String> away = Painel.editions("CA");
+        assertEquals("hl=" + L.code() + "&gl=CA&ceid=CA:" + L.code(), away.get(0));
+        assertEquals("gl=CA", away.get(1));
+        assertEquals(java.util.List.of(L.news()), Painel.editions(""));
+        assertEquals(java.util.List.of(L.news()), Painel.editions(L.country()));
+        assertEquals("CA", new City("Toronto", "Ontario, Canada", "ca").country);
+        assertEquals("", new City("Toronto", "", "x&hl=1").country);
+        assertEquals("", new City("Toronto", "", null).country);
+    }
 }
