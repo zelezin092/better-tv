@@ -23,7 +23,8 @@ Sin root y con un instalador que hace preguntas sencillas.</p>
 > inteligencia artificial, Claude Code, guiada por una persona que no es programadora.
 >
 > - Se probó en **un solo dispositivo**: un Xiaomi TV Stick 4K de 1.ª generación, con Android 11.
-> - Las tres apps se abrieron y se revisaron en esa TV. El **instalador** solo se probó con dispositivos simulados.
+> - Las tres apps se abrieron y se revisaron en esa TV. El **instalador** de Windows también se ejecutó en ella, pero solo sobre las
+>   apps que ya estaban. La primera instalación en una TV limpia, Mac, Linux y Fire TV solo se probaron con dispositivos simulados.
 > - Puede tener errores. **Úsalo bajo tu propia responsabilidad.**
 > - ¿No te gustó? El archivo **`UNDO`** quita las apps y devuelve la pantalla y el asistente de antes.
 
@@ -409,7 +410,7 @@ apps no cambian.
 
 ## Límites
 
-- Probado en un solo dispositivo, con Android 11. Para Android 8, 11 y 13 y Fire OS 7 y 8, el instalador solo se ensayó con un dispositivo simulado.
+- Probado en un solo dispositivo, con Android 11. Para Android 8 y 13, Fire OS 7 y 8, Mac y Linux, el instalador solo se ensayó con un dispositivo simulado.
 - Las traducciones las hizo una IA y no las revisaron hablantes de cada idioma. El instalador y esta guía existen en inglés, francés,
   portugués y español.
 - La voz en cada idioma depende de las voces que tenga la TV.

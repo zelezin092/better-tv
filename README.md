@@ -23,7 +23,8 @@ No root, and an installer that asks simple questions.</p>
 > artificial intelligence, Claude Code.
 >
 > - It was tested on **one single device**: a Xiaomi TV Stick 4K, 1st generation, with Android 11.
-> - The three apps were opened and checked on that TV. The **installer** was only tested with simulated devices.
+> - The three apps were opened and checked on that TV. The **installer** for Windows also ran on it, but only over apps that were
+>   already there. A first installation on a clean TV, Mac, Linux and Fire TV were only tested with simulated devices.
 > - It may have bugs. **Use it at your own risk.**
 > - Don't like it? The **`UNDO`** file removes the apps and brings back the previous screen and assistant.
 
@@ -405,8 +406,8 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 
 ## Limits
 
-- Tested on a single device, with Android 11. For Android 8, 11 and 13 and Fire OS 7 and 8, the installer was only rehearsed with a simulated
-  device.
+- Tested on a single device, with Android 11. For Android 8 and 13, Fire OS 7 and 8, Mac and Linux, the installer was only rehearsed with a
+  simulated device.
 - The translations were made by AI and were not reviewed by speakers of each language. The installer and this guide exist in English, French,
   Portuguese and Spanish.
 - The voice in each language depends on the voices the TV has.

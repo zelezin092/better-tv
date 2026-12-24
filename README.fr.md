@@ -23,7 +23,9 @@ Sans root, avec un installateur qui pose des questions simples.</p>
 > une intelligence artificielle, Claude Code, guidée par une personne qui n'est pas programmeuse.
 >
 > - Il a été testé sur **un seul appareil** : un Xiaomi TV Stick 4K, 1re génération, avec Android 11.
-> - Les trois applications ont été ouvertes et vérifiées sur cette TV. L'**installateur** n'a été testé qu'avec des appareils simulés.
+> - Les trois applications ont été ouvertes et vérifiées sur cette TV. L'**installateur** pour Windows y a aussi été exécuté, mais seulement
+>   par-dessus les applications déjà présentes. La première installation sur une TV vierge, Mac, Linux et Fire TV n'ont été testés qu'avec
+>   des appareils simulés.
 > - Il peut contenir des erreurs. **Utilisez-le à vos risques.**
 > - Cela ne vous plaît pas ? Le fichier **`UNDO`** retire les applications et rétablit l'écran et l'assistant d'avant.
 
@@ -417,7 +419,7 @@ Vous avez trouvé un problème de sécurité ? Voir [SECURITY.md](SECURITY.md) (
 
 ## Limites
 
-- Testé sur un seul appareil, avec Android 11. Pour Android 8, 11 et 13 et Fire OS 7 et 8, l'installateur n'a été essayé qu'avec un appareil simulé.
+- Testé sur un seul appareil, avec Android 11. Pour Android 8 et 13, Fire OS 7 et 8, Mac et Linux, l'installateur n'a été essayé qu'avec un appareil simulé.
 - Les traductions ont été faites par une IA et n'ont pas été relues par des personnes parlant chaque langue. L'installateur et ce guide existent en
   anglais, français, portugais et espagnol.
 - La voix dans chaque langue dépend des voix présentes sur la TV.
