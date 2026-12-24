@@ -42,7 +42,7 @@ Sin root y con un instalador que hace preguntas sencillas.</p>
 **Cómo ver la versión:** en la TV, abre **Configuración → Sistema → Información**. En algunos dispositivos es **Configuración → Preferencias del
 dispositivo → Información**. En un Fire TV es **Configuración → Mi Fire TV → Acerca de**.
 
-¿Lo usaste en otro dispositivo? [Cuéntanos si funcionó](https://github.com/Arthur-dev123/better-tv/issues/new/choose). Ayuda mucho.
+¿Lo usaste en otro dispositivo? [Cuéntanos si funcionó](https://github.com/zelezin092/better-tv/issues/new/choose). Ayuda mucho.
 
 ## Instalar
 
@@ -56,7 +56,7 @@ El instalador habla inglés. Las imágenes son dibujos, también en inglés, con
 
 ### 1. Descárgalo en el PC
 
-En la parte de arriba de [la página del proyecto](https://github.com/Arthur-dev123/better-tv), haz clic en el botón verde **Code** y luego en **Download
+En la parte de arriba de [la página del proyecto](https://github.com/zelezin092/better-tv), haz clic en el botón verde **Code** y luego en **Download
 ZIP**.
 
 ![Página del proyecto: primero clic en Code, después clic en Download ZIP](images/install/1-download.jpg)

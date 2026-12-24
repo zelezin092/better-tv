@@ -42,7 +42,7 @@ No root, and an installer that asks simple questions.</p>
 **How to see the version:** on the TV, open **Settings → System → About**. On some devices it is **Settings → Device Preferences → About**. On a
 Fire TV it is **Settings → My Fire TV → About**.
 
-Used it on another device? [Tell us if it worked](https://github.com/Arthur-dev123/better-tv/issues/new/choose). It helps a lot.
+Used it on another device? [Tell us if it worked](https://github.com/zelezin092/better-tv/issues/new/choose). It helps a lot.
 
 ## Install
 
@@ -56,7 +56,7 @@ The pictures are drawings with example numbers. On your TV, names may differ a l
 
 ### 1. Download it on the PC
 
-At the top of [the project page](https://github.com/Arthur-dev123/better-tv), click the green **Code** button and then **Download ZIP**.
+At the top of [the project page](https://github.com/zelezin092/better-tv), click the green **Code** button and then **Download ZIP**.
 
 ![Project page: first click on Code, second click on Download ZIP](images/install/1-download.jpg)
 

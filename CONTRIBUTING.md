@@ -6,7 +6,7 @@ You do not need to know how to program to help.
 
 This is the most useful help: the project was tested on only one device.
 
-1. Open [an issue](https://github.com/Arthur-dev123/better-tv/issues/new/choose) and choose **It worked / did not work on my device**.
+1. Open [an issue](https://github.com/zelezin092/better-tv/issues/new/choose) and choose **It worked / did not work on my device**.
 2. Say the model, the system version and what worked.
 3. If there was an error, copy the sentence the installer showed.
 

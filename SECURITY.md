@@ -2,7 +2,7 @@
 
 **Found a security flaw? Do not open a public issue.** Report it privately through GitHub:
 
-1. Open the project's [**Security**](https://github.com/Arthur-dev123/better-tv/security) tab.
+1. Open the project's [**Security**](https://github.com/zelezin092/better-tv/security) tab.
 2. Click **Report a vulnerability**.
 3. Tell what happens, on which device and how to repeat it.
 

@@ -42,7 +42,7 @@ Sem root e com um instalador que faz perguntas simples.</p>
 **Como ver a versão:** na TV, abra **Configurações → Sistema → Sobre**. Em alguns aparelhos é **Configurações → Preferências do
 dispositivo → Sobre**. No Fire TV é **Configurações → Minha Fire TV → Sobre**.
 
-Usou em outro aparelho? [Conte se funcionou](https://github.com/Arthur-dev123/better-tv/issues/new/choose). Isso ajuda muito.
+Usou em outro aparelho? [Conte se funcionou](https://github.com/zelezin092/better-tv/issues/new/choose). Isso ajuda muito.
 
 ## Instalar
 
