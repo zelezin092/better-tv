@@ -61,6 +61,9 @@ public final class SetupReceiver extends BroadcastReceiver {
                             L.set(java.util.Locale.forLanguageTag(String.valueOf(intent.getStringExtra("lingua"))), n -> context.getAssets().open("lingua/" + n));
                             for (String[] r : Painel.money(country)) lines.append(String.join(" | ", r)).append(" || ");
                             for (String[] r : Painel.holidays(country, java.time.LocalDate.now())) lines.append(String.join(" | ", r));
+                            // As if this were the file of the latest release.
+                            String released = intent.getStringExtra("versoes");
+                            if (released != null && Updates.newer(released, a -> Updates.installed(context, a))) lines.append(" || ").append(String.join(" | ", Updates.line()));
                         } finally {
                             L.load(context);
                         }

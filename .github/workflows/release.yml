@@ -1,0 +1,30 @@
+# A tag such as v1.0.0 becomes a page in Releases, with the apps of the apks folder and the versions.json that the TV reads once a day.
+# The apps are not built here: only the owner's PC has the key they are signed with.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: The ready-made apps match the code and the signature
+        run: |
+          python3 tools/versions.py > versions.json
+          cat versions.json
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          for app in launcher assistant weather; do
+            want=$(python3 -c "import json; print(json.load(open('versions.json'))['$app'])")
+            "$tools/aapt2" dump badging "apks/$app.apk" | grep -q "versionCode='$want'" || { echo "apks/$app.apk is not version $want"; exit 1; }
+            "$tools/apksigner" verify --print-certs "apks/$app.apk" | grep -q 'SHA-256 digest: cae055dd' || { echo "apks/$app.apk has another signature"; exit 1; }
+          done
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/versions.py --notes "$GITHUB_REF_NAME" > notes.md
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "better-tv ${GITHUB_REF_NAME#v}" --notes-file notes.md apks/*.apk versions.json

@@ -13,7 +13,7 @@ import android.graphics.Shader;
 import java.time.LocalTime;
 
 /**
- * Local change: the "Janela do Recife" scene, old riverside houses with the sky of the real hour, moon and weather. Once a
+ * Local change: the "Window on ..." scenes, a waterfront (Recife's old houses, or a city of Skyline) with the sky of the real hour, moon and weather. Once a
  * minute it chooses the colours and paints the houses into one picture; a frame only puts that picture on screen twice,
  * the second time upside down as the reflection, and moves the lights, the clouds, the rain and the boat.
  */
@@ -31,11 +31,14 @@ final class River {
     private final RectF box = new RectF();
     private final Path moon = new Path(), hull = new Path(), roof = new Path();
     private final float[] stars = new float[STARS * 2], drops = new float[60 * 4], windowX = new float[WINDOWS], windowY = new float[WINDOWS];
+    private final int[] windowKey = new int[WINDOWS];
     private final Bitmap sprite;
     private Bitmap houses;
     private int windows, width, height, colour, code = -1, sunrise = -1, sunset = -1;
     private long shown = Long.MIN_VALUE;
     private RiverSky now;
+    /** Null is Recife. */
+    private Skyline.Town town;
     private float moonX, moonY;
     private boolean moonUp;
     private PorterDuffColorFilter lamp, cloud, sun;
@@ -47,8 +50,9 @@ final class River {
         points.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    void colour(int colour) {
+    void look(int colour, Skyline.Town town) {
         this.colour = colour;
+        this.town = town;
         shown = Long.MIN_VALUE;
     }
 
@@ -125,7 +129,7 @@ final class River {
         float lamps = now.lit;
         for (int i = 0; i < GLOWS && windows > 0; i++) {
             int k = (i * 29 + 7) % windows;
-            if (!lit(k)) continue;
+            if (!lit(windowKey[k])) continue;
             light(canvas, windowX[k], windowY[k], 13 * u, 15 * u, lamp, .32f + .12f * wave(seconds * .05 + c[i]));
         }
         for (int i = 0; i < GLINTS; i++) {
@@ -242,16 +246,32 @@ final class River {
     private static PorterDuffColorFilter filter(int colour) { return new PorterDuffColorFilter(colour, PorterDuff.Mode.SRC_IN); }
 
     /** A wall, roof or window in the light of this hour. */
-    private int shaded(int c) { return Sky.lerpColor(Sky.lerpColor(c, now.colours[1], .18f + .25f * now.cloud), 0xFF0A0E18, .15f + .67f * now.dark); }
+    int shaded(int c) { return Sky.lerpColor(Sky.lerpColor(c, now.colours[1], .18f + .25f * now.cloud), 0xFF0A0E18, .15f + .67f * now.dark); }
+
+    /** The same, with so much of the air in between. */
+    int far(int c, float air) { return Sky.lerpColor(shaded(c), Sky.lerpColor(now.colours[2], 0xFF0A0E18, .55f * now.dark), air); }
+
+    float night() { return Math.min(1, now.lit / .75f); }
+
+    /** The colour of one of a city's many small windows; some are kept, for the glow around them. */
+    int pane(int i, float x, float y) {
+        if (i % 11 == 0 && windows < WINDOWS) {
+            windowX[windows] = x;
+            windowY[windows] = height * SHORE - houses.getHeight() + y;
+            windowKey[windows++] = i;
+        }
+        return lit(i) ? Sky.lerpColor(colour != 0 ? colour : LIGHT, 0xFF3A2410, .45f * SaverView.pick(i, 62)) : Sky.lerpColor(shaded(0xFF35506A), 0xFF05070C, .1f);
+    }
 
     private void paintHouses(float u) {
         houses.eraseColor(0);
         Canvas canvas = new Canvas(houses);
         float ground = houses.getHeight(), quay = 9 * u, base = ground - quay, x = 0, whole = 0;
         windows = 0;
+        if (town != null) new Skyline(this, canvas, u, base).paint(town);
         for (int i = 0; i < HOUSES; i++) whole += 52 + 34 * SaverView.pick(i, 3);
         float fit = width / whole;
-        for (int i = 0; i < HOUSES; i++) {
+        for (int i = 0; i < HOUSES && town == null; i++) {
             float wide = (52 + 34 * SaverView.pick(i, 3)) * fit;
             if (i == 9) church(canvas, x, wide, base, u);
             else house(canvas, i, x, wide, base, u);
@@ -261,6 +281,7 @@ final class River {
         canvas.drawRect(0, base, width, ground, paint);
         paint.setColor(shaded(0xFF5E584E));
         canvas.drawRect(0, base, width, base + 1.6f * u, paint);
+        if (town != null) return;
         palm(canvas, width * .245f, base, u, 92);
         palm(canvas, width * .8f, base, u, 78);
     }
@@ -297,6 +318,7 @@ final class River {
 
     private void window(Canvas canvas, float cx, float from, float half, float to, int trim, float u) {
         int k = windows < WINDOWS ? windows++ : WINDOWS - 1;
+        windowKey[k] = k;
         windowX[k] = cx;
         windowY[k] = height * SHORE - houses.getHeight() + (from + to) / 2;
         paint.setColor(trim);

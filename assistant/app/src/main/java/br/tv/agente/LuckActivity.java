@@ -35,6 +35,7 @@ public final class LuckActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         L.load(this);
+        Ui.direction(this);
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(0xFF000000);
         setContentView(root);

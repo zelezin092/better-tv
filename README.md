@@ -12,10 +12,11 @@ No root, and an installer that asks simple questions.</p>
 <a href="#common-questions">Questions</a> ·
 <a href="#privacy">Privacy</a> ·
 <a href="#limits">Limits</a> ·
-<a href="CHANGELOG.md">Changes</a>
+<a href="CHANGELOG.md">Changes</a> ·
+<a href="https://github.com/zelezin092/better-tv/releases">Downloads</a>
 </p>
 
-![better-tv: the new home screen and the Window on Recife screensaver](images/cover.jpg)
+![better-tv on the TV: the home screen, a question to the assistant and the windows on Paris, New York and Tokyo](images/demo.webp)
 
 > [!IMPORTANT]
 > **This project is vibecoded.** The assistant, the installer, this page and the changes to the other two apps were written by
@@ -48,7 +49,7 @@ Used it on another device? [Tell us if it worked](https://github.com/zelezin092/
 
 It takes about 15 minutes. You do not need to know how to program or use a cable. You will need:
 
-- a **Windows PC** (on Mac or Linux? See [this way](#mac-and-linux));
+- a **PC**. The steps show Windows; on Mac and Linux only [the way to open it](#mac-and-linux) changes;
 - the **TV remote**;
 - the PC and the TV **on the same Wi-Fi**.
 
@@ -56,7 +57,7 @@ The pictures are drawings with example numbers. On your TV, names may differ a l
 
 ### 1. Download it on the PC
 
-At the top of [the project page](https://github.com/zelezin092/better-tv), click the green **Code** button and then **Download ZIP**.
+At the top of [the project page](https://github.com/zelezin092/better-tv), click the green **Code** button and then **Download ZIP**. Older versions are on [the downloads page](https://github.com/zelezin092/better-tv/releases).
 
 ![Project page: first click on Code, second click on Download ZIP](images/install/1-download.jpg)
 
@@ -178,7 +179,7 @@ See [the other companies](#other-ai-companies).
 
 1. Type the number of the company. The installer opens its site. For Gemini it is <https://aistudio.google.com/apikey>. Sign in with your account.
 2. Click **Create API key** and copy the key. **Do not add a card or turn billing on.**
-3. Go back to the installer window, right-click in it to paste, and press **Enter**.
+3. Go back to the installer window, right-click in it to paste (on Mac and Linux, paste as usual), and press **Enter**.
 
 ![Create the key on Google's site and paste it into the installer window](images/install/7-key.jpg)
 
@@ -214,7 +215,10 @@ If something fails halfway, open `INSTALL` again. Repeating it does no harm.
 | `CHANGE-KEY` | Adds or changes the assistant's key, or changes company |
 | `UNDO` | Removes everything and brings back the previous screen and assistant |
 
-The installer speaks English, or Portuguese when Windows is in Portuguese.
+The installer speaks English, French, Portuguese or Spanish, following the language of the computer. On Mac and Linux, the files end in `.sh`.
+
+**New version?** Download the project again and open `INSTALL`. The settings, the notes and the key stay on the TV. The home screen tells you when
+there is a new version.
 
 Keep the project folder on the PC. The `data` subfolder, created by the installer, remembers how your TV was before. Do not send that
 subfolder to anyone.
@@ -227,30 +231,18 @@ subfolder to anyone.
 
 ### Mac and Linux
 
-<details><summary><b>Install from the terminal, with your own adb</b></summary>
+The questions and the steps on the TV are the same. Only the way to open the files changes:
 
-The installer that asks questions is for Windows only. On Mac and Linux you need `adb`, which comes in
-[Google's platform-tools](https://developer.android.com/studio/releases/platform-tools). Turn on debugging on the TV (step 4), open the terminal
-in the project folder and use:
+1. Download the ZIP and extract it.
+2. Open the **Terminal**, type `cd ` with a space at the end, drag the project folder into the window and press **Enter**.
+3. Type this and press **Enter**:
 
 ```sh
-adb connect 192.168.1.50:5555
-adb install -r apks/weather.apk
-adb install -r apks/launcher.apk
-adb install -r --force-queryable apks/assistant.apk
-adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
+bash INSTALL.sh
 ```
 
-- Replace the address with your TV's.
-- If the TV uses **Wireless debugging**, first run `adb pair` with the address from the code screen. Then, in `adb connect`, use the address and
-  port from the **Wireless debugging** screen.
-- On Android 9 and 10, leave out `--force-queryable`. On Android 8, do not install `assistant.apk`.
-- On a Fire TV, skip the last line: it does not let the home screen be changed.
-- This way cannot send the AI key, which depends on the Windows tool. Volume, opening apps, timers and notes do not need it.
-- For the timers and the buttons, turn on **Settings → System → Accessibility → Remote buttons** on the TV.
-- At the end, turn debugging off on the TV.
-
-</details>
+To change the key, use `bash CHANGE-KEY.sh`; to undo, `bash UNDO.sh`. If you already have Google's `adb`, it is used. If not, the installer offers to
+download it. On a Linux computer with an ARM processor, install your system's `adb` package first.
 
 ## What it does
 
@@ -258,8 +250,11 @@ adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
 
 - Panel under the clock: weather, tide, calendar, holidays, exchange rates, news and notes. The news can be about **your city**, and the holidays and money are your country's.
 - You choose what each button on the remote does. Power, volume, arrows and OK do not change.
-- Screensaver with 11 scenes. One of them is the **Window on Recife**, which follows the real time, moon and rain.
+- Screensaver with 17 scenes. Seven are windows on a city: **Recife, São Paulo, New York, Toronto, Paris, London and Tokyo**. They follow the time on
+  your TV, the moon and the rain outside.
 - Fireworks from the remote's arrows and a countdown to New Year.
+
+![Windows on Paris, New York and Tokyo](images/city-windows.jpg)
 
 | | |
 |---|---|
@@ -316,7 +311,7 @@ screen (**Launcher settings → Line under the clock → News topic → My city*
 
 In **Launcher settings → Language**, a single choice changes the home screen, the weather and the assistant, which then listens and speaks in it:
 Portuguese, English, Spanish, Arabic, Simplified Chinese, Korean, Japanese, French, German, Italian, Russian and Turkish. **Same as the TV**
-follows the device's language.
+follows the device's language. In Arabic, the screens run from right to left.
 
 ## Common questions
 
@@ -401,6 +396,8 @@ and assistant. Your other apps do not change.
   [AwesomeAPI](https://docs.awesomeapi.com.br/) or [Exchange Rate API](https://www.exchangerate-api.com). Brazil's holidays are already in the app.
 - **Finding your city:** only when no city was chosen yet, or when you ask for it, the TV contacts [GeoJS](https://www.geojs.io/), which guesses the
   city from your internet address. No GPS and no street address.
+- **New versions:** once a day the TV downloads a small file from this page, on GitHub, with the numbers of the newest versions. Nothing about you is
+  sent. Turn it off in **Agent settings → Tell me about new versions**.
 - **Your city in the news and in the assistant:** its name goes to Google News if you choose the **My city** topic, and to the AI company along with
   your questions. Turn the second off in **Agent settings → Use my city**.
 
@@ -410,9 +407,11 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 
 - Tested on a single device, with Android 11. For Android 8, 11 and 13 and Fire OS 7 and 8, the installer was only rehearsed with a simulated
   device.
-- The translations were made by AI and were not reviewed by speakers of each language. The installer exists in English and
-  Portuguese, and this guide in English, French, Portuguese and Spanish.
-- The voice in each language depends on the voices the TV has. In Arabic the texts change, but the screens still run from left to right.
+- The translations were made by AI and were not reviewed by speakers of each language. The installer and this guide exist in English, French,
+  Portuguese and Spanish.
+- The voice in each language depends on the voices the TV has.
+- The Mac and Linux installer passes the same rehearsals as the Windows one, but has not yet been used with a real TV.
+- The city windows are drawings, not photos, and show your TV's time, not that city's.
 - Only holidays for the whole country are shown, not the ones of a state or city. A few countries, such as India, are not in the list used.
 - On other models, the remote's buttons may behave differently.
 - The quiz questions are written by AI and may contain mistakes.
@@ -431,11 +430,12 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 
 | Folder | What it is |
 |---|---|
-| [`launcher/`](launcher/) | The home screen, version 4.4.1, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | The assistant, version 4.4.0 |
-| [`weather/`](weather/) | Weather and tide, version 1.5.1, modified from Clean Your TV's Weather add-on |
+| [`launcher/`](launcher/) | The home screen, version 4.5.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | The assistant, version 4.5.0 |
+| [`weather/`](weather/) | Weather and tide, version 1.6.0, modified from Clean Your TV's Weather add-on |
 | [`apks/`](apks/) | The three apps already built, which the installer uses |
 | [`tools/`](tools/) | What the `INSTALL`, `CHANGE-KEY` and `UNDO` files run |
+| [`tests/`](tests/) | The installer's rehearsals, with a pretend TV. GitHub runs them at every change |
 | [`languages/`](languages/) | The translations, one file per language |
 | [`theme/`](theme/) | The wallpapers and the screen setup shown in the photos |
 

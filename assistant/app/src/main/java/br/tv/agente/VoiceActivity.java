@@ -75,6 +75,7 @@ public final class VoiceActivity extends Activity {
         super.onCreate(state);
         options = getSharedPreferences("opcoes", MODE_PRIVATE);
         L.load(this);
+        Ui.direction(this);
         language = L.code();
         writes = TvTools.fire(this) || !SpeechRecognizer.isRecognitionAvailable(this);
         audio = getSystemService(AudioManager.class);

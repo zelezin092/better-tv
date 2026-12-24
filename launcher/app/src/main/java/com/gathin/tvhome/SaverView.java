@@ -70,7 +70,7 @@ final class SaverView extends View implements Choreographer.FrameCallback {
         return light;
     }
 
-    /** The Recife scene, for its weather and its example. */
+    /** The window scenes, for its weather and its example. */
     River river() {
         if (river == null) river = new River(sprite);
         return river;
@@ -85,7 +85,7 @@ final class SaverView extends View implements Choreographer.FrameCallback {
         if (colour != 0) own = new int[] {colour};
         tints = new PorterDuffColorFilter[own.length];
         for (int i = 0; i < own.length; i++) tints[i] = new PorterDuffColorFilter(own[i], PorterDuff.Mode.SRC_IN);
-        if (scene == Saver.Scene.RECIFE) river().colour(colour);
+        if (scene.window()) river().look(colour, scene.town);
         invalidate();
         ask();
     }
@@ -160,7 +160,8 @@ final class SaverView extends View implements Choreographer.FrameCallback {
             case BUBBLES: bubbles(canvas, w, h, u); break;
             case RAIN: rain(canvas, w, h, u); break;
             case FIREWORKS: fireworks(canvas, w, h, u); break;
-            case RECIFE: river().draw(canvas, getWidth(), getHeight(), seconds, a, b, c, d); break;
+            case RECIFE: case SAO_PAULO: case NEW_YORK: case TORONTO: case PARIS: case LONDON: case TOKYO:
+                river().draw(canvas, getWidth(), getHeight(), seconds, a, b, c, d); break;
             default:
         }
     }

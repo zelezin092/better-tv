@@ -225,6 +225,11 @@ ancora nessuna
 Euro a %1$s
 Sterlina a %1$s
 Dollaro USA a %1$s
+Avvisa delle nuove versioni
+Una volta al giorno la TV chiede a GitHub se è uscita una nuova versione e lo segnala nella schermata iniziale. Non viene inviato nulla su di te.
+Nuova versione di better-tv
+Apri INSTALL sul computer per aggiornare.
+Aggiornamento
 [C]
 %1$s · adesso
 %1$s · domani
@@ -450,6 +455,7 @@ Canale a sorpresa
 Lingua
 Per la Home, il meteo e l'agente vocale. L'agente ascolta e parla anche in questa lingua.
 Come la TV
+Finestra su %1$s
 In primo piano|La mia città|Brasile|Mondo|Sport|Economia|Tecnologia|Intrattenimento|Scienza|Salute
 [X]
 wallpaper_names=Montagne al crepuscolo|Costa dorata|Lago al chiaro di luna|Aurora|Dune|Sopra le nuvole|Lago a specchio|Colline di tè|Bagliore alpino|Luci della città|Mongolfiere all’alba|Monsone|Costa del faro|Valle d’autunno

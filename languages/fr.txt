@@ -225,6 +225,11 @@ aucune pour l'instant
 Euro à %1$s
 Livre à %1$s
 Dollar américain à %1$s
+Signaler les nouvelles versions
+Une fois par jour, la TV demande à GitHub si une nouvelle version est sortie et le signale sur l'écran d'accueil. Rien sur vous n'est envoyé.
+Nouvelle version de better-tv
+Ouvrez INSTALL sur l'ordinateur pour mettre à jour.
+Mise à jour
 [C]
 %1$s · maintenant
 %1$s · demain
@@ -461,6 +466,7 @@ Chaîne surprise
 Langue
 Pour l'accueil, la météo et l'agent vocal. L'agent écoute et parle aussi dans cette langue.
 Comme la TV
+Fenêtre sur %1$s
 À la une|Ma ville|Brésil|Monde|Sports|Économie|Technologie|Divertissement|Science|Santé
 [X]
 wallpaper_names=Montagnes au crépuscule|Côte dorée|Lac au clair de lune|Aurore|Dunes|Au-dessus des nuages|Lac miroir|Collines de thé|Lueur alpine|Lumières de la ville|Montgolfières à l’aube|Mousson|Côte du phare|Vallée d’automne

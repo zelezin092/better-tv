@@ -52,7 +52,7 @@
     <string name="panel_money">الدولار واليورو</string>
     <string name="panel_money_help">السعر بعملة بلدك، يُقرأ كل نصف ساعة.</string>
     <string name="panel_news">الأخبار</string>
-    <string name="panel_news_help">كم عنوانًا من أخبار Google يتناوب. في أقصى اليسار لا يظهر أي عنوان.</string>
+    <string name="panel_news_help">كم عنوانًا من أخبار Google يتناوب. في أقصى اليمين لا يظهر أي عنوان.</string>
     <string name="panel_topic">موضوع الأخبار</string>
     <string name="panel_topic_help">أي عناوين تُعرض.</string>
     <string name="panel_note">رسالة</string>
@@ -179,6 +179,7 @@
     <string name="language_label">اللغة</string>
     <string name="language_help">للشاشة الرئيسية والطقس والمساعد الصوتي. يسمع المساعد ويتحدث بهذه اللغة أيضًا.</string>
     <string name="language_tv">مثل التلفاز</string>
+    <string name="saver_window">نافذة على %1$s</string>
     <string name="wallpaper_names">جبال عند الغسق|الساحل الذهبي|بحيرة تحت القمر|الشفق القطبي|كثبان|فوق الغيوم|بحيرة كالمرآة|تلال الشاي|وهج جبال الألب|أضواء المدينة|مناطيد عند الشروق|الرياح الموسمية|ساحل المنارة|وادي الخريف</string>
     <string name="good_forenoon">صباح الخير</string>
     <string name="rows_below_dock_label">الصفوف تحت الشريط</string>

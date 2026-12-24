@@ -74,7 +74,7 @@ final class ClockScene {
     private Context ctx;
     private String weatherFrom = "";
     private GameDay source;
-    private boolean recife;
+    private boolean window;
 
     private final Runnable tick = new Runnable() {
         @Override
@@ -111,7 +111,7 @@ final class ClockScene {
         handler.postDelayed(tick, MOVE_MS);
         clockRefresh.start();
         if (moving != null) moving.start();
-        if ((weather != null || recife) && source == null) {
+        if ((weather != null || window) && source == null) {
             source = GameDay.weather(ctx, weatherFrom, handler, this::showWeather);
             if (source != null) source.start();
         }
@@ -183,7 +183,7 @@ final class ClockScene {
             moving.show(scene, saver.colour, saver.speed);
             screen.addView(moving, 1);
             // Its sky follows the weather, even with the line under the clock off.
-            recife = scene == Saver.Scene.RECIFE && !cfg.gameDay.isEmpty();
+            window = scene.window() && !cfg.gameDay.isEmpty();
             weatherFrom = cfg.gameDay;
         }
         if (saver.colour != 0) setGlow(saver.colour);
@@ -215,7 +215,7 @@ final class ClockScene {
         if (source == null) return;
         for (GameDay.Turn t : GameDay.merge(source.turns(), null, System.currentTimeMillis())) {
             if (!t.kind.equals(Panel.Item.NOW.kind) || t.headline.isEmpty()) continue;
-            if (recife && t.code >= 0) moving.river().weather(t.code, t.sunrise, t.sunset);
+            if (window && t.code >= 0) moving.river().weather(t.code, t.sunrise, t.sunset);
             if (weather == null) return;
             weather.setText(t.headline);
             weather.setVisibility(View.VISIBLE);

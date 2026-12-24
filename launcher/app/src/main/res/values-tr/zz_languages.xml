@@ -179,6 +179,7 @@
     <string name="language_label">Dil</string>
     <string name="language_help">Ana ekran, hava durumu ve sesli asistan için. Asistan da bu dilde dinler ve konuşur.</string>
     <string name="language_tv">TV ile aynı</string>
+    <string name="saver_window">Pencere: %1$s</string>
     <string name="wallpaper_names">Alacakaranlıkta dağlar|Altın sahil|Ay ışığında göl|Kuzey ışıkları|Kumullar|Bulutların üstünde|Ayna göl|Çay tepeleri|Alp parıltısı|Şehir ışıkları|Gün doğumunda balonlar|Muson|Deniz feneri kıyısı|Sonbahar vadisi</string>
     <string-array name="panel_topics">
         <item>Öne çıkanlar</item>

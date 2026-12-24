@@ -1,0 +1,40 @@
+# Builds the three apps and runs their tests whenever their code changes.
+name: Apps
+on:
+  push:
+    branches: [main]
+    paths: ['assistant/**', 'launcher/**', 'weather/**', 'languages/**', '.github/workflows/apps.yml']
+  pull_request:
+    paths: ['assistant/**', 'launcher/**', 'weather/**', 'languages/**', '.github/workflows/apps.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [weather, launcher, assistant]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test, look for problems and build
+        working-directory: ${{ matrix.app }}
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          ./gradlew --no-daemon --console=plain testReleaseUnitTest lintRelease assembleRelease
+  languages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: The translations are complete and already in the apps
+        run: |
+          python3 languages/apply.py | tee result.txt
+          grep -q 'errors: 0' result.txt && rm result.txt
+          git diff --exit-code --stat

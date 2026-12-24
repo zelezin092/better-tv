@@ -18,6 +18,20 @@ public class SaverTest {
         assertEquals(Saver.MINUTES.length - 1, Saver.minutesAt(1440));
     }
 
+    @Test public void theWindowsShareOnePlaceAmongTheSurprises() {
+        assertTrue(Saver.Scene.RECIFE.window() && Saver.Scene.TOKYO.window() && !Saver.Scene.SNOW.window());
+        int kinds = Saver.Scene.RECIFE.ordinal() + 1, windows = 0, rounds = 20_000;
+        java.util.Set<Saver.Scene> seen = new java.util.HashSet<>();
+        java.util.Random random = new java.util.Random(7);
+        for (int i = 0; i < rounds; i++) {
+            Saver.Scene s = Saver.surprise(random);
+            seen.add(s);
+            if (s.window()) windows++;
+        }
+        assertEquals(Saver.Scene.values().length, seen.size());
+        assertEquals(1.0 / kinds, windows / (double) rounds, .01);
+    }
+
     @Test public void savedPlacesStayInTheList() {
         assertEquals(0, Saver.within(-3, 4));
         assertEquals(3, Saver.within(9, 4));

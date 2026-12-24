@@ -1,5 +1,5 @@
 ﻿# Puts the TV back as it was before INSTALL.
-param([string]$Adb, [switch]$Portuguese)
+param([string]$Adb, [string]$Language)
 . (Join-Path $PSScriptRoot 'common.ps1')
 Run-Steps {
     Write-Host ''

@@ -330,6 +330,7 @@
     <string name="saver_system_other">another one</string>
     <string name="saver_reset_help">Puts only the screensaver\'s options back as they came.</string>
     <string name="saver_recife">Window on Recife</string>
+    <string name="saver_window">Window on %1$s</string>
     <string name="fireworks_label">Set off fireworks</string>
     <string name="fireworks_help">The arrows and OK launch them, full screen. Back leaves.</string>
     <string name="fireworks_hint">Arrows set off fireworks · OK a big one · Back leaves</string>

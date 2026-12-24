@@ -12,10 +12,11 @@ Sans root, avec un installateur qui pose des questions simples.</p>
 <a href="#questions-courantes">Questions</a> ·
 <a href="#confidentialité">Confidentialité</a> ·
 <a href="#limites">Limites</a> ·
-<a href="CHANGELOG.md">Nouveautés (en anglais)</a>
+<a href="CHANGELOG.md">Nouveautés (en anglais)</a> ·
+<a href="https://github.com/zelezin092/better-tv/releases">Téléchargements</a>
 </p>
 
-![better-tv : le nouvel écran d'accueil et l'écran de veille Fenêtre sur Recife](images/cover.jpg)
+![better-tv sur la TV : l'écran d'accueil, une question à l'assistant et les fenêtres sur Paris, New York et Tokyo](images/demo.webp)
 
 > [!IMPORTANT]
 > **Ce projet est « vibecodé ».** L'assistant, l'installateur, cette page et les modifications des deux autres applications ont été écrits par
@@ -48,16 +49,17 @@ Vous l'avez essayé sur un autre appareil ? [Dites-nous si ça a marché](https:
 
 Il faut environ 15 minutes. Pas besoin de savoir programmer ni d'utiliser un câble. Il vous faut :
 
-- un **PC Windows** (Mac ou Linux ? Voir [cette méthode](#mac-et-linux)) ;
+- un **PC**. Les étapes montrent Windows ; sur Mac et Linux, seule [la façon de l'ouvrir](#mac-et-linux) change ;
 - la **télécommande** de la TV ;
 - le PC et la TV **sur le même Wi-Fi**.
 
-L'installateur parle anglais. Les images sont des dessins, en anglais eux aussi, avec des numéros d'exemple. Sur votre TV, les noms peuvent être un
+L'installateur parle français quand l'ordinateur est en français. Les images sont des dessins, en anglais, avec des numéros d'exemple. Sur votre TV, les noms peuvent être un
 peu différents.
 
 ### 1. Téléchargez-le sur le PC
 
 En haut de [la page du projet](https://github.com/zelezin092/better-tv), cliquez sur le bouton vert **Code**, puis sur **Download ZIP**.
+Les anciennes versions sont sur [la page des téléchargements](https://github.com/zelezin092/better-tv/releases).
 
 ![Page du projet : cliquer d'abord sur Code, puis sur Download ZIP](images/install/1-download.jpg)
 
@@ -76,11 +78,11 @@ complémentaires**, puis sur **Exécuter quand même**.
 
 ### 3. Répondez aux deux premières questions
 
-Une fenêtre noire avec du texte s'ouvre. C'est normal. Pour répondre, tapez **Y** (oui) ou **N** (non) et appuyez sur **Entrée**.
+Une fenêtre noire avec du texte s'ouvre. C'est normal. Pour répondre, tapez **O** (oui) ou **N** (non) et appuyez sur **Entrée**.
 
-1. **Download it now?** (Le télécharger maintenant ?) C'est un programme gratuit de Google, d'environ 8 Mo, qui permet au PC de parler à la TV. Tapez
-   **Y**. La question n'apparaît que la première fois.
-2. **Is the device an Amazon Fire TV?** (L'appareil est-il un Fire TV d'Amazon ?) Tapez **Y** si c'est le cas. Pour tout autre appareil, tapez **N**.
+1. **Le télécharger maintenant ?** C'est un programme gratuit de Google, d'environ 8 Mo, qui permet au PC de parler à la TV. Tapez
+   **O**. La question n'apparaît que la première fois.
+2. **L'appareil est-il un Fire TV d'Amazon ?** Tapez **O** si c'est le cas. Pour tout autre appareil, tapez **N**.
 
 ![Fenêtre de l'installateur qui demande si l'appareil est un Fire TV](images/install/3-is-it-fire-tv.jpg)
 
@@ -193,7 +195,7 @@ Pas maintenant ? Tapez **N**. Le volume, l'ouverture d'applications, les minuteu
 
 ### 8. Fermez la porte et profitez
 
-L'installateur propose de désactiver le débogage. Répondez **Y** : il ne servait qu'à installer.
+L'installateur propose de désactiver le débogage. Répondez **O** : il ne servait qu'à installer.
 
 ![L'installateur désactive le débogage et indique que c'est terminé](images/install/8-close.jpg)
 
@@ -222,6 +224,11 @@ Si quelque chose échoue en cours de route, ouvrez de nouveau `INSTALL`. Recomme
 | `CHANGE-KEY` | Ajoute ou change la clé de l'assistant, ou change d'entreprise |
 | `UNDO` | Retire tout et rétablit l'écran et l'assistant d'avant |
 
+L'installateur parle anglais, français, portugais ou espagnol, selon la langue de l'ordinateur. Sur Mac et Linux, les fichiers se terminent par `.sh`.
+
+**Nouvelle version ?** Téléchargez à nouveau le projet et ouvrez `INSTALL`. Les réglages, les notes et la clé restent sur la TV. L'écran d'accueil
+vous prévient quand une nouvelle version existe.
+
 Gardez le dossier du projet sur le PC. Le sous-dossier `data`, créé par l'installateur, se souvient de l'état de votre TV avant l'installation.
 N'envoyez ce sous-dossier à personne.
 
@@ -233,31 +240,18 @@ N'envoyez ce sous-dossier à personne.
 
 ### Mac et Linux
 
-<details><summary><b>Installer depuis le terminal, avec votre propre adb</b></summary>
+Les questions et les étapes sur la TV sont les mêmes. Seule la façon d'ouvrir les fichiers change :
 
-L'installateur qui pose des questions n'existe que pour Windows. Sur Mac et Linux, il faut `adb`, fourni avec les
-[platform-tools de Google](https://developer.android.com/studio/releases/platform-tools). Activez le débogage sur la TV (étape 4), ouvrez le terminal
-dans le dossier du projet et utilisez :
+1. Téléchargez le ZIP et extrayez-le.
+2. Ouvrez le **Terminal**, tapez `cd ` avec une espace à la fin, faites glisser le dossier du projet dans la fenêtre et appuyez sur **Entrée**.
+3. Tapez ceci et appuyez sur **Entrée** :
 
 ```sh
-adb connect 192.168.1.50:5555
-adb install -r apks/weather.apk
-adb install -r apks/launcher.apk
-adb install -r --force-queryable apks/assistant.apk
-adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
+bash INSTALL.sh
 ```
 
-- Remplacez l'adresse par celle de votre TV.
-- Si la TV utilise le **Débogage sans fil**, lancez d'abord `adb pair` avec l'adresse de l'écran du code. Ensuite, dans `adb connect`, utilisez
-  l'adresse et le port de l'écran **Débogage sans fil**.
-- Sur Android 9 et 10, retirez `--force-queryable`. Sur Android 8, n'installez pas `assistant.apk`.
-- Sur un Fire TV, sautez la dernière ligne : il ne permet pas de changer l'écran d'accueil.
-- Cette méthode ne peut pas envoyer la clé d'IA, qui dépend de l'outil Windows. Le volume, l'ouverture d'applications, les minuteurs et les notes n'en
-  ont pas besoin.
-- Pour les minuteurs et les boutons, activez **Paramètres → Système → Accessibilité → Boutons de la télécommande** sur la TV.
-- À la fin, désactivez le débogage sur la TV.
-
-</details>
+Pour changer la clé, utilisez `bash CHANGE-KEY.sh` ; pour annuler, `bash UNDO.sh`. Si vous avez déjà l'`adb` de Google, il est utilisé. Sinon,
+l'installateur propose de le télécharger. Sur un ordinateur Linux à processeur ARM, installez d'abord le paquet `adb` de votre système.
 
 ## Fonctions
 
@@ -265,8 +259,11 @@ adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
 
 - Panneau sous l'horloge : météo, marée, agenda, jours fériés, taux de change, actualités et notes. Les actualités peuvent porter sur **votre ville** ; les jours fériés et la monnaie sont ceux de votre pays.
 - Vous choisissez ce que fait chaque bouton de la télécommande. Marche/arrêt, volume, flèches et OK ne changent pas.
-- Écran de veille avec 11 scènes. L'une d'elles est la **Fenêtre sur Recife**, qui suit l'heure, la lune et la pluie réelles.
+- Écran de veille avec 17 scènes. Sept sont des fenêtres sur une ville : **Recife, São Paulo, New York, Toronto, Paris, Londres et Tokyo**. Elles suivent
+  l'heure de votre TV, la lune et la pluie dehors.
 - Feux d'artifice avec les flèches de la télécommande et compte à rebours du Nouvel An.
+
+![Fenêtres sur Paris, New York et Tokyo](images/city-windows.jpg)
 
 | | |
 |---|---|
@@ -324,7 +321,7 @@ sont les actualités de ma ville ? » fonctionne donc.
 
 Dans **Paramètres du lanceur → Langue**, un seul choix change l'écran d'accueil, la météo et l'assistant, qui écoute et parle alors dans cette langue :
 portugais, anglais, espagnol, arabe, chinois simplifié, coréen, japonais, français, allemand, italien, russe et turc. **Comme la TV** suit la langue de
-l'appareil.
+l'appareil. En arabe, les écrans vont de droite à gauche.
 
 ## Questions courantes
 
@@ -411,6 +408,8 @@ l'assistant d'avant. Vos autres applications ne changent pas.
   [AwesomeAPI](https://docs.awesomeapi.com.br/) ou [Exchange Rate API](https://www.exchangerate-api.com). Les jours fériés du Brésil sont déjà dans l'application.
 - **Recherche de votre ville :** seulement quand aucune ville n'a encore été choisie, ou à votre demande, la TV contacte
   [GeoJS](https://www.geojs.io/), qui déduit la ville de votre adresse internet. Pas de GPS ni d'adresse postale.
+- **Nouvelles versions :** une fois par jour, la TV télécharge depuis cette page, sur GitHub, un petit fichier avec les numéros des dernières versions.
+  Rien sur vous n'est envoyé. Cela se désactive dans l'application **Agente**, avec **Paramètres → Signaler les nouvelles versions**.
 - **Votre ville dans les actualités et l'assistant :** son nom va à Google Actualités si vous choisissez le thème **Ma ville**, et à l'entreprise d'IA
   avec vos questions. Ce second envoi se désactive dans l'application **Agente**, avec **Paramètres → Utiliser ma ville**.
 
@@ -419,9 +418,11 @@ Vous avez trouvé un problème de sécurité ? Voir [SECURITY.md](SECURITY.md) (
 ## Limites
 
 - Testé sur un seul appareil, avec Android 11. Pour Android 8, 11 et 13 et Fire OS 7 et 8, l'installateur n'a été essayé qu'avec un appareil simulé.
-- Les traductions ont été faites par une IA et n'ont pas été relues par des personnes parlant chaque langue. L'installateur existe en anglais et en
-  portugais, et ce guide en anglais, français, portugais et espagnol.
-- La voix dans chaque langue dépend des voix présentes sur la TV. En arabe, les textes changent, mais les écrans restent orientés de gauche à droite.
+- Les traductions ont été faites par une IA et n'ont pas été relues par des personnes parlant chaque langue. L'installateur et ce guide existent en
+  anglais, français, portugais et espagnol.
+- La voix dans chaque langue dépend des voix présentes sur la TV.
+- L'installateur pour Mac et Linux réussit les mêmes essais que celui de Windows, mais n'a pas encore servi avec une vraie TV.
+- Les fenêtres sur les villes sont des dessins, pas des photos, et montrent l'heure de votre TV, pas celle de la ville.
 - Seuls les jours fériés de tout le pays apparaissent, pas ceux d'une région ou d'une ville. Quelques pays, comme l'Inde, manquent dans la liste utilisée.
 - Sur d'autres modèles, les boutons de la télécommande peuvent se comporter autrement.
 - Les questions du quiz sont écrites par une IA et peuvent contenir des erreurs.
@@ -442,11 +443,12 @@ Vous avez trouvé un problème de sécurité ? Voir [SECURITY.md](SECURITY.md) (
 
 | Dossier | Contenu |
 |---|---|
-| [`launcher/`](launcher/) | L'écran d'accueil, version 4.4.1, modifié à partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | L'assistant, version 4.4.0 |
-| [`weather/`](weather/) | Météo et marée, version 1.5.1, modifiée à partir de l'extension Weather de Clean Your TV |
+| [`launcher/`](launcher/) | L'écran d'accueil, version 4.5.0, modifié à partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | L'assistant, version 4.5.0 |
+| [`weather/`](weather/) | Météo et marée, version 1.6.0, modifiée à partir de l'extension Weather de Clean Your TV |
 | [`apks/`](apks/) | Les trois applications déjà compilées, utilisées par l'installateur |
 | [`tools/`](tools/) | Ce que lancent les fichiers `INSTALL`, `CHANGE-KEY` et `UNDO` |
+| [`tests/`](tests/) | Les essais de l'installateur, avec une fausse TV. GitHub les lance à chaque changement |
 | [`languages/`](languages/) | Les traductions des applications, un fichier par langue |
 | [`theme/`](theme/) | Les fonds d'écran et la disposition visibles sur les photos |
 

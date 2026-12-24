@@ -179,6 +179,7 @@
     <string name="language_label">言語</string>
     <string name="language_help">ホーム画面、天気、音声アシスタントの言語です。アシスタントもこの言語で聞いて話します。</string>
     <string name="language_tv">テレビと同じ</string>
+    <string name="saver_window">%1$sの窓</string>
     <string name="wallpaper_names">夕暮れの山々|黄金の海岸|月夜の湖|オーロラ|砂丘|雲の上|鏡の湖|茶畑の丘|アルプスの夕映え|街の灯り|朝焼けの気球|モンスーン|灯台の海岸|秋の谷</string>
     <string-array name="panel_topics">
         <item>トップ</item>

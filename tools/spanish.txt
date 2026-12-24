@@ -1,0 +1,434 @@
+Type Y for yes or N for no
+Escribe S para sí o N para no
+
+A free program from Google is needed: "platform-tools" (about 8 MB), which lets the PC talk to the TV.
+Hace falta un programa gratuito de Google: "platform-tools" (unos 8 MB), que permite al PC hablar con la TV.
+
+It comes from Google's site and stays in this folder. By downloading it you accept its terms:
+Viene del sitio de Google y se queda en esta carpeta. Al descargarlo aceptas sus condiciones:
+
+Download it now?
+¿Descargarlo ahora?
+
+It is not possible to go on without that program. Nothing was changed.
+No se puede seguir sin ese programa. No se cambió nada.
+
+The download failed. Check this PC's internet connection and open this again.
+La descarga falló. Revisa la conexión a internet de este PC y abre esto de nuevo.
+
+Downloaded.
+Descargado.
+
+The downloaded program is not signed by Google, so it will not be used. Delete the "data" folder and try again.
+El programa descargado no está firmado por Google, así que no se usará. Borra la carpeta "data" e inténtalo de nuevo.
+
+It is four numbers separated by dots, like 192.168.1.50. Copy it from the TV screen.
+Son cuatro números separados por puntos, como 192.168.1.50. Cópialo de la pantalla de la TV.
+
+The end is missing, after the colon, as in 192.168.1.50:37123.
+Falta el final, después de los dos puntos, como en 192.168.1.50:37123.
+
+On the TV: open "Wireless debugging" (press OK on the name) and turn the switch on.
+En la TV: abre "Depuración inalámbrica" (pulsa OK sobre el nombre) y activa el interruptor.
+
+Then choose "Pair device with pairing code". Leave that screen open.
+Después elige "Vincular dispositivo con código de vinculación". Deja esa pantalla abierta.
+
+Type the "IP address & Port" shown there, colon included
+Escribe la "Dirección IP y puerto" que aparece ahí, con los dos puntos incluidos
+
+Type the 6-digit code
+Escribe el código de 6 dígitos
+
+The TV accepted this PC.
+La TV aceptó este PC.
+
+That did not work. The code and the end of the address change every time.
+No funcionó. El código y el final de la dirección cambian cada vez.
+
+Check that the PC and the TV are on the same Wi-Fi, go back one screen on the TV, open the code again and type the new numbers.
+Comprueba que el PC y la TV están en la misma red Wi-Fi, vuelve una pantalla atrás en la TV, abre el código otra vez y escribe los números nuevos.
+
+One more number. On the TV, press Back once: the "Wireless debugging" screen shows another "IP address & Port".
+Un número más. En la TV, pulsa Atrás una vez: la pantalla "Depuración inalámbrica" muestra otra "Dirección IP y puerto".
+
+Type that other address, colon included
+Escribe esa otra dirección, con los dos puntos incluidos
+
+The TV did not answer at that address. Check the end: it differs from the one shown with the code.
+La TV no respondió en esa dirección. Revisa el final: es distinto del que aparece con el código.
+
+The address is in Settings > My Fire TV > About > Network, under "IP Address".
+La dirección está en Configuración > Mi Fire TV > Acerca de > Red, en "Dirección IP".
+
+On the TV: turn on "USB debugging" (some say "Network debugging" or "ADB debugging").
+En la TV: activa la "Depuración por USB" (en algunas dice "Depuración de red" o "Depuración ADB").
+
+The TV's address is in Settings > Network & Internet > (your Wi-Fi) > "IP address".
+La dirección de la TV está en Configuración > Red e Internet > (tu Wi-Fi) > "Dirección IP".
+
+Type the TV's IP address
+Escribe la dirección IP de la TV
+
+Look at the TV: tick "Always allow" and choose Allow or OK.
+Mira la TV: marca "Permitir siempre" y elige Permitir o Aceptar.
+
+The TV did not give permission. If it never asked, turn debugging off and on and try again.
+La TV no dio permiso. Si no llegó a preguntar, desactiva y activa la depuración e inténtalo de nuevo.
+
+The TV did not answer.
+La TV no respondió.
+
+Check that it is on, on the same Wi-Fi as the PC, with debugging on, and that the address is right.
+Comprueba que está encendida, en la misma red Wi-Fi que el PC, con la depuración activada, y que la dirección es correcta.
+
+Does the TV have a "Wireless debugging" option? If it does, use that one.
+¿La TV tiene la opción "Depuración inalámbrica"? Si la tiene, usa esa.
+
+Let this PC reach the TV
+Deja que este PC llegue a la TV
+
+The PC and the TV must be on the same Wi-Fi. Names may differ a little from one TV to another.
+El PC y la TV tienen que estar en la misma red Wi-Fi. Los nombres pueden cambiar un poco de una TV a otra.
+
+Is the device an Amazon Fire TV?
+¿El dispositivo es un Fire TV de Amazon?
+
+1. On the TV, open Settings (the gear) > My Fire TV > About.
+1. En la TV, abre Configuración (el engranaje) > Mi Fire TV > Acerca de.
+
+Look at "Software Version". If it says Vega OS, or starts with 1, stop here: that model
+Mira la "Versión del software". Si dice Vega OS o empieza por 1, detente aquí: ese modelo
+
+does not run Android apps, and there is no way to install this on it.
+no ejecuta apps de Android y no hay forma de instalar esto en él.
+
+2. Press the centre button 7 times on the first item in the list, the device's name.
+2. Pulsa el botón central 7 veces sobre el primer elemento de la lista, el nombre del dispositivo.
+
+3. Press Back, open "Developer options" and turn on "ADB debugging".
+3. Pulsa Atrás, abre "Opciones para desarrolladores" y activa la "Depuración ADB".
+
+1. On the TV, open Settings (the gear) > System > About.
+1. En la TV, abre Configuración (el engranaje) > Sistema > Información.
+
+On some devices it is Settings > Device Preferences > About.
+En algunos dispositivos es Configuración > Preferencias del dispositivo > Información.
+
+2. Go down to "Android TV OS build" (or "Build", or "Build number") and press OK 7 times in a row.
+2. Baja hasta "Compilación del SO Android TV" (o "Compilación", o "Número de compilación") y pulsa OK 7 veces seguidas.
+
+It says "You are now a developer".
+Aparece un aviso de que ya eres desarrollador.
+
+3. Press Back once and open "Developer options".
+3. Pulsa Atrás una vez y abre "Opciones para desarrolladores".
+
+Go down the list. Which of these do you see?
+Recorre la lista. ¿Cuál de estas ves?
+
+1 = Wireless debugging   (if it is there, choose this one)
+1 = Depuración inalámbrica   (si aparece, elige esta)
+
+2 = only USB debugging, Network debugging or ADB debugging
+2 = solo Depuración por USB, Depuración de red o Depuración ADB
+
+Type 1 or 2
+Escribe 1 o 2
+
+Connected: {0}, Android {1}
+Conectado: {0}, Android {1}
+
+This device does not look like a TV. Nothing was changed.
+Este dispositivo no parece una TV. No se cambió nada.
+
+This device does not say it is an Android TV. Is it a box plugged into a TV?
+Este dispositivo no dice que sea un Android TV. ¿Es una caja conectada a una TV?
+
+Some parts may not work on it. UNDO puts it back as it was.
+Puede que algunas partes no funcionen en él. UNDO lo deja como estaba.
+
+Is this your TV?
+¿Es esta tu TV?
+
+Then the address belonged to another device. Nothing was changed.
+Entonces la dirección era de otro dispositivo. No se cambió nada.
+
+Close the door
+Cerrar la puerta
+
+Debugging was only needed to install. While it is on, another device on your Wi-Fi could try to change the TV.
+La depuración solo hacía falta para instalar. Mientras está activada, otro dispositivo de tu Wi-Fi podría intentar cambiar la TV.
+
+Turn debugging off now? (recommended)
+¿Desactivar la depuración ahora? (recomendado)
+
+It was left on. To turn it off: Developer options, on the TV.
+Se quedó activada. Para desactivarla: Opciones para desarrolladores, en la TV.
+
+The TV still answers. Turn debugging off on the TV, in Developer options, and restart it.
+La TV todavía responde. Desactiva la depuración en la TV, en Opciones para desarrolladores, y reiníciala.
+
+Debugging is off.
+La depuración está desactivada.
+
+Something unexpected happened. You can open this again: repeating it does no harm.
+Ocurrió algo inesperado. Puedes abrir esto otra vez: repetirlo no hace daño.
+
+If it keeps happening, show this line to whoever helps you:
+Si sigue pasando, enseña esta línea a quien te ayude:
+
+Install the apps
+Instalar las apps
+
+Weather
+Tiempo
+
+Home screen
+Pantalla de inicio
+
+Voice assistant
+Asistente de voz
+
+New home screen
+Nueva pantalla de inicio
+
+The TV already has another version of the {0} app, made by someone else. Run UNDO, then INSTALL.
+La TV ya tiene otra versión de la app {0}, hecha por otra persona. Ejecuta UNDO y después INSTALL.
+
+The TV's protection stopped the {0} app. If the TV shows a message, answer it; then open INSTALL again.
+La protección de la TV detuvo la app {0}. Si la TV muestra un mensaje, respóndelo; después abre INSTALL otra vez.
+
+The TV is out of space. Uninstall an app you do not use and try again.
+La TV no tiene espacio. Desinstala una app que no uses e inténtalo de nuevo.
+
+The TV refused the {0} app. Show this line to whoever helps you: {1}
+La TV rechazó la app {0}. Enseña esta línea a quien te ayude: {1}
+
+The wallpapers could not be copied. Everything else works.
+No se pudieron copiar los fondos de pantalla. Todo lo demás funciona.
+
+Wallpapers.
+Fondos de pantalla.
+
+A Fire TV always opens Amazon's screen with the Home button. "Accessibility" can open the new screen right after it.
+Un Fire TV siempre abre la pantalla de Amazon con el botón Inicio. La "Accesibilidad" puede abrir la pantalla nueva justo después.
+
+It is also used for the timers and the button jobs. This stays on the TV: the launcher has no internet access.
+También se usa para los temporizadores y las funciones de los botones. Esto se queda en la TV: el launcher no tiene acceso a internet.
+
+Turn it on?
+¿Activarla?
+
+Left off. Open the new screen from the list of apps, where it is called "Home".
+Se quedó desactivada. Abre la pantalla nueva desde la lista de apps, donde se llama "Inicio".
+
+Now try the remote: open any app and press the Home button (the little house).
+Ahora prueba el control: abre cualquier app y pulsa el botón Inicio (la casita).
+
+Did the new screen come up, even if Amazon's flashed first?
+¿Apareció la pantalla nueva, aunque antes se viera un instante la de Amazon?
+
+New home screen. An Amazon update may turn this off; if so, open INSTALL again.
+Nueva pantalla de inicio. Una actualización de Amazon puede desactivarla; si pasa, abre INSTALL otra vez.
+
+This Fire TV did not allow it. Open the new screen from the list of apps, where it is called "Home". Everything else works.
+Este Fire TV no lo permitió. Abre la pantalla nueva desde la lista de apps, donde se llama "Inicio". Todo lo demás funciona.
+
+New home screen.
+Nueva pantalla de inicio.
+
+The TV did not allow the home screen to be changed from here. Press the Home button (the little house) on the remote.
+La TV no dejó cambiar la pantalla de inicio desde aquí. Pulsa el botón Inicio (la casita) del control.
+
+If it asks, choose "Home" and then "Always". If it does not ask, this TV only accepts its own screen:
+Si pregunta, elige "Inicio" y después "Siempre". Si no pregunta, esta TV solo acepta su propia pantalla:
+
+you can still open the new one from the list of apps, where it is called "Home".
+aun así puedes abrir la nueva desde la lista de apps, donde se llama "Inicio".
+
+The timers and the button jobs use the TV's "Accessibility". With it, the launcher receives the remote's
+Los temporizadores y las funciones de los botones usan la "Accesibilidad" de la TV. Con ella, el launcher recibe las
+
+key presses and notices which app opened. This stays on the TV: the launcher has no internet access.
+pulsaciones del control y sabe qué app se abrió. Esto se queda en la TV: el launcher no tiene acceso a internet.
+
+Left off. You can turn it on later by opening INSTALL again.
+Se quedó desactivada. Puedes activarla más tarde abriendo INSTALL otra vez.
+
+Buttons and timers.
+Botones y temporizadores.
+
+The TV did not allow it. Turn it on there: Settings > System > Accessibility > "Remote buttons".
+La TV no lo permitió. Actívalo en ella: Configuración > Sistema > Accesibilidad > "Botones del control".
+
+Voice assistant key
+Clave del asistente de voz
+
+The key is a password that lets the assistant use one company's artificial intelligence. Some are free.
+La clave es una contraseña que permite al asistente usar la inteligencia artificial de una empresa. Algunas son gratis.
+
+With the free ones, do not add a card or turn billing on. Volume, opening apps, timers and notes work without the key.
+Con las gratuitas, no añadas una tarjeta ni actives la facturación. Volumen, abrir apps, temporizadores y notas funcionan sin la clave.
+
+Add the key now?
+¿Añadir la clave ahora?
+
+No problem: open CHANGE-KEY whenever you like.
+No pasa nada: abre CHANGE-KEY cuando quieras.
+
+1. I will open the company's site. Sign in with your account and accept the terms, if you agree.
+1. Voy a abrir el sitio de la empresa. Entra con tu cuenta y acepta las condiciones, si estás de acuerdo.
+
+2. Click "Create API key" and copy the key.
+2. Haz clic en "Create API key" y copia la clave.
+
+3. Come back to this window, right-click in it to paste, and press Enter.
+3. Vuelve a esta ventana, haz clic derecho en ella para pegar y pulsa Enter.
+
+The key shows as ***. It is encrypted here and not kept on the PC.
+La clave aparece como ***. Se cifra aquí y no se guarda en el PC.
+
+The assistant did not answer on the TV. Open CHANGE-KEY in a little while.
+El asistente no respondió en la TV. Abre CHANGE-KEY dentro de un rato.
+
+Paste the key and press Enter (or just Enter to leave it for later)
+Pega la clave y pulsa Enter (o solo Enter para dejarlo para después)
+
+No key for now. Open CHANGE-KEY whenever you like.
+Sin clave por ahora. Abre CHANGE-KEY cuando quieras.
+
+That does not look like the whole {0} key. Copy it again on the site.
+Eso no parece la clave completa de {0}. Cópiala otra vez en el sitio.
+
+The TV did not keep the key. If its assistant is an old one, open INSTALL to update it.
+La TV no guardó la clave. Si su asistente es antiguo, abre INSTALL para actualizarlo.
+
+Kept, but {0} has not accepted it yet. If the key is new, wait a minute; if not, copy it again.
+Guardada, pero {0} todavía no la aceptó. Si la clave es nueva, espera un minuto; si no, cópiala otra vez.
+
+The key is on the TV and accepted: {0}.
+La clave está en la TV y fue aceptada: {0}.
+
+On a Fire TV the remote's microphone is Alexa's only. Open "Agente" from the list of apps and type your question.
+En un Fire TV, el micrófono del control es solo de Alexa. Abre "Agente" desde la lista de apps y escribe tu pregunta.
+
+On this Android the microphone button stays with its own assistant. Open "Agente" from the list of apps.
+En este Android, el botón del micrófono se queda con su propio asistente. Abre "Agente" desde la lista de apps.
+
+The new assistant can take Google Assistant's place on the microphone button.
+El asistente nuevo puede ocupar el lugar del Asistente de Google en el botón del micrófono.
+
+Change it?
+¿Cambiarlo?
+
+Google Assistant stays on the microphone button.
+El Asistente de Google se queda en el botón del micrófono.
+
+Assistant on the microphone button. The first time, the TV asks to use the microphone: choose allow.
+Asistente en el botón del micrófono. La primera vez, la TV pide permiso para usar el micrófono: elige permitir.
+
+This TV did not allow the change. You can still open "Agente" from the list of apps.
+Esta TV no permitió el cambio. Aun así puedes abrir "Agente" desde la lista de apps.
+
+Change the voice assistant's key. It takes about 3 minutes.
+Cambia la clave del asistente de voz. Tarda unos 3 minutos.
+
+This puts a new home screen, the weather and a voice assistant on your TV.
+Esto pone en tu TV una pantalla de inicio nueva, el tiempo y un asistente de voz.
+
+Nothing already on it is deleted, and UNDO puts it back as it was. Keep the TV on and the remote at hand.
+No se borra nada de lo que ya tiene, y UNDO la deja como estaba. Deja la TV encendida y el control a mano.
+
+A file is missing from the "apks" folder. Download the project again and extract everything.
+Falta un archivo en la carpeta "apks". Descarga el proyecto otra vez y extráelo todo.
+
+This TV has an Android older than 8, and the apps do not work on it. Nothing was changed.
+Esta TV tiene un Android anterior al 8, y las apps no funcionan en él. No se cambió nada.
+
+This Android is older than 9. The home screen and the weather will be installed; the assistant does not work on it.
+Este Android es anterior al 9. Se instalarán la pantalla de inicio y el tiempo; el asistente no funciona en él.
+
+The assistant is not on this TV yet. Open INSTALL.
+El asistente todavía no está en esta TV. Abre INSTALL.
+
+Turn everything on
+Activarlo todo
+
+Done
+Listo
+
+- Open the Weather app on the TV and choose your city.
+- Abre la app del tiempo en la TV y elige tu ciudad.
+
+- Open the "Agente" app, choose Type and ask: "open YouTube".
+- Abre la app "Agente", elige Escribir y pide: "abre YouTube".
+
+- Press the microphone button, allow it, and say: "volume up".
+- Pulsa el botón del micrófono, da permiso y di: "sube el volumen".
+
+- To make it yours, use "Launcher settings", at the top of the home screen.
+- Para dejarla a tu gusto, usa "Ajustes del lanzador", arriba en la pantalla de inicio.
+
+- Changed your mind? Open UNDO.
+- ¿Cambiaste de idea? Abre UNDO.
+
+This removes the new home screen, the weather and the assistant, and brings back the previous screen and assistant.
+Esto quita la pantalla de inicio nueva, el tiempo y el asistente, y devuelve la pantalla y el asistente de antes.
+
+These apps' key, notes and settings leave the TV too. Your other apps do not change.
+La clave, las notas y los ajustes de estas apps también se van de la TV. Tus otras apps no cambian.
+
+Go on?
+¿Continuar?
+
+Nothing was changed.
+No se cambió nada.
+
+Undo
+Deshacer
+
+This TV's original screen is disabled. So that the TV is not left without a home screen, the new one was kept. The previous assistant is back.
+La pantalla original de esta TV está desactivada. Para que la TV no se quede sin pantalla de inicio, se mantuvo la nueva. El asistente anterior ha vuelto.
+
+Removed: {0}
+Quitada: {0}
+
+Could not remove: {0}. Remove it on the TV: Settings > Apps.
+No se pudo quitar: {0}. Quítala en la TV: Configuración > Aplicaciones.
+
+The TV is back to its previous screen.
+La TV volvió a su pantalla anterior.
+
+- Open the "Agente" app from the list of apps and say: "volume up".
+- Abre la app "Agente" desde la lista de apps y di: "sube el volumen".
+
+If this goes on, the device may not accept installation over the network. To give up, close this window: nothing was changed.
+Si esto sigue así, puede que el dispositivo no acepte instalar por la red. Para dejarlo, cierra esta ventana: no se cambió nada.
+
+Which company? If in doubt, choose 1.
+¿Qué empresa? Si dudas, elige 1.
+
+Gemini, by Google
+Gemini, de Google
+
+free, with limits
+gratis, con límites
+
+paid
+de pago
+
+Type the number of the company
+Escribe el número de la empresa
+
+This company charges for use. See the price on its site and, if you can, set a spending limit.
+Esta empresa cobra por el uso. Mira el precio en su sitio y, si puedes, pon un límite de gasto.
+
+3. Come back to this window, paste the key and press Enter.
+3. Vuelve a esta ventana, pega la clave y pulsa Enter.
+
+This computer has no "{0}", which is needed here. Install it and open this again.
+Este ordenador no tiene "{0}", que hace falta aquí. Instálalo y abre esto de nuevo.
+
+Google has no "platform-tools" for this kind of processor. Install the "adb" package of your system and open this again.
+Google no tiene "platform-tools" para este tipo de procesador. Instala el paquete "adb" de tu sistema y abre esto de nuevo.

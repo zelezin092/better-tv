@@ -205,3 +205,8 @@ ancora nessuna
 Euro a %1$s
 Sterlina a %1$s
 Dollaro USA a %1$s
+Avvisa delle nuove versioni
+Una volta al giorno la TV chiede a GitHub se è uscita una nuova versione e lo segnala nella schermata iniziale. Non viene inviato nulla su di te.
+Nuova versione di better-tv
+Apri INSTALL sul computer per aggiornare.
+Aggiornamento

@@ -1,7 +1,7 @@
 package com.gathin.tvhome;
 
 /**
- * Local change: the sky of the "Janela do Recife" scene. Pure maths, no Android types and no clock of its own. The
+ * Local change: the sky of the "Window on ..." scenes. Pure maths, no Android types and no clock of its own. The
  * colours hang on the real sunrise and sunset, so a December evening and a June one each darken at their hour.
  */
 final class RiverSky {

@@ -179,6 +179,7 @@
     <string name="language_label">Lingua</string>
     <string name="language_help">Per la Home, il meteo e l\'agente vocale. L\'agente ascolta e parla anche in questa lingua.</string>
     <string name="language_tv">Come la TV</string>
+    <string name="saver_window">Finestra su %1$s</string>
     <string name="wallpaper_names">Montagne al crepuscolo|Costa dorata|Lago al chiaro di luna|Aurora|Dune|Sopra le nuvole|Lago a specchio|Colline di tè|Bagliore alpino|Luci della città|Mongolfiere all’alba|Monsone|Costa del faro|Valle d’autunno</string>
     <string-array name="panel_topics">
         <item>In primo piano</item>

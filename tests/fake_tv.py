@@ -1,0 +1,117 @@
+"""A pretend adb with a pretend TV behind it, for the installer's tests. Its state is the JSON file named in FAKE_TV; every call goes to a .log beside it."""
+import base64, hashlib, json, os, re, sys
+
+APPS = {'assistant': 'br.tv.agente', 'weather': 'br.tv.clima', 'launcher': 'com.gathin.tvhome'}
+STOCK = 'com.google.android.apps.tv.launcherx/.home.HomeActivity'
+s = {}
+
+
+def oaep_open(box):
+    """Undoes RSA-OAEP with SHA-1, as the assistant does on the TV."""
+    n, d = int(s['rsa_n'], 16), int(s['rsa_d'], 16)
+    em = pow(int.from_bytes(box, 'big'), d, n).to_bytes(256, 'big')
+
+    def mask(seed, size):
+        out = b''.join(hashlib.sha1(seed + i.to_bytes(4, 'big')).digest() for i in range(size // 20 + 1))
+        return out[:size]
+    seed = bytes(a ^ b for a, b in zip(em[1:21], mask(em[21:], 20)))
+    block = bytes(a ^ b for a, b in zip(em[21:], mask(seed, 235)))
+    assert em[0] == 0 and block[:20] == hashlib.sha1(b'').digest(), 'not OAEP'
+    return block[20:].lstrip(b'\0')[1:].decode()
+
+
+def one(c):
+    """One command inside the TV."""
+    if c.startswith('getprop'):
+        return str(s['sdk']) if 'sdk' in c else 'Test & Stick' if 'model' in c else 'TEST01' if 'serialno' in c else '13'
+    if c == 'pm list features':
+        return 'feature:' + {'tv': 'android.software.leanback', 'fire': 'amazon.hardware.fire_tv', 'box': 'android.hardware.wifi', 'phone': 'android.hardware.telephony'}[s['kind']]
+    if m := re.match(r'settings get secure (\S+)$', c):
+        return s['settings'].get(m[1], 'null')
+    if m := re.match(r"settings put (?:secure|global) (\S+) '?([^']+)'?$", c):
+        if not (s.get('no_accessibility') and m[1].startswith('enabled_acc')):
+            s['settings'][m[1]] = m[2]
+        return ''
+    if m := re.match(r'settings delete secure (\S+)$', c):
+        s['settings'].pop(m[1], None)
+        return 'Deleted 1 rows'
+    if c.startswith('cmd package resolve-activity'):
+        return 'priority=0 isDefault=true\n' + s['home']
+    if m := re.match(r'cmd package set-home-activity --user 0 (\S+)$', c):
+        if not s.get('stubborn'):
+            s['home'] = m[1]
+        return 'Success'
+    if c.startswith('cmd package query-activities'):
+        return '2 activities found:\n  priority=0\n  com.gathin.tvhome/.MainActivity\n  com.android.tv.settings/.system.FallbackHome' + ('' if s.get('no_stock') else '\n  ' + STOCK)
+    if m := re.match(r'cmd role add-role-holder --user 0 android.app.role.ASSISTANT (\S+)$', c):
+        s['settings']['assistant'] = m[1] + '/.X'
+        return ''
+    if m := re.match(r'pm path (\S+)$', c):
+        return 'package:/data/app/x.apk' if m[1] in s['apps'] else ''
+    if m := re.match(r'content write --uri content://com\.gathin\.tvhome\.theme/(\S+) < /data/local/tmp/theme\.tmp$', c):
+        s['theme'].append(m[1])
+        return ''
+    if 'PUBLICA' in c:
+        n = base64.b64encode(int(s['rsa_n'], 16).to_bytes(256, 'big')).decode()
+        return f'Broadcast completed: result=0, data="{n}:AQAB"'
+    if m := re.search(r"CHAVE --es empresa ([a-z]+) --es dados '([^']+)'$", c):
+        s['key'] = [m[1], oaep_open(base64.b64decode(m[2]))]
+        return f'Broadcast completed: result=0, data="GUARDADA {s.get("key_answer", "ACEITA")}"'
+    if re.match(r'(rm -f /data/local/tmp/theme.tmp|am force-stop|am start|input keyevent HOME)', c):
+        return ''
+    s['unknown'].append(c)
+    return 'sh: not found'
+
+
+def run(a):
+    if a[0] in ('--one-device', 'kill-server', 'disconnect'):
+        return ''
+    if a[0] == 'pair':
+        good = a[1].endswith(':37123') and a[2] == '123456'
+        return f'Successfully paired to {a[1]} [guid=adb-X]' if good else 'Failed: Unable to start pairing client.'
+    if a[0] == 'mdns':
+        return 'List of discovered mdns services' + ('\nadb-X\t_adb-tls-connect._tcp\t127.0.0.1:43211' if s.get('mdns') else '')
+    if a[0] == 'connect':
+        if s['settings'].get('adb_enabled') == '0' or a[1] not in ('127.0.0.1:43211', '127.0.0.1:5555'):
+            return f'cannot connect to {a[1]}: refused'
+        s['on'] = a[1]
+        return 'connected to ' + a[1]
+    if a[0] != '-s':
+        s['unknown'].append(' '.join(a))
+        return 'adb: unknown command'
+    if a[1] != s.get('on'):
+        return f"error: device '{a[1]}' not found"
+    if a[2] == 'get-state':
+        return 'device'
+    if a[2] == 'push':
+        return '1 file pushed' if os.path.isfile(a[3]) and a[4] == '/data/local/tmp/theme.tmp' else 'error: no such file'
+    if a[2] == 'install':
+        for option in a[3:-1]:
+            if option != '-r' and not (option == '--force-queryable' and s['sdk'] >= 30):
+                return 'Error: Unknown option ' + option
+        if s.get('install_answer'):
+            return 'adb: failed to install: Failure [' + s['install_answer'] + ']'
+        if not os.path.isfile(a[-1]):
+            return 'error: no such file'
+        s['apps'].append(APPS[os.path.splitext(os.path.basename(a[-1]))[0]])
+        return 'Performing Streamed Install\nSuccess'
+    if a[2] == 'uninstall':
+        s['apps'].remove(a[3])
+        return 'Success'
+    if a[2] == 'shell':
+        return '\n'.join(filter(None, (one(c.strip()) for c in a[3].split(';'))))
+    s['unknown'].append(' '.join(a))
+    return 'adb: unknown command'
+
+
+if __name__ == '__main__':
+    file = os.environ['FAKE_TV']
+    with open(file, encoding='utf-8') as f:
+        s = json.load(f)
+    assert sys.argv[1] == '-P' and sys.argv[2] == '5138', sys.argv
+    with open(file + '.log', 'a', encoding='utf-8') as f:
+        f.write(' | '.join(sys.argv[3:]) + '\n')
+    answer = run(sys.argv[3:])
+    with open(file, 'w', encoding='utf-8') as f:
+        json.dump(s, f)
+    print(answer)

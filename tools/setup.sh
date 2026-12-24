@@ -1,0 +1,216 @@
+#!/usr/bin/env bash
+# Installs everything on the TV from a Mac or Linux, asking questions, like setup.ps1. Opened by INSTALL.sh; with --key-only, by CHANGE-KEY.sh.
+. "$(dirname "$0")/common.sh"
+key_only=''
+for word in "$@"; do [ "$word" = --key-only ] && key_only=1; done
+
+app_name() { case $1 in weather) t Weather;; launcher) t 'Home screen';; *) t 'Voice assistant';; esac; }
+
+save_before() {
+    [ -f "$before" ] && return   # the first copy is the one that counts
+    {
+        echo "homeScreen=$(current_home)"
+        echo "assistant=$(on_tv 'settings get secure assistant')"
+        echo "screensaver=$(on_tv 'settings get secure screensaver_components')"
+    } > "$before"
+}
+
+install_apps() {
+    local a reply name
+    title 'Install the apps'
+    for a in $apps; do
+        name=$(app_name "$a")
+        # Without --force-queryable the remote's buttons cannot see the assistant.
+        if [ "$a" = assistant ] && [ "$sdk" -ge 30 ]; then reply=$(adb -s "$tv" install -r --force-queryable "$root/apks/$a.apk")
+        else reply=$(adb -s "$tv" install -r "$root/apks/$a.apk"); fi
+        case $reply in
+            *Success*) printf '\033[32m  [OK] %s\033[0m\n' "$name";;
+            *UPDATE_INCOMPATIBLE*) stop_here 'The TV already has another version of the {0} app, made by someone else. Run UNDO, then INSTALL.' "$name";;
+            *VERIFICATION*) stop_here "The TV's protection stopped the {0} app. If the TV shows a message, answer it; then open INSTALL again." "$name";;
+            *INSUFFICIENT_STORAGE*) stop_here 'The TV is out of space. Uninstall an app you do not use and try again.';;
+            *) stop_here 'The TV refused the {0} app. Show this line to whoever helps you: {1}' "$name" "$(printf '%s\n' "$reply" | tail -1)";;
+        esac
+    done
+}
+
+send_theme() {
+    local f name reply
+    for f in "$root/theme/config.json" "$root"/theme/wallpapers/*; do
+        name=${f#"$root/theme/"}
+        adb -s "$tv" push "$f" /data/local/tmp/theme.tmp >/dev/null
+        reply=$(on_tv "content write --uri content://$LAUNCHER.theme/$name < /data/local/tmp/theme.tmp; rm -f /data/local/tmp/theme.tmp")
+        case $reply in *Error*|*Exception*) warn 'The wallpapers could not be copied. Everything else works.'; return;; esac
+    done
+    on_tv "am force-stop $LAUNCHER" >/dev/null
+    ok 'Wallpapers.'
+}
+
+enable_accessibility() {
+    local list service
+    list=$(on_tv 'settings get secure enabled_accessibility_services')
+    [ "$list" = null ] && list=''
+    for service in "$@"; do has ":$list:" ":$service:" || list=${list:+$list:}$service; done
+    on_tv "settings put secure enabled_accessibility_services '$list'; settings put secure accessibility_enabled 1" >/dev/null
+    sleep 2
+}
+
+# Fire TV does not let the home screen be changed. What can be done is open the new one right after Amazon's appears.
+enable_fire_home() {
+    say "A Fire TV always opens Amazon's screen with the Home button. \"Accessibility\" can open the new screen right after it."
+    say 'It is also used for the timers and the button jobs. This stays on the TV: the launcher has no internet access.'
+    if ! yes 'Turn it on?'; then warn 'Left off. Open the new screen from the list of apps, where it is called "Home".'; return; fi
+    enable_accessibility $HOMEKEY $BUTTONS
+    on_tv "am start -n $LAUNCHER/.MainActivity" >/dev/null
+    echo
+    say 'Now try the remote: open any app and press the Home button (the little house).'
+    if yes "Did the new screen come up, even if Amazon's flashed first?"; then ok 'New home screen. An Amazon update may turn this off; if so, open INSTALL again.'
+    else warn 'This Fire TV did not allow it. Open the new screen from the list of apps, where it is called "Home". Everything else works.'; fi
+}
+
+enable_home() {
+    on_tv "cmd package set-home-activity --user 0 $LAUNCHER/.MainActivity" >/dev/null
+    on_tv 'input keyevent HOME' >/dev/null
+    case $(current_home) in
+        "$LAUNCHER"/*) ok 'New home screen.';;
+        *) warn 'The TV did not allow the home screen to be changed from here. Press the Home button (the little house) on the remote.'
+           say '  If it asks, choose "Home" and then "Always". If it does not ask, this TV only accepts its own screen:'
+           say '  you can still open the new one from the list of apps, where it is called "Home".';;
+    esac
+}
+
+enable_buttons() {
+    echo
+    say "The timers and the button jobs use the TV's \"Accessibility\". With it, the launcher receives the remote's"
+    say 'key presses and notices which app opened. This stays on the TV: the launcher has no internet access.'
+    if ! yes 'Turn it on?'; then warn 'Left off. You can turn it on later by opening INSTALL again.'; return; fi
+    enable_accessibility $BUTTONS
+    if has "$(on_tv 'settings get secure enabled_accessibility_services')" "$BUTTONS"; then ok 'Buttons and timers.'
+    else warn 'The TV did not allow it. Turn it on there: Settings > System > Accessibility > "Remote buttons".'; fi
+}
+
+# The id the assistant knows | the name | the page where the key is created | how the key starts | how it does not | what it costs.
+companies='gemini|Gemini, by Google|https://aistudio.google.com/apikey|AIza,AQ\.||free, with limits
+nvidia|NVIDIA|https://build.nvidia.com/settings/api-keys|nvapi-||free, with limits
+groq|Groq|https://console.groq.com/keys|gsk_||free, with limits
+openrouter|OpenRouter|https://openrouter.ai/settings/keys|sk-or-||free, with limits
+cerebras|Cerebras|https://cloud.cerebras.ai|csk-||paid
+mistral|Mistral|https://console.mistral.ai/api-keys|||paid
+openai|OpenAI|https://platform.openai.com/api-keys|sk-|sk-or-,sk-ant-|paid
+deepseek|DeepSeek|https://platform.deepseek.com/api_keys|sk-|sk-or-,sk-ant-,sk-proj-|paid
+xai|xAI|https://console.x.ai|xai-||paid'
+
+# The TV's public key, from its two numbers, as openssl wants it. The 33 bytes in front are the same for every 2048-bit key.
+public_key() {
+    echo '-----BEGIN PUBLIC KEY-----'
+    {
+        printf 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA' | openssl base64 -d -A
+        printf '%s' "$1" | openssl base64 -d -A
+        printf '\002\003'
+        printf '%s' "$2" | openssl base64 -d -A
+    } | openssl base64
+    echo '-----END PUBLIC KEY-----'
+}
+
+send_key() {
+    local line n id name site starts never cost out numbers modulus exponent plain good box
+    title 'Voice assistant key'
+    say "The key is a password that lets the assistant use one company's artificial intelligence. Some are free."
+    say 'With the free ones, do not add a card or turn billing on. Volume, opening apps, timers and notes work without the key.'
+    if ! yes 'Add the key now?'; then warn 'No problem: open CHANGE-KEY whenever you like.'; return; fi
+    need openssl
+    echo
+    say 'Which company? If in doubt, choose 1.'
+    n=0
+    while IFS='|' read -r id name site starts never cost; do n=$((n + 1)); echo "  $n = $(t "$name") ($(t "$cost"))"; done <<< "$companies"
+    answer=''
+    while ! printf '%s' "$answer" | grep -qE '^[1-9]$'; do ask 'Type the number of the company'; done
+    IFS='|' read -r id name site starts never cost <<< "$(printf '%s\n' "$companies" | sed -n "${answer}p")"
+    name=$(t "$name")
+    [ "$cost" = paid ] && warn 'This company charges for use. See the price on its site and, if you can, set a spending limit.'
+    say "  1. I will open the company's site. Sign in with your account and accept the terms, if you agree."
+    say '  2. Click "Create API key" and copy the key.'
+    say '  3. Come back to this window, paste the key and press Enter.'
+    say '     The key shows as ***. It is encrypted here and not kept on the PC.'
+    echo "     $site"
+    if [ -z "$BETTER_TV_ADB" ]; then
+        if [ "$(uname)" = Darwin ]; then open "$site"; elif command -v xdg-open >/dev/null; then xdg-open "$site" >/dev/null 2>&1 & fi
+    fi
+    numbers=$(on_tv "am broadcast -n $ASSISTANT/.SetupReceiver -a $ASSISTANT.PUBLICA" | sed -n 's/.*data="\([A-Za-z0-9+\/=]*:[A-Za-z0-9+\/=]*\)".*/\1/p')
+    modulus=${numbers%%:*}; exponent=${numbers#*:}
+    # 256 bytes and 65537: anything else would not fit the frame above.
+    if [ ${#modulus} -ne 344 ] || [ "$exponent" != AQAB ]; then warn 'The assistant did not answer on the TV. Open CHANGE-KEY in a little while.'; return; fi
+    public_key "$modulus" "$exponent" > "$data/tv-public-key.pem"
+    starts=$(printf '%s' "$starts" | tr , '|'); never=$(printf '%s' "$never" | tr , '|')
+    while :; do
+        printf '%s: ' "$(t 'Paste the key and press Enter (or just Enter to leave it for later)')"
+        IFS= read -rs plain || { echo; exit 1; }
+        echo '***'
+        plain=$(printf '%s' "$plain" | tr -d ' \r\t')
+        if [ -z "$plain" ]; then warn 'No key for now. Open CHANGE-KEY whenever you like.'; break; fi
+        good=''
+        printf '%s' "$plain" | grep -qE "^($starts)[A-Za-z0-9._-]{16,190}\$" && good=1
+        [ -n "$never" ] && printf '%s' "$plain" | grep -qE "^($never)" && good=''
+        if [ -z "$good" ]; then plain=''; warn 'That does not look like the whole {0} key. Copy it again on the site.' "$name"; continue; fi
+        # Through a pipe: as an argument, other programs on the computer could see it.
+        box=$(printf '%s' "$plain" | openssl pkeyutl -encrypt -pubin -inkey "$data/tv-public-key.pem" -pkeyopt rsa_padding_mode:oaep | openssl base64 -A)
+        plain=''
+        [ -n "$box" ] || stop_here 'This computer has no "{0}", which is needed here. Install it and open this again.' 'openssl'
+        out=$(on_tv "am broadcast -n $ASSISTANT/.SetupReceiver -a $ASSISTANT.CHAVE --es empresa $id --es dados '$box'")
+        if ! has "$out" GUARDADA; then warn 'The TV did not keep the key. If its assistant is an old one, open INSTALL to update it.'; continue; fi
+        if has "$out" NAO_ACEITA; then warn 'Kept, but {0} has not accepted it yet. If the key is new, wait a minute; if not, copy it again.' "$name"
+        else ok 'The key is on the TV and accepted: {0}.' "$name"; fi
+        break
+    done
+    rm -f "$data/tv-public-key.pem"
+}
+
+enable_voice() {
+    echo
+    if [ -n "$fire" ]; then
+        say "On a Fire TV the remote's microphone is Alexa's only. Open \"Agente\" from the list of apps and type your question."
+        return
+    fi
+    if [ "$sdk" -lt 29 ]; then say 'On this Android the microphone button stays with its own assistant. Open "Agente" from the list of apps.'; return; fi
+    say "The new assistant can take Google Assistant's place on the microphone button."
+    if ! yes 'Change it?'; then warn 'Google Assistant stays on the microphone button.'; return; fi
+    on_tv "cmd role add-role-holder --user 0 android.app.role.ASSISTANT $ASSISTANT" >/dev/null
+    sleep 1
+    case $(on_tv 'settings get secure assistant') in
+        "$ASSISTANT"/*) voice=1; ok 'Assistant on the microphone button. The first time, the TV asks to use the microphone: choose allow.';;
+        *) warn 'This TV did not allow the change. You can still open "Agente" from the list of apps.';;
+    esac
+}
+
+echo
+if [ -n "$key_only" ]; then say "Change the voice assistant's key. It takes about 3 minutes."
+else
+    say 'This puts a new home screen, the weather and a voice assistant on your TV.'
+    say 'Nothing already on it is deleted, and UNDO puts it back as it was. Keep the TV on and the remote at hand.'
+    for a in weather launcher assistant; do [ -f "$root/apks/$a.apk" ] || stop_here 'A file is missing from the "apks" folder. Download the project again and extract everything.'; done
+fi
+prepare_adb
+connect_tv
+[ "$sdk" -lt 26 ] && stop_here 'This TV has an Android older than 8, and the apps do not work on it. Nothing was changed.'
+if [ -n "$key_only" ]; then
+    installed $ASSISTANT || stop_here 'The assistant is not on this TV yet. Open INSTALL.'
+    send_key; close_port; exit 0
+fi
+apps='weather launcher'
+if [ "$sdk" -ge 28 ]; then apps="$apps assistant"
+else warn 'This Android is older than 9. The home screen and the weather will be installed; the assistant does not work on it.'; fi
+save_before
+is_new=1; installed $LAUNCHER && is_new=''
+install_apps
+[ -n "$is_new" ] && send_theme   # on a TV that already has the launcher, it would erase the person's settings
+title 'Turn everything on'
+if [ -n "$fire" ]; then enable_fire_home; else enable_home; enable_buttons; fi
+if has "$apps" assistant; then enable_voice; send_key; fi
+close_port
+title 'Done'
+say '  - Open the Weather app on the TV and choose your city.'
+if [ -n "$fire" ]; then say '  - Open the "Agente" app, choose Type and ask: "open YouTube".'
+elif [ -n "$voice" ]; then say '  - Press the microphone button, allow it, and say: "volume up".'
+elif has "$apps" assistant; then say '  - Open the "Agente" app from the list of apps and say: "volume up".'; fi
+say '  - To make it yours, use "Launcher settings", at the top of the home screen.'
+say '  - Changed your mind? Open UNDO.'
+exit 0

@@ -19,8 +19,8 @@ The translations were made by AI. If you speak one of the languages, your correc
 - **Without programming:** open an issue with the wrong sentence, the right one and the language.
 - **Programming:** change the line in the file in [`languages/`](languages/), keeping the order of the lines and marks such as `%1$s`. Then run
   `python languages/apply.py`, which checks everything and updates the three apps.
-- **Portuguese installer:** it is in [`tools/portuguese.txt`](tools/portuguese.txt). The first line is the English sentence, as it is in the
-  scripts, and the one below is the translation. Do not change the English line.
+- **Installer:** its texts are in [`french.txt`](tools/french.txt), [`portuguese.txt`](tools/portuguese.txt) and [`spanish.txt`](tools/spanish.txt).
+  The first line is the English sentence, as it is in the scripts, and the one below is the translation. Do not change the English line.
 
 ## Build
 
@@ -32,6 +32,22 @@ powershell -ExecutionPolicy Bypass -File tools\build.ps1
 
 The script runs the tests, builds the three apps and updates the `apks/` folder. Build all three on the same PC, because they need the same
 signature. If the TV already has the ready-made apps, run `UNDO` before installing yours.
+
+## Test the installer
+
+With Python 3.9 or newer. It uses a pretend TV: nothing is downloaded and no device is touched.
+
+```sh
+python tests/run.py
+```
+
+The Windows installer is `tools/*.ps1` and the Mac and Linux one is `tools/*.sh`. They ask the same questions: change both together. GitHub runs these
+tests, and the apps' own, at every change.
+
+## Publish a version
+
+For the project's owner: put the new `versionCode` in the apps, run `tools\build.ps1`, write a `## 1.0.1 (...)` section in `CHANGELOG.md`, and push a tag
+with the same number, such as `v1.0.1`. GitHub checks the apps and creates the page in Releases, and the TVs tell their owners.
 
 ## Send a change
 

@@ -114,6 +114,7 @@ final class L {
 
     /** Portuguese has its own grammar in the code; the others use shorter sentences, with no plurals to agree. */
     static boolean pt() { return now.of == ALL[0]; }
+    static boolean rtl() { return code().equals("ar"); }
     static String code() { return now.of[0]; }
     static String speech() { return now.of[1]; }
     static String name() { return now.of[2]; }

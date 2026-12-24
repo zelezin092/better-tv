@@ -15,7 +15,7 @@
         android:banner="@drawable/banner"
         android:icon="@drawable/icon"
         android:label="@string/app_name"
-        android:supportsRtl="false"
+        android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
 
         <!-- Read by the launcher copy (game_day): the line under the clock. Only the forecast and the city's name. -->

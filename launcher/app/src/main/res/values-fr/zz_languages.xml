@@ -179,6 +179,7 @@
     <string name="language_label">Langue</string>
     <string name="language_help">Pour l\'accueil, la météo et l\'agent vocal. L\'agent écoute et parle aussi dans cette langue.</string>
     <string name="language_tv">Comme la TV</string>
+    <string name="saver_window">Fenêtre sur %1$s</string>
     <string name="wallpaper_names">Montagnes au crépuscule|Côte dorée|Lac au clair de lune|Aurore|Dunes|Au-dessus des nuages|Lac miroir|Collines de thé|Lueur alpine|Lumières de la ville|Montgolfières à l’aube|Mousson|Côte du phare|Vallée d’automne</string>
     <string name="good_forenoon">Bonjour</string>
     <string name="rows_below_dock_label">Rangées sous le dock</string>

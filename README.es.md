@@ -12,10 +12,11 @@ Sin root y con un instalador que hace preguntas sencillas.</p>
 <a href="#preguntas-frecuentes">Preguntas</a> ·
 <a href="#privacidad">Privacidad</a> ·
 <a href="#límites">Límites</a> ·
-<a href="CHANGELOG.md">Novedades (en inglés)</a>
+<a href="CHANGELOG.md">Novedades (en inglés)</a> ·
+<a href="https://github.com/zelezin092/better-tv/releases">Descargas</a>
 </p>
 
-![better-tv: la nueva pantalla de inicio y el protector de pantalla Ventana a Recife](images/cover.jpg)
+![better-tv en la TV: la pantalla de inicio, una pregunta al asistente y las ventanas a París, Nueva York y Tokio](images/demo.webp)
 
 > [!IMPORTANT]
 > **Este proyecto está hecho con «vibe coding».** El asistente, el instalador, esta página y los cambios en las otras dos apps los escribió una
@@ -48,16 +49,16 @@ dispositivo → Información**. En un Fire TV es **Configuración → Mi Fire TV
 
 Lleva unos 15 minutos. No necesitas saber programar ni usar cables. Vas a necesitar:
 
-- un **PC con Windows** (¿Mac o Linux? Mira [esta forma](#mac-y-linux));
+- un **PC**. Los pasos muestran Windows; en Mac y Linux solo cambia [la forma de abrirlo](#mac-y-linux);
 - el **control remoto** de la TV;
 - el PC y la TV **en la misma red Wi-Fi**.
 
-El instalador habla inglés. Las imágenes son dibujos, también en inglés, con números de ejemplo. En tu TV los nombres pueden cambiar un poco.
+El instalador habla español cuando el ordenador está en español. Las imágenes son dibujos, en inglés, con números de ejemplo. En tu TV los nombres pueden cambiar un poco.
 
 ### 1. Descárgalo en el PC
 
 En la parte de arriba de [la página del proyecto](https://github.com/zelezin092/better-tv), haz clic en el botón verde **Code** y luego en **Download
-ZIP**.
+ZIP**. Las versiones anteriores están en [la página de descargas](https://github.com/zelezin092/better-tv/releases).
 
 ![Página del proyecto: primero clic en Code, después clic en Download ZIP](images/install/1-download.jpg)
 
@@ -76,11 +77,11 @@ de todas formas**.
 
 ### 3. Responde las dos primeras preguntas
 
-Se abre una ventana negra con texto. Es normal. Para responder, escribe **Y** (sí) o **N** (no) y pulsa **Enter**.
+Se abre una ventana negra con texto. Es normal. Para responder, escribe **S** (sí) o **N** (no) y pulsa **Enter**.
 
-1. **Download it now?** (¿Descargarlo ahora?) Es un programa gratuito de Google, de unos 8 MB, que permite al PC hablar con la TV. Escribe **Y**. Solo
+1. **¿Descargarlo ahora?** Es un programa gratuito de Google, de unos 8 MB, que permite al PC hablar con la TV. Escribe **S**. Solo
    aparece la primera vez.
-2. **Is the device an Amazon Fire TV?** (¿El dispositivo es un Fire TV de Amazon?) Escribe **Y** si lo es. Para cualquier otro, escribe **N**.
+2. **¿El dispositivo es un Fire TV de Amazon?** Escribe **S** si lo es. Para cualquier otro, escribe **N**.
 
 ![Ventana del instalador que pregunta si el dispositivo es un Fire TV](images/install/3-is-it-fire-tv.jpg)
 
@@ -189,7 +190,7 @@ Mira [las otras empresas](#otras-empresas-de-ia).
 
 ### 8. Cierra la puerta y disfruta
 
-El instalador ofrece desactivar la depuración. Responde **Y**: solo hacía falta para instalar.
+El instalador ofrece desactivar la depuración. Responde **S**: solo hacía falta para instalar.
 
 ![El instalador desactiva la depuración y muestra que terminó](images/install/8-close.jpg)
 
@@ -216,6 +217,11 @@ Si algo falla a mitad de camino, abre `INSTALL` otra vez. Repetirlo no causa nin
 | `CHANGE-KEY` | Añade o cambia la clave del asistente, o cambia de empresa |
 | `UNDO` | Quita todo y devuelve la pantalla y el asistente de antes |
 
+El instalador habla inglés, francés, portugués o español, según el idioma del ordenador. En Mac y Linux, los archivos terminan en `.sh`.
+
+**¿Versión nueva?** Descarga el proyecto otra vez y abre `INSTALL`. Los ajustes, las notas y la clave se quedan en la TV. La pantalla de inicio avisa
+cuando hay una versión nueva.
+
 Guarda la carpeta del proyecto en el PC. La subcarpeta `data`, creada por el instalador, recuerda cómo estaba tu TV antes. No envíes esa subcarpeta a
 nadie.
 
@@ -227,31 +233,18 @@ nadie.
 
 ### Mac y Linux
 
-<details><summary><b>Instalar desde la terminal, con tu propio adb</b></summary>
+Las preguntas y los pasos en la TV son los mismos. Solo cambia la forma de abrir los archivos:
 
-El instalador que hace preguntas es solo para Windows. En Mac y Linux necesitas `adb`, que viene en las
-[platform-tools de Google](https://developer.android.com/studio/releases/platform-tools). Activa la depuración en la TV (paso 4), abre la terminal en la
-carpeta del proyecto y usa:
+1. Descarga el ZIP y extráelo.
+2. Abre la **Terminal**, escribe `cd ` con un espacio al final, arrastra la carpeta del proyecto a la ventana y pulsa **Enter**.
+3. Escribe esto y pulsa **Enter**:
 
 ```sh
-adb connect 192.168.1.50:5555
-adb install -r apks/weather.apk
-adb install -r apks/launcher.apk
-adb install -r --force-queryable apks/assistant.apk
-adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
+bash INSTALL.sh
 ```
 
-- Cambia la dirección por la de tu TV.
-- Si la TV usa **Depuración inalámbrica**, ejecuta primero `adb pair` con la dirección de la pantalla del código. Después, en `adb connect`, usa la
-  dirección y el puerto de la pantalla **Depuración inalámbrica**.
-- En Android 9 y 10, quita `--force-queryable`. En Android 8, no instales `assistant.apk`.
-- En un Fire TV, salta la última línea: no deja cambiar la pantalla de inicio.
-- Esta forma no puede enviar la clave de IA, que depende de la herramienta de Windows. El volumen, abrir apps, los temporizadores y las notas no la
-  necesitan.
-- Para los temporizadores y los botones, activa **Configuración → Sistema → Accesibilidad → Botones del control** en la TV.
-- Al final, desactiva la depuración en la TV.
-
-</details>
+Para cambiar la clave, usa `bash CHANGE-KEY.sh`; para deshacer, `bash UNDO.sh`. Si ya tienes el `adb` de Google, se usa ese. Si no, el instalador ofrece
+descargarlo. En un ordenador Linux con procesador ARM, instala antes el paquete `adb` de tu sistema.
 
 ## Funciones
 
@@ -259,8 +252,11 @@ adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
 
 - Panel bajo el reloj: tiempo, marea, agenda, feriados, cotización de monedas, noticias y notas. Las noticias pueden ser de **tu ciudad**, y los feriados y la moneda son los de tu país.
 - Tú eliges qué hace cada botón del control. Encendido, volumen, flechas y OK no cambian.
-- Protector de pantalla con 11 escenas. Una de ellas es la **Ventana a Recife**, que sigue la hora, la luna y la lluvia reales.
+- Protector de pantalla con 17 escenas. Siete son ventanas a una ciudad: **Recife, São Paulo, Nueva York, Toronto, París, Londres y Tokio**. Siguen la hora
+  de tu TV, la luna y la lluvia de afuera.
 - Fuegos artificiales con las flechas del control y cuenta atrás para Año Nuevo.
+
+![Ventanas a París, Nueva York y Tokio](images/city-windows.jpg)
 
 | | |
 |---|---|
@@ -318,7 +314,7 @@ hay de mi ciudad?» funciona.
 
 En **Ajustes del lanzador → Idioma**, una sola elección cambia la pantalla de inicio, el tiempo y el asistente, que pasa a escuchar y hablar en ese
 idioma: portugués, inglés, español, árabe, chino simplificado, coreano, japonés, francés, alemán, italiano, ruso y turco. **El mismo de la TV** sigue el
-idioma del dispositivo.
+idioma del dispositivo. En árabe, las pantallas van de derecha a izquierda.
 
 ## Preguntas frecuentes
 
@@ -404,6 +400,8 @@ apps no cambian.
   [AwesomeAPI](https://docs.awesomeapi.com.br/) o [Exchange Rate API](https://www.exchangerate-api.com). Los feriados de Brasil ya están en la app.
 - **Encontrar tu ciudad:** solo cuando todavía no se eligió ninguna ciudad, o cuando lo pides, la TV consulta [GeoJS](https://www.geojs.io/), que deduce la
   ciudad por tu dirección de internet. Sin GPS y sin la dirección de tu casa.
+- **Versiones nuevas:** una vez al día, la TV descarga de esta página, en GitHub, un archivo pequeño con los números de las últimas versiones. No se envía
+  nada sobre ti. Se desactiva en la app **Agente**, en **Configuración → Avisar de versiones nuevas**.
 - **Tu ciudad en las noticias y en el asistente:** su nombre va a Google Noticias si eliges el tema **Mi ciudad**, y a la empresa de IA junto con tus
   preguntas. Lo segundo se desactiva en la app **Agente**, en **Configuración → Usar mi ciudad**.
 
@@ -412,9 +410,11 @@ apps no cambian.
 ## Límites
 
 - Probado en un solo dispositivo, con Android 11. Para Android 8, 11 y 13 y Fire OS 7 y 8, el instalador solo se ensayó con un dispositivo simulado.
-- Las traducciones las hizo una IA y no las revisaron hablantes de cada idioma. El instalador existe en inglés y portugués, y esta guía en inglés, francés,
+- Las traducciones las hizo una IA y no las revisaron hablantes de cada idioma. El instalador y esta guía existen en inglés, francés,
   portugués y español.
-- La voz en cada idioma depende de las voces que tenga la TV. En árabe cambian los textos, pero las pantallas siguen yendo de izquierda a derecha.
+- La voz en cada idioma depende de las voces que tenga la TV.
+- El instalador para Mac y Linux pasa los mismos ensayos que el de Windows, pero todavía no se usó con una TV de verdad.
+- Las ventanas a las ciudades son dibujos, no fotos, y muestran la hora de tu TV, no la de la ciudad.
 - Solo aparecen los feriados de todo el país, no los de una región o ciudad. Algunos países, como India, no están en la lista usada.
 - En otros modelos, los botones del control pueden comportarse de otra forma.
 - Las preguntas del quiz las escribe una IA y pueden tener errores.
@@ -433,11 +433,12 @@ apps no cambian.
 
 | Carpeta | Qué es |
 |---|---|
-| [`launcher/`](launcher/) | La pantalla de inicio, versión 4.4.1, modificada a partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | El asistente, versión 4.4.0 |
-| [`weather/`](weather/) | Tiempo y marea, versión 1.5.1, modificada a partir del complemento Weather de Clean Your TV |
+| [`launcher/`](launcher/) | La pantalla de inicio, versión 4.5.0, modificada a partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | El asistente, versión 4.5.0 |
+| [`weather/`](weather/) | Tiempo y marea, versión 1.6.0, modificada a partir del complemento Weather de Clean Your TV |
 | [`apks/`](apks/) | Las tres apps ya compiladas, que usa el instalador |
 | [`tools/`](tools/) | Lo que ejecutan los archivos `INSTALL`, `CHANGE-KEY` y `UNDO` |
+| [`tests/`](tests/) | Los ensayos del instalador, con una TV simulada. GitHub los ejecuta en cada cambio |
 | [`languages/`](languages/) | Las traducciones de las apps, un archivo por idioma |
 | [`theme/`](theme/) | Los fondos de pantalla y la disposición que se ven en las fotos |
 

@@ -179,6 +179,7 @@
     <string name="language_label">Sprache</string>
     <string name="language_help">Für Startbildschirm, Wetter und Sprachagent. Der Agent hört und spricht dann auch in dieser Sprache.</string>
     <string name="language_tv">Wie der Fernseher</string>
+    <string name="saver_window">Fenster nach %1$s</string>
     <string name="wallpaper_names">Berge in der Dämmerung|Goldene Küste|See im Mondlicht|Polarlicht|Dünen|Über den Wolken|Spiegelsee|Teehügel|Alpenglühen|Lichter der Stadt|Ballons bei Sonnenaufgang|Monsun|Küste mit Leuchtturm|Herbsttal</string>
     <string name="good_forenoon">Guten Vormittag</string>
     <string-array name="panel_topics">

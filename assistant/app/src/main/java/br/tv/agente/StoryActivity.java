@@ -46,6 +46,7 @@ public final class StoryActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         L.load(this);
+        Ui.direction(this);
         options = getSharedPreferences("opcoes", MODE_PRIVATE);
         audio = getSystemService(AudioManager.class);
         focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)

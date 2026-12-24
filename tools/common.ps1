@@ -9,10 +9,12 @@ $HOMEKEY = "$LAUNCHER/$LAUNCHER.HomeKeyService"   # Fire TV only: brings the new
 $script:fire = $false
 # $script:program is adb.exe. It cannot be called $script:adb: that would be the same variable as the -Adb parameter of whoever loads this file.
 
-# The texts in the code are in English. With -Portuguese, or when Windows itself is in Portuguese, each one is looked up in portuguese.txt: a line in English, the one below in Portuguese.
+# The texts in the code are in English. In the language of Windows, or of -Language (en, es, fr or pt), each one is looked up in spanish.txt,
+# french.txt or portuguese.txt: a line in English, the one below translated. INSTALL.sh, for Mac and Linux, uses the same files.
 $texts = @{}
-if ($Portuguese -or (Get-UICulture).TwoLetterISOLanguageName -eq 'pt') {
-    $lines = @(Get-Content -Encoding UTF8 (Join-Path $PSScriptRoot 'portuguese.txt') | Where-Object { $_ })
+$translation = @{ es = 'spanish.txt'; fr = 'french.txt'; pt = 'portuguese.txt' }[$(if ($Language) { $Language } else { (Get-UICulture).TwoLetterISOLanguageName })]
+if ($translation) {
+    $lines = @(Get-Content -Encoding UTF8 (Join-Path $PSScriptRoot $translation) | Where-Object { $_ })
     for ($i = 0; $i + 1 -lt $lines.Count; $i += 2) { $texts[$lines[$i].Trim()] = $lines[$i + 1].Trim() }
 }
 function T($t) {
@@ -29,8 +31,8 @@ function Ask($t) { "$(Read-Host (T $t))".Trim() }
 function Yes($t) {
     while ($true) {
         $r = "$(Read-Host "$(T $t) $(T 'Type Y for yes or N for no')")".Trim()
-        if ($r -match '^(s|sim|y|yes)$') { return $true }
-        if ($r -match '^(n|nao|não|no)$') { return $false }
+        if ($r -match '^(s|sim|y|yes|si|sí|o|oui)$') { return $true }
+        if ($r -match '^(n|nao|não|no|non)$') { return $false }
     }
 }
 

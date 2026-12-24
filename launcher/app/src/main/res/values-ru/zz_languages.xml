@@ -179,6 +179,7 @@
     <string name="language_label">Язык</string>
     <string name="language_help">Для главного экрана, погоды и голосового агента. Агент тоже будет слушать и говорить на этом языке.</string>
     <string name="language_tv">Как на телевизоре</string>
+    <string name="saver_window">Окно: %1$s</string>
     <string name="wallpaper_names">Горы в сумерках|Золотой берег|Озеро при луне|Северное сияние|Дюны|Над облаками|Зеркальное озеро|Чайные холмы|Альпийское сияние|Огни города|Воздушные шары на рассвете|Муссон|Берег с маяком|Осенняя долина</string>
     <string name="good_forenoon">Добрый день</string>
     <string-array name="panel_topics">

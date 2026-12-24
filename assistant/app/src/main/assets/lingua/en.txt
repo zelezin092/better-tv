@@ -205,3 +205,8 @@ none yet
 Euro at %1$s
 Pound at %1$s
 US dollar at %1$s
+Tell me about new versions
+Once a day the TV asks GitHub whether a new version is out and says so on the home screen. Nothing about you is sent.
+New version of better-tv
+Open INSTALL on the computer to update.
+Update

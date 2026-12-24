@@ -152,7 +152,7 @@ public final class PanelSettingsActivity extends LauncherSettingsActivity {
         field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         field.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         field.setFilters(new InputFilter[] {new InputFilter.LengthFilter(Panel.MOST_NOTE)});
-        field.setPadding(dp(20), dp(12), dp(20), dp(12));
+        field.setPaddingRelative(dp(20), dp(12), dp(20), dp(12));
         GradientDrawable box = box(0x1FF6F1EA, 16);
         field.setBackground(box);
         field.setOnFocusChangeListener((v, on) -> box.setStroke(on ? dp(2) : 0, LIGHT));
@@ -173,7 +173,7 @@ public final class PanelSettingsActivity extends LauncherSettingsActivity {
         card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(box(0xFF161B26, 18));
-        card.setPadding(dp(18), dp(16), dp(18), dp(14));
+        card.setPaddingRelative(dp(18), dp(16), dp(18), dp(14));
         words = new LinearLayout(this);
         words.setOrientation(LinearLayout.VERTICAL);
         LinearLayout line = new LinearLayout(this);
@@ -184,24 +184,24 @@ public final class PanelSettingsActivity extends LauncherSettingsActivity {
         top.setLetterSpacing(.14f);
         top.setSingleLine();
         top.setAllCaps(true);
-        top.setPadding(dp(9), 0, 0, 0);
+        top.setPaddingRelative(dp(9), 0, 0, 0);
         line.addView(top);
         words.addView(line);
         headline = text(20, PAPER, R.font.outfit_light);
         headline.setMaxLines(3);
         headline.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        headline.setPadding(0, dp(6), 0, 0);
+        headline.setPaddingRelative(0, dp(6), 0, 0);
         words.addView(headline);
         detail = text(12, MUTED, R.font.outfit_regular);
         detail.setSingleLine();
         detail.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        detail.setPadding(0, dp(6), 0, 0);
+        detail.setPaddingRelative(0, dp(6), 0, 0);
         words.addView(detail);
         card.addView(words, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         // How much of this turn's time is gone.
         time = new View(this);
         time.setBackground(box(LIGHT, 1));
-        time.setPivotX(0);
+        time.setPivotX(rtl() ? dp(254) : 0);
         card.addView(time, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(2)));
         return card;
     }

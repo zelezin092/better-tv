@@ -12,10 +12,11 @@ Sem root e com um instalador que faz perguntas simples.</p>
 <a href="#dúvidas-comuns">Dúvidas</a> ·
 <a href="#privacidade">Privacidade</a> ·
 <a href="#limites">Limites</a> ·
-<a href="CHANGELOG.md">Novidades</a>
+<a href="CHANGELOG.md">Novidades</a> ·
+<a href="https://github.com/zelezin092/better-tv/releases">Downloads</a>
 </p>
 
-![better-tv: a tela inicial nova e a proteção de tela Janela do Recife](images/pt/cover.jpg)
+![better-tv na TV: a tela inicial, uma pergunta ao assistente e as janelas para Paris, Nova York e Tóquio](images/demo.webp)
 
 > [!IMPORTANT]
 > **Este projeto é vibecoded.** O assistente, o instalador, esta página e as mudanças nos outros dois apps foram escritos por
@@ -48,7 +49,7 @@ Usou em outro aparelho? [Conte se funcionou](https://github.com/zelezin092/bette
 
 Leva uns 15 minutos. Não precisa saber programar nem usar cabo. Você vai precisar de:
 
-- um **PC com Windows** (tem Mac ou Linux? Veja [este caminho](#mac-e-linux));
+- um **PC**. Os passos mostram o Windows; no Mac e no Linux só muda [o jeito de abrir](#mac-e-linux);
 - o **controle da TV**;
 - o PC e a TV **no mesmo Wi-Fi**.
 
@@ -56,7 +57,8 @@ As imagens são ilustrações com números de exemplo. Na sua TV, os nomes podem
 
 ### 1. Baixe no PC
 
-No alto desta página, clique no botão verde **Code** e depois em **Download ZIP**.
+No alto da [página do projeto](https://github.com/zelezin092/better-tv), clique no botão verde **Code** e depois em **Download ZIP**. As versões
+anteriores ficam na [página de downloads](https://github.com/zelezin092/better-tv/releases).
 
 ![Página do projeto: primeiro clique em Code, segundo clique em Download ZIP](images/install/pt/1-download.jpg)
 
@@ -213,7 +215,10 @@ Se algo falhar no meio, abra o `INSTALL` de novo. Repetir não estraga nada.
 | `CHANGE-KEY` | Coloca ou troca a chave do assistente, ou muda de empresa |
 | `UNDO` | Tira tudo e devolve a tela e o assistente de antes |
 
-O instalador fala português quando o Windows está em português; nos outros casos, inglês.
+O instalador fala português, inglês, espanhol ou francês, conforme a língua do computador. No Mac e no Linux, os arquivos terminam em `.sh`.
+
+**Saiu versão nova?** Baixe o projeto de novo e abra o `INSTALL`. As configurações, os bilhetes e a chave continuam na TV. A tela inicial avisa quando
+há versão nova.
 
 Guarde a pasta do projeto no PC. A subpasta `data`, criada pelo instalador, lembra como a sua TV era antes. Não mande essa subpasta para
 ninguém.
@@ -226,31 +231,18 @@ ninguém.
 
 ### Mac e Linux
 
-<details><summary><b>Instalar pelo terminal, com o seu próprio adb</b></summary>
+As perguntas e os passos na TV são os mesmos. Só muda o jeito de abrir os arquivos:
 
-O instalador com perguntas é só para Windows. No Mac e no Linux, você precisa do `adb`, que vem no
-[platform-tools do Google](https://developer.android.com/studio/releases/platform-tools). Ligue a depuração na TV (passo 4), abra o terminal na
-pasta do projeto e use:
+1. Baixe o ZIP e extraia.
+2. Abra o **Terminal**, digite `cd ` com um espaço no fim, arraste a pasta do projeto para a janela e aperte **Enter**.
+3. Digite isto e aperte **Enter**:
 
 ```sh
-adb connect 192.168.1.50:5555
-adb install -r apks/weather.apk
-adb install -r apks/launcher.apk
-adb install -r --force-queryable apks/assistant.apk
-adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
+bash INSTALL.sh
 ```
 
-- Troque o endereço pelo da sua TV.
-- Se a TV usa **Depuração por Wi-Fi**, rode antes `adb pair` com o endereço da tela do código. Depois, no `adb connect`, use o endereço e a
-  porta da tela **Depuração por Wi-Fi**.
-- No Android 9 e 10, tire o `--force-queryable`. No Android 8, não instale o `assistant.apk`.
-- No Fire TV, pule a última linha: ele não deixa trocar a tela inicial.
-- Por este caminho não dá para enviar a chave da IA, que depende da ferramenta do Windows. Volume, abrir apps, timers e bilhetes não
-  precisam dela.
-- Para os timers e os botões, ligue na TV **Configurações → Sistema → Acessibilidade → Botões do controle**.
-- No fim, desligue a depuração na TV.
-
-</details>
+Para trocar a chave, use `bash CHANGE-KEY.sh`; para desfazer, `bash UNDO.sh`. Se você já tem o `adb` do Google, ele é usado. Se não, o instalador
+oferece baixar. Num computador Linux com processador ARM, instale antes o pacote `adb` do seu sistema.
 
 ## O que ele faz
 
@@ -258,8 +250,11 @@ adb shell cmd package set-home-activity com.gathin.tvhome/.MainActivity
 
 - Painel embaixo do relógio: clima, maré, agenda, feriados, cotação de moedas, notícias e bilhetes. As notícias podem ser da **sua cidade**, e os feriados e a moeda são os do seu país.
 - Você escolhe o que cada botão do controle faz. Desligar, volume, setas e OK não mudam.
-- Proteção de tela com 11 cenas. Uma delas é a **Janela do Recife**, que segue a hora, a lua e a chuva de verdade.
+- Proteção de tela com 17 cenas. Sete são janelas para uma cidade: **Recife, São Paulo, Nova York, Toronto, Paris, Londres e Tóquio**. Elas seguem a hora da
+  sua TV, a lua e a chuva lá fora.
 - Fogos de artifício pelas setas do controle e contagem regressiva para o Ano-Novo.
+
+![Janelas para Paris, Nova York e Tóquio](images/city-windows.jpg)
 
 | | |
 |---|---|
@@ -317,7 +312,7 @@ minha cidade?" funciona.
 
 Em **Configurações do launcher → Idioma · Language**, uma escolha só muda a tela inicial, o clima e o assistente, que passa a ouvir e falar
 nela: português, inglês, espanhol, árabe, chinês simplificado, coreano, japonês, francês, alemão, italiano, russo e turco. **O mesmo da TV**
-segue a língua do aparelho.
+segue a língua do aparelho. Em árabe, as telas vão da direita para a esquerda.
 
 ## Dúvidas comuns
 
@@ -402,6 +397,8 @@ de antes. Seus outros apps não mudam.
   [AwesomeAPI](https://docs.awesomeapi.com.br/) ou o [Exchange Rate API](https://www.exchangerate-api.com). Os feriados do Brasil já estão no app.
 - **Descobrir a cidade:** só quando nenhuma cidade foi escolhida ainda, ou quando você pede, a TV consulta o [GeoJS](https://www.geojs.io/), que deduz
   a cidade pelo endereço da sua internet. Sem GPS e sem o seu endereço de casa.
+- **Versões novas:** uma vez por dia, a TV baixa desta página, no GitHub, um arquivo pequeno com os números das últimas versões. Nada sobre você é
+  enviado. Desligue em **Configurações do agente → Avisar versão nova**.
 - **A sua cidade nas notícias e no assistente:** o nome dela vai para o Google Notícias se você escolher o assunto **Minha cidade**, e para a empresa
   de IA junto com as perguntas. A segunda parte se desliga em **Configurações do agente → Usar a minha cidade**.
 
@@ -410,9 +407,11 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 ## Limites
 
 - Testado em um único aparelho, com Android 11. Para Android 8, 11, 13 e Fire OS 7 e 8, o instalador só foi ensaiado com um aparelho simulado.
-- As traduções foram feitas por IA e não passaram pela revisão de quem fala cada língua. O instalador existe em português e inglês,
-  e este guia em inglês, francês, português e espanhol.
-- A voz em cada língua depende das vozes que a TV tem. Em árabe, os textos mudam, mas as telas continuam da esquerda para a direita.
+- As traduções foram feitas por IA e não passaram pela revisão de quem fala cada língua. O instalador e este guia existem em inglês,
+  francês, português e espanhol.
+- A voz em cada língua depende das vozes que a TV tem.
+- O instalador para Mac e Linux passa nos mesmos ensaios que o do Windows, mas ainda não foi usado com uma TV de verdade.
+- As janelas para as cidades são desenhos, não fotos, e mostram a hora da sua TV, não a da cidade.
 - Só aparecem os feriados do país inteiro, não os de um estado ou cidade. Alguns países, como a Índia, não estão na lista usada.
 - Em outros modelos, os botões do controle podem se comportar diferente.
 - As perguntas do desafio são feitas por IA e podem ter erro.
@@ -432,11 +431,12 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 
 | Pasta | O que é |
 |---|---|
-| [`launcher/`](launcher/) | A tela inicial, versão 4.4.1, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | O assistente, versão 4.4.0 |
-| [`weather/`](weather/) | Clima e maré, versão 1.5.1, modificado do complemento Weather do Clean Your TV |
+| [`launcher/`](launcher/) | A tela inicial, versão 4.5.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | O assistente, versão 4.5.0 |
+| [`weather/`](weather/) | Clima e maré, versão 1.6.0, modificado do complemento Weather do Clean Your TV |
 | [`apks/`](apks/) | Os três apps já compilados, que o instalador usa |
 | [`tools/`](tools/) | O que os arquivos `INSTALL`, `CHANGE-KEY` e `UNDO` executam |
+| [`tests/`](tests/) | Os ensaios do instalador, com uma TV de mentira. O GitHub roda a cada mudança |
 | [`languages/`](languages/) | As traduções, um arquivo por língua |
 | [`theme/`](theme/) | Os papéis de parede e a configuração de tela das fotos |
 

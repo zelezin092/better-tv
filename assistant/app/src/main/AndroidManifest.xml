@@ -17,7 +17,7 @@
         <provider android:authorities="br.tv.clima.painel" />
         <provider android:authorities="com.gathin.tvhome.timers" />
     </queries>
-    <application android:allowBackup="false" android:label="@string/app_name" android:icon="@drawable/icone"
+    <application android:allowBackup="false" android:supportsRtl="true" android:label="@string/app_name" android:icon="@drawable/icone"
         android:banner="@drawable/banner" android:theme="@style/Tema"
         android:networkSecurityConfig="@xml/rede">
         <activity android:name=".VoiceActivity" android:exported="true" android:launchMode="singleTask"

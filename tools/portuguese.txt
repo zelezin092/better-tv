@@ -423,3 +423,12 @@ Digite o número da empresa
 
 This company charges for use. See the price on its site and, if you can, set a spending limit.
 Esta empresa cobra pelo uso. Veja o preço no site dela e, se der, coloque um limite de gasto.
+
+3. Come back to this window, paste the key and press Enter.
+3. Volte a esta janela, cole a chave e aperte Enter.
+
+This computer has no "{0}", which is needed here. Install it and open this again.
+Este computador não tem o "{0}", que é necessário aqui. Instale e abra isto de novo.
+
+Google has no "platform-tools" for this kind of processor. Install the "adb" package of your system and open this again.
+O Google não tem o "platform-tools" para este tipo de processador. Instale o pacote "adb" do seu sistema e abra isto de novo.

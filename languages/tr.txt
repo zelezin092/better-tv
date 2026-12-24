@@ -225,6 +225,11 @@ henüz yok
 Euro: %1$s
 Sterlin: %1$s
 ABD doları: %1$s
+Yeni sürümü bildir
+TV günde bir kez GitHub'a yeni sürüm çıkıp çıkmadığını sorar ve ana ekranda haber verir. Hakkınızda hiçbir şey gönderilmez.
+better-tv'nin yeni sürümü
+Güncellemek için bilgisayarda INSTALL dosyasını açın.
+Güncelleme
 [C]
 %1$s · şimdi
 %1$s · yarın
@@ -450,6 +455,7 @@ Sürpriz kanal
 Dil
 Ana ekran, hava durumu ve sesli asistan için. Asistan da bu dilde dinler ve konuşur.
 TV ile aynı
+Pencere: %1$s
 Öne çıkanlar|Şehrim|Brezilya|Dünya|Spor|Ekonomi|Teknoloji|Eğlence|Bilim|Sağlık
 [X]
 wallpaper_names=Alacakaranlıkta dağlar|Altın sahil|Ay ışığında göl|Kuzey ışıkları|Kumullar|Bulutların üstünde|Ayna göl|Çay tepeleri|Alp parıltısı|Şehir ışıkları|Gün doğumunda balonlar|Muson|Deniz feneri kıyısı|Sonbahar vadisi

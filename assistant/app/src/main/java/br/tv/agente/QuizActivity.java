@@ -50,6 +50,7 @@ public final class QuizActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         L.load(this);
+        Ui.direction(this);
         names = new String[] {L.t("Time Sol"), L.t("Time Mar")};
         build();
         begin(getIntent());

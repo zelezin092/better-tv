@@ -54,7 +54,7 @@ public final class SettingsActivity extends Activity {
             super(SettingsActivity.this);
             Context c = getContext();
             setGravity(Gravity.CENTER_VERTICAL);
-            setPadding(Ui.dp(c, 24), 0, Ui.dp(c, 24), 0);
+            setPaddingRelative(Ui.dp(c, 24), 0, Ui.dp(c, 24), 0);
             setFocusable(true);
             setClickable(true);
             setDefaultFocusHighlightEnabled(false);
@@ -63,7 +63,7 @@ public final class SettingsActivity extends Activity {
             addView(name, new LayoutParams(0, WRAP, 1));
             track = switcher || slider ? new Track(c, slider) : null;
             value = Ui.text(c, 17, Ui.MUTED, R.font.outfit_regular);
-            value.setGravity(Gravity.RIGHT);
+            value.setGravity(Gravity.END);
             if (slider) {
                 addView(track, new LayoutParams(Ui.dp(c, 150), Ui.dp(c, 28)));
                 addView(value, new LayoutParams(Ui.dp(c, 58), WRAP));
@@ -117,6 +117,7 @@ public final class SettingsActivity extends Activity {
 
         @Override
         protected void onDraw(Canvas c) {
+            if (getLayoutDirection() == LAYOUT_DIRECTION_RTL) c.scale(-1, 1, getWidth() / 2f, 0);
             float h = getHeight(), w = getWidth(), r = h * (slider ? .32f : .34f), pad = h / 2;
             float x = pad + (w - 2 * pad) * at, half = slider ? h * .07f : h / 2;
             int on = focused ? 0xFFC2571F : Ui.LIGHT, off = focused ? 0x330B0E14 : 0x33F6F1EA;
@@ -138,6 +139,7 @@ public final class SettingsActivity extends Activity {
         super.onCreate(state);
         options = getSharedPreferences("opcoes", MODE_PRIVATE);
         L.load(this);
+        Ui.direction(this);
         root = new FrameLayout(this);
         wave = new WaveView(this);
         FrameLayout.LayoutParams low = new FrameLayout.LayoutParams(Ui.dp(this, 380), Ui.dp(this, 130), Gravity.BOTTOM | Gravity.START);
@@ -146,13 +148,13 @@ public final class SettingsActivity extends Activity {
 
         LinearLayout side = new LinearLayout(this);
         side.setOrientation(LinearLayout.VERTICAL);
-        side.setPadding(Ui.dp(this, 56), Ui.dp(this, 64), 0, 0);
+        side.setPaddingRelative(Ui.dp(this, 56), Ui.dp(this, 64), 0, 0);
         TextView title = Ui.text(this, 42, Ui.PAPER, R.font.outfit_light);
         title.setText(L.t("Agente"));
         side.addView(title);
         help = Ui.text(this, 17, Ui.MUTED, R.font.outfit_regular);
         help.setLineSpacing(0, 1.18f);
-        help.setPadding(0, Ui.dp(this, 14), 0, 0);
+        help.setPaddingRelative(0, Ui.dp(this, 14), 0, 0);
         side.addView(help);
         root.addView(side, new FrameLayout.LayoutParams(Ui.dp(this, 350), FILL));
 
@@ -162,7 +164,7 @@ public final class SettingsActivity extends Activity {
         scroll.setVerticalFadingEdgeEnabled(true);
         scroll.setFadingEdgeLength(Ui.dp(this, 44));
         stage = new FrameLayout(this);
-        stage.setPadding(0, Ui.dp(this, 52), 0, Ui.dp(this, 48));
+        stage.setPaddingRelative(0, Ui.dp(this, 52), 0, Ui.dp(this, 48));
         glide = new View(this);
         glide.setBackground(Ui.box(this, Ui.PAPER, 18));
         stage.addView(glide, new FrameLayout.LayoutParams(FILL, Ui.dp(this, 54)));
@@ -172,8 +174,8 @@ public final class SettingsActivity extends Activity {
         stage.addView(rows);
         scroll.addView(stage);
         FrameLayout.LayoutParams right = new FrameLayout.LayoutParams(FILL, FILL);
-        right.leftMargin = Ui.dp(this, 410);
-        right.rightMargin = Ui.dp(this, 56);
+        right.setMarginStart(Ui.dp(this, 410));
+        right.setMarginEnd(Ui.dp(this, 56));
         root.addView(scroll, right);
         setContentView(root);
 
@@ -182,12 +184,13 @@ public final class SettingsActivity extends Activity {
         refreshModels();
         addSpeech();
         addAgenda();
+        addUpdates();
         addKeys();
         rows.getChildAt(0).requestFocus();
         for (int i = 0; i < entering.size(); i++) {
             View v = entering.get(i);
             v.setAlpha(0);
-            v.setTranslationX(Ui.dp(this, 36));
+            v.setTranslationX(Ui.away(this, 36));
             v.animate().alpha(v == agendaHome && !Agenda.on(this) ? .45f : 1).translationX(0).setStartDelay(60 + i * 45L).setDuration(420).setInterpolator(Ui.SETTLE);
         }
     }
@@ -315,7 +318,7 @@ public final class SettingsActivity extends Activity {
         r[1].setOnKeyListener((v, key, e) -> {
             if (key != KeyEvent.KEYCODE_DPAD_LEFT && key != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
             if (e.getAction() != KeyEvent.ACTION_DOWN) return true;
-            float before = Speed.of(options), after = Speed.step(before, key == KeyEvent.KEYCODE_DPAD_RIGHT);
+            float before = Speed.of(options), after = Speed.step(before, (key == KeyEvent.KEYCODE_DPAD_RIGHT) != L.rtl());
             if (after == before) return true;
             options.edit().putFloat(Speed.KEY, after).commit();
             showSpeed(r[1], true);
@@ -361,7 +364,7 @@ public final class SettingsActivity extends Activity {
         r.setOnKeyListener((v, key, e) -> {
             if (key != KeyEvent.KEYCODE_DPAD_LEFT && key != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
             if (e.getAction() != KeyEvent.ACTION_DOWN) return true;
-            float before = Voices.tone(options), after = Voices.clean(before + (key == KeyEvent.KEYCODE_DPAD_RIGHT ? .1f : -.1f));
+            float before = Voices.tone(options), after = Voices.clean(before + ((key == KeyEvent.KEYCODE_DPAD_RIGHT) != L.rtl() ? .1f : -.1f));
             if (after == before) return true;
             options.edit().putFloat(Voices.TONE, after).commit();
             showTone(r, true);
@@ -409,6 +412,18 @@ public final class SettingsActivity extends Activity {
 
     private static String aboutCity(City here) {
         return L.t("Vai junto com as perguntas, para notícias e lugares de perto. A cidade é a do app Clima: %1$s.", here == null ? L.t("nenhuma ainda") : here.name);
+    }
+
+    /** Whether Home says that a newer better-tv is out. */
+    private void addUpdates() {
+        Row[] r = new Row[1];
+        r[0] = row(L.t("Avisar versão nova"), true, false, L.t("Uma vez por dia, a TV pergunta ao GitHub se saiu uma versão nova e avisa na tela inicial. Nada sobre você é enviado."), () -> {
+            boolean on = !Updates.on(this);
+            options.edit().putBoolean(Updates.ON, on).commit();
+            r[0].track.to(on ? 1 : 0, true);
+            getContentResolver().notifyChange(AgendaProvider.CHANGED, null);
+        });
+        r[0].track.to(Updates.on(this) ? 1 : 0, false);
     }
 
     private void setAgenda(boolean on) {
@@ -478,7 +493,7 @@ public final class SettingsActivity extends Activity {
                             KeyVault.removeOld(this);
                             r[0].requestFocus();
                             r[1].setFocusable(false);
-                            r[1].animate().alpha(0).translationX(Ui.dp(this, 36)).setStartDelay(0).setDuration(240)
+                            r[1].animate().alpha(0).translationX(Ui.away(this, 36)).setStartDelay(0).setDuration(240)
                                     .withEndAction(() -> rows.removeView(r[1]));
                         }));
         r[1].value.setText(L.t("sem uso"));
@@ -495,15 +510,15 @@ public final class SettingsActivity extends Activity {
         panel.setGravity(Gravity.CENTER_VERTICAL);
         panel.setBackgroundColor(0xFF161B26);
         panel.setClipToPadding(false);
-        panel.setPadding(Ui.dp(this, 36), 0, Ui.dp(this, 36), 0);
+        panel.setPaddingRelative(Ui.dp(this, 36), 0, Ui.dp(this, 36), 0);
         TextView head = Ui.text(this, 27, Ui.PAPER, R.font.outfit_light);
         head.setText(title);
-        head.setPadding(Ui.dp(this, 20), 0, 0, Ui.dp(this, 12));
+        head.setPaddingRelative(Ui.dp(this, 20), 0, 0, Ui.dp(this, 12));
         panel.addView(head);
         if (text != null) {
             TextView t = Ui.text(this, 16, Ui.MUTED, R.font.outfit_regular);
             t.setText(text);
-            t.setPadding(Ui.dp(this, 20), 0, 0, Ui.dp(this, 18));
+            t.setPaddingRelative(Ui.dp(this, 20), 0, 0, Ui.dp(this, 18));
             panel.addView(t);
         }
         View first = null;
@@ -512,12 +527,13 @@ public final class SettingsActivity extends Activity {
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(LinearLayout.VERTICAL);
             item.setGravity(Gravity.CENTER_VERTICAL);
-            item.setPadding(Ui.dp(this, 20), 0, Ui.dp(this, 20), 0);
+            item.setPaddingRelative(Ui.dp(this, 20), 0, Ui.dp(this, 20), 0);
             item.setFocusable(true);
             item.setClickable(true);
             item.setDefaultFocusHighlightEnabled(false);
             TextView name = Ui.text(this, 18, i == now && hints != null ? Ui.LIGHT : Ui.PAPER, R.font.outfit_regular);
             name.setText(names[i]);
+            name.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);   // "Gemini" in an Arabic list too
             item.addView(name);
             TextView hint = Ui.text(this, 14, Ui.MUTED, R.font.outfit_regular);
             if (hints != null) {
@@ -547,7 +563,7 @@ public final class SettingsActivity extends Activity {
         scroll.setFillViewport(true);
         scroll.setFocusable(false);
         scroll.setVerticalScrollBarEnabled(false);
-        panel.setPadding(Ui.dp(this, 36), Ui.dp(this, 40), Ui.dp(this, 36), Ui.dp(this, 40));
+        panel.setPaddingRelative(Ui.dp(this, 36), Ui.dp(this, 40), Ui.dp(this, 36), Ui.dp(this, 40));
         scroll.addView(panel, new ScrollView.LayoutParams(FILL, WRAP));
         cover.addView(scroll, lp);
         rows.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
@@ -556,7 +572,7 @@ public final class SettingsActivity extends Activity {
         if (first != null) first.requestFocus();
         cover.setAlpha(0);
         cover.animate().alpha(1).setDuration(200);
-        scroll.setTranslationX(Ui.dp(this, 140));
+        scroll.setTranslationX(Ui.away(this, 140));
         scroll.animate().translationX(0).setDuration(420).setInterpolator(Ui.SETTLE);
     }
 

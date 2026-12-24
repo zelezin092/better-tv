@@ -75,7 +75,7 @@ public class LauncherSettingsActivity extends Activity {
         for (int i = 0; i < all.size(); i++) {
             View v = all.get(i);
             v.setAlpha(0);
-            v.setTranslationX(dp(36));
+            v.setTranslationX(away(36));
             v.animate().alpha(1).translationX(0).setStartDelay(ms(60 + i * 35)).setDuration(ms(420)).setInterpolator(SETTLE);
         }
     }
@@ -138,7 +138,7 @@ public class LauncherSettingsActivity extends Activity {
         }
         row(R.string.saver_label, 0, R.string.saver_label_help, () -> {
             Saver s = new Saver(choices, Saver.themes(config));
-            return getString(s.surprise ? R.string.saver_surprise : s.scene.label);
+            return s.surprise ? getString(R.string.saver_surprise) : s.scene.name(this);
         }, () -> open(new Intent(this, SaverSettingsActivity.class)));
         row(R.string.remote_label, 0, R.string.remote_label_help,
                 () -> getString(RemoteService.running != null ? R.string.on : R.string.off),
@@ -201,20 +201,21 @@ public class LauncherSettingsActivity extends Activity {
     private void build() {
         root = new FrameLayout(this);
         root.setBackgroundColor(INK);
+        root.setLayoutDirection(getResources().getConfiguration().getLayoutDirection());
         LinearLayout side = new LinearLayout(this);
         side.setOrientation(LinearLayout.VERTICAL);
-        side.setPadding(dp(56), dp(56), 0, 0);
+        side.setPaddingRelative(dp(56), dp(56), 0, 0);
         TextView title = text(34, PAPER, R.font.outfit_light);
         title.setText(title());
         fit(title, dp(300));
         side.addView(title);
         help = text(16, MUTED, R.font.outfit_regular);
         help.setLineSpacing(0, 1.15f);
-        help.setPadding(0, dp(12), 0, 0);
+        help.setPaddingRelative(0, dp(12), 0, 0);
         side.addView(help);
         root.addView(side, new FrameLayout.LayoutParams(dp(356), FILL));
-        FrameLayout.LayoutParams low = new FrameLayout.LayoutParams(dp(290), dp(158), Gravity.BOTTOM | Gravity.LEFT);
-        low.leftMargin = dp(56);
+        FrameLayout.LayoutParams low = new FrameLayout.LayoutParams(dp(290), dp(158), Gravity.BOTTOM | Gravity.START);
+        low.setMarginStart(dp(56));
         low.bottomMargin = dp(40);
         root.addView(preview(), low);
 
@@ -226,7 +227,7 @@ public class LauncherSettingsActivity extends Activity {
         scroll.setVerticalFadingEdgeEnabled(true);
         scroll.setFadingEdgeLength(dp(44));
         FrameLayout stage = new FrameLayout(this);
-        stage.setPadding(0, dp(48), 0, dp(48));
+        stage.setPaddingRelative(0, dp(48), 0, dp(48));
         glide = new View(this);
         glide.setBackground(box(PAPER, 18));
         glide.setAlpha(0);
@@ -236,8 +237,8 @@ public class LauncherSettingsActivity extends Activity {
         stage.addView(rows);
         scroll.addView(stage);
         FrameLayout.LayoutParams right = new FrameLayout.LayoutParams(FILL, FILL);
-        right.leftMargin = dp(410);
-        right.rightMargin = dp(56);
+        right.setMarginStart(dp(410));
+        right.setMarginEnd(dp(56));
         root.addView(scroll, right);
         setContentView(root);
     }
@@ -270,7 +271,7 @@ public class LauncherSettingsActivity extends Activity {
         Row(CharSequence label, int kind, int about) {
             super(LauncherSettingsActivity.this);
             setGravity(Gravity.CENTER_VERTICAL);
-            setPadding(dp(24), 0, dp(24), 0);
+            setPaddingRelative(dp(24), 0, dp(24), 0);
             setFocusable(true);
             setClickable(true);
             setDefaultFocusHighlight(this);
@@ -280,7 +281,7 @@ public class LauncherSettingsActivity extends Activity {
             name.setEllipsize(android.text.TextUtils.TruncateAt.END);
             addView(name, new LayoutParams(0, WRAP, 1));
             value = text(16, MUTED, R.font.outfit_regular);
-            value.setGravity(Gravity.RIGHT);
+            value.setGravity(Gravity.END);
             value.setSingleLine();
             value.setEllipsize(android.text.TextUtils.TruncateAt.END);
             value.setMaxWidth(dp(230));
@@ -347,7 +348,7 @@ public class LauncherSettingsActivity extends Activity {
         r.places = places;
         r.setOnKeyListener((v, key, e) -> {
             if (key != KeyEvent.KEYCODE_DPAD_LEFT && key != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
-            if (e.getAction() == KeyEvent.ACTION_DOWN) go.accept(place.getAsInt() + (key == KeyEvent.KEYCODE_DPAD_RIGHT ? 1 : -1));
+            if (e.getAction() == KeyEvent.ACTION_DOWN) go.accept(place.getAsInt() + step(key));
             return true;
         });
         return r;
@@ -401,15 +402,15 @@ public class LauncherSettingsActivity extends Activity {
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setGravity(Gravity.CENTER_VERTICAL);
         panel.setClipToPadding(false);
-        panel.setPadding(dp(36), dp(40), dp(36), dp(40));
+        panel.setPaddingRelative(dp(36), dp(40), dp(36), dp(40));
         TextView head = text(27, PAPER, R.font.outfit_light);
         head.setText(title);
-        head.setPadding(dp(20), 0, 0, dp(12));
+        head.setPaddingRelative(dp(20), 0, 0, dp(12));
         panel.addView(head);
         if (about != null) {
             TextView t = text(16, MUTED, R.font.outfit_regular);
             t.setText(about);
-            t.setPadding(dp(20), 0, 0, dp(18));
+            t.setPaddingRelative(dp(20), 0, 0, dp(18));
             panel.addView(t);
         }
         if (field != null) {
@@ -422,10 +423,11 @@ public class LauncherSettingsActivity extends Activity {
             int which = i, plain = i == now && about == null ? LIGHT : PAPER;
             TextView item = text(18, plain, R.font.outfit_regular);
             item.setText(names[i]);
+            item.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);   // "English" in an Arabic list too
             item.setSingleLine();
             item.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            item.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);
-            item.setPadding(dp(20), 0, dp(20), 0);
+            item.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+            item.setPaddingRelative(dp(20), 0, dp(20), 0);
             item.setFocusable(true);
             item.setClickable(true);
             setDefaultFocusHighlight(item);
@@ -442,14 +444,14 @@ public class LauncherSettingsActivity extends Activity {
             if (i == Math.max(0, now)) first = item;
         }
         scroll.addView(panel);
-        cover.addView(scroll, new FrameLayout.LayoutParams(dp(400), FILL, Gravity.RIGHT));
+        cover.addView(scroll, new FrameLayout.LayoutParams(dp(400), FILL, Gravity.END));
         rows.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         root.addView(cover, new FrameLayout.LayoutParams(FILL, FILL));
         sheet = cover;
         if (first != null) first.requestFocus();
         cover.setAlpha(0);
         cover.animate().alpha(1).setDuration(ms(200));
-        scroll.setTranslationX(dp(140));
+        scroll.setTranslationX(away(140));
         scroll.animate().translationX(0).setDuration(ms(420)).setInterpolator(SETTLE);
     }
 
@@ -477,6 +479,14 @@ public class LauncherSettingsActivity extends Activity {
     /** No movement here either when the owner turned animations off. */
     int ms(int wanted) { return animations ? wanted : 0; }
 
+    /** Where things come in from: the end of the line, which in Arabic is the left. */
+    private int away(float v) { return rtl() ? -dp(v) : dp(v); }
+
+    boolean rtl() { return root.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL; }
+
+    /** One more or one less for Left and Right, as the slider is drawn. */
+    int step(int key) { return (key == KeyEvent.KEYCODE_DPAD_RIGHT) != rtl() ? 1 : -1; }
+
     int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 
     GradientDrawable box(int colour, float radius) {
@@ -491,8 +501,7 @@ public class LauncherSettingsActivity extends Activity {
         t.setTextSize(size);
         t.setTextColor(colour);
         t.setTypeface(getResources().getFont(font));
-        // The screen is laid out from the left in every language, Arabic too.
-        t.setGravity(Gravity.LEFT);
+        t.setGravity(Gravity.START);
         return t;
     }
 
@@ -539,6 +548,7 @@ public class LauncherSettingsActivity extends Activity {
 
         @Override
         protected void onDraw(Canvas c) {
+            if (getLayoutDirection() == LAYOUT_DIRECTION_RTL) c.scale(-1, 1, getWidth() / 2f, 0);
             float h = getHeight(), w = getWidth(), r = h * (slider ? .32f : .34f), pad = h / 2;
             float x = pad + (w - 2 * pad) * at, half = slider ? h * .07f : h / 2;
             int on = focused ? 0xFFC2571F : LIGHT, off = focused ? 0x330B0E14 : 0x33F6F1EA;
@@ -581,6 +591,7 @@ public class LauncherSettingsActivity extends Activity {
 
         @Override
         protected void onDraw(Canvas c) {
+            if (getLayoutDirection() == LAYOUT_DIRECTION_RTL) c.scale(-1, 1, getWidth() / 2f, 0);
             float w = getWidth(), h = getHeight(), u = w / 100, r = 2.4f * u;
             paint.setColor(0xFF161B26);
             c.drawRoundRect(0, 0, w, h, 4 * u, 4 * u, paint);

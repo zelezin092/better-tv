@@ -225,6 +225,11 @@ noch keine
 Euro bei %1$s
 Pfund bei %1$s
 US-Dollar bei %1$s
+Neue Version melden
+Einmal am Tag fragt der Fernseher bei GitHub nach einer neuen Version und meldet sie auf dem Startbildschirm. Über dich wird nichts gesendet.
+Neue Version von better-tv
+Zum Aktualisieren INSTALL am Computer öffnen.
+Update
 [C]
 %1$s · jetzt
 %1$s · morgen
@@ -450,6 +455,7 @@ Was der Agent für dich notiert hat. Sag: \"notiere Kaffee kaufen\". Jeder vor d
 Sprache
 Für Startbildschirm, Wetter und Sprachagent. Der Agent hört und spricht dann auch in dieser Sprache.
 Wie der Fernseher
+Fenster nach %1$s
 Schlagzeilen|Meine Stadt|Brasilien|Welt|Sport|Wirtschaft|Technik|Unterhaltung|Wissenschaft|Gesundheit
 [X]
 wallpaper_names=Berge in der Dämmerung|Goldene Küste|See im Mondlicht|Polarlicht|Dünen|Über den Wolken|Spiegelsee|Teehügel|Alpenglühen|Lichter der Stadt|Ballons bei Sonnenaufgang|Monsun|Küste mit Leuchtturm|Herbsttal

@@ -322,6 +322,7 @@
     <string name="saver_system_other">outro</string>
     <string name="saver_reset_help">Volta só as opções da proteção de tela ao que eram no início.</string>
     <string name="saver_recife">Janela do Recife</string>
+    <string name="saver_window">Janela para %1$s</string>
     <string name="fireworks_label">Soltar fogos</string>
     <string name="fireworks_help">As setas e o OK soltam os fogos, em tela cheia. Voltar sai.</string>
     <string name="fireworks_hint">Setas soltam fogos · OK solta um grande · Voltar sai</string>

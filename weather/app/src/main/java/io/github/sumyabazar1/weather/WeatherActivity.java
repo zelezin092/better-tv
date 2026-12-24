@@ -65,6 +65,8 @@ public final class WeatherActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_weather);
+        // The language chosen in the launcher may not be the TV's.
+        getWindow().getDecorView().setLayoutDirection(getResources().getConfiguration().getLayoutDirection());
         place = getSharedPreferences(PREFS, MODE_PRIVATE);
         options = getSharedPreferences("options", MODE_PRIVATE);
         readOptions();

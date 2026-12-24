@@ -205,3 +205,8 @@ henüz yok
 Euro: %1$s
 Sterlin: %1$s
 ABD doları: %1$s
+Yeni sürümü bildir
+TV günde bir kez GitHub'a yeni sürüm çıkıp çıkmadığını sorar ve ana ekranda haber verir. Hakkınızda hiçbir şey gönderilmez.
+better-tv'nin yeni sürümü
+Güncellemek için bilgisayarda INSTALL dosyasını açın.
+Güncelleme

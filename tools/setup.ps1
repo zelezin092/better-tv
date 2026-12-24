@@ -1,5 +1,5 @@
 ﻿# Installs everything on the TV, asking questions. Opened by INSTALL.cmd; with -KeyOnly, by CHANGE-KEY.cmd.
-param([switch]$KeyOnly, [string]$Adb, [switch]$Portuguese)
+param([switch]$KeyOnly, [string]$Adb, [string]$Language)
 . (Join-Path $PSScriptRoot 'common.ps1')
 
 function Save-Before {

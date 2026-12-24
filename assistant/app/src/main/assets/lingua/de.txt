@@ -205,3 +205,8 @@ noch keine
 Euro bei %1$s
 Pfund bei %1$s
 US-Dollar bei %1$s
+Neue Version melden
+Einmal am Tag fragt der Fernseher bei GitHub nach einer neuen Version und meldet sie auf dem Startbildschirm. Über dich wird nichts gesendet.
+Neue Version von better-tv
+Zum Aktualisieren INSTALL am Computer öffnen.
+Update

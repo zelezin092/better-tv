@@ -1,8 +1,14 @@
 # Changes
 
-## December 2026 (home screen 4.4.1, assistant 4.4.0, weather 1.5.1)
+## 1.0.0 (December 2026: home screen 4.5.0, assistant 4.5.0, weather 1.6.0)
 
 **New**
+- Six more windows in the screensaver: São Paulo, New York, Toronto, Paris, London and Tokyo.
+- Installer for Mac and Linux: `bash INSTALL.sh`. It passes the same tests as the Windows one, but has not been used with a real TV yet.
+- The installer speaks French and Spanish too, following the computer's language.
+- The home screen says when there is a new version. It can be turned off in the agent settings.
+- In Arabic, the screens run from right to left.
+- Numbered versions, on the [downloads page](https://github.com/zelezin092/better-tv/releases).
 - Holidays and exchange rates follow the country of your city. They were always Brazil's before.
 - The TV finds your city from the internet address, instead of starting in Recife. The city can be changed in the Weather app.
 - News about your city in the panel under the clock, with the **My city** topic.

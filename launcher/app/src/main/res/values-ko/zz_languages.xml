@@ -179,6 +179,7 @@
     <string name="language_label">언어</string>
     <string name="language_help">홈 화면, 날씨, 음성 도우미에 적용됩니다. 도우미도 이 언어로 듣고 말합니다.</string>
     <string name="language_tv">TV와 같게</string>
+    <string name="saver_window">%1$s의 창</string>
     <string name="wallpaper_names">황혼의 산|황금빛 해안|달빛 호수|오로라|모래 언덕|구름 위|거울 호수|차밭 언덕|알프스의 노을|도시의 불빛|해돋이 열기구|몬순|등대 해안|가을 계곡</string>
     <string name="good_forenoon">좋은 아침입니다</string>
     <string-array name="panel_topics">

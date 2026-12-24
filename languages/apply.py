@@ -23,7 +23,7 @@ def order(app):  # what six of the older translations all lack, in the file's or
     core = [k for k in base if not any(k in h for h in have)]
     if app == 'launcher':
         # Written in this order in the files: the language and the topics close the list.
-        core = [k for k in core if not k.startswith(('language_', 'lunar_', 'wallpaper_names'))] + ['language_label', 'language_help', 'language_tv']
+        core = [k for k in core if not k.startswith(('language_', 'lunar_', 'wallpaper_names', 'saver_window'))] + ['language_label', 'language_help', 'language_tv', 'saver_window']
     return base, core
 def xml(s):
     s = re.sub(r"(?<!\\)'", r"\\'", s)

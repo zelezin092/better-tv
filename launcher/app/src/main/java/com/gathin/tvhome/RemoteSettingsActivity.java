@@ -146,7 +146,7 @@ public final class RemoteSettingsActivity extends LauncherSettingsActivity {
         TextView note = text(14, MUTED, R.font.outfit_regular);
         note.setText(R.string.remote_fixed);
         note.setLineSpacing(0, 1.15f);
-        note.setPadding(dp(20), 0, 0, 0);
+        note.setPaddingRelative(dp(20), 0, 0, 0);
         line.addView(note);
         return line;
     }

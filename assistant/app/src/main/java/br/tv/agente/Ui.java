@@ -22,6 +22,14 @@ final class Ui {
         return Math.round(v * c.getResources().getDisplayMetrics().density);
     }
 
+    /** Where things come in from: the end of the line, which in Arabic is the left. */
+    static int away(Context c, float v) { return L.rtl() ? -dp(c, v) : dp(c, v); }
+
+    /** The agent's language may not be the TV's. Call it after L.load. */
+    static void direction(android.app.Activity a) {
+        a.getWindow().getDecorView().setLayoutDirection(L.rtl() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+    }
+
     static GradientDrawable box(Context c, int colour, float radius) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(colour);
@@ -33,8 +41,7 @@ final class Ui {
         TextView t = new TextView(c);
         t.setTextSize(size);
         t.setTextColor(colour);
-        // From the left in every language, Arabic too, as the screens are laid out.
-        t.setGravity(android.view.Gravity.LEFT);
+        t.setGravity(android.view.Gravity.START);
         Typeface f = c.getResources().getFont(font);
         t.setTypeface(f);
         return t;

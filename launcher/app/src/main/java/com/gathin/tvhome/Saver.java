@@ -1,5 +1,6 @@
 package com.gathin.tvhome;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 
 import java.util.Random;
@@ -20,16 +21,31 @@ final class Saver {
         WALLPAPER(R.string.saver_wallpaper, false), GLOW(R.string.saver_glow, false), BLACK(R.string.saver_black, false),
         STARS(R.string.saver_stars, true), AURORA(R.string.saver_aurora, true), FIREFLIES(R.string.saver_fireflies, true),
         SNOW(R.string.saver_snow, true), BUBBLES(R.string.saver_bubbles, true), RAIN(R.string.saver_rain, true),
-        FIREWORKS(R.string.saver_fireworks, true), RECIFE(R.string.saver_recife, true);
+        FIREWORKS(R.string.saver_fireworks, true), RECIFE(R.string.saver_recife, true),
+        SAO_PAULO(Skyline.Town.SAO_PAULO), NEW_YORK(Skyline.Town.NEW_YORK), TORONTO(Skyline.Town.TORONTO), PARIS(Skyline.Town.PARIS),
+        LONDON(Skyline.Town.LONDON), TOKYO(Skyline.Town.TOKYO);
 
         final int label;
         /** Drawn frame by frame by SaverView. */
         final boolean moves;
+        /** Of the windows on other cities. */
+        final Skyline.Town town;
 
         Scene(int label, boolean moves) {
             this.label = label;
             this.moves = moves;
+            town = null;
         }
+
+        Scene(Skyline.Town town) {
+            label = R.string.saver_window;
+            moves = true;
+            this.town = town;
+        }
+
+        boolean window() { return town != null || this == RECIFE; }
+
+        String name(Context c) { return town == null ? c.getString(label) : c.getString(label, town.name(c.getResources().getConfiguration().getLocales().get(0))); }
     }
 
     final boolean surprise, clock, weather;
@@ -57,8 +73,13 @@ final class Saver {
         return otherwise;
     }
 
-    /** The scene for this time: the chosen one, or any when the owner likes surprises. */
-    Scene now(Random random) { return surprise ? Scene.values()[random.nextInt(Scene.values().length)] : scene; }
+    /** The scene for this time: the chosen one, or any when the owner likes surprises. The windows together count as one. */
+    Scene now(Random random) { return surprise ? surprise(random) : scene; }
+
+    static Scene surprise(Random random) {
+        int kinds = Scene.RECIFE.ordinal() + 1, i = random.nextInt(kinds);
+        return Scene.values()[i < kinds - 1 ? i : i + random.nextInt(Scene.values().length - i)];
+    }
 
     static int within(int i, int count) { return Math.max(0, Math.min(count - 1, i)); }
 

@@ -51,7 +51,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
         scene.setOnKeyListener((v, key, e) -> {
             if (key != KeyEvent.KEYCODE_DPAD_LEFT && key != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
             int count = Saver.Scene.values().length + 1;
-            if (e.getAction() == KeyEvent.ACTION_DOWN) pickScene(Math.floorMod(sceneAt() + (key == KeyEvent.KEYCODE_DPAD_RIGHT ? 1 : -1), count));
+            if (e.getAction() == KeyEvent.ACTION_DOWN) pickScene(Math.floorMod(sceneAt() + step(key), count));
             return true;
         });
         list(R.string.saver_colour, R.string.saver_colour_help, Saver.COLOUR, 0, COLOURS);
@@ -97,7 +97,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
     }
 
     private String sceneName(int i) {
-        return getString(i == Saver.Scene.values().length ? R.string.saver_surprise : Saver.Scene.values()[i].label);
+        return i == Saver.Scene.values().length ? getString(R.string.saver_surprise) : Saver.Scene.values()[i].name(this);
     }
 
     private void pickScene(int i) {
@@ -132,6 +132,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
         FrameLayout screen = new FrameLayout(this);
         screen.setBackground(box(0xFF000000, 14));
         screen.setClipToOutline(true);
+        screen.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);   // as the real one
         picture = new ImageView(this);
         picture.setScaleType(ImageView.ScaleType.CENTER_CROP);
         picture.setColorFilter(0x4D000000);

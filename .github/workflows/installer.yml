@@ -1,0 +1,34 @@
+# Runs the installer against a pretend TV on Windows, Linux and Mac whenever it changes.
+name: Installer
+on:
+  push:
+    branches: [main]
+    paths: ['tools/**', 'tests/**', '*.sh', '*.cmd', '.github/workflows/installer.yml']
+  pull_request:
+    paths: ['tools/**', 'tests/**', '*.sh', '*.cmd', '.github/workflows/installer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: installer-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [windows-latest, ubuntu-24.04, macos-latest]
+    steps:
+      - uses: actions/checkout@v6
+      - if: runner.os == 'Windows'
+        run: python tests/run.py ps1
+      - if: runner.os == 'Linux'
+        run: |
+          shellcheck -S warning -s bash -x -P tools *.sh tools/*.sh
+          python3 tests/run.py sh
+      # The bash 3.2 and the openssl that every Mac has, not the newer ones of this machine.
+      - if: runner.os == 'macOS'
+        run: PATH="/usr/bin:/bin:$PATH" TEST_BASH=/bin/bash python3 tests/run.py sh

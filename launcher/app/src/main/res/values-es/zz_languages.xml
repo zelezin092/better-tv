@@ -179,6 +179,7 @@
     <string name="language_label">Idioma</string>
     <string name="language_help">Para la pantalla de inicio, el clima y el agente de voz. El agente también escucha y habla en este idioma.</string>
     <string name="language_tv">El mismo de la TV</string>
+    <string name="saver_window">Ventana a %1$s</string>
     <string name="wallpaper_names">Montañas al anochecer|Costa dorada|Lago a la luz de la luna|Aurora|Dunas|Sobre las nubes|Lago espejo|Colinas de té|Resplandor alpino|Luces de la ciudad|Globos al amanecer|Monzón|Costa del faro|Valle de otoño</string>
     <string name="good_forenoon">Buenos días</string>
     <string-array name="panel_topics">

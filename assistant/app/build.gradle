@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'br.tv.agente'
     compileSdk 34
-    defaultConfig { applicationId 'br.tv.agente'; minSdk 28; targetSdk 34; versionCode 25; versionName '4.4.0' }
+    defaultConfig { applicationId 'br.tv.agente'; minSdk 28; targetSdk 34; versionCode 26; versionName '4.5.0' }
     buildTypes { release {
         minifyEnabled true
         shrinkResources true

@@ -36,6 +36,8 @@ public final class AgendaProvider extends ContentProvider {
             String items = "," + (uri.getQueryParameter("itens") == null ? Agenda.TOOL : uri.getQueryParameter("itens")) + ",";
             City city = items.contains(",feriado,") || items.contains(",dolar,") || items.contains(",noticias,") ? City.of(c) : null;
             String country = City.country(city, android.content.res.Resources.getSystem().getConfiguration().getLocales().get(0));
+            String[] update = Updates.line(c);
+            if (update != null) add(out, L.t("Atualização"), 0xFF7CC4FF, update, "versao");
             if (items.contains(",feriado,")) for (String[] r : Painel.holidays(country, LocalDate.now())) add(out, L.t("Próximo feriado"), 0xFFBA8CFF, r, "feriado");
             if (items.contains(",dolar,")) for (String[] r : Painel.money(country)) add(out, L.t("Cotação"), 0xFF7BD88F, r, "dolar");
             if (items.contains(",noticias,")) {
