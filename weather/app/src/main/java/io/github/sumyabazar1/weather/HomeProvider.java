@@ -31,29 +31,49 @@ public final class HomeProvider extends ContentProvider {
     private Forecast.Report seaOf;
     private long fetchedAt;
     private long lastTry;
-    private long lastLook;
+    private final Look look = new Look();
     private String placeKey = "";
 
-    static void keep(SharedPreferences place, Forecast.Place p) {
+    static synchronized void keep(SharedPreferences place, Forecast.Place p) {
         place.edit().putString("name", p.name).putString("detail", p.detail).putString("country", p.country)
                 .putLong("lat", Double.doubleToRawLongBits(p.latitude))
                 .putLong("lon", Double.doubleToRawLongBits(p.longitude)).apply();
     }
 
-    /** Before anyone picks a city, the one the connection seems to be in; asked for at most every ten minutes. */
-    private boolean placed(SharedPreferences place) {
-        if (place.contains("name")) return true;
-        long now = System.currentTimeMillis();
-        if (Math.abs(now - lastLook) < 10 * MINUTE) return false;
-        lastLook = now;
-        try {
-            Forecast.Place p = Forecast.locate();
-            // Picked in the app meanwhile: that one stays.
-            if (p != null && !place.contains("name")) keep(place, p);
-        } catch (java.io.IOException | org.json.JSONException | RuntimeException offline) {
-            return false;
+    /** The city the connection seems to be in. One picked in the app meanwhile stays. */
+    static synchronized void keepFirst(SharedPreferences place, Forecast.Place p) {
+        if (!place.contains("name")) keep(place, p);
+    }
+
+    /** Before anyone picks a city, the one the connection seems to be in. */
+    static final class Look {
+        interface Finder { Forecast.Place find() throws java.io.IOException, org.json.JSONException; }
+
+        private long last, wait;
+        private int failures;
+
+        /** Whether there is a city now. Who asks while another is looking waits for that answer, and does not look again. */
+        synchronized boolean placed(SharedPreferences place, Finder finder, java.util.function.LongSupplier clock) {
+            if (place.contains("name")) return true;
+            if (Math.abs(clock.getAsLong() - last) < wait) return false;
+            int before = failures;
+            failures = 0;
+            try {
+                Forecast.Place p = finder.find();
+                if (p != null) keepFirst(place, p);
+            } catch (java.io.IOException noAnswer) {
+                failures = before + 1;
+            } catch (org.json.JSONException | RuntimeException noCity) {
+                // It answered: asking again soon would not help.
+            }
+            // Counted from the end: without a network this can take longer than the wait itself.
+            last = clock.getAsLong();
+            wait = wait(failures);
+            return place.contains("name");
         }
-        return place.contains("name");
+
+        /** A TV can start before its Wi-Fi: a minute after each of the first five failures in a row, then one more each time, up to the ten of an answer. */
+        static long wait(int failures) { return failures == 0 ? 10 * MINUTE : Math.min(10, Math.max(1, failures - 4)) * MINUTE; }
     }
 
     /** "city": the name and, when known, the region, the country and its two letters, of the chosen place, for the assistant and its local news. */
@@ -101,7 +121,7 @@ public final class HomeProvider extends ContentProvider {
     public synchronized Cursor query(Uri uri, String[] projection, String selection, String[] args, String sort) {
         Context ctx = Language.wrap(getContext());
         SharedPreferences place = ctx.getSharedPreferences("place", Context.MODE_PRIVATE);
-        if (!placed(place)) {
+        if (!look.placed(place, Forecast::locate, System::currentTimeMillis)) {
             long ms = System.currentTimeMillis();
             MatrixCursor none = new MatrixCursor(COLUMNS);
             none.addRow(notice(ctx.getString(R.string.app_name), "", ms - 1000, ms + MINUTE, 0xFF90A4AE, "", 20,
