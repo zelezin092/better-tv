@@ -253,9 +253,10 @@ oferece baixar. Num computador Linux com processador ARM, instale antes o pacote
 
 - Painel embaixo do relógio: clima, maré, agenda, feriados, cotação de moedas, notícias e bilhetes. As notícias podem ser da **sua cidade**, e os feriados e a moeda são os do seu país.
 - Você escolhe o que cada botão do controle faz. Desligar, volume, setas e OK não mudam.
-- Proteção de tela com 17 cenas. Sete são janelas para uma cidade: **Recife, São Paulo, Nova York, Toronto, Paris, Londres e Tóquio**. Elas seguem a hora da
+- Proteção de tela com 18 cenas. Sete são janelas para uma cidade: **Recife, São Paulo, Nova York, Toronto, Paris, Londres e Tóquio**. Elas seguem a hora da
   sua TV, a lua e a chuva lá fora. O relógio tem quatro estilos: Clássico, Empilhado, De ponteiros e De placas.
 - Fogos de artifício pelas setas do controle e contagem regressiva para o Ano-Novo.
+- Um aquário em que os peixes vêm quando o OK solta comida, e um jogo da cobrinha para jogar com as setas.
 
 ![Janelas para Paris, Nova York e Tóquio](images/city-windows.jpg)
 
@@ -397,7 +398,7 @@ de antes. Seus outros apps não mudam.
 - **Voz:** quem transforma a fala em texto é o serviço de voz que já vem na TV.
 - **Agenda:** lida só na TV e nunca enviada à IA. Vem desligada.
 - **Bilhetes:** ficam na TV. Vão à empresa da IA se você fizer à IA uma pergunta sobre eles, ou se disser um tempo no bilhete, como "em 10 minutos",
-  porque aí é a IA que liga o timer.
+  porque aí é a IA que liga o timer. Um "me lembra" com número, ou dito de um jeito que a TV não conhece, também vai para a IA.
 - **Clima e maré:** a cidade escolhida vai para o Open-Meteo.
 - **Feriados e moeda:** se você ligar essas linhas, as letras do seu país vão para o [Nager.Date](https://date.nager.at/) e as da moeda dele para o
   [AwesomeAPI](https://docs.awesomeapi.com.br/) ou o [Exchange Rate API](https://www.exchangerate-api.com). Os feriados do Brasil já estão no app.

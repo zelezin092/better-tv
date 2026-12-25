@@ -252,9 +252,10 @@ download it. On a Linux computer with an ARM processor, install your system's `a
 
 - Panel under the clock: weather, tide, calendar, holidays, exchange rates, news and notes. The news can be about **your city**, and the holidays and money are your country's.
 - You choose what each button on the remote does. Power, volume, arrows and OK do not change.
-- Screensaver with 17 scenes. Seven are windows on a city: **Recife, São Paulo, New York, Toronto, Paris, London and Tokyo**. They follow the time on
+- Screensaver with 18 scenes. Seven are windows on a city: **Recife, São Paulo, New York, Toronto, Paris, London and Tokyo**. They follow the time on
   your TV, the moon and the rain outside. The clock has four faces: Classic, Stacked, Analogue and Flip.
 - Fireworks from the remote's arrows and a countdown to New Year.
+- An aquarium whose fish come when OK drops food, and a game of snake for the arrows.
 
 ![Windows on Paris, New York and Tokyo](images/city-windows.jpg)
 
@@ -394,7 +395,7 @@ and assistant. Your other apps do not change.
 - **Voice:** speech is turned into text by the speech service that comes with the TV.
 - **Calendar:** read only on the TV and never sent to the AI. It comes turned off.
 - **Notes:** they stay on the TV. They go to the AI company if you ask the AI a question about them, or if you say a time in the note, such as "in 10
-  minutes", because then the AI sets the timer.
+  minutes", because then the AI sets the timer. A "remind me" with a number in it, or said in a way the TV does not know, goes to the AI too.
 - **Weather and tide:** the chosen city goes to Open-Meteo.
 - **Holidays and money:** if you turn those lines on, the letters of your country go to [Nager.Date](https://date.nager.at/) and the ones of its money to
   [AwesomeAPI](https://docs.awesomeapi.com.br/) or [Exchange Rate API](https://www.exchangerate-api.com). Brazil's holidays are already in the app.

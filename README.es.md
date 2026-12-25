@@ -254,9 +254,10 @@ descargarlo. En un ordenador Linux con procesador ARM, instala antes el paquete 
 
 - Panel bajo el reloj: tiempo, marea, agenda, feriados, cotización de monedas, noticias y notas. Las noticias pueden ser de **tu ciudad**, y los feriados y la moneda son los de tu país.
 - Tú eliges qué hace cada botón del control. Encendido, volumen, flechas y OK no cambian.
-- Protector de pantalla con 17 escenas. Siete son ventanas a una ciudad: **Recife, São Paulo, Nueva York, Toronto, París, Londres y Tokio**. Siguen la hora
+- Protector de pantalla con 18 escenas. Siete son ventanas a una ciudad: **Recife, São Paulo, Nueva York, Toronto, París, Londres y Tokio**. Siguen la hora
   de tu TV, la luna y la lluvia de afuera. El reloj tiene cuatro estilos: Clásico, Apilado, De agujas y De láminas.
 - Fuegos artificiales con las flechas del control y cuenta atrás para Año Nuevo.
+- Un acuario donde los peces vienen cuando OK suelta comida, y el juego de la serpiente con las flechas.
 
 ![Ventanas a París, Nueva York y Tokio](images/city-windows.jpg)
 
@@ -399,7 +400,7 @@ apps no cambian.
 - **Voz:** el servicio de voz que viene con la TV convierte el habla en texto.
 - **Agenda:** se lee solo en la TV y nunca se envía a la IA. Viene desactivada.
 - **Notas:** se quedan en la TV. Van a la empresa de IA si le haces a la IA una pregunta sobre ellas, o si dices un tiempo en la nota, como «en 10
-  minutos», porque entonces es la IA la que pone el temporizador.
+  minutos», porque entonces es la IA la que pone el temporizador. Un «recuérdame» con un número, o dicho de una forma que la TV no conoce, también va a la IA.
 - **Tiempo y marea:** la ciudad elegida va a Open-Meteo.
 - **Feriados y moneda:** si activas esas líneas, las letras de tu país van a [Nager.Date](https://date.nager.at/) y las de su moneda a
   [AwesomeAPI](https://docs.awesomeapi.com.br/) o [Exchange Rate API](https://www.exchangerate-api.com). Los feriados de Brasil ya están en la app.

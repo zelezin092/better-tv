@@ -263,9 +263,10 @@ l'installateur propose de le télécharger. Sur un ordinateur Linux à processeu
 
 - Panneau sous l'horloge : météo, marée, agenda, jours fériés, taux de change, actualités et notes. Les actualités peuvent porter sur **votre ville** ; les jours fériés et la monnaie sont ceux de votre pays.
 - Vous choisissez ce que fait chaque bouton de la télécommande. Marche/arrêt, volume, flèches et OK ne changent pas.
-- Écran de veille avec 17 scènes. Sept sont des fenêtres sur une ville : **Recife, São Paulo, New York, Toronto, Paris, Londres et Tokyo**. Elles suivent
+- Écran de veille avec 18 scènes. Sept sont des fenêtres sur une ville : **Recife, São Paulo, New York, Toronto, Paris, Londres et Tokyo**. Elles suivent
   l'heure de votre TV, la lune et la pluie dehors. L'horloge a quatre styles : Classique, Superposé, À aiguilles et À volets.
 - Feux d'artifice avec les flèches de la télécommande et compte à rebours du Nouvel An.
+- Un aquarium dont les poissons viennent quand OK lâche de la nourriture, et un jeu du serpent avec les flèches.
 
 ![Fenêtres sur Paris, New York et Tokyo](images/city-windows.jpg)
 
@@ -408,7 +409,8 @@ l'assistant d'avant. Vos autres applications ne changent pas.
 - **Voix :** la parole est transformée en texte par le service vocal fourni avec la TV.
 - **Agenda :** lu uniquement sur la TV et jamais envoyé à l'IA. Il est désactivé au départ.
 - **Notes :** elles restent sur la TV. Elles vont à l'entreprise d'IA si vous posez à l'IA une question à leur sujet, ou si vous dites une durée dans la
-  note, comme « dans 10 minutes », car c'est alors l'IA qui lance le minuteur.
+  note, comme « dans 10 minutes », car c'est alors l'IA qui lance le minuteur. Un « rappelle-moi » avec un nombre, ou dit d'une façon que la TV ne
+  connaît pas, va aussi à l'IA.
 - **Météo et marée :** la ville choisie va à Open-Meteo.
 - **Jours fériés et monnaie :** si vous activez ces lignes, les lettres de votre pays vont à [Nager.Date](https://date.nager.at/) et celles de sa monnaie à
   [AwesomeAPI](https://docs.awesomeapi.com.br/) ou [Exchange Rate API](https://www.exchangerate-api.com). Les jours fériés du Brésil sont déjà dans l'application.
