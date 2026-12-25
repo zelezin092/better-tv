@@ -219,12 +219,13 @@ Maintenant :
 
 Si quelque chose échoue en cours de route, ouvrez de nouveau `INSTALL`. Recommencer ne pose aucun problème.
 
-### Les trois fichiers
+### Les quatre fichiers
 
 | Fichier | À quoi il sert |
 |---|---|
 | `INSTALL` | Met tout sur la TV |
 | `CHANGE-KEY` | Ajoute ou change la clé de l'assistant, ou change d'entreprise |
+| `PHOTOS` | Envoie vos propres images sur la TV, pour le fond d'écran et l'écran de veille, ou les en retire |
 | `UNDO` | Retire tout et rétablit l'écran et l'assistant d'avant |
 
 L'installateur parle anglais, français, portugais ou espagnol, selon la langue de l'ordinateur. Sur Mac et Linux, les fichiers se terminent par `.sh`.
@@ -267,6 +268,8 @@ l'installateur propose de le télécharger. Sur un ordinateur Linux à processeu
   l'heure de votre TV, la lune et la pluie dehors. L'horloge a quatre styles : Classique, Superposé, À aiguilles et À volets.
 - Feux d'artifice avec les flèches de la télécommande et compte à rebours du Nouvel An.
 - Un aquarium dont les poissons viennent quand OK lâche de la nourriture, et un jeu du serpent avec les flèches.
+- Vos propres images en fond d'écran et dans l'écran de veille. Ouvrez `PHOTOS` sur l'ordinateur ; choisissez ensuite **Mes photos** dans **Paramètres du lanceur → Fond d'écran**. Il y a de la
+  place pour 200.
 
 ![Fenêtres sur Paris, New York et Tokyo](images/city-windows.jpg)
 
@@ -286,6 +289,7 @@ n'est pas utilisable, le bouton **Parler** devient **Écrire** et vous tapez vot
 | « préviens-moi dans 12 minutes », « éteins la TV dans 30 minutes » | Un minuteur par-dessus n'importe quelle application | Non |
 | « quelle heure est-il », « quel temps fait-il », « combien font 12 fois 8 » | Réponse immédiate, sans IA. La météo vient de l'application Météo | Non |
 | « note acheter du café » | Une note sur l'écran d'accueil | Non |
+| « écran de veille Tokyo », « fond d'écran suivant » | L'aspect de la TV change aussitôt, sans IA | Non |
 | « chaîne surprise » | Une recherche surprise sur YouTube | Non |
 | « quiz sur le football » | Un jeu de questions pour deux équipes | Oui |
 | « raconte-moi une histoire sur un voilier » | Une histoire racontée dans le noir | Oui |
@@ -408,6 +412,8 @@ l'assistant d'avant. Vos autres applications ne changent pas.
   ville y va aussi.
 - **Voix :** la parole est transformée en texte par le service vocal fourni avec la TV.
 - **Agenda :** lu uniquement sur la TV et jamais envoyé à l'IA. Il est désactivé au départ.
+- **Vos photos :** elles vont de votre ordinateur à votre TV et nulle part ailleurs. La TV garde une copie de chacune à la taille de son écran, sans les
+  données sur le lieu et la date de la prise de vue. Les autres applis de la TV ne peuvent pas les lire.
 - **Notes :** elles restent sur la TV. Elles vont à l'entreprise d'IA si vous posez à l'IA une question à leur sujet, ou si vous dites une durée dans la
   note, comme « dans 10 minutes », car c'est alors l'IA qui lance le minuteur. Un « rappelle-moi » avec un nombre, ou dit d'une façon que la TV ne
   connaît pas, va aussi à l'IA.
@@ -451,8 +457,8 @@ Vous avez trouvé un problème de sécurité ? Voir [SECURITY.md](SECURITY.md) (
 
 | Dossier | Contenu |
 |---|---|
-| [`launcher/`](launcher/) | L'écran d'accueil, version 4.8.0, modifié à partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | L'assistant, version 4.8.0 |
+| [`launcher/`](launcher/) | L'écran d'accueil, version 4.9.0, modifié à partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | L'assistant, version 4.9.0 |
 | [`weather/`](weather/) | Météo et marée, version 1.7.0, modifiée à partir de l'extension Weather de Clean Your TV |
 | [`apks/`](apks/) | Les trois applications déjà compilées, utilisées par l'installateur |
 | [`tools/`](tools/) | Ce que lancent les fichiers `INSTALL`, `CHANGE-KEY` et `UNDO` |

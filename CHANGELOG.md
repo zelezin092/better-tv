@@ -1,5 +1,11 @@
 # Changes
 
+## 1.4.0 (December 2026: home screen 4.9.0, assistant 4.9.0, weather 1.7.0)
+
+**New**
+- Your own pictures as the wallpaper and in the screensaver. Open `PHOTOS` on the computer to send them or to take them off the TV.
+- Assistant: the look of the TV by voice, without AI: "Tokyo screensaver", "next wallpaper", "feed the fish", "start the fireworks", "play snake".
+
 ## 1.3.0 (December 2026: home screen 4.8.0, assistant 4.8.0, weather 1.7.0)
 
 **New**

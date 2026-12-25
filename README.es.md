@@ -210,12 +210,13 @@ Ahora:
 
 Si algo falla a mitad de camino, abre `INSTALL` otra vez. Repetirlo no causa ningún daño.
 
-### Los tres archivos
+### Los cuatro archivos
 
 | Archivo | Para qué sirve |
 |---|---|
 | `INSTALL` | Pone todo en la TV |
 | `CHANGE-KEY` | Añade o cambia la clave del asistente, o cambia de empresa |
+| `PHOTOS` | Envía tus propias imágenes a la TV, para el fondo y el protector de pantalla, o las quita de allí |
 | `UNDO` | Quita todo y devuelve la pantalla y el asistente de antes |
 
 El instalador habla inglés, francés, portugués o español, según el idioma del ordenador. En Mac y Linux, los archivos terminan en `.sh`.
@@ -258,6 +259,7 @@ descargarlo. En un ordenador Linux con procesador ARM, instala antes el paquete 
   de tu TV, la luna y la lluvia de afuera. El reloj tiene cuatro estilos: Clásico, Apilado, De agujas y De láminas.
 - Fuegos artificiales con las flechas del control y cuenta atrás para Año Nuevo.
 - Un acuario donde los peces vienen cuando OK suelta comida, y el juego de la serpiente con las flechas.
+- Tus propias imágenes como fondo y en el protector de pantalla. Abre `PHOTOS` en el ordenador; después elige **Mis fotos** en **Ajustes del lanzador → Fondo**. Caben 200.
 
 ![Ventanas a París, Nueva York y Tokio](images/city-windows.jpg)
 
@@ -277,6 +279,7 @@ el micrófono, el botón **Hablar** se convierte en **Escribir** y escribes la p
 | «avísame en 12 minutos», «apaga la TV en 30 minutos» | Un temporizador encima de cualquier app | No |
 | «qué hora es», «qué tiempo hace», «cuánto es 12 por 8» | Respuesta al momento, sin IA. El tiempo viene de la app del tiempo | No |
 | «anota comprar café» | Una nota en la pantalla de inicio | No |
+| «protector de pantalla Tokio», «siguiente fondo de pantalla» | El aspecto de la TV cambia al momento, sin IA | No |
 | «canal sorpresa» | Una búsqueda sorpresa en YouTube | No |
 | «quiz sobre fútbol» | Un juego de preguntas para dos equipos | Sí |
 | «cuéntame un cuento sobre un velero» | Un cuento contado a oscuras | Sí |
@@ -399,6 +402,8 @@ apps no cambian.
   de la ciudad.
 - **Voz:** el servicio de voz que viene con la TV convierte el habla en texto.
 - **Agenda:** se lee solo en la TV y nunca se envía a la IA. Viene desactivada.
+- **Tus fotos:** van de tu ordenador a tu TV y a ningún otro sitio. La TV guarda una copia de cada una en el tamaño de su pantalla, sin los datos de dónde
+  y cuándo se tomó. Las otras apps de la TV no pueden leerlas.
 - **Notas:** se quedan en la TV. Van a la empresa de IA si le haces a la IA una pregunta sobre ellas, o si dices un tiempo en la nota, como «en 10
   minutos», porque entonces es la IA la que pone el temporizador. Un «recuérdame» con un número, o dicho de una forma que la TV no conoce, también va a la IA.
 - **Tiempo y marea:** la ciudad elegida va a Open-Meteo.
@@ -439,8 +444,8 @@ apps no cambian.
 
 | Carpeta | Qué es |
 |---|---|
-| [`launcher/`](launcher/) | La pantalla de inicio, versión 4.8.0, modificada a partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | El asistente, versión 4.8.0 |
+| [`launcher/`](launcher/) | La pantalla de inicio, versión 4.9.0, modificada a partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | El asistente, versión 4.9.0 |
 | [`weather/`](weather/) | Tiempo y marea, versión 1.7.0, modificada a partir del complemento Weather de Clean Your TV |
 | [`apks/`](apks/) | Las tres apps ya compiladas, que usa el instalador |
 | [`tools/`](tools/) | Lo que ejecutan los archivos `INSTALL`, `CHANGE-KEY` y `UNDO` |

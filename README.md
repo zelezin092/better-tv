@@ -208,12 +208,13 @@ Now:
 
 If something fails halfway, open `INSTALL` again. Repeating it does no harm.
 
-### The three files
+### The four files
 
 | File | What it is for |
 |---|---|
 | `INSTALL` | Puts everything on the TV |
 | `CHANGE-KEY` | Adds or changes the assistant's key, or changes company |
+| `PHOTOS` | Sends your own pictures to the TV, for the wallpaper and the screensaver, or takes them off it |
 | `UNDO` | Removes everything and brings back the previous screen and assistant |
 
 The installer speaks English, French, Portuguese or Spanish, following the language of the computer. On Mac and Linux, the files end in `.sh`.
@@ -256,6 +257,8 @@ download it. On a Linux computer with an ARM processor, install your system's `a
   your TV, the moon and the rain outside. The clock has four faces: Classic, Stacked, Analogue and Flip.
 - Fireworks from the remote's arrows and a countdown to New Year.
 - An aquarium whose fish come when OK drops food, and a game of snake for the arrows.
+- Your own pictures as the wallpaper and in the screensaver. Open `PHOTOS` on the computer; then choose **My photos** in **Launcher settings → Wallpaper**.
+  There is room for 200.
 
 ![Windows on Paris, New York and Tokyo](images/city-windows.jpg)
 
@@ -275,6 +278,7 @@ used, the **Talk** button becomes **Type** and you write.
 | "remind me in 12 minutes", "turn off the TV in 30 minutes" | A timer on top of any app | No |
 | "what time is it", "what's the weather", "what is 12 times 8" | Answered at once, without AI. The weather comes from the Weather app | No |
 | "write down buy coffee" | A note on the home screen | No |
+| "Tokyo screensaver", "next wallpaper", "feed the fish" | The look of the TV changes at once, without AI | No |
 | "lucky channel" | A surprise search on YouTube | No |
 | "quiz about football" | A question game for two teams | Yes |
 | "tell me a story about a sailboat" | A story told in the dark | Yes |
@@ -394,6 +398,8 @@ and assistant. Your other apps do not change.
 - **The assistant's searches:** the search words go to Google News and Bing. In questions with "near me" or "my city", the city's name goes too.
 - **Voice:** speech is turned into text by the speech service that comes with the TV.
 - **Calendar:** read only on the TV and never sent to the AI. It comes turned off.
+- **Your photos:** they go from your computer to your TV and nowhere else. The TV keeps a copy of each one in the size of its screen, without the data on
+  where and when it was taken. Other apps on the TV cannot read them.
 - **Notes:** they stay on the TV. They go to the AI company if you ask the AI a question about them, or if you say a time in the note, such as "in 10
   minutes", because then the AI sets the timer. A "remind me" with a number in it, or said in a way the TV does not know, goes to the AI too.
 - **Weather and tide:** the chosen city goes to Open-Meteo.
@@ -435,8 +441,8 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 
 | Folder | What it is |
 |---|---|
-| [`launcher/`](launcher/) | The home screen, version 4.8.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | The assistant, version 4.8.0 |
+| [`launcher/`](launcher/) | The home screen, version 4.9.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | The assistant, version 4.9.0 |
 | [`weather/`](weather/) | Weather and tide, version 1.7.0, modified from Clean Your TV's Weather add-on |
 | [`apks/`](apks/) | The three apps already built, which the installer uses |
 | [`tools/`](tools/) | What the `INSTALL`, `CHANGE-KEY` and `UNDO` files run |
