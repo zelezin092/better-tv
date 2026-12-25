@@ -436,8 +436,8 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 
 | Pasta | O que é |
 |---|---|
-| [`launcher/`](launcher/) | A tela inicial, versão 4.5.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | O assistente, versão 4.5.0 |
+| [`launcher/`](launcher/) | A tela inicial, versão 4.6.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | O assistente, versão 4.6.0 |
 | [`weather/`](weather/) | Clima e maré, versão 1.6.0, modificado do complemento Weather do Clean Your TV |
 | [`apks/`](apks/) | Os três apps já compilados, que o instalador usa |
 | [`tools/`](tools/) | O que os arquivos `INSTALL`, `CHANGE-KEY` e `UNDO` executam |
