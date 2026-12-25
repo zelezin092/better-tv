@@ -435,9 +435,9 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 
 | Folder | What it is |
 |---|---|
-| [`launcher/`](launcher/) | The home screen, version 4.7.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | The assistant, version 4.7.0 |
-| [`weather/`](weather/) | Weather and tide, version 1.6.0, modified from Clean Your TV's Weather add-on |
+| [`launcher/`](launcher/) | The home screen, version 4.8.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | The assistant, version 4.8.0 |
+| [`weather/`](weather/) | Weather and tide, version 1.7.0, modified from Clean Your TV's Weather add-on |
 | [`apks/`](apks/) | The three apps already built, which the installer uses |
 | [`tools/`](tools/) | What the `INSTALL`, `CHANGE-KEY` and `UNDO` files run |
 | [`tests/`](tests/) | The installer's rehearsals, with a pretend TV. GitHub runs them at every change |

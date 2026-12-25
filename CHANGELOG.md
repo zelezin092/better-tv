@@ -1,5 +1,22 @@
 # Changes
 
+## 1.3.0 (December 2026: home screen 4.8.0, assistant 4.8.0, weather 1.7.0)
+
+**New**
+- Screensaver: an aquarium, with fish, plants and bubbles. In the settings, "Feed the fish": OK drops food and they come.
+- Snake, steered with the arrows of the remote. It opens from the settings or from a button you choose, and keeps your best score.
+- Assistant: "remind me to buy milk" is kept as a note on the TV, without the AI. With a time in it, it still goes to the AI, which can set a timer.
+
+**Fixed**
+- Assistant: a reminder kept as a note now says that the TV will not alert you.
+- Assistant: the AI is told when the weather it reads is old, waits 12 seconds at most, and searches the internet when the weather app has nothing.
+- Weather just before midnight is no longer called an old reading.
+- Weather: a TV that starts before its Wi-Fi finds its first city in a minute or two. It could take ten.
+- Settings: "Never" and "Off" were cut in some languages.
+- Installer: wallpapers that did not arrive because the connection dropped are sent the next time. It asks before anything that would undo your settings.
+- Installer: it says that debugging is off only when it is sure, and reminds you of it when it stops halfway.
+- Installer: a TV that did not answer is no longer called a refusal.
+
 ## 1.2.0 (December 2026: home screen 4.7.0, assistant 4.7.0, weather 1.6.0)
 
 **New**

@@ -451,9 +451,9 @@ Vous avez trouvé un problème de sécurité ? Voir [SECURITY.md](SECURITY.md) (
 
 | Dossier | Contenu |
 |---|---|
-| [`launcher/`](launcher/) | L'écran d'accueil, version 4.7.0, modifié à partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | L'assistant, version 4.7.0 |
-| [`weather/`](weather/) | Météo et marée, version 1.6.0, modifiée à partir de l'extension Weather de Clean Your TV |
+| [`launcher/`](launcher/) | L'écran d'accueil, version 4.8.0, modifié à partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | L'assistant, version 4.8.0 |
+| [`weather/`](weather/) | Météo et marée, version 1.7.0, modifiée à partir de l'extension Weather de Clean Your TV |
 | [`apks/`](apks/) | Les trois applications déjà compilées, utilisées par l'installateur |
 | [`tools/`](tools/) | Ce que lancent les fichiers `INSTALL`, `CHANGE-KEY` et `UNDO` |
 | [`tests/`](tests/) | Les essais de l'installateur, avec une fausse TV. GitHub les lance à chaque changement |
