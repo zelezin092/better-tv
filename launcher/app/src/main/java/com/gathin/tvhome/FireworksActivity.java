@@ -1,6 +1,7 @@
 package com.gathin.tvhome;
 
 import android.app.Activity;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -15,18 +16,20 @@ import android.widget.TextView;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
-/** Local change: fireworks set off with the remote, and the countdown to the new year (Virada), which sets them off itself. */
+/** Local change: fireworks set off with the remote, the aquarium whose fish OK feeds, and the countdown to the new year (Virada), which sets them off itself. */
 public final class FireworksActivity extends Activity {
     static final String VIRADA = "virada";
     /** The countdown now, as if midnight were near: to see it on any day, without touching the TV's clock. */
     static final String PREVIEW = "preview";
+    static final String AQUARIUM = "aquarium";
     private static final long HINT_MS = 5000, IDLE_MS = 120_000;
     private static final int PREVIEW_SECONDS = 15;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable idle = this::finish;
-    /** One or the other: the fireworks of the remote, or the countdown. */
+    /** One of the three: the fireworks of the remote, the aquarium, or the countdown. */
     private FireworksView sky;
+    private SaverView tank;
     private ViradaView virada;
     private boolean back;
 
@@ -51,11 +54,19 @@ public final class FireworksActivity extends Activity {
         } else {
             screen = new FrameLayout(this);
             screen.setBackgroundColor(0xFF000000);
-            sky = new FireworksView(this);
-            screen.addView(sky);
+            if (getIntent().getBooleanExtra(AQUARIUM, false)) {
+                Saver saver = new Saver(getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE), Saver.Scene.AQUARIUM);
+                tank = new SaverView(this);
+                tank.show(Saver.Scene.AQUARIUM, saver.colour, saver.speed);
+                tank.setForeground(new ColorDrawable(Math.round(255 * saver.shade(false)) << 24));   // the owner's brightness
+                screen.addView(tank);
+            } else {
+                sky = new FireworksView(this);
+                screen.addView(sky);
+            }
             TextView hint = ViradaView.text(this, 20, R.font.outfit_regular);
             hint.setTextColor(0xB3FFFFFF);
-            hint.setText(R.string.fireworks_hint);
+            hint.setText(tank != null ? R.string.aquarium_hint : R.string.fireworks_hint);
             hint.animate().alpha(0).setStartDelay(HINT_MS).setDuration(600);
             FrameLayout.LayoutParams low = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                     Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
@@ -71,6 +82,7 @@ public final class FireworksActivity extends Activity {
         super.onResume();
         if (virada != null) virada.start();
         else main.postDelayed(idle, IDLE_MS);
+        if (tank != null) tank.start();
     }
 
     @Override
@@ -78,6 +90,7 @@ public final class FireworksActivity extends Activity {
         super.onPause();
         main.removeCallbacksAndMessages(null);
         if (virada != null) virada.stop();
+        else if (tank != null) tank.stop();
         else sky.stop();
         finish();
     }
@@ -105,7 +118,8 @@ public final class FireworksActivity extends Activity {
 
     private boolean set(boolean first, Bursts.Kind kind, int side) {
         if (!first || virada != null) return true;
-        sky.launch(kind, side);
+        if (tank == null) sky.launch(kind, side);
+        else if (kind == Bursts.Kind.BIG) tank.feed(.2f + .6f * (float) Math.random());   // OK; the arrows only keep it open
         main.removeCallbacks(idle);
         main.postDelayed(idle, IDLE_MS);
         return true;

@@ -182,6 +182,10 @@
     <string name="saver_face_stacked">Apilado</string>
     <string name="saver_face_analogue">De agujas</string>
     <string name="saver_face_flip">De láminas</string>
+    <string name="saver_aquarium">Acuario</string>
+    <string name="aquarium_label">Dar de comer a los peces</string>
+    <string name="aquarium_help">OK echa comida y los peces vienen, en pantalla completa. Atrás sale.</string>
+    <string name="aquarium_hint">OK echa comida · Atrás sale</string>
     <string name="language_label">Idioma</string>
     <string name="language_help">Para la pantalla de inicio, el clima y el agente de voz. El agente también escucha y habla en este idioma.</string>
     <string name="language_tv">El mismo de la TV</string>

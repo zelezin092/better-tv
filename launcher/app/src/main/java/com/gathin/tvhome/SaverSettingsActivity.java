@@ -82,6 +82,8 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
                 i -> choices.edit().putInt(Saver.IDLE, Saver.MINUTES[i]).apply(), () -> minutes(Saver.minutes(choices, themesMinutes)));
         row(R.string.saver_try, 0, R.string.saver_try_help, null, () -> open(new Intent(this, ClockActivity.class)));
         row(R.string.fireworks_label, 0, R.string.fireworks_help, null, () -> open(new Intent(this, FireworksActivity.class)));
+        row(R.string.aquarium_label, 0, R.string.aquarium_help, null, () -> open(new Intent(this, FireworksActivity.class)
+                .putExtra(FireworksActivity.AQUARIUM, true)));
         toggle(R.string.virada_label, R.string.virada_help, () -> Virada.on(choices) ? 1 : 0,
                 () -> choices.edit().putBoolean(Virada.ON, !Virada.on(choices)).apply());
         row(R.string.virada_try, 0, R.string.virada_try_help, null, () -> open(new Intent(this, FireworksActivity.class)

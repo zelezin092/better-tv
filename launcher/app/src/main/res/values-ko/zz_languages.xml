@@ -182,6 +182,10 @@
     <string name="saver_face_stacked">위아래</string>
     <string name="saver_face_analogue">바늘 시계</string>
     <string name="saver_face_flip">플립</string>
+    <string name="saver_aquarium">수족관</string>
+    <string name="aquarium_label">물고기 먹이 주기</string>
+    <string name="aquarium_help">OK를 누르면 먹이가 떨어지고 물고기가 모입니다. 전체 화면입니다. 뒤로를 누르면 나갑니다.</string>
+    <string name="aquarium_hint">OK 먹이 주기 · 뒤로 나가기</string>
     <string name="language_label">언어</string>
     <string name="language_help">홈 화면, 날씨, 음성 도우미에 적용됩니다. 도우미도 이 언어로 듣고 말합니다.</string>
     <string name="language_tv">TV와 같게</string>

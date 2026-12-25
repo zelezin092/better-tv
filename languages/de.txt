@@ -484,6 +484,10 @@ Klassisch
 Gestapelt
 Analog
 Klappzahlen
+Aquarium
+Fische füttern
+OK streut Futter und die Fische kommen, im Vollbild. Zurück beendet.
+OK streut Futter · Zurück beendet
 Sprache
 Für Startbildschirm, Wetter und Sprachagent. Der Agent hört und spricht dann auch in dieser Sprache.
 Wie der Fernseher

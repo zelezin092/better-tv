@@ -182,6 +182,10 @@
     <string name="saver_face_stacked">Impilato</string>
     <string name="saver_face_analogue">A lancette</string>
     <string name="saver_face_flip">A palette</string>
+    <string name="saver_aquarium">Acquario</string>
+    <string name="aquarium_label">Dai da mangiare ai pesci</string>
+    <string name="aquarium_help">OK lascia cadere il cibo e i pesci arrivano, a schermo intero. Indietro per uscire.</string>
+    <string name="aquarium_hint">OK dà il cibo · Indietro per uscire</string>
     <string name="language_label">Lingua</string>
     <string name="language_help">Per la Home, il meteo e l\'agente vocale. L\'agente ascolta e parla anche in questa lingua.</string>
     <string name="language_tv">Come la TV</string>

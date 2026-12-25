@@ -87,6 +87,28 @@ public class SaverTest {
         assertEquals(Saver.Face.FLIP, saver(Saver.FACE, 9).face);
     }
 
+    /** Scenes are saved by their name: these are the ones people have, and none may be renamed or lost. */
+    @Test public void aSavedSceneIsStillTheSameOne() {
+        String[] names = {"WALLPAPER", "GLOW", "BLACK", "STARS", "AURORA", "FIREFLIES", "SNOW", "BUBBLES", "RAIN", "FIREWORKS", "AQUARIUM", "RECIFE",
+                "SAO_PAULO", "NEW_YORK", "TORONTO", "PARIS", "LONDON", "TOKYO"};
+        assertEquals(names.length, Saver.Scene.values().length);
+        for (String name : names) assertEquals(name, saver(Saver.SCENE, name).scene.name());
+        assertEquals(R.string.saver_aquarium, saver(Saver.SCENE, "AQUARIUM").scene.label);
+    }
+
+    /** Eleven scenes and the windows, each one time in twelve. */
+    @Test public void aSurpriseIsTheAquariumAsOftenAsAnyOther() {
+        Random random = new Random(3);
+        int rounds = 60_000, fish = 0, windows = 0;
+        for (int i = 0; i < rounds; i++) {
+            Saver.Scene s = Saver.surprise(random);
+            if (s.name().equals("AQUARIUM")) fish++;
+            if (s.window()) windows++;
+        }
+        assertEquals(1 / 12.0, fish / (double) rounds, .005);
+        assertEquals(1 / 12.0, windows / (double) rounds, .005);
+    }
+
     @Test public void theNightIsDimWhateverTheBrightness() {
         float[] day = {.6f, .4f, .2f, 0}, night = {.8f, .8f, .8f, .8f};
         for (int i = 0; i < Saver.LIGHTS.length; i++) {

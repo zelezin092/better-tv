@@ -484,6 +484,10 @@ Clásico
 Apilado
 De agujas
 De láminas
+Acuario
+Dar de comer a los peces
+OK echa comida y los peces vienen, en pantalla completa. Atrás sale.
+OK echa comida · Atrás sale
 Idioma
 Para la pantalla de inicio, el clima y el agente de voz. El agente también escucha y habla en este idioma.
 El mismo de la TV

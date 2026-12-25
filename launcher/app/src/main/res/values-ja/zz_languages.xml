@@ -182,6 +182,10 @@
     <string name="saver_face_stacked">縦並び</string>
     <string name="saver_face_analogue">アナログ</string>
     <string name="saver_face_flip">パタパタ</string>
+    <string name="saver_aquarium">水族館</string>
+    <string name="aquarium_label">魚にえさをやる</string>
+    <string name="aquarium_help">OKでえさを落とすと、魚が集まります。全画面です。戻るで終了します。</string>
+    <string name="aquarium_hint">OKでえさ · 戻るで終了</string>
     <string name="language_label">言語</string>
     <string name="language_help">ホーム画面、天気、音声アシスタントの言語です。アシスタントもこの言語で聞いて話します。</string>
     <string name="language_tv">テレビと同じ</string>

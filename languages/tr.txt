@@ -484,6 +484,10 @@ Klasik
 Alt alta
 Akrepli
 Yapraklı
+Akvaryum
+Balıkları besle
+OK yem atar ve balıklar gelir, tam ekranda. Geri: çıkış.
+OK yem atar · Geri: çıkış
 Dil
 Ana ekran, hava durumu ve sesli asistan için. Asistan da bu dilde dinler ve konuşur.
 TV ile aynı

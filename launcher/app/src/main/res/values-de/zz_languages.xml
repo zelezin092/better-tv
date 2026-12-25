@@ -182,6 +182,10 @@
     <string name="saver_face_stacked">Gestapelt</string>
     <string name="saver_face_analogue">Analog</string>
     <string name="saver_face_flip">Klappzahlen</string>
+    <string name="saver_aquarium">Aquarium</string>
+    <string name="aquarium_label">Fische füttern</string>
+    <string name="aquarium_help">OK streut Futter und die Fische kommen, im Vollbild. Zurück beendet.</string>
+    <string name="aquarium_hint">OK streut Futter · Zurück beendet</string>
     <string name="language_label">Sprache</string>
     <string name="language_help">Für Startbildschirm, Wetter und Sprachagent. Der Agent hört und spricht dann auch in dieser Sprache.</string>
     <string name="language_tv">Wie der Fernseher</string>

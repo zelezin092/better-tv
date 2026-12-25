@@ -484,6 +484,10 @@ Classico
 Impilato
 A lancette
 A palette
+Acquario
+Dai da mangiare ai pesci
+OK lascia cadere il cibo e i pesci arrivano, a schermo intero. Indietro per uscire.
+OK dà il cibo · Indietro per uscire
 Lingua
 Per la Home, il meteo e l'agente vocale. L'agente ascolta e parla anche in questa lingua.
 Come la TV

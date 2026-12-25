@@ -182,6 +182,10 @@
     <string name="saver_face_stacked">Alt alta</string>
     <string name="saver_face_analogue">Akrepli</string>
     <string name="saver_face_flip">Yapraklı</string>
+    <string name="saver_aquarium">Akvaryum</string>
+    <string name="aquarium_label">Balıkları besle</string>
+    <string name="aquarium_help">OK yem atar ve balıklar gelir, tam ekranda. Geri: çıkış.</string>
+    <string name="aquarium_hint">OK yem atar · Geri: çıkış</string>
     <string name="language_label">Dil</string>
     <string name="language_help">Ana ekran, hava durumu ve sesli asistan için. Asistan da bu dilde dinler ve konuşur.</string>
     <string name="language_tv">TV ile aynı</string>

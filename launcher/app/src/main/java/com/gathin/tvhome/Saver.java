@@ -32,7 +32,9 @@ final class Saver {
         WALLPAPER(R.string.saver_wallpaper, false), GLOW(R.string.saver_glow, false), BLACK(R.string.saver_black, false),
         STARS(R.string.saver_stars, true), AURORA(R.string.saver_aurora, true), FIREFLIES(R.string.saver_fireflies, true),
         SNOW(R.string.saver_snow, true), BUBBLES(R.string.saver_bubbles, true), RAIN(R.string.saver_rain, true),
-        FIREWORKS(R.string.saver_fireworks, true), RECIFE(R.string.saver_recife, true),
+        FIREWORKS(R.string.saver_fireworks, true), AQUARIUM(R.string.saver_aquarium, true),
+        /** The windows are the last ones, from here on (surprise). */
+        RECIFE(R.string.saver_recife, true),
         SAO_PAULO(Skyline.Town.SAO_PAULO), NEW_YORK(Skyline.Town.NEW_YORK), TORONTO(Skyline.Town.TORONTO), PARIS(Skyline.Town.PARIS),
         LONDON(Skyline.Town.LONDON), TOKYO(Skyline.Town.TOKYO);
 

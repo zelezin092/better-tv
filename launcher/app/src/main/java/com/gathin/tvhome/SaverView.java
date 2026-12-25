@@ -36,6 +36,7 @@ final class SaverView extends View implements Choreographer.FrameCallback {
     private final Bitmap sprite = sprite();
     /** Only once its scene was chosen. */
     private River river;
+    private Aquarium aquarium;
     private PorterDuffColorFilter[] tints = {};
     private Saver.Scene scene = Saver.Scene.BLACK;
     private int colour;
@@ -87,9 +88,17 @@ final class SaverView extends View implements Choreographer.FrameCallback {
         for (int i = 0; i < own.length; i++) tints[i] = new PorterDuffColorFilter(own[i], PorterDuff.Mode.SRC_IN);
         if (scene.window()) river().look(colour, scene.town);
         else if (river != null && !river.example) river = null;   // its houses are 3 MB, for nothing until the next window
+        if (scene != Saver.Scene.AQUARIUM) aquarium = null;   // nor its pictures
+        else {
+            if (aquarium == null) aquarium = new Aquarium(sprite);
+            aquarium.look(colour);
+        }
         invalidate();
         ask();
     }
+
+    /** Food for the fish, x from 0 to 1; only in the aquarium. */
+    void feed(float x) { if (aquarium != null) aquarium.feed(x); }
 
     void start() {
         if (running) return;
@@ -174,11 +183,12 @@ final class SaverView extends View implements Choreographer.FrameCallback {
             case BUBBLES: bubbles(canvas, w, h, u); break;
             case RAIN: rain(canvas, w, h, u); break;
             case FIREWORKS: fireworks(canvas, w, h, u); break;
-            case RECIFE: case SAO_PAULO: case NEW_YORK: case TORONTO: case PARIS: case LONDON: case TOKYO:
+            case AQUARIUM: case RECIFE: case SAO_PAULO: case NEW_YORK: case TORONTO: case PARIS: case LONDON: case TOKYO:
                 int right = Math.round(w * EDGE), down = Math.round(h * EDGE);
                 canvas.save();
                 canvas.translate(driftX(right) - right, driftY(down) - down);
-                river().draw(canvas, getWidth() + 2 * right, getHeight() + 2 * down, seconds, a, b, c, d);
+                if (scene == Saver.Scene.AQUARIUM) aquarium.draw(canvas, getWidth() + 2 * right, getHeight() + 2 * down, seconds);
+                else river().draw(canvas, getWidth() + 2 * right, getHeight() + 2 * down, seconds, a, b, c, d);
                 canvas.restore();
                 break;
             default:

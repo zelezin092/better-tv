@@ -182,6 +182,10 @@
     <string name="saver_face_stacked">Superposé</string>
     <string name="saver_face_analogue">À aiguilles</string>
     <string name="saver_face_flip">À volets</string>
+    <string name="saver_aquarium">Aquarium</string>
+    <string name="aquarium_label">Nourrir les poissons</string>
+    <string name="aquarium_help">OK lâche de la nourriture et les poissons viennent, en plein écran. Retour pour quitter.</string>
+    <string name="aquarium_hint">OK pour nourrir · Retour pour quitter</string>
     <string name="language_label">Langue</string>
     <string name="language_help">Pour l\'accueil, la météo et l\'agent vocal. L\'agent écoute et parle aussi dans cette langue.</string>
     <string name="language_tv">Comme la TV</string>

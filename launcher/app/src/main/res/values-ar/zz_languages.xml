@@ -182,6 +182,10 @@
     <string name="saver_face_stacked">فوق بعض</string>
     <string name="saver_face_analogue">بعقارب</string>
     <string name="saver_face_flip">بطاقات قلّابة</string>
+    <string name="saver_aquarium">حوض أسماك</string>
+    <string name="aquarium_label">أطعم الأسماك</string>
+    <string name="aquarium_help">زر OK يُسقط الطعام فتأتي الأسماك، بملء الشاشة. رجوع للخروج.</string>
+    <string name="aquarium_hint">OK يُسقط الطعام · رجوع للخروج</string>
     <string name="language_label">اللغة</string>
     <string name="language_help">للشاشة الرئيسية والطقس والمساعد الصوتي. يسمع المساعد ويتحدث بهذه اللغة أيضًا.</string>
     <string name="language_tv">مثل التلفاز</string>

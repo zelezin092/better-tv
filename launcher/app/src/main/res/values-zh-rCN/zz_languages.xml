@@ -182,6 +182,10 @@
     <string name="saver_face_stacked">上下排列</string>
     <string name="saver_face_analogue">指针</string>
     <string name="saver_face_flip">翻页</string>
+    <string name="saver_aquarium">水族箱</string>
+    <string name="aquarium_label">喂鱼</string>
+    <string name="aquarium_help">按 OK 投放鱼食，鱼儿就会游过来，全屏显示。按返回退出。</string>
+    <string name="aquarium_hint">OK 投食 · 返回退出</string>
     <string name="language_label">语言</string>
     <string name="language_help">用于主屏幕、天气和语音助手。助手也会用这种语言听和说。</string>
     <string name="language_tv">与电视相同</string>

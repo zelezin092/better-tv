@@ -349,6 +349,10 @@
     <string name="saver_face_stacked">Empilhado</string>
     <string name="saver_face_analogue">De ponteiros</string>
     <string name="saver_face_flip">De placas</string>
+    <string name="saver_aquarium">Aquário</string>
+    <string name="aquarium_label">Dar comida aos peixes</string>
+    <string name="aquarium_help">OK solta a comida e os peixes vêm, em tela cheia. Voltar sai.</string>
+    <string name="aquarium_hint">OK solta comida · Voltar sai</string>
     <string name="language_label">Idioma</string>
     <string name="language_help">Vale para a tela inicial, o clima e o agente de voz. O agente também passa a ouvir e falar nesse idioma.</string>
     <string name="language_tv">O mesmo da TV</string>

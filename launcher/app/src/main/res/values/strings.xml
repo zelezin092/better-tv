@@ -357,6 +357,10 @@
     <string name="saver_face_stacked">Stacked</string>
     <string name="saver_face_analogue">Analogue</string>
     <string name="saver_face_flip">Flip</string>
+    <string name="saver_aquarium">Aquarium</string>
+    <string name="aquarium_label">Feed the fish</string>
+    <string name="aquarium_help">OK drops food and the fish come, full screen. Back leaves.</string>
+    <string name="aquarium_hint">OK drops food · Back leaves</string>
     <string name="language_label">Language</string>
     <string name="language_help">For Home, the weather and the voice agent. The agent also listens and talks in this language.</string>
     <string name="language_tv">Same as the TV</string>
