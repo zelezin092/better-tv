@@ -25,6 +25,9 @@ El instalador no puede escribir en su propia carpeta. Mueve la carpeta del proye
 Another device answered at the address of the TV, so this stopped. Open it again and type the address that the TV shows now.
 Otro dispositivo respondió en la dirección de la TV, así que esto se detuvo. Ábrelo de nuevo y escribe la dirección que la TV muestra ahora.
 
+The TV answered something this installer does not understand, so it stopped. Show this text to whoever helps you: {0}
+La TV respondió algo que este instalador no entiende, así que se detuvo. Muestra este texto a quien te ayude: {0}
+
 The TV stopped answering halfway. Check that it is on and open this again: repeating it does no harm.
 La TV dejó de responder a mitad de camino. Comprueba que esté encendida y abre esto de nuevo: repetirlo no hace daño.
 

@@ -70,10 +70,19 @@ try_tv() {
     ask_tv "$1" && return 0
     adb disconnect "$tv" >/dev/null; adb connect "$tv" >/dev/null
     ask_tv 'getprop ro.serialno'
-    same=$(printf '%s' "$said" | tr -cd A-Za-z0-9); said=''
-    if [ -z "$same" ] || [ -z "$serial" ]; then return 1; fi
+    same=$(printf '%s' "$said" | tr -cd A-Za-z0-9)
+    if [ -z "$same" ] || [ -z "$serial" ]; then said=''; return 1; fi
+    case $said in *$'\n'*) if has "$said" "$serial"; then stop_strange; fi;; esac   # the same TV, with a warning around the number
     [ "$same" = "$serial" ] || stop_here 'Another device answered at the address of the TV, so this stopped. Open it again and type the address that the TV shows now.'
     ask_tv "$1"
+}
+# For an answer in $said that did come from the TV but has something else in it, such as a warning. Only for questions whose answer is no secret: the text is shown.
+stop_strange() {
+    [ -n "$said" ] || stop_lost
+    [ -n "$serial" ] && said=${said//"$serial"/***}
+    said=$(printf '%s' "$said" | awk 'NR > 1 { printf " / " } { printf "%s", $0 }' | tr -d '\000-\037')
+    [ ${#said} -gt 150 ] && said=${said:0:150}...
+    stop_here 'The TV answered something this installer does not understand, so it stopped. Show this text to whoever helps you: {0}' "$said"
 }
 stop_lost() { stop_here 'The TV stopped answering halfway. Check that it is on and open this again: repeating it does no harm.'; }
 # The same, for when nothing may go on without the answer.
@@ -81,7 +90,7 @@ on_tv() { try_tv "$1" || stop_lost; }
 # A setting of the TV. It may be empty, but it never has spaces: a sentence there is an error, not a value to keep or to write back.
 setting() {
     on_tv "settings get secure $1"
-    case $said in *[[:space:]]*|*"'"*) stop_lost;; esac
+    case $said in *[[:space:]]*|*"'"*) stop_strange;; esac
 }
 # In $there: yes, no or, in any doubt, unknown. It is only "no" when the TV finds itself (android) and not the app.
 installed() {
@@ -243,13 +252,13 @@ connect_tv() {
     fi
     on_tv 'getprop ro.serialno'; serial=$(printf '%s' "$said" | tr -cd A-Za-z0-9)
     on_tv 'getprop ro.build.version.sdk'; sdk=$said
-    case $sdk in ''|*[!0-9]*) stop_lost;; esac
+    case $sdk in ''|*[!0-9]*) stop_strange;; esac
     on_tv 'getprop ro.product.model'; model=$said
     on_tv 'getprop ro.build.version.release'
     before=$data/before-$serial.txt
     ok 'Connected: {0}, Android {1}' "$model" "$said"
     on_tv 'pm list features'; features=$said
-    has "$features" feature: || stop_lost   # without the list, a phone would not be recognized
+    has "$features" feature: || stop_strange   # without the list, a phone would not be recognized
     fire=''; has "$features" amazon.hardware.fire_tv && fire=1   # what the device says counts, not the answer
     if [ -z "$fire" ] && ! has "$features" android.software.leanback; then
         # Some boxes use plain Android. A phone gives itself away by its telephony.

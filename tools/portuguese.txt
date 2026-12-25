@@ -25,6 +25,9 @@ O instalador não consegue gravar na própria pasta. Mude a pasta do projeto par
 Another device answered at the address of the TV, so this stopped. Open it again and type the address that the TV shows now.
 Outro aparelho respondeu no endereço da TV, então parei aqui. Abra de novo e digite o endereço que a TV mostra agora.
 
+The TV answered something this installer does not understand, so it stopped. Show this text to whoever helps you: {0}
+A TV respondeu algo que este instalador não entende, então parei aqui. Mostre este texto a quem for ajudar você: {0}
+
 The TV stopped answering halfway. Check that it is on and open this again: repeating it does no harm.
 A TV parou de responder no meio. Confira se ela está ligada e abra isto de novo: repetir não estraga nada.
 

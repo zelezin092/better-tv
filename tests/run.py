@@ -28,6 +28,7 @@ RSA = {'rsa_n': hex(P * Q), 'rsa_d': hex(pow(65537, -1, (P - 1) * (Q - 1)))}
 CODE = ['1', '127.0.0.1:37123', '123456']   # wireless debugging
 CABLE = ['2', '127.0.0.1']                  # plain network debugging
 
+WARNING = 'WARNING: linker: /system/lib/libtest.so has text relocations. ' + 'x' * 150 + ' the end of it'
 HELPER = {'enabled_accessibility_services': 'a.b/.C', 'assistant': OLD_VOICE}
 OURS = {'before': STOCK, 'home': LAUNCHER + '/.MainActivity', 'apps': [LAUNCHER, ASSISTANT, WEATHER]}
 
@@ -98,6 +99,15 @@ CASES = {
     'undo keeps the copy when an app remains': ('undo', 'pt', {**OURS, 'stuck': WEATHER}, ['s', 'n', *CABLE, 's', 's'], 'Depuração desligada', lambda s: s['apps'] == [WEATHER] and s['kept']),
     'the TV sleeps before the list of home screens': ('undo', 'es', {**OURS, 'drops': 'query-activities', 'asleep': 99}, ['s', 'n', *CABLE, 's'], 'La TV dejó de responder', lambda s: len(s['apps']) == 3 and s['kept'] and 'La pantalla original' not in s['screen']),
     'a data folder where files cannot be made': ('setup', 'es', {'no_file': True}, [], 'No se cambió nada', lambda s: 'escribir en su propia carpeta' in s['screen']),
+    'a TV that warns with every answer': ('setup', 'pt', {'warns': WARNING}, ['n', *CABLE], 'não entende', lambda s: not s['apps'] and not s['kept'] and 'WARNING: linker' in s['screen'] and 'the end of it' not in s['screen']
+        and 'parou de responder' not in s['screen']),
+    'a TV that warns after the connection drops': ('setup', 'en', {'drops': 'CHAVE', 'then_warns': WARNING[:60]}, ['n', *CABLE, 'y', 'n', 'n', 'y', '1', KEY], 'does not understand',
+        lambda s: 'key' not in s and 'WARNING: linker' in s['screen'] and 'TEST01' not in s['screen'] and '***' in s['screen'].split('does not understand')[1] and 'Another device' not in s['screen']),
+    'undo on a TV that begins to warn': ('undo', 'es', {**OURS, 'settings': HELPER, 'drops': 'get secure enabled', 'then_warns': WARNING}, ['s', 'n', *CABLE, 's'], 'no entiende', lambda s: s['settings'] == HELPER and s['kept']),
+    'change the key when the TV does not say if the assistant is there': ('key', 'fr', {'apps': [ASSISTANT], 'pm_silent': True}, ['n', *CABLE, 'o'], 'La TV a cessé de répondre', lambda s: 'key' not in s),
+    **{f'the connection is lost while an app is installed: {says}': ('setup', 'es', {'install_lost': says}, ['n', *CABLE, 's'], 'La TV dejó de responder', lambda s: s['home'] == STOCK)
+       for says in ("adb.exe: device '127.0.0.1:5555' not found", 'adb: device offline', 'Performing Streamed Install\nadb: connect error for write: closed')},
+    'a refusal that speaks of closed stays a refusal': ('setup', 'en', {'install_answer': 'INSTALL_FAILED_INTERNAL_ERROR: Session: closed\n'}, ['n', *CABLE, 'y'], 'The TV refused the Weather app', lambda s: 'stopped answering' not in s['screen']),
     'undo, no': ('undo', 'pt', {}, ['n'], 'Nada foi mudado', lambda s: True),
 }
 # Installs and undoes on the same TV: it must end as it began.

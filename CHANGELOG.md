@@ -1,5 +1,12 @@
 # Changes
 
+## 1.1.1 (not released yet)
+
+**Fixed**
+- Installer: on a TV that adds a warning to every answer, it said that the TV stopped answering. It still stops, but now shows what the TV said.
+- `CHANGE-KEY`: it said that the assistant was not on the TV when the TV had not answered.
+- Installer: a connection lost while an app was being installed looked like a refusal by the TV.
+
 ## 1.1.0 (December 2026: home screen 4.6.0, assistant 4.6.0, weather 1.6.0)
 
 **New**
