@@ -68,7 +68,8 @@ public class PhotosTest {
         };
         assertFalse(Photos.keep(endless, dir, sum(FILE), SMALL));
         assertTrue(read[0] <= Photos.MAX_BYTES + (1 << 20));
-        assertTrue(inFolder().isEmpty());
+        // Not inFolder: Windows may still hold a file this big, that has just been written, when it is to be deleted. halfAFile... sees to that.
+        assertTrue(Photos.list(dir).isEmpty());
     }
 
     @Test public void aSenderThatGoesSilentDoesNotHoldTheTurn() throws Exception {
