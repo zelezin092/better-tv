@@ -3,11 +3,13 @@
 . "$(dirname "$0")/common.sh"
 echo
 say 'This removes the new home screen, the weather and the assistant, and brings back the previous screen and assistant.'
-say "These apps' key, notes and settings leave the TV too. Your other apps do not change."
+say 'The key, the notes, the photos you sent and the settings of these apps leave the TV too. Your other apps do not change.'
 yes 'Go on?' || stop_here 'Nothing was changed.'
 prepare_adb
 connect_tv
 title 'Undo'
+# First of all the person's photos, even if the home screen has to stay; and one that was left on its way (photos.sh).
+on_tv "content delete --uri content://$LAUNCHER.theme/photos; rm -rf /data/local/tmp/better-tv"
 # What it was before, or nothing when it was not kept or was already one of these apps.
 kept() {
     local was=''

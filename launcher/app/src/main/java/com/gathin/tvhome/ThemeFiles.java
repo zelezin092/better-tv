@@ -32,6 +32,16 @@ final class ThemeFiles {
         return segments != null && segments.size() == 1 && WALLPAPERS.equals(segments.get(0));
     }
 
+    /** Local change: the one of the person's own pictures (Photos) that is meant, or null. */
+    static String photo(List<String> segments) {
+        return segments != null && segments.size() == 2 && Photos.FOLDER.equals(segments.get(0)) && Photos.id(segments.get(1)) ? segments.get(1) : null;
+    }
+
+    /** All of them. */
+    static boolean isPhotos(List<String> segments) {
+        return segments != null && segments.size() == 1 && Photos.FOLDER.equals(segments.get(0));
+    }
+
     static boolean collectionImage(String name) {
         return name != null && !name.startsWith(".") && IMAGE.matcher(name).matches();
     }

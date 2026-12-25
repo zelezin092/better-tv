@@ -1156,7 +1156,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // Something changed in Launcher settings: rebuild with it, however the settings were left. Only Back
         // delivered their RESULT_OK; Home (the remote's button) clears them off this task and the result comes
         // back cancelled, so a new wallpaper or layout waited for the next process start.
-        if (Config.settingsChanged(settingsRevision, settingsRevision())) {
+        // The same when the person's own pictures were chosen and the first one came, or the last one went (Photos).
+        if (Config.settingsChanged(settingsRevision, settingsRevision()) || wallpaperPlayer.photos() != Photos.inUse(this)) {
             recreate();
             return;
         }

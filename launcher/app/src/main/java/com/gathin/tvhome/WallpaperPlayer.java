@@ -63,11 +63,15 @@ final class WallpaperPlayer {
     private final String latitude, longitude;
     private LocalDate sunDay;
     private int[] sun;
+    /** Local change: where the person's own pictures are, when those are the ones that play (Photos), and Photos.changes() as last seen. */
+    private final File photos;
+    private int photosSeen = Photos.changes();
 
     WallpaperPlayer(Context context, FrameLayout root, Config config) {
         this.root = root;
         backgroundColor = config.backgroundColor;
         files = new ArrayList<>(config.wallpapers);
+        photos = Photos.are(files, Photos.dir(context)) ? Photos.dir(context) : null;
         interval = config.wallpaperRotationMinutes * 60_000L;
         bitmapConfig = config.wallpaperTrueColor ? Bitmap.Config.ARGB_8888 : Bitmap.Config.RGB_565;
         // The dim is painted into the picture (decode), so no full-screen shade layer is drawn on every frame.
@@ -130,6 +134,18 @@ final class WallpaperPlayer {
         }
     }
 
+    /** Local change: whether these are the person's own pictures. */
+    boolean photos() { return photos != null; }
+
+    /** Local change: some came from the computer, or were taken off the TV from there. The one on screen may be among those. */
+    private void readPhotosAgain() {
+        if (photos == null || photosSeen == Photos.changes()) return;
+        photosSeen = Photos.changes();
+        files.clear();
+        files.addAll(Photos.list(photos));
+        if (files.isEmpty()) releaseForMemoryPressure();
+    }
+
     void start() {
         active = true;
         update();
@@ -168,7 +184,9 @@ final class WallpaperPlayer {
     }
 
     void update() {
-        if (!active || closed || loading || files.isEmpty()) return;
+        if (!active || closed || loading) return;
+        readPhotosAgain();
+        if (files.isEmpty()) return;
         String previous = preferences.getString("image", "");
         // A picture outside the time of day's group (the group changed) is replaced at once, not after the interval.
         List<File> playable = playable();
@@ -190,7 +208,7 @@ final class WallpaperPlayer {
                 }
                 if (bitmap == null) {
                     files.remove(next);
-                    Log.w("TvHome.Wallpaper", "Skipping unreadable image: " + next.getName());
+                    Log.w("TvHome.Wallpaper", "Skipping unreadable image: " + (photos == null ? next.getName() : "a photo"));
                     update();
                     return;
                 }

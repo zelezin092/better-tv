@@ -499,6 +499,11 @@ OK gioca ancora · Indietro per uscire
 Hai riempito tutto il campo!
 In pausa
 OK continua · Indietro per uscire
+Le mie foto
+Quello del tema cambia immagine secondo l'ora del giorno. Le mie foto sono solo le immagini che hai inviato dal computer.
+Immagini
+Le stesse della Home
+Nella scena Sfondo: le stesse della Home, o solo le immagini che hai inviato dal computer.
 Lingua
 Per la Home, il meteo e l'agente vocale. L'agente ascolta e parla anche in questa lingua.
 Come la TV

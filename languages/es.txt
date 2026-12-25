@@ -499,6 +499,11 @@ OK juega otra vez · Atrás sale
 ¡Llenaste todo el tablero!
 En pausa
 OK continúa · Atrás sale
+Mis fotos
+El del tema cambia la imagen según la hora del día. Mis fotos son solo las imágenes que enviaste desde la computadora.
+Imágenes
+Las mismas del inicio
+En la escena Fondo de pantalla: las mismas de la pantalla de inicio, o solo las imágenes que enviaste desde la computadora.
 Idioma
 Para la pantalla de inicio, el clima y el agente de voz. El agente también escucha y habla en este idioma.
 El mismo de la TV

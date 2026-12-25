@@ -363,6 +363,11 @@
     <string name="snake_full">Você encheu o tabuleiro!</string>
     <string name="snake_paused">Em pausa</string>
     <string name="snake_resume">OK continua · Voltar sai</string>
+    <string name="my_photos">Minhas fotos</string>
+    <string name="wallpaper_photos_help">O padrão do tema troca a imagem conforme a hora do dia. Minhas fotos são só as imagens que você enviou pelo computador.</string>
+    <string name="saver_pictures">Imagens</string>
+    <string name="saver_pictures_home">As mesmas da tela inicial</string>
+    <string name="saver_pictures_help">Na cena Papel de parede: as mesmas da tela inicial, ou só as imagens que você enviou pelo computador.</string>
     <string name="language_label">Idioma</string>
     <string name="language_help">Vale para a tela inicial, o clima e o agente de voz. O agente também passa a ouvir e falar nesse idioma.</string>
     <string name="language_tv">O mesmo da TV</string>

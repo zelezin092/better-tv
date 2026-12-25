@@ -196,6 +196,11 @@
     <string name="snake_full">Das ganze Feld ist voll!</string>
     <string name="snake_paused">Pausiert</string>
     <string name="snake_resume">OK setzt fort · Zurück beendet</string>
+    <string name="my_photos">Meine Fotos</string>
+    <string name="wallpaper_photos_help">Der des Themes wechselt das Bild mit der Tageszeit. Meine Fotos sind nur die Bilder, die du vom Computer gesendet hast.</string>
+    <string name="saver_pictures">Bilder</string>
+    <string name="saver_pictures_home">Wie auf dem Startbildschirm</string>
+    <string name="saver_pictures_help">In der Szene Hintergrundbild: wie auf dem Startbildschirm oder nur die Bilder, die du vom Computer gesendet hast.</string>
     <string name="language_label">Sprache</string>
     <string name="language_help">Für Startbildschirm, Wetter und Sprachagent. Der Agent hört und spricht dann auch in dieser Sprache.</string>
     <string name="language_tv">Wie der Fernseher</string>

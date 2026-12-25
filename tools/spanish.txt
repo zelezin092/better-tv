@@ -403,8 +403,8 @@ Listo
 This removes the new home screen, the weather and the assistant, and brings back the previous screen and assistant.
 Esto quita la pantalla de inicio nueva, el tiempo y el asistente, y devuelve la pantalla y el asistente de antes.
 
-These apps' key, notes and settings leave the TV too. Your other apps do not change.
-La clave, las notas y los ajustes de estas apps también se van de la TV. Tus otras apps no cambian.
+The key, the notes, the photos you sent and the settings of these apps leave the TV too. Your other apps do not change.
+La clave, las notas, las fotos que enviaste y los ajustes de estas apps también se van de la TV. Tus otras apps no cambian.
 
 Go on?
 ¿Continuar?
@@ -459,3 +459,54 @@ Este ordenador no tiene "{0}", que hace falta aquí. Instálalo y abre esto de n
 
 Google has no "platform-tools" for this kind of processor. Install the "adb" package of your system and open this again.
 Google no tiene "platform-tools" para este tipo de procesador. Instala el paquete "adb" de tu sistema y abre esto de nuevo.
+
+This sends your own pictures to the TV, for the wallpaper and the screensaver.
+Esto envía tus propias imágenes a la TV, para el fondo de pantalla y el protector de pantalla.
+
+They go from this computer to the TV and nowhere else. The TV keeps a copy of each one in the size of its screen, without the data on where and when it was taken.
+Van de este ordenador a la TV y a ningún otro sitio. La TV guarda una copia de cada una del tamaño de su pantalla, sin los datos de dónde y cuándo se hizo.
+
+Put your pictures (JPG, PNG, WEBP or HEIC) in this folder:
+Pon tus imágenes (JPG, PNG, WEBP o HEIC) en esta carpeta:
+
+Press Enter when they are there, or to only take photos off the TV
+Pulsa Enter cuando estén ahí, o para solo quitar fotos de la TV
+
+Your photos
+Tus fotos
+
+The new home screen is not on this TV yet. Open INSTALL.
+La nueva pantalla de inicio todavía no está en esta TV. Abre INSTALL.
+
+The home screen of this TV does not know about photos yet. Open INSTALL to update it, and then open this again.
+La pantalla de inicio de esta TV todavía no conoce las fotos. Abre INSTALL para actualizarla y después abre esto de nuevo.
+
+Pictures in the folder: {0}. Photos on the TV: {1}.
+Imágenes en la carpeta: {0}. Fotos en la TV: {1}.
+
+Files of other kinds, left alone: {0}
+Archivos de otros tipos, que no se tocan: {0}
+
+Files that could not be read on this computer: {0}. To be safe, no photo will be taken off the TV now.
+Archivos que no se pudieron leer en este ordenador: {0}. Por seguridad, ahora no se quitará ninguna foto de la TV.
+
+On the TV and no longer in the folder: {0}
+En la TV y ya no en la carpeta: {0}
+
+Take them off the TV?
+¿Quitarlas de la TV?
+
+Sending {0} of {1}
+Enviando {0} de {1}
+
+Pictures the TV could not open: {0}. They are broken, too big or of a kind it does not know. Saved again as JPG, they usually work.
+Imágenes que la TV no pudo abrir: {0}. Están dañadas, son demasiado grandes o de un tipo que no conoce. Guardadas de nuevo como JPG, suelen funcionar.
+
+The TV has no room for more photos. It takes up to {0}, and always keeps some space free.
+En la TV no caben más fotos. Admite hasta {0} y siempre deja algo de espacio libre.
+
+Photos on the TV: {0}
+Fotos en la TV: {0}
+
+To see them, on the TV: Launcher settings > Wallpaper > My photos. Only in the screensaver: Launcher settings > Screensaver > Pictures.
+Para verlas, en la TV: Ajustes del lanzador > Fondo > Mis fotos. Solo en el protector de pantalla: Ajustes del lanzador > Protector de pantalla > Imágenes.

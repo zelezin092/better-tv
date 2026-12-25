@@ -3,7 +3,7 @@
 Without arguments it tests the installer of the system it runs on: the .ps1 on Windows, the .sh on Mac and Linux.
 Any other word picks the cases that have it in the name: python tests/run.py sh "Fire OS"
 """
-import json, os, random, re, shutil, subprocess, sys, tempfile, zipfile
+import contextlib, hashlib, json, os, random, re, shutil, subprocess, sys, tempfile, zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,6 +37,23 @@ THEME = ['config.json'] + sorted('wallpapers/' + f for f in os.listdir(os.path.j
 # How a talk with the TV may end about debugging: the person is told exactly one of these.
 ENDS = ('Debugging is off.', 'It was left on. To turn it off: Developer options, on the TV.', 'The TV still answers. Turn debugging off on the TV, in Developer options, and restart it.',
         'It was not possible to confirm that debugging is off. Look on the TV, in Developer options.', 'Debugging may still be on. To turn it off: Developer options, on the TV.')
+
+# The folder of the person's photos: names as they come from phones and people, and what is in the files. BAD is one that the TV cannot open.
+ODD = {'IMG 0001.jpg': b'1', 'praia é açaí.JPG': b'2', '\U0001F384 natal.png': b'3', "it's 100% & [1].webp": b'4', 'trip/IMG 0001.jpg': b'5', 'trip/copy of the first.jpeg': b'1',
+       'IMG_7.HEIC': b'6', 'half of it.jpg': b'BAD', 'clip.mov': b'm', '._IMG 0001.jpg': b'x', '.thumbnails/tiny.jpg': b'y'}
+
+
+def sums(*data):
+    return sorted(hashlib.sha256(d).hexdigest() for d in data)
+
+
+HERE_ALREADY = {'apps': [LAUNCHER], 'settings': HELPER}
+
+
+def untouched(s, *data):
+    """These are the photos on the TV, and nothing else of the home screen changed."""
+    return sorted(s['photos']) == sums(*data) and not s['theme'] and {k: v for k, v in s['settings'].items() if not k.startswith('adb_')} == HELPER and s['home'] == STOCK
+
 
 # name: (script, language, what the TV is like, the answers, a text of the end, what must be true of the TV afterwards)
 # "leftover" is the list of the theme's files that an earlier time left on the PC, "locked" makes it read-only, and s['listed'] is whether there is one at the end.
@@ -136,6 +153,28 @@ CASES = {
     'giving up between the code and the address': ('setup', 'pt', {}, ['n', *CODE, LEAVES], 'A depuração pode ainda estar ligada', lambda s: not s['apps']),
     'giving up before the code': ('setup', 'es', {}, ['n', '1', LEAVES], 'Deja esa pantalla abierta', lambda s: not s['apps']),
     'a refusal that speaks of closed stays a refusal': ('setup', 'en', {'install_answer': 'INSTALL_FAILED_INTERNAL_ERROR: Session: closed\n'}, ['n', *CABLE, 'y'], 'The TV refused the Weather app', lambda s: 'stopped answering' not in s['screen']),
+    'photos, the first time': ('photos', 'en', {**HERE_ALREADY, 'pictures': ODD}, ['n', *CABLE, 'y', 'y'], 'Debugging is off.',
+        lambda s: untouched(s, b'1', b'2', b'3', b'4', b'5', b'6') and all(t in s['screen'] for t in ('Pictures in the folder: 7. Photos on the TV: 0.', 'left alone: 1', 'could not open: 1.', '[OK] Photos on the TV: 6', 'Sending 7 of 7', 'My photos'))),
+    'photos, the folder is made and waits for them': ('photos', 'pt', {**HERE_ALREADY}, ['', 'n', *CABLE, 's', 's'], '[OK] Fotos na TV: 0', lambda s: untouched(s) and s['folder'] and 'Coloque as suas imagens' in s['screen'] and 'Enviando' not in s['screen']
+        and 'Minhas fotos' not in s['screen']),
+    'photos, no home screen': ('photos', 'es', {'pictures': {'a.jpg': b'1'}}, ['n', *CABLE, 's'], 'La nueva pantalla de inicio todavía no está en esta TV', lambda s: not s['pushes']),
+    'photos, an old home screen': ('photos', 'fr', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1'}, 'photos': None}, ['n', *CABLE, 'o'], 'ne connaît pas encore les photos', lambda s: not s['pushes'] and s['settings'] == HELPER),
+    'photos, some are gone from the folder': ('photos', 'es', {**HERE_ALREADY, 'pictures': {f'{i}.jpg': b'%d' % i for i in range(3)}, 'photos': sums(*(b'%d' % i for i in range(1, 25)))}, ['n', *CABLE, 's', 's', 's'], '[OK] Fotos en la TV: 3',
+        lambda s: untouched(s, b'0', b'1', b'2') and 'ya no en la carpeta: 22' in s['screen'] and s['pushes'] == [1]),
+    'photos, the ones that are gone may stay': ('photos', 'fr', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1'}, 'photos': sums(b'7', b'8')}, ['n', *CABLE, 'o', 'n', 'o'], '[OK] Photos sur la TV : 3', lambda s: untouched(s, b'1', b'7', b'8')),
+    'photos, all off the TV': ('photos', 'en', {**HERE_ALREADY, 'pictures': {}, 'photos': sums(b'7', b'8')}, ['', 'n', *CABLE, 'y', 'y', 'y'], '[OK] Photos on the TV: 0', lambda s: untouched(s) and 'My photos' not in s['screen']),
+    'photos, no room for all': ('photos', 'pt', {**HERE_ALREADY, 'pictures': {f'{i}.jpg': b'%d' % i for i in range(9)}, 'most': 4}, ['n', *CABLE, 's', 's'], '[OK] Fotos na TV: 4',
+        lambda s: len(s['photos']) == 4 and len(s['pushes']) == 5 and 'Não cabem mais fotos na TV' in s['screen'] and 'não conseguiu abrir' not in s['screen']),
+    'photos, the TV is full': ('photos', 'es', {**HERE_ALREADY, 'pictures': {'No sé.jpg': b'1'}, 'disk_full': True}, ['n', *CABLE, 's', 's'], '[OK] Fotos en la TV: 0', lambda s: untouched(s) and 'no caben más fotos' in s['screen']),
+    'photos, one that is too big is not sent': ('photos', 'fr', {**HERE_ALREADY, 'pictures': {'huge.png': (40 << 20) + 1, 'a.jpg': b'1'}}, ['n', *CABLE, 'o', 'o'], '[OK] Photos sur la TV : 1', lambda s: untouched(s, b'1') and s['pushes'] == [1] and "pas pu ouvrir : 1" in s['screen']),
+    'photos, one cannot be read on the computer': ('photos', 'en', {**HERE_ALREADY, 'pictures': {'taken by another app.jpg': b'7', 'a.jpg': b'1'}, 'held': 'taken by another app.jpg', 'photos': sums(b'7', b'8')}, ['n', *CABLE, 'y', 'y'], '[OK] Photos on the TV: 3',
+        lambda s: untouched(s, b'1', b'7', b'8') and 'could not be read on this computer: 1' in s['screen'] and 'no longer in the folder' not in s['screen']),
+    'photos, the connection drops and comes back': ('photos', 'pt', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1', 'b.jpg': b'2', 'c.jpg': b'3'}, 'drops': sums(b'2')[0]}, ['n', *CABLE, 's', 's'], '[OK] Fotos na TV: 3', lambda s: untouched(s, b'1', b'2', b'3')),
+    'photos, the connection drops while one is on its way': ('photos', 'fr', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1', 'b.jpg': b'2'}, 'drops': 'b.jpg'}, ['n', *CABLE, 'o', 'o'], '[OK] Photos sur la TV : 2', lambda s: untouched(s, b'1', b'2')),
+    'photos, the connection is lost halfway': ('photos', 'es', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1', 'b.jpg': b'2'}, 'drops': sums(b'2')[0], 'asleep': 99}, ['n', *CABLE, 's'], 'La TV dejó de responder', lambda s: 'Fotos en la TV: 2' not in s['screen'] and '[OK] Fotos' not in s['screen']),
+    'photos, the TV sleeps before the last count': ('photos', 'en', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1'}, 'after': 'content write', 'drops': 'content query', 'asleep': 99}, ['n', *CABLE, 'y'], 'The TV stopped answering', lambda s: '[OK] Photos' not in s['screen']),
+    'photos, a folder that cannot be made': ('photos', 'pt', {'pictures': None}, [], 'gravar na própria pasta', lambda s: not s['pushes']),
+    'undo takes the photos too': ('undo', 'es', {**OURS, 'no_stock': True, 'photos': sums(b'1', b'2'), 'box': 'x good'}, ['s', 'n', *CABLE, 's'], 'La pantalla original', lambda s: len(s['apps']) == 3 and not s['photos'] and s['box'] is None and 'las fotos que enviaste' in s['screen']),
     'undo, no': ('undo', 'pt', {}, ['n'], 'Nada foi mudado', lambda s: True),
 }
 # The same installer again, on the TV as the first time left it: (what changed on the TV, the answers, a text of the end, what must be true).
@@ -145,6 +184,10 @@ AGAIN = {
     'the answer of the home screen is lost, the look is wanted': ({'install_unheard': ''}, ['n', *CABLE, 's', 's', 'n', 'n', 'n', 's'], 'Mudou de ideia?', lambda s: sorted(s['theme']) == THEME),
     'the look is not wanted, and the pictures fail': ({'push_fails': False}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO',   # not asked again, and not forgotten
         lambda s: sorted(s['theme']) == THEME[1:] and 'To see one, choose it in "Launcher settings"' in s['screen'] and not s['listed']),
+    'photos, the first time': ({'pictures': {'other name.jpg': b'1', 'b.jpg': b'2', 'new.jpg': b'9'}, 'pushes': []}, ['n', *CABLE, 'y', 'y', 'y'], '[OK] Photos on the TV: 3',
+        lambda s: untouched(s, b'1', b'2', b'9') and 'no longer in the folder: 4' in s['screen'] and s['pushes'] == [1]),
+    'photos, the connection is lost halfway': ({'gone': 0, 'pushes': []}, ['n', *CABLE, 's', 's'], '[OK] Fotos en la TV: 2', lambda s: untouched(s, b'1', b'2')),
+    'photos, the folder is made and waits for them': ({'pictures': {'a.jpg': b'1'}}, ['n', *CABLE, 's', 's'], '[OK] Fotos na TV: 1', lambda s: untouched(s, b'1')),
     'android 11, Portuguese, network debugging, no key': ({}, ['n', *CABLE, 's', 'n', 'n', 'n', 's'], 'Mudou de ideia?', lambda s: sorted(s['theme']) == THEME),   # all there: nothing is sent or asked
 }
 # Installs and undoes on the same TV: it must end as it began.
@@ -154,6 +197,43 @@ ROUND_TRIP = ['android 13, English', 'Fire OS 8', 'other accessibility helpers s
 def bash():
     # On Windows, plain "bash" may be the one of WSL.
     return r'C:\Program Files\Git\bin\bash.exe' if WINDOWS else os.environ.get('TEST_BASH', 'bash')
+
+
+def fill(kind, repo, pictures):
+    """Puts these in the folder of the person's photos, in place of what was there; a number is a file with nothing but that size."""
+    folder = os.path.join(repo, 'photos')
+    if pictures is None:
+        open(folder, 'w').close()   # a file where the folder should be
+        return
+    shutil.rmtree(folder, ignore_errors=True)
+    os.makedirs(folder)
+    for name, data in pictures.items():
+        if kind == 'sh' and WINDOWS:
+            name = re.sub(r"['\[\]]", '', name)   # as in prepare
+        file = os.path.join(folder, *name.split('/'))
+        os.makedirs(os.path.dirname(file), exist_ok=True)
+        with open(file, 'wb') as f:
+            f.truncate(data) if isinstance(data, int) else f.write(data)
+
+
+@contextlib.contextmanager
+def held(file):
+    """Another program has the file, and nobody else can read it."""
+    if not WINDOWS:
+        os.chmod(file, 0)
+        yield
+        return
+    import ctypes
+    from ctypes import wintypes
+    kernel = ctypes.WinDLL('kernel32')
+    kernel.CreateFileW.restype, kernel.CreateFileW.argtypes = wintypes.HANDLE, [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    handle = kernel.CreateFileW(file, 0x80000000, 0, None, 3, 0, None)   # to read, shared with nobody, only if it is there
+    assert handle not in (None, wintypes.HANDLE(-1).value)
+    try:
+        yield
+    finally:
+        kernel.CloseHandle(handle)
 
 
 def prepare(kind, place, tv):
@@ -169,7 +249,9 @@ def prepare(kind, place, tv):
         os.makedirs(target)
         for f in files:
             open(os.path.join(target, f), 'w').close()
-    state = {'kind': 'tv', 'sdk': 33, 'home': STOCK, 'apps': [], 'theme': [], 'unknown': [], 'settings': {'assistant': OLD_VOICE}, **RSA, **tv}
+    state = {'kind': 'tv', 'sdk': 33, 'home': STOCK, 'apps': [], 'theme': [], 'photos': [], 'box': None, 'pushes': [], 'unknown': [], 'settings': {'assistant': OLD_VOICE}, **RSA, **{k: v for k, v in tv.items() if k != 'pictures'}}
+    if 'pictures' in tv:
+        fill(kind, repo, tv['pictures'])
     with open(os.path.join(place, 'tv.json'), 'w', encoding='utf-8') as f:
         json.dump(state, f)
     fake = os.path.join(HERE, 'fake_tv.py')
@@ -232,18 +314,18 @@ def play(kind, place, repo, script, language, answers):
     download = os.path.join(place, 'download.zip')
     download = download if os.path.exists(download) else ''
     if kind == 'sh':
-        env.update(BETTER_TV_ADB=place.replace('\\', '/') + '/adb', MSYS2_ARG_CONV_EXCL='/data/local;content;am ;cmd ;settings ;rm ;pm ;getprop;input;true;echo', LC_ALL='C.UTF-8' if sys.platform != 'darwin' else 'en_US.UTF-8')
+        env.update(BETTER_TV_ADB=place.replace('\\', '/') + '/adb', MSYS2_ARG_CONV_EXCL='/data/local;content;am ;cmd ;settings ;rm ;mkdir;pm ;getprop;input;true;echo', LC_ALL='C.UTF-8' if sys.platform != 'darwin' else 'en_US.UTF-8')
         if download:
             del env['BETTER_TV_ADB']
             env.update(DOWNLOAD=download.replace('\\', '/'), BASH_ENV=place.replace('\\', '/') + '/path.sh')
-        name = 'undo' if script == 'undo' else 'setup'
+        name = script if script in ('undo', 'photos') else 'setup'
         command = [bash(), f'{repo}/tools/{name}.sh'.replace('\\', '/'), '--language=' + language] + (['--key-only'] if script == 'key' else [])
         r = subprocess.run(command, input=text.encode(), capture_output=True, env=env, timeout=150)
     else:
         file = os.path.join(place, 'answers.txt')
         with open(file, 'w', encoding='utf-8') as f:
             f.write(text)
-        name = 'undo' if script == 'undo' else 'setup'
+        name = script if script in ('undo', 'photos') else 'setup'
         command = ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', os.path.join(HERE, 'read_host.ps1'), '-Script', os.path.join(repo, 'tools', name + '.ps1'),
                    '-Answers', file, '-Language', language] + (['-Download', download] if download else ['-Adb', os.path.join(place, 'adb.cmd')]) + (['-KeyOnly'] if script == 'key' else []) + (['-Dead'] if json.load(open(env['FAKE_TV'], encoding='utf-8')).get('dies') else [])
         r = subprocess.run(command, capture_output=True, env=env, timeout=150)
@@ -253,6 +335,7 @@ def play(kind, place, repo, script, language, answers):
     with open(os.path.join(place, 'tv.json'), encoding='utf-8') as f:
         state = json.load(f)
     state['screen'] = output
+    state['folder'] = os.path.isdir(os.path.join(repo, 'photos'))
     state['listed'] = os.path.exists(os.path.join(repo, 'data', 'theme-TEST01.txt'))
     state['kept'] = os.path.isfile(os.path.join(repo, 'data', 'before-TEST01.' + ('txt' if kind == 'sh' else 'json')))
     return output, state
@@ -265,7 +348,7 @@ def texts(language):
     return dict(zip(lines[::2], lines[1::2]))
 
 
-def problems(output, state, language, end, right):
+def problems(output, state, language, end, right, pictures=None):
     if end not in output:
         yield f'the text "{end}" is missing'
     if not right(state):
@@ -280,6 +363,11 @@ def problems(output, state, language, end, right):
         yield 'questions and answers do not match'
     if KEY in output:
         yield 'the key appears on the screen'
+    if state['box'] is not None and not state.get('gone'):
+        yield 'a photo stayed on its way'
+    for name in {part for file in pictures or {} for part in re.split('[/.]', file) if len(part) > 3}:
+        if name in output:
+            yield f'the name of a photo appears on the screen: {name}'
     if re.search(r'line \d+:|unexpected|command not found', output):
         yield 'a script error'
     if language != 'en':
@@ -290,15 +378,19 @@ def check(kind, name):
     script, language, tv, answers, end, right = CASES[name]
     with tempfile.TemporaryDirectory() as place:
         repo = prepare(kind, place, tv)
-        output, state = play(kind, place, repo, script, language, answers)
-        found = list(problems(output, state, language, end, right))
+        with held(os.path.join(repo, 'photos', tv['held'])) if 'held' in tv else contextlib.nullcontext():
+            output, state = play(kind, place, repo, script, language, answers)
+        found = list(problems(output, state, language, end, right, tv.get('pictures')))
         if name in AGAIN and not found:
             changes, answers, end, right = AGAIN[name]
+            pictures = changes.get('pictures', tv.get('pictures'))
+            if pictures is not None:
+                fill(kind, repo, pictures)
             state['settings'].pop('adb_enabled', None)
             with open(os.path.join(place, 'tv.json'), 'w', encoding='utf-8') as f:
-                json.dump({**state, 'on': None, **changes}, f)
+                json.dump({**state, 'on': None, **changes, 'pictures': None}, f)
             output, state = play(kind, place, repo, script, language, answers)
-            found = [f'the second time: {f}' for f in problems(output, state, language, end, right)]
+            found = [f'the second time: {f}' for f in problems(output, state, language, end, right, pictures)]
         if name in ROUND_TRIP and not found:
             state['settings'].pop('adb_enabled', None)
             with open(os.path.join(place, 'tv.json'), 'w', encoding='utf-8') as f:
@@ -315,7 +407,7 @@ def check(kind, name):
 def check_texts():
     """Every sentence of both installers exists in every translation, with the same blanks."""
     used = set()
-    for f in ('common.ps1', 'setup.ps1', 'undo.ps1', 'common.sh', 'setup.sh', 'undo.sh'):
+    for f in ('common.ps1', 'setup.ps1', 'undo.ps1', 'photos.ps1', 'common.sh', 'setup.sh', 'undo.sh', 'photos.sh'):
         with open(os.path.join(ROOT, 'tools', f), encoding='utf-8-sig') as file:
             code = ''.join(line for line in file if not line.lstrip().startswith('#'))
         if f.endswith('.ps1'):

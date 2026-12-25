@@ -510,6 +510,11 @@ OK pour rejouer · Retour pour quitter
 Vous avez rempli tout le plateau !
 En pause
 OK pour continuer · Retour pour quitter
+Mes photos
+Celui du thème change l'image selon l'heure. Mes photos sont seulement les images envoyées depuis l'ordinateur.
+Images
+Les mêmes que l'accueil
+Dans la scène Fond d'écran : les mêmes que l'accueil, ou seulement les images envoyées depuis l'ordinateur.
 Langue
 Pour l'accueil, la météo et l'agent vocal. L'agent écoute et parle aussi dans cette langue.
 Comme la TV

@@ -131,7 +131,7 @@ public class LauncherSettingsActivity extends Activity {
             dockOpacity = DOCK_OPACITIES[i];
             choices.edit().putInt(Config.DOCK_OPACITY_KEY, dockOpacity).apply();
         }, () -> dockOpacity + "%");
-        row(R.string.wallpaper_label, 0, R.string.wallpaper_help, this::wallpaperLabel, this::showWallpaperPicker);
+        row(R.string.wallpaper_label, 0, Photos.any(this) ? R.string.wallpaper_photos_help : R.string.wallpaper_help, this::wallpaperLabel, this::showWallpaperPicker);
         if (!config.gameDay.isEmpty()) {
             row(R.string.panel_label, 0, R.string.panel_label_help,
                     () -> getString(choices.getBoolean(Panel.ON, true) ? R.string.panel_customize : R.string.off),
@@ -688,7 +688,8 @@ public class LauncherSettingsActivity extends Activity {
     private String wallpaperLabel() {
         String current = choices.getString(Config.WALLPAPER_CHOICE_KEY, null);
         return current == null ? getString(R.string.wallpaper_theme_default)
-                : "none".equals(current) ? getString(R.string.wallpaper_none) : shownName(current);
+                : "none".equals(current) ? getString(R.string.wallpaper_none)
+                : Photos.CHOICE.equals(current) ? getString(Photos.any(this) ? R.string.my_photos : R.string.wallpaper_theme_default) : shownName(current);
     }
 
     /** "04-aurora.jpg" reads "Aurora". */
@@ -718,19 +719,23 @@ public class LauncherSettingsActivity extends Activity {
         File single = dir == null ? null : new File(dir, Config.WALLPAPER_NAME);
         if (single != null && single.isFile()) images.add(0, single);
         String current = choices.getString(Config.WALLPAPER_CHOICE_KEY, null);
-        String[] names = new String[images.size() + 2];
-        names[0] = getString(R.string.wallpaper_theme_default);
-        int now = 0;
-        for (int i = 0; i < images.size(); i++) {
-            names[i + 1] = shownName(images.get(i).getName());
-            if (images.get(i).getName().equals(current)) now = i + 1;
+        // What is saved for each, null for the theme's: that, the person's own pictures when there are any, each picture, and none.
+        List<String> saved = new ArrayList<>(), names = new ArrayList<>();
+        saved.add(null);
+        names.add(getString(R.string.wallpaper_theme_default));
+        if (Photos.any(this)) {
+            saved.add(Photos.CHOICE);
+            names.add(getString(R.string.my_photos));
         }
-        names[names.length - 1] = getString(R.string.wallpaper_none);
-        if ("none".equals(current)) now = names.length - 1;
-        sheet(R.string.wallpaper_label, null, names, now, which -> {
+        for (File image : images) {
+            saved.add(image.getName());
+            names.add(shownName(image.getName()));
+        }
+        saved.add("none");
+        names.add(getString(R.string.wallpaper_none));
+        sheet(R.string.wallpaper_label, null, names.toArray(new String[0]), Math.max(0, saved.indexOf(current)), which -> {
             if (which == 0) choices.edit().remove(Config.WALLPAPER_CHOICE_KEY).apply();
-            else choices.edit().putString(Config.WALLPAPER_CHOICE_KEY,
-                    which == names.length - 1 ? "none" : images.get(which - 1).getName()).apply();
+            else choices.edit().putString(Config.WALLPAPER_CHOICE_KEY, saved.get(which)).apply();
             changed();
             refresh();
         });

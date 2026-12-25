@@ -371,6 +371,11 @@
     <string name="snake_full">You filled the whole board!</string>
     <string name="snake_paused">Paused</string>
     <string name="snake_resume">OK goes on · Back leaves</string>
+    <string name="my_photos">My photos</string>
+    <string name="wallpaper_photos_help">The theme default changes the picture with the time of day. My photos are only the pictures you sent from the computer.</string>
+    <string name="saver_pictures">Pictures</string>
+    <string name="saver_pictures_home">Same as Home</string>
+    <string name="saver_pictures_help">In the Wallpaper scene: the same as Home, or only the pictures you sent from the computer.</string>
     <string name="language_label">Language</string>
     <string name="language_help">For Home, the weather and the voice agent. The agent also listens and talks in this language.</string>
     <string name="language_tv">Same as the TV</string>

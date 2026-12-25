@@ -403,8 +403,8 @@ Terminé
 This removes the new home screen, the weather and the assistant, and brings back the previous screen and assistant.
 Ceci retire le nouvel écran d'accueil, la météo et l'assistant, et rétablit l'écran et l'assistant d'avant.
 
-These apps' key, notes and settings leave the TV too. Your other apps do not change.
-La clé, les notes et les réglages de ces applications quittent aussi la TV. Vos autres applications ne changent pas.
+The key, the notes, the photos you sent and the settings of these apps leave the TV too. Your other apps do not change.
+La clé, les notes, les photos envoyées et les réglages de ces applications quittent aussi la TV. Vos autres applications ne changent pas.
 
 Go on?
 Continuer ?
@@ -459,3 +459,54 @@ Cet ordinateur n'a pas « {0} », nécessaire ici. Installez-le et ouvrez ceci �
 
 Google has no "platform-tools" for this kind of processor. Install the "adb" package of your system and open this again.
 Google n'a pas de « platform-tools » pour ce type de processeur. Installez le paquet « adb » de votre système et ouvrez ceci à nouveau.
+
+This sends your own pictures to the TV, for the wallpaper and the screensaver.
+Ceci envoie vos propres images sur la TV, pour le fond d'écran et l'écran de veille.
+
+They go from this computer to the TV and nowhere else. The TV keeps a copy of each one in the size of its screen, without the data on where and when it was taken.
+Elles vont de cet ordinateur à la TV et nulle part ailleurs. La TV garde une copie de chacune à la taille de son écran, sans les données sur le lieu et la date de prise de vue.
+
+Put your pictures (JPG, PNG, WEBP or HEIC) in this folder:
+Mettez vos images (JPG, PNG, WEBP ou HEIC) dans ce dossier :
+
+Press Enter when they are there, or to only take photos off the TV
+Appuyez sur Entrée quand elles y sont, ou pour seulement retirer des photos de la TV
+
+Your photos
+Vos photos
+
+The new home screen is not on this TV yet. Open INSTALL.
+Le nouvel écran d'accueil n'est pas encore sur cette TV. Ouvrez INSTALL.
+
+The home screen of this TV does not know about photos yet. Open INSTALL to update it, and then open this again.
+L'écran d'accueil de cette TV ne connaît pas encore les photos. Ouvrez INSTALL pour le mettre à jour, puis ouvrez ceci à nouveau.
+
+Pictures in the folder: {0}. Photos on the TV: {1}.
+Images dans le dossier : {0}. Photos sur la TV : {1}.
+
+Files of other kinds, left alone: {0}
+Fichiers d'autres types, laissés de côté : {0}
+
+Files that could not be read on this computer: {0}. To be safe, no photo will be taken off the TV now.
+Fichiers qui n'ont pas pu être lus sur cet ordinateur : {0}. Par sécurité, aucune photo ne sera retirée de la TV cette fois.
+
+On the TV and no longer in the folder: {0}
+Sur la TV et plus dans le dossier : {0}
+
+Take them off the TV?
+Les retirer de la TV ?
+
+Sending {0} of {1}
+Envoi de {0} sur {1}
+
+Pictures the TV could not open: {0}. They are broken, too big or of a kind it does not know. Saved again as JPG, they usually work.
+Images que la TV n'a pas pu ouvrir : {0}. Elles sont abîmées, trop grandes ou d'un type qu'elle ne connaît pas. Enregistrées de nouveau en JPG, elles marchent en général.
+
+The TV has no room for more photos. It takes up to {0}, and always keeps some space free.
+La TV n'a plus de place pour d'autres photos. Elle en prend {0} au maximum et garde toujours un peu d'espace libre.
+
+Photos on the TV: {0}
+Photos sur la TV : {0}
+
+To see them, on the TV: Launcher settings > Wallpaper > My photos. Only in the screensaver: Launcher settings > Screensaver > Pictures.
+Pour les voir, sur la TV : Paramètres du lanceur > Fond d'écran > Mes photos. Seulement dans l'écran de veille : Paramètres du lanceur > Écran de veille > Images.

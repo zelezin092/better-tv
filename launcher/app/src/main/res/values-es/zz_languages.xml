@@ -196,6 +196,11 @@
     <string name="snake_full">¡Llenaste todo el tablero!</string>
     <string name="snake_paused">En pausa</string>
     <string name="snake_resume">OK continúa · Atrás sale</string>
+    <string name="my_photos">Mis fotos</string>
+    <string name="wallpaper_photos_help">El del tema cambia la imagen según la hora del día. Mis fotos son solo las imágenes que enviaste desde la computadora.</string>
+    <string name="saver_pictures">Imágenes</string>
+    <string name="saver_pictures_home">Las mismas del inicio</string>
+    <string name="saver_pictures_help">En la escena Fondo de pantalla: las mismas de la pantalla de inicio, o solo las imágenes que enviaste desde la computadora.</string>
     <string name="language_label">Idioma</string>
     <string name="language_help">Para la pantalla de inicio, el clima y el agente de voz. El agente también escucha y habla en este idioma.</string>
     <string name="language_tv">El mismo de la TV</string>

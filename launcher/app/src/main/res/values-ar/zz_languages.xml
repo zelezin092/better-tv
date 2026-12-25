@@ -196,6 +196,11 @@
     <string name="snake_full">لقد ملأت اللوحة كلها!</string>
     <string name="snake_paused">إيقاف مؤقت</string>
     <string name="snake_resume">OK للمتابعة · رجوع للخروج</string>
+    <string name="my_photos">صوري</string>
+    <string name="wallpaper_photos_help">خلفية السمة تغيّر الصورة حسب وقت اليوم. «صوري» هي فقط الصور التي أرسلتها من الكمبيوتر.</string>
+    <string name="saver_pictures">الصور</string>
+    <string name="saver_pictures_home">مثل الشاشة الرئيسية</string>
+    <string name="saver_pictures_help">في مشهد الخلفية: مثل الشاشة الرئيسية، أو فقط الصور التي أرسلتها من الكمبيوتر.</string>
     <string name="language_label">اللغة</string>
     <string name="language_help">للشاشة الرئيسية والطقس والمساعد الصوتي. يسمع المساعد ويتحدث بهذه اللغة أيضًا.</string>
     <string name="language_tv">مثل التلفاز</string>

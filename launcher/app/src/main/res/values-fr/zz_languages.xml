@@ -196,6 +196,11 @@
     <string name="snake_full">Vous avez rempli tout le plateau !</string>
     <string name="snake_paused">En pause</string>
     <string name="snake_resume">OK pour continuer · Retour pour quitter</string>
+    <string name="my_photos">Mes photos</string>
+    <string name="wallpaper_photos_help">Celui du thème change l\'image selon l\'heure. Mes photos sont seulement les images envoyées depuis l\'ordinateur.</string>
+    <string name="saver_pictures">Images</string>
+    <string name="saver_pictures_home">Les mêmes que l\'accueil</string>
+    <string name="saver_pictures_help">Dans la scène Fond d\'écran : les mêmes que l\'accueil, ou seulement les images envoyées depuis l\'ordinateur.</string>
     <string name="language_label">Langue</string>
     <string name="language_help">Pour l\'accueil, la météo et l\'agent vocal. L\'agent écoute et parle aussi dans cette langue.</string>
     <string name="language_tv">Comme la TV</string>

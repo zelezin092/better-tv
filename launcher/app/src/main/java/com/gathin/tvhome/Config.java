@@ -743,6 +743,16 @@ final class Config {
             wallpaper = chosen.isEmpty() ? null : chosen.get(0);
             wallpaperEnabled = !chosen.isEmpty();
         }
+        // Local change: or the person's own pictures (Photos), all of them at any hour. With none left, the theme decides again.
+        List<File> photos = Photos.chosen(wallpaperChoice, Photos.dir(ctx));
+        if (!photos.isEmpty()) {
+            wallpapers.clear();
+            wallpapers.addAll(photos);
+            wallpaper = photos.get(0);
+            wallpaperEnabled = true;
+            rotationMinutes = Photos.minutes(rotationMinutes);
+            wallpaperMoods = Collections.emptyMap();
+        }
         // A festive skin comes only from a theme; config.xml has no festival. seasonal_skin names one the same way
         // but launchers before it ignore the key, so a theme can carry it without older ones showing the diya skin.
         Festival festival = json == null ? Festival.NONE : Festival.parse(festivalName(json),

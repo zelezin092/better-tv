@@ -18,6 +18,7 @@ import android.widget.TextView;
 import java.io.File;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.function.IntFunction;
 
 /** Local change: the screensaver's scene, colours, clock and when it starts, with a live preview. */
@@ -32,7 +33,8 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
     private Saver.Scene themes = Saver.Scene.GLOW;
     private int themesMinutes;
     private String clockFormat;
-    private File wallpaper;
+    /** The picture of the wallpaper scene's example: Home's, or the first of the person's own (Photos). */
+    private File wallpaper, own, shown;
     private SaverView view;
     private ImageView picture;
     private View shade;
@@ -63,6 +65,11 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
             if (e.getAction() == KeyEvent.ACTION_DOWN) pickScene(Math.floorMod(sceneAt() + step(key), count));
             return true;
         });
+        List<File> photos = Photos.list(Photos.dir(this));
+        if (!photos.isEmpty()) {
+            own = photos.get(0);
+            list(R.string.saver_pictures, R.string.saver_pictures_help, Photos.SAVER, 0, new int[] {R.string.saver_pictures_home, R.string.my_photos});
+        }
         slider(R.string.saver_change, R.string.saver_change_help, Saver.CHANGES.length, () -> Saver.at(Saver.CHANGES, saver().change),
                 i -> choices.edit().putInt(Saver.CHANGE, Saver.CHANGES[i]).apply(), () -> saver().change == 0 ? getString(R.string.off) : minutes(saver().change)).room(R.string.off);
         list(R.string.saver_colour, R.string.saver_colour_help, Saver.COLOUR, 0, COLOURS);
@@ -201,12 +208,15 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
         view.show(s.surprise ? Saver.Scene.AURORA : s.scene, s.colour, s.speed);
         boolean photo = !s.surprise && s.scene == Saver.Scene.WALLPAPER;
         picture.setVisibility(photo ? View.VISIBLE : View.GONE);
-        if (photo && picture.getDrawable() == null && wallpaper != null) {
-            File from = wallpaper;
+        File from = own != null && choices.getInt(Photos.SAVER, 0) == 1 ? own : wallpaper;
+        if (photo && from != null && !from.equals(shown)) {
+            shown = from;
             int w = dp(290), h = dp(158);
             new Thread(() -> {
                 Bitmap b = ClockScene.decode(from, w, h, false);
-                if (b != null) runOnUiThread(() -> picture.setImageBitmap(b));
+                if (b != null) runOnUiThread(() -> {
+                    if (from.equals(shown)) picture.setImageBitmap(b);
+                });
             }, "saver-preview").start();
         }
         words.setVisibility(s.clock ? View.VISIBLE : View.GONE);

@@ -44,6 +44,23 @@ public class ThemeFilesTest {
         assertNull(ThemeFiles.path(Arrays.asList("wallpapers", "sub", "dusk.jpg")));
     }
 
+    @Test public void aPhotoHasOnlyItsSumForAName() {
+        String sum = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        assertEquals(sum, ThemeFiles.photo(Arrays.asList("photos", sum)));
+        assertNull(ThemeFiles.path(Arrays.asList("photos", sum)));   // never a file of the theme's folder
+        for (String name : new String[] {sum + ".jpg", sum.toUpperCase(java.util.Locale.ROOT), sum.substring(1), sum + "0", "..", "../" + sum, "", sum + "\n", "coming", "making"}) {
+            assertNull(name, ThemeFiles.photo(Arrays.asList("photos", name)));
+        }
+        assertNull(ThemeFiles.photo(Collections.singletonList(sum)));
+        assertNull(ThemeFiles.photo(Arrays.asList("wallpapers", sum)));
+        assertNull(ThemeFiles.photo(Arrays.asList("photos", "x", sum)));
+        assertNull(ThemeFiles.photo(null));
+        assertTrue(ThemeFiles.isPhotos(Collections.singletonList("photos")));
+        assertFalse(ThemeFiles.isPhotos(Arrays.asList("photos", sum)));
+        assertFalse(ThemeFiles.isPhotos(Collections.singletonList("wallpapers")));
+        assertNull(ThemeFiles.path(Collections.singletonList("photos")));
+    }
+
     @Test public void onlyTheBareFolderIsTheCollection() {
         assertTrue(ThemeFiles.isCollection(Collections.singletonList("wallpapers")));
         assertFalse(ThemeFiles.isCollection(Arrays.asList("wallpapers", "dusk.jpg")));

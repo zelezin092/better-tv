@@ -4,11 +4,13 @@ param([string]$Adb, [string]$Language)
 Run-Steps {
     Write-Host ''
     Say 'This removes the new home screen, the weather and the assistant, and brings back the previous screen and assistant.'
-    Say 'These apps'' key, notes and settings leave the TV too. Your other apps do not change.'
+    Say 'The key, the notes, the photos you sent and the settings of these apps leave the TV too. Your other apps do not change.'
     if (-not (Yes 'Go on?')) { Stop-Here 'Nothing was changed.' }
     Prepare-Adb $Adb
     Connect-Tv
     Title 'Undo'
+    # First of all the person's photos, even if the home screen has to stay; and one that was left on its way (photos.ps1).
+    Tv "content delete --uri content://$LAUNCHER.theme/photos; rm -rf /data/local/tmp/better-tv" | Out-Null
     $name = "^[^\s']+/[^\s']+`$"   # what the copy from before must look like to be written on the TV
     $before = if (Test-Path -LiteralPath (Before-File)) { Get-Content -Raw -Encoding UTF8 -LiteralPath (Before-File) | ConvertFrom-Json }
     $ours = "^($([regex]::Escape($LAUNCHER))|$([regex]::Escape($ASSISTANT))|$([regex]::Escape($WEATHER)))/"

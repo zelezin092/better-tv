@@ -196,6 +196,11 @@
     <string name="snake_full">盤面をすべて埋めました！</string>
     <string name="snake_paused">一時停止中</string>
     <string name="snake_resume">OKで再開 · 戻るで終了</string>
+    <string name="my_photos">マイフォト</string>
+    <string name="wallpaper_photos_help">テーマの壁紙は、時間帯によって変わります。マイフォトは、パソコンから送った画像だけです。</string>
+    <string name="saver_pictures">画像</string>
+    <string name="saver_pictures_home">ホーム画面と同じ</string>
+    <string name="saver_pictures_help">「壁紙」のシーンに出る画像です。ホーム画面と同じか、パソコンから送った画像だけにできます。</string>
     <string name="language_label">言語</string>
     <string name="language_help">ホーム画面、天気、音声アシスタントの言語です。アシスタントもこの言語で聞いて話します。</string>
     <string name="language_tv">テレビと同じ</string>

@@ -499,6 +499,11 @@ OK spielt noch einmal · Zurück beendet
 Das ganze Feld ist voll!
 Pausiert
 OK setzt fort · Zurück beendet
+Meine Fotos
+Der des Themes wechselt das Bild mit der Tageszeit. Meine Fotos sind nur die Bilder, die du vom Computer gesendet hast.
+Bilder
+Wie auf dem Startbildschirm
+In der Szene Hintergrundbild: wie auf dem Startbildschirm oder nur die Bilder, die du vom Computer gesendet hast.
 Sprache
 Für Startbildschirm, Wetter und Sprachagent. Der Agent hört und spricht dann auch in dieser Sprache.
 Wie der Fernseher

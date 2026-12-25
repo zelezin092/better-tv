@@ -196,6 +196,11 @@
     <string name="snake_full">Hai riempito tutto il campo!</string>
     <string name="snake_paused">In pausa</string>
     <string name="snake_resume">OK continua · Indietro per uscire</string>
+    <string name="my_photos">Le mie foto</string>
+    <string name="wallpaper_photos_help">Quello del tema cambia immagine secondo l\'ora del giorno. Le mie foto sono solo le immagini che hai inviato dal computer.</string>
+    <string name="saver_pictures">Immagini</string>
+    <string name="saver_pictures_home">Le stesse della Home</string>
+    <string name="saver_pictures_help">Nella scena Sfondo: le stesse della Home, o solo le immagini che hai inviato dal computer.</string>
     <string name="language_label">Lingua</string>
     <string name="language_help">Per la Home, il meteo e l\'agente vocale. L\'agente ascolta e parla anche in questa lingua.</string>
     <string name="language_tv">Come la TV</string>

@@ -196,6 +196,11 @@
     <string name="snake_full">Вы заполнили всё поле!</string>
     <string name="snake_paused">Пауза</string>
     <string name="snake_resume">OK — продолжить · Назад — выход</string>
+    <string name="my_photos">Мои фото</string>
+    <string name="wallpaper_photos_help">Обои темы меняются в зависимости от времени суток. «Мои фото» — только снимки, отправленные вами с компьютера.</string>
+    <string name="saver_pictures">Изображения</string>
+    <string name="saver_pictures_home">Как на главном экране</string>
+    <string name="saver_pictures_help">В сцене «Обои»: как на главном экране или только снимки, отправленные вами с компьютера.</string>
     <string name="language_label">Язык</string>
     <string name="language_help">Для главного экрана, погоды и голосового агента. Агент тоже будет слушать и говорить на этом языке.</string>
     <string name="language_tv">Как на телевизоре</string>

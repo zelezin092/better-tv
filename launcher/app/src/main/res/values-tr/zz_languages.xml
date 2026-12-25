@@ -196,6 +196,11 @@
     <string name="snake_full">Tüm alanı doldurdunuz!</string>
     <string name="snake_paused">Duraklatıldı</string>
     <string name="snake_resume">OK sürdürür · Geri: çıkış</string>
+    <string name="my_photos">Fotoğraflarım</string>
+    <string name="wallpaper_photos_help">Temanınki, resmi günün saatine göre değiştirir. Fotoğraflarım yalnızca bilgisayardan gönderdiğin resimlerdir.</string>
+    <string name="saver_pictures">Resimler</string>
+    <string name="saver_pictures_home">Ana ekranla aynı</string>
+    <string name="saver_pictures_help">Duvar kâğıdı sahnesinde: ana ekranla aynı ya da yalnızca bilgisayardan gönderdiğin resimler.</string>
     <string name="language_label">Dil</string>
     <string name="language_help">Ana ekran, hava durumu ve sesli asistan için. Asistan da bu dilde dinler ve konuşur.</string>
     <string name="language_tv">TV ile aynı</string>

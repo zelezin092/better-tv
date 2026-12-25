@@ -20,10 +20,48 @@ def oaep_open(box):
     return block[20:].lstrip(b'\0')[1:].decode()
 
 
+PHOTOS = 'content://com.gathin.tvhome.theme/photos'
+BOX = '/data/local/tmp/better-tv'
+
+
+def photos(c):
+    """The person's own photos, which the home screen keeps by the sum of the file that came. s['photos'] is None in a home screen that does not know them."""
+    known = 'com.gathin.tvhome' in s['apps'] and s['photos'] is not None
+    if c == f'rm -rf {BOX}':
+        s['box'] = None
+        return ''
+    if c == f'mkdir {BOX} && chmod 700 {BOX} && echo made':
+        if s['box'] is not None:
+            return f"mkdir: '{BOX}': File exists"
+        s['box'] = ''
+        return 'made'
+    if c == f'rm -f {BOX}/photo':
+        s['box'] = '' if s['box'] is not None else None
+        return ''
+    if c == f'content query --uri {PHOTOS}':
+        return '\n'.join(f'Row: {i} photo={p}' for i, p in enumerate(['ready'] + s['photos'])) if known else 'No result found.'
+    if m := re.match(rf'content delete --uri {PHOTOS}(?:/([0-9a-f]{{64}}))?$', c):
+        if known:
+            s['photos'] = [p for p in s['photos'] if m[1] and p != m[1]]
+        return ''
+    if m := re.match(rf'content write --uri {PHOTOS}/([0-9a-f]{{64}}) < {BOX}/photo$', c):
+        if not s['box']:
+            return f"/system/bin/sh: can't open {BOX}/photo: No such file or directory"
+        if len(s['photos']) >= s.get('most', 200):
+            return 'Error while accessing provider:com.gathin.tvhome.theme\njava.io.FileNotFoundException: no more room for photos\n\tat android.database.DatabaseUtils.readException'
+        # What did not arrive whole, or does not open, is dropped without a word: whoever sent it asks afterwards.
+        came, opens = s['box'].split()
+        if came == m[1] and opens == 'good':
+            s['photos'].append(came)
+        return ''
+
+
 def one(c):
     """One command inside the TV."""
     if c == 'true':
         return ''
+    if (answer := photos(c)) is not None:
+        return answer
     if c.startswith('echo '):
         return c[5:]
     if c.startswith('getprop'):
@@ -114,6 +152,16 @@ def run(a):
         return 'device'
     if a[2] == 'push' and s.get('push_fails'):
         return 'adb: failed to copy: No space left on device'
+    if a[2] == 'push' and a[4] == BOX + '/photo':
+        if s['box'] is None or not os.path.isfile(a[3]):
+            return f"adb: error: cannot stat '{a[3]}': No such file or directory"
+        if s.get('disk_full'):
+            return f"adb: error: failed to copy '{a[3]}' to '{a[4]}': remote couldn't create file: No space left on device"
+        with open(a[3], 'rb') as f:
+            data = f.read()
+        s['pushes'].append(len(data))
+        s['box'] = hashlib.sha256(data).hexdigest() + (' bad' if data.startswith(b'BAD') else ' good')
+        return a[3] + ': 1 file pushed, 0 skipped.'
     if a[2] == 'push':
         s['pushed'] = os.path.isfile(a[3]) and a[4] == '/data/local/tmp/theme.tmp'
         return a[3] + ': 1 file pushed, 0 skipped.' if s['pushed'] else 'error: no such file'

@@ -22,6 +22,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -70,6 +71,8 @@ final class ClockScene {
     private long shownMs;
     private String order;
     private Map<String, Set<String>> moods;
+    /** Local change: where the person's own pictures are, when those are the ones shown (Photos). */
+    private File photos;
     private String latitude, longitude;
     /** Local change: the owner's choices, the moving scene behind the clock and the weather under it. */
     private Saver saver;
@@ -174,21 +177,26 @@ final class ClockScene {
         if (!saver.surprise && saver.scene != Saver.Scene.WALLPAPER) return;
         // What Home plays, and Config puts the single wallpaper in it when a theme has no collection.
         // Reading cfg.wallpaper first held the screensaver on wallpaper.jpg while Home rotated.
-        if (cfg.wallpapers.isEmpty()) {
+        // Local change: or the person's own pictures, whatever Home shows (Photos).
+        List<File> pictures = Photos.forSaver(ctx.getSharedPreferences(Config.SETTINGS_NAME, Context.MODE_PRIVATE).getInt(Photos.SAVER, 0),
+                Photos.dir(ctx), cfg.wallpapers);
+        if (Photos.are(pictures, Photos.dir(ctx))) photos = Photos.dir(ctx);
+        if (pictures.isEmpty()) {
             wallpaperFile = null;
         } else {
             // Start on the picture Home is showing. WallpaperPlayer records it under the same
             // preferences and the screensaver runs in the same process, so this is just a read.
-            rotation = new ArrayList<>(cfg.wallpapers);
+            rotation = new ArrayList<>(pictures);
             String shown = ctx.getSharedPreferences("wallpaper_rotation", Context.MODE_PRIVATE)
                     .getString("image", "");
             File current = WallpaperRotation.find(rotation, shown);
-            wallpaperFile = current != null ? current : rotation.get(0);
+            // Local change: photos that are not Home's have none to go on from, and it must not be the same one first every time.
+            wallpaperFile = current != null ? current : photos != null ? WallpaperRotation.pick(rotation, "", cfg.wallpaperOrder, random) : rotation.get(0);
             // Home only rotates while it is visible, so the screensaver carries the rotation on
             // itself; without this it holds one picture for as long as it is up.
-            rotationMs = cfg.wallpaperRotationMinutes * 60_000L;
+            rotationMs = (photos == null ? cfg.wallpaperRotationMinutes : Photos.minutes(cfg.wallpaperRotationMinutes)) * 60_000L;
             order = cfg.wallpaperOrder;
-            moods = cfg.wallpaperMoods;
+            moods = photos == null ? cfg.wallpaperMoods : Collections.emptyMap();
             latitude = moods.isEmpty() ? "" : ctx.getString(R.string.latitude);
             longitude = moods.isEmpty() ? "" : ctx.getString(R.string.longitude);
         }
@@ -408,6 +416,9 @@ final class ClockScene {
     private boolean nextPicture() {
         if (rotationMs <= 0 || rotation.size() < 2) return false;
         shownMs = 0;
+        // Local change: this may be up for days, and meanwhile photos may have come or gone.
+        List<File> now = photos == null ? rotation : Photos.list(photos);
+        if (!now.isEmpty()) rotation = now;
         // The same pick as Home's, so a shuffled collection stays shuffled and wallpaper_moods still
         // decides what may show at this hour.
         File next = WallpaperRotation.pick(playable(), wallpaperFile.getName(), order, random);
