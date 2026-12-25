@@ -27,6 +27,7 @@ RSA = {'rsa_n': hex(P * Q), 'rsa_d': hex(pow(65537, -1, (P - 1) * (Q - 1)))}
 
 CODE = ['1', '127.0.0.1:37123', '123456']   # wireless debugging
 CABLE = ['2', '127.0.0.1']                  # plain network debugging
+LEAVES = '^C'                               # in place of an answer: the person gives up
 
 WARNING = 'WARNING: linker: /system/lib/libtest.so has text relocations. ' + 'x' * 150 + ' the end of it'
 HELPER = {'enabled_accessibility_services': 'a.b/.C', 'assistant': OLD_VOICE}
@@ -38,6 +39,7 @@ ENDS = ('Debugging is off.', 'It was left on. To turn it off: Developer options,
         'It was not possible to confirm that debugging is off. Look on the TV, in Developer options.', 'Debugging may still be on. To turn it off: Developer options, on the TV.')
 
 # name: (script, language, what the TV is like, the answers, a text of the end, what must be true of the TV afterwards)
+# "leftover" is the list of the theme's files that an earlier time left on the PC, "locked" makes it read-only, and s['listed'] is whether there is one at the end.
 # A name that starts with ps1 or sh is only for that installer. s['screen'] is what the person saw, and s['kept'] whether the copy from before is still there.
 CASES = {
     'android 13, English': ('setup', 'en', {'mdns': True}, ['n', *CODE, 'y', 'y', 'y', 'y', '1', KEY, 'y'], 'Changed your mind? Open UNDO.',
@@ -119,14 +121,30 @@ CASES = {
     'change the key when the TV does not say if the assistant is there': ('key', 'fr', {'apps': [ASSISTANT], 'pm_silent': True}, ['n', *CABLE, 'o'], 'La TV a cessé de répondre', lambda s: 'key' not in s),
     **{f'the connection is lost while an app is installed: {says}': ('setup', 'es', {'install_lost': says}, ['n', *CABLE, 's'], 'La TV dejó de responder', lambda s: s['home'] == STOCK and 'rechazó' not in s['screen'])
        for says in ('', 'Performing Streamed Install', 'adb: failed to install weather.apk: ', "adb.exe: device '127.0.0.1:5555' not found", 'adb: device offline', 'Performing Streamed Install\nadb: connect error for write: closed')},
+    **{f'the error comes before the first line of adb: {says}': ('setup', 'en', {'install_lost': says + '\nPerforming Streamed Install'}, ['n', *CABLE, 'y'], 'The TV refused the Weather app. Show this line to whoever helps you: ' + says,
+        lambda s: 'stopped answering' not in s['screen'])
+       for says in ('cmd: Failure calling service package: Broken pipe (32)', 'adb: failed to install weather.apk: Failure [INSTALL_FAILED_OLDER_SDK]')},
+    'a list that Windows wrote': ('setup', 'pt', {'apps': [LAUNCHER], 'leftover': 'config.json\r\nwallpapers/01-dusk-peaks.jpg\r\n'}, ['n', *CABLE, 's', 'n', 'n', 'n', 's'], 'Mudou de ideia?',
+        lambda s: sorted(s['theme']) == THEME[2:] and '[OK] Papéis de parede.' in s['screen'] and not s['listed']),
+    'the look was not wanted last time': ('setup', 'fr', {'apps': [LAUNCHER], 'leftover': 'no config.json\nwallpapers/01-dusk-peaks.jpg\n'}, ['n', *CABLE, 'o', 'n', 'n', 'n', 'o'], "Vous avez changé d'avis",
+        lambda s: sorted(s['theme']) == THEME[2:] and "Pour en voir un, choisissez-le dans « Paramètres du lanceur »" in s['screen'] and "[OK] Fonds d'écran." not in s['screen'] and not s['listed']),
+    'the look is not wanted, and the pictures fail': ('setup', 'en', {'apps': [LAUNCHER], 'leftover': '', 'push_fails': True}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'n', 'y'], 'Open UNDO', lambda s: not s['theme'] and s['listed']),
+    'an old list that is read-only, new home screen': ('setup', 'en', {'leftover': 'config.json\n', 'locked': True}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO', lambda s: sorted(s['theme']) == THEME and not s['listed']),
+    'a list that is read-only, home screen already there': ('setup', 'es', {'apps': [LAUNCHER], 'leftover': 'config.json\n', 'locked': True}, ['n', *CABLE, 's', 'n', 'n', 'n', 's'], '¿Cambiaste de idea?',
+        lambda s: sorted(s['theme']) == THEME[1:] and not s['listed']),
+    'a list that cannot be made': ('setup', 'fr', {'leftover': None}, ['n', *CABLE, 'o'], "Rien n'a été modifié", lambda s: not s['apps'] and 'écrire dans son propre dossier' in s['screen']),
+    'giving up between the code and the address': ('setup', 'pt', {}, ['n', *CODE, LEAVES], 'A depuração pode ainda estar ligada', lambda s: not s['apps']),
+    'giving up before the code': ('setup', 'es', {}, ['n', '1', LEAVES], 'Deja esa pantalla abierta', lambda s: not s['apps']),
     'a refusal that speaks of closed stays a refusal': ('setup', 'en', {'install_answer': 'INSTALL_FAILED_INTERNAL_ERROR: Session: closed\n'}, ['n', *CABLE, 'y'], 'The TV refused the Weather app', lambda s: 'stopped answering' not in s['screen']),
     'undo, no': ('undo', 'pt', {}, ['n'], 'Nada foi mudado', lambda s: True),
 }
 # The same installer again, on the TV as the first time left it: (what changed on the TV, the answers, a text of the end, what must be true).
 AGAIN = {
     'the connection is lost among the wallpapers': ({'gone': 0}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO', lambda s: sorted(s['theme']) == THEME),
-    'the answer of the home screen is lost, nothing is erased': ({'install_unheard': ''}, ['n', *CABLE, 's', 'n', 'n', 'n', 'n', 's'], '¿Cambiaste de idea?', lambda s: sorted(s['theme']) == THEME[1:]),
+    'the answer of the home screen is lost, nothing is erased': ({'install_unheard': ''}, ['n', *CABLE, 's', 'n', 'n', 'n', 'n', 's'], '¿Cambiaste de idea?', lambda s: sorted(s['theme']) == THEME[1:] and 'Para ver uno, elígelo en "Ajustes del lanzador"' in s['screen'] and '[OK] Fondos de pantalla.' not in s['screen']),
     'the answer of the home screen is lost, the look is wanted': ({'install_unheard': ''}, ['n', *CABLE, 's', 's', 'n', 'n', 'n', 's'], 'Mudou de ideia?', lambda s: sorted(s['theme']) == THEME),
+    'the look is not wanted, and the pictures fail': ({'push_fails': False}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO',   # not asked again, and not forgotten
+        lambda s: sorted(s['theme']) == THEME[1:] and 'To see one, choose it in "Launcher settings"' in s['screen'] and not s['listed']),
     'android 11, Portuguese, network debugging, no key': ({}, ['n', *CABLE, 's', 'n', 'n', 'n', 's'], 'Mudou de ideia?', lambda s: sorted(s['theme']) == THEME),   # all there: nothing is sent or asked
 }
 # Installs and undoes on the same TV: it must end as it began.
@@ -171,6 +189,16 @@ def prepare(kind, place, tv):
             json.dump({'homeScreen': tv['before'], 'assistant': OLD_VOICE, 'screensaver': 'null'}, f)
         with open(os.path.join(data, 'before-TEST01.txt'), 'w', newline='\n') as f:
             f.write(f'homeScreen={tv["before"]}\nassistant={OLD_VOICE}\nscreensaver=null\n')
+    if 'leftover' in tv:
+        os.makedirs(data)
+        file = os.path.join(data, 'theme-TEST01.txt')
+        if tv['leftover'] is None:
+            os.makedirs(os.path.join(file, 'x'))   # a folder where the list should be
+        else:
+            with open(file, 'w', newline='') as f:
+                f.write(tv['leftover'])
+        if tv.get('locked'):
+            os.chmod(file, 0o444)
     if tv.get('download'):
         # What an interrupted extraction leaves behind, and the file that arrives in place of Google's.
         for half in ('new/platform-tools', 'platform-tools'):
@@ -200,7 +228,7 @@ def prepare(kind, place, tv):
 
 def play(kind, place, repo, script, language, answers):
     env = {**os.environ, 'FAKE_TV': os.path.join(place, 'tv.json'), 'PYTHONIOENCODING': 'utf-8'}
-    text = ''.join(a + '\n' for a in answers)
+    text = ''.join(a + '\n' for a in answers if kind == 'ps1' or a != LEAVES)   # the .sh finds the end of the answers
     download = os.path.join(place, 'download.zip')
     download = download if os.path.exists(download) else ''
     if kind == 'sh':
@@ -225,6 +253,7 @@ def play(kind, place, repo, script, language, answers):
     with open(os.path.join(place, 'tv.json'), encoding='utf-8') as f:
         state = json.load(f)
     state['screen'] = output
+    state['listed'] = os.path.exists(os.path.join(repo, 'data', 'theme-TEST01.txt'))
     state['kept'] = os.path.isfile(os.path.join(repo, 'data', 'before-TEST01.' + ('txt' if kind == 'sh' else 'json')))
     return output, state
 

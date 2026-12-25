@@ -5,6 +5,7 @@ $global:queue = [Collections.Queue]@(Get-Content -Encoding UTF8 $Answers)
 function global:Read-Host($Prompt, [switch]$AsSecureString) {
     if (-not $global:queue.Count) { throw "STOP:NO ANSWER FOR: $Prompt" }
     $answer = $global:queue.Dequeue()
+    if ($answer -eq '^C') { throw 'STOP:' }   # the person gives up here
     Write-Host "${Prompt}: $(if ($AsSecureString) { '***' } else { $answer })"
     if (-not $AsSecureString) { return $answer }
     $secret = New-Object Security.SecureString

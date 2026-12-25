@@ -14,7 +14,7 @@ function Install-Apps {
     $names = @{ weather = 'Weather'; launcher = 'Home screen'; assistant = 'Voice assistant' }
     foreach ($a in $script:apps) {
         # What is missing from last time goes before the launcher, whose installation then makes it start again and find everything.
-        if ($a -eq 'launcher' -and -not $script:isNew -and (Test-Path -LiteralPath (Theme-File))) { Send-Theme }
+        if ($a -eq 'launcher' -and -not $script:isNew -and (Test-Path -PathType Leaf -LiteralPath (Theme-File))) { Send-Theme }
         $extra = @(if ($a -eq 'assistant' -and $script:sdk -ge 30) { '--force-queryable' })   # without it the remote's buttons cannot see the app; the outer @() keeps it from being split into letters
         $r = Adb -s $script:tv install -r @extra (Join-Path $root "apks\$a.apk")
         if ($r -match 'Success') {
@@ -27,8 +27,9 @@ function Install-Apps {
         if ($r -match 'VERIFICATION') { Stop-Here 'The TV''s protection stopped the {0} app. If the TV shows a message, answer it; then open INSTALL again.' (T $names[$a]) }
         if ($r -match 'INSUFFICIENT_STORAGE') { Stop-Here 'The TV is out of space. Uninstall an app you do not use and try again.' }
         # What adb says at the end of a line when the connection is gone, or nothing where the answer should be. A refusal by the TV itself comes as "Failure [...]".
-        $last = ($r.Trim() -split "`n")[-1].Trim()
-        if ($r -notmatch 'Failure \[' -and ($r -match "(?m)(device '[^']*' not found|device offline|: closed)\.?\s*$" -or $last -match '^$|^Performing .*Install$|\.apk:$')) { Stop-Lost }
+        # "Performing Streamed Install" says nothing, and may come after the error.
+        $last = "$($r -split "`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -and $_ -cnotmatch '^Performing .*Install$' } | Select-Object -Last 1)"
+        if ($r -notmatch 'Failure \[' -and ($r -match "(?m)(device '[^']*' not found|device offline|: closed)\.?\s*$" -or $last -match '^$|\.apk:$')) { Stop-Lost }
         Stop-Here 'The TV refused the {0} app. Show this line to whoever helps you: {1}' (T $names[$a]) $last
     }
 }
@@ -37,10 +38,13 @@ function Install-Apps {
 function Send-Theme {
     $uri = "content://$LAUNCHER.theme"
     $arrived = @(Get-Content -LiteralPath (Theme-File))
+    $plain = $arrived -contains 'no config.json'   # the person did not want it: the pictures are there, but none is shown until it is chosen
     $files = @('config.json') + (Get-ChildItem -LiteralPath (Join-Path $root 'theme\wallpapers') -File | ForEach-Object { "wallpapers/$($_.Name)" })
     foreach ($f in $files) {
-        if ($arrived -contains $f) { continue }
+        if ($arrived -contains $f -or ($plain -and $f -eq 'config.json')) { continue }
+        $line = $f
         $good = $f -eq 'config.json' -and -not $script:isNew -and -not (Yes 'The look of the home screen may not have arrived last time. Sending it now undoes what was changed in "Launcher settings". Send it?')
+        if ($good) { $plain = $true; $line = 'no config.json' }
         for ($i = 0; $i -lt 2 -and -not $good; $i++) {   # the connection may drop on the way: the file goes again, from the start
             if ((Adb -s $script:tv push (Join-Path $root "theme\$f") /data/local/tmp/theme.tmp) -match '1 file pushed') {
                 $r = Try-Tv "content write --uri $uri/$f < /data/local/tmp/theme.tmp; rm -f /data/local/tmp/theme.tmp"
@@ -49,11 +53,11 @@ function Send-Theme {
             if ($null -eq $r) { break }
         }
         if (-not $good) { Warn 'The wallpapers could not be copied. Everything else works.'; Say '  Open INSTALL again later: it sends what is missing.'; return }
-        Add-Content -LiteralPath (Theme-File) $f
+        try { Add-Content -Force -LiteralPath (Theme-File) $line } catch { }   # not written down, it only goes again next time
     }
-    Remove-Item -LiteralPath (Theme-File)
+    Remove-Item -Force -ErrorAction SilentlyContinue -LiteralPath (Theme-File)
     if ($script:isNew) { Tv "am force-stop $LAUNCHER" | Out-Null }   # later it would turn its accessibility off
-    Ok 'Wallpapers.'
+    if ($plain) { Ok 'Wallpapers copied. To see one, choose it in "Launcher settings".' } else { Ok 'Wallpapers.' }
 }
 
 # Fire TV does not let the home screen be changed. What can be done is open the new one right after Amazon's appears.
@@ -190,7 +194,13 @@ Run-Steps {
     else { Warn 'This Android is older than 9. The home screen and the weather will be installed; the assistant does not work on it.' }
     Save-Before
     $script:isNew = (Installed $LAUNCHER) -eq 'no'   # in doubt, not new: the theme would erase the person's settings
-    if ($script:isNew) { [IO.File]::WriteAllText((Theme-File), '') }
+    if ($script:isNew) {
+        # An old list would say that files are there which are not.
+        try {
+            if (Test-Path -PathType Leaf -LiteralPath (Theme-File)) { Remove-Item -Force -LiteralPath (Theme-File) }
+            [IO.File]::WriteAllText((Theme-File), '')
+        } catch { Stop-Here 'The installer cannot write in its own folder. Move the project folder to another place, such as Documents, and open this again. Nothing was changed.' }
+    }
     Install-Apps
     Title 'Turn everything on'
     if ($script:fire) { Enable-FireHome } else { Enable-Home; Enable-Buttons }

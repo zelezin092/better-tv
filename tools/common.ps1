@@ -145,7 +145,7 @@ function Connect-WithCode {
         $pair = Read-Address 'Type the "IP address & Port" shown there, colon included' -WithPort
         do { $code = (Ask 'Type the 6-digit code') -replace '\D', '' } until ($code.Length -eq 6)
         $r = Adb pair $pair $code
-        if ($r -match 'Successfully paired') { Ok 'The TV accepted this PC.'; break }
+        if ($r -match 'Successfully paired') { Ok 'The TV accepted this PC.'; $script:door = $true; break }   # as in Connect-Tv: debugging is on already
         Warn 'That did not work. The code and the end of the address change every time.'
         Say '  Check that the PC and the TV are on the same Wi-Fi, go back one screen on the TV, open the code again and type the new numbers.'
     }
@@ -180,6 +180,7 @@ function Connect-OverNetwork {
         $e = "$(Read-Address 'Type the TV''s IP address'):5555"
         $r = Adb connect $e
         if ($r -match 'connected to|authenticate') {
+            $script:door = $true   # it answers: debugging is on already
             if (-not (Is-Ready $e)) { Say '  Look at the TV: tick "Always allow" and choose Allow or OK.' }
             for ($i = 0; $i -lt 60; $i++) {
                 if (Is-Ready $e) { return $e }
