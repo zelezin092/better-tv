@@ -19,8 +19,17 @@ La descarga falló. Revisa la conexión a internet de este PC y abre esto de nue
 Downloaded.
 Descargado.
 
-The downloaded program is not signed by Google, so it will not be used. Delete the "data" folder and try again.
-El programa descargado no está firmado por Google, así que no se usará. Borra la carpeta "data" e inténtalo de nuevo.
+The installer cannot write in its own folder. Move the project folder to another place, such as Documents, and open this again. Nothing was changed.
+El instalador no puede escribir en su propia carpeta. Mueve la carpeta del proyecto a otro lugar, como Documentos, y abre esto de nuevo. No se cambió nada.
+
+Another device answered at the address of the TV, so this stopped. Open it again and type the address that the TV shows now.
+Otro dispositivo respondió en la dirección de la TV, así que esto se detuvo. Ábrelo de nuevo y escribe la dirección que la TV muestra ahora.
+
+The TV stopped answering halfway. Check that it is on and open this again: repeating it does no harm.
+La TV dejó de responder a mitad de camino. Comprueba que esté encendida y abre esto de nuevo: repetirlo no hace daño.
+
+The downloaded program is not signed by Google, so it will not be used. Delete the "platform-tools" folder, inside "data", and try again.
+El programa descargado no está firmado por Google, así que no se usará. Borra la carpeta "platform-tools", que está dentro de "data", e inténtalo de nuevo.
 
 It is four numbers separated by dots, like 192.168.1.50. Copy it from the TV screen.
 Son cuatro números separados por puntos, como 192.168.1.50. Cópialo de la pantalla de la TV.

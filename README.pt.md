@@ -20,7 +20,7 @@ Sem root e com um instalador que faz perguntas simples.</p>
 
 > [!IMPORTANT]
 > **Este projeto é vibecoded.** O assistente, o instalador, esta página e as mudanças nos outros dois apps foram escritos por
-> inteligência artificial, o Claude Code, guiada por uma pessoa que não é programadora.
+> inteligência artificial, o Claude Code.
 >
 > - Foi testado em **um único aparelho**: Xiaomi TV Stick 4K de 1ª geração, com Android 11.
 > - Os três apps foram abertos e conferidos nessa TV. O **instalador** do Windows também rodou nela, mas só por cima dos apps que
@@ -181,7 +181,8 @@ Veja [as outras empresas](#outras-empresas-de-ia).
 
 1. Digite o número da empresa. O instalador abre o site dela. Para o Gemini, é <https://aistudio.google.com/apikey>. Entre com a sua conta.
 2. Clique em **Criar chave de API** e copie a chave. **Não coloque cartão nem ative faturamento.**
-3. Volte para a janela do instalador, clique nela com o botão direito do mouse para colar e aperte **Enter**.
+3. Volte para a janela do instalador, clique nela com o botão direito do mouse para colar (no Mac e no Linux, cole do jeito de sempre) e aperte
+   **Enter**.
 
 ![Criar a chave no site do Google e colar na janela do instalador](images/install/pt/7-key.jpg)
 
@@ -218,8 +219,8 @@ Se algo falhar no meio, abra o `INSTALL` de novo. Repetir não estraga nada.
 
 O instalador fala português, inglês, espanhol ou francês, conforme a língua do computador. No Mac e no Linux, os arquivos terminam em `.sh`.
 
-**Saiu versão nova?** Baixe o projeto de novo e abra o `INSTALL`. As configurações, os bilhetes e a chave continuam na TV. A tela inicial avisa quando
-há versão nova.
+**Saiu versão nova?** Baixe o projeto de novo, copie a subpasta `data` da pasta antiga para a nova e abra o `INSTALL`. As configurações, os bilhetes e
+a chave continuam na TV. A tela inicial avisa quando há versão nova.
 
 Guarde a pasta do projeto no PC. A subpasta `data`, criada pelo instalador, lembra como a sua TV era antes. Não mande essa subpasta para
 ninguém.
@@ -227,6 +228,7 @@ ninguém.
 ### O que o instalador faz na TV
 
 - Instala os apps: tela inicial, clima e assistente. **Não apaga nem desativa nada** que já existe.
+- Coloca a tela nova no botão **Início**, se a TV deixar. No Fire TV, pergunta antes.
 - Pergunta antes de ligar os botões do controle, trocar o assistente e desligar a depuração.
 - Baixa no PC um programa do Google (`platform-tools`), se você autorizar. Ele fica só na pasta do projeto.
 
@@ -389,10 +391,12 @@ de antes. Seus outros apps não mudam.
   controle e qual app abriu. Isso fica só na TV.
 - **Perguntas:** as que precisam de IA vão para a empresa escolhida, e cada uma tem as suas regras. Na cota grátis do Gemini, o Google pode usar o conteúdo para melhorar os produtos dele, e
   pessoas podem ler. Não diga informações pessoais.
-- **Pesquisas do assistente:** as palavras da busca vão para o Google Notícias e o Bing.
+- **Pesquisas do assistente:** as palavras da busca vão para o Google Notícias e o Bing. Em perguntas com "perto de mim" ou "minha cidade", o nome
+  da cidade vai junto.
 - **Voz:** quem transforma a fala em texto é o serviço de voz que já vem na TV.
 - **Agenda:** lida só na TV e nunca enviada à IA. Vem desligada.
-- **Bilhetes:** ficam na TV e só vão à empresa da IA se você fizer à IA uma pergunta sobre eles.
+- **Bilhetes:** ficam na TV. Vão à empresa da IA se você fizer à IA uma pergunta sobre eles, ou se disser um tempo no bilhete, como "em 10 minutos",
+  porque aí é a IA que liga o timer.
 - **Clima e maré:** a cidade escolhida vai para o Open-Meteo.
 - **Feriados e moeda:** se você ligar essas linhas, as letras do seu país vão para o [Nager.Date](https://date.nager.at/) e as da moeda dele para o
   [AwesomeAPI](https://docs.awesomeapi.com.br/) ou o [Exchange Rate API](https://www.exchangerate-api.com). Os feriados do Brasil já estão no app.
@@ -432,8 +436,8 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 
 | Pasta | O que é |
 |---|---|
-| [`launcher/`](launcher/) | A tela inicial, versão 4.5.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | O assistente, versão 4.5.0 |
+| [`launcher/`](launcher/) | A tela inicial, versão 4.6.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | O assistente, versão 4.6.0 |
 | [`weather/`](weather/) | Clima e maré, versão 1.6.0, modificado do complemento Weather do Clean Your TV |
 | [`apks/`](apks/) | Os três apps já compilados, que o instalador usa |
 | [`tools/`](tools/) | O que os arquivos `INSTALL`, `CHANGE-KEY` e `UNDO` executam |

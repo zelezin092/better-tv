@@ -35,6 +35,6 @@ jobs:
       - uses: actions/checkout@v6
       - name: The translations are complete and already in the apps
         run: |
-          python3 languages/apply.py | tee result.txt
-          grep -q 'errors: 0' result.txt && rm result.txt
+          python3 languages/apply.py
+          git add -AN .   # so that new files count too
           git diff --exit-code --stat

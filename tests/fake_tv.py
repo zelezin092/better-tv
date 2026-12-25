@@ -22,8 +22,12 @@ def oaep_open(box):
 
 def one(c):
     """One command inside the TV."""
+    if c == 'true':
+        return ''
+    if c.startswith('echo '):
+        return c[5:]
     if c.startswith('getprop'):
-        return str(s['sdk']) if 'sdk' in c else 'Test & Stick' if 'model' in c else 'TEST01' if 'serialno' in c else '13'
+        return str(s['sdk']) if 'sdk' in c else 'Test & Stick' if 'model' in c else s.get('serial', 'TEST01') if 'serialno' in c else '13'
     if c == 'pm list features':
         return 'feature:' + {'tv': 'android.software.leanback', 'fire': 'amazon.hardware.fire_tv', 'box': 'android.hardware.wifi', 'phone': 'android.hardware.telephony'}[s['kind']]
     if m := re.match(r'settings get secure (\S+)$', c):
@@ -46,9 +50,11 @@ def one(c):
     if m := re.match(r'cmd role add-role-holder --user 0 android.app.role.ASSISTANT (\S+)$', c):
         s['settings']['assistant'] = m[1] + '/.X'
         return ''
-    if m := re.match(r'pm path (\S+)$', c):
-        return 'package:/data/app/x.apk' if m[1] in s['apps'] else ''
+    if m := re.match(r'pm path (\S+)( \|\| \(pm path android > /dev/null && echo none\))?$', c):
+        return 'package:/data/app/x.apk' if m[1] in s['apps'] and not s.get('pm_silent') else 'none' if m[2] and not s.get('pm_silent') else ''
     if m := re.match(r'content write --uri content://com\.gathin\.tvhome\.theme/(\S+) < /data/local/tmp/theme\.tmp$', c):
+        if s.get('push_fails'):
+            return "/system/bin/sh: can't open /data/local/tmp/theme.tmp: No such file or directory"
         s['theme'].append(m[1])
         return ''
     if 'PUBLICA' in c:
@@ -72,6 +78,9 @@ def run(a):
     if a[0] == 'mdns':
         return 'List of discovered mdns services' + ('\nadb-X\t_adb-tls-connect._tcp\t127.0.0.1:43211' if s.get('mdns') else '')
     if a[0] == 'connect':
+        if s.get('gone'):
+            s['gone'] -= 1
+            return f'failed to connect to {a[1]}'
         if s['settings'].get('adb_enabled') == '0' or a[1] not in ('127.0.0.1:43211', '127.0.0.1:5555'):
             return f'cannot connect to {a[1]}: refused'
         s['on'] = a[1]
@@ -79,23 +88,37 @@ def run(a):
     if a[0] != '-s':
         s['unknown'].append(' '.join(a))
         return 'adb: unknown command'
+    if a[2] == 'shell' and s.get('after', '') in a[3]:
+        s.pop('after', None)
+    if a[2] == 'shell' and 'after' not in s and s.get('drops', '\0') in a[3]:
+        # The connection falls once, before this command. "asleep" is how many times the TV then refuses to connect, "says" what adb answers
+        # meanwhile, "other" the number of the device found at the address afterwards, and "after" a command that must come first.
+        del s['drops']
+        s['on'], s['gone'] = None, s.get('asleep', 0)
+        s['serial'] = s.get('other', 'TEST01')
+    if a[2] == 'shell' and s.get('on') is None and 'says' in s:
+        return s['says']
     if a[1] != s.get('on'):
         return f"error: device '{a[1]}' not found"
     if a[2] == 'get-state':
         return 'device'
+    if a[2] == 'push' and s.get('push_fails'):
+        return 'adb: failed to copy: No space left on device'
     if a[2] == 'push':
         return '1 file pushed' if os.path.isfile(a[3]) and a[4] == '/data/local/tmp/theme.tmp' else 'error: no such file'
     if a[2] == 'install':
         for option in a[3:-1]:
             if option != '-r' and not (option == '--force-queryable' and s['sdk'] >= 30):
                 return 'Error: Unknown option ' + option
-        if s.get('install_answer'):
+        if s.get('install_answer') and s.get('install_fails', '') in a[-1]:
             return 'adb: failed to install: Failure [' + s['install_answer'] + ']'
         if not os.path.isfile(a[-1]):
             return 'error: no such file'
         s['apps'].append(APPS[os.path.splitext(os.path.basename(a[-1]))[0]])
         return 'Performing Streamed Install\nSuccess'
     if a[2] == 'uninstall':
+        if a[3] == s.get('stuck'):
+            return 'Failure [DELETE_FAILED_INTERNAL_ERROR]'
         s['apps'].remove(a[3])
         return 'Success'
     if a[2] == 'shell':

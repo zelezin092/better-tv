@@ -1,5 +1,6 @@
 ﻿# Used by INSTALL and UNDO: talks to the person, prepares Google's adb and connects to the TV.
 $ErrorActionPreference = 'Stop'
+$env:PSModulePath = "$PSHOME\Modules"   # opened from PowerShell 7, this one would find the modules of that one, which do not load here
 $root = Split-Path $PSScriptRoot
 $data = Join-Path $root 'data'
 $port = 5138   # an adb of this installer's own: it does not disturb another one open on the PC
@@ -14,7 +15,7 @@ $script:fire = $false
 $texts = @{}
 $translation = @{ es = 'spanish.txt'; fr = 'french.txt'; pt = 'portuguese.txt' }[$(if ($Language) { $Language } else { (Get-UICulture).TwoLetterISOLanguageName })]
 if ($translation) {
-    $lines = @(Get-Content -Encoding UTF8 (Join-Path $PSScriptRoot $translation) | Where-Object { $_ })
+    $lines = @(Get-Content -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot $translation) | Where-Object { $_ })
     for ($i = 0; $i + 1 -lt $lines.Count; $i += 2) { $texts[$lines[$i].Trim()] = $lines[$i + 1].Trim() }
 }
 function T($t) {
@@ -40,29 +41,73 @@ function Adb {
     $before = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
     try { (& $script:program -P $port @args 2>&1 | ForEach-Object { "$_" }) -join "`n" } finally { $ErrorActionPreference = $before }
 }
-# One command on the TV. No double quotes inside it: Windows PowerShell would lose them on the way.
-function Tv($command) { (Adb -s $script:tv shell $command).Trim() }
+# An answer only counts when the TV itself ends it with this mark. Anything else (an error of adb, silence, half an answer) is never used as if the TV had said it.
+$MARK = 'better-tv-end'
+function Ask-Tv($command) {
+    $r = Adb -s $script:tv shell "$command; echo $MARK"
+    if ($r.Contains($MARK)) { $r.Replace($MARK, '').Trim() } else { $null }
+}
+# One command on the TV, or $null when it does not answer. No double quotes inside it: Windows PowerShell would lose them on the way.
+# The TV may drop the connection while the person is away, creating the key for instance: then it connects again, once, if it is still the same TV.
+function Try-Tv($command) {
+    $r = Ask-Tv $command
+    if ($null -ne $r) { return $r }
+    Adb disconnect $script:tv | Out-Null; Adb connect $script:tv | Out-Null
+    $same = "$(Ask-Tv 'getprop ro.serialno')" -replace '[^A-Za-z0-9]', ''
+    if (-not $same -or -not $script:serial) { return $null }
+    if ($same -cne $script:serial) { Stop-Here 'Another device answered at the address of the TV, so this stopped. Open it again and type the address that the TV shows now.' }
+    Ask-Tv $command
+}
+function Stop-Lost { Stop-Here 'The TV stopped answering halfway. Check that it is on and open this again: repeating it does no harm.' }
+# The same, for when nothing may go on without the answer.
+function Tv($command) {
+    $r = Try-Tv $command
+    if ($null -eq $r) { Stop-Lost }
+    $r
+}
+# A setting of the TV. It may be empty, but it never has spaces: a sentence there is an error, not a value to keep or to write back.
+function Setting($name) {
+    $r = Tv "settings get secure $name"
+    if ($r -match "[\s']") { Stop-Lost }
+    $r
+}
+# 'yes', 'no' or, in any doubt, 'unknown'. It is only 'no' when the TV finds itself (android) and not the app.
+function Installed($app) {
+    $r = Tv "pm path $app || (pm path android > /dev/null && echo none)"
+    if ($r -match '(?m)^package:') { 'yes' } elseif ($r -ceq 'none') { 'no' } else { 'unknown' }
+}
 
 function Prepare-Adb([string]$Ready) {
-    New-Item -ItemType Directory -Force $data | Out-Null
-    $script:program = if ($Ready) { $Ready } else { Join-Path $data 'platform-tools\adb.exe' }
-    if (-not (Test-Path $script:program)) {
+    $zip = Join-Path $data 'platform-tools.zip'; $new = Join-Path $data 'new'; $folder = Join-Path $data 'platform-tools'
+    try { New-Item -ItemType Directory -Force $data | Out-Null; [IO.File]::WriteAllText($zip, ''); Remove-Item -LiteralPath $zip }
+    catch { Stop-Here 'The installer cannot write in its own folder. Move the project folder to another place, such as Documents, and open this again. Nothing was changed.' }
+    $script:program = if ($Ready) { $Ready } else { Join-Path $folder 'adb.exe' }
+    if (-not (Test-Path -LiteralPath $script:program)) {
         Say 'A free program from Google is needed: "platform-tools" (about 8 MB), which lets the PC talk to the TV.'
         Say 'It comes from Google''s site and stays in this folder. By downloading it you accept its terms:'
         Say '  https://developer.android.com/studio/releases/platform-tools'
         if (-not (Yes 'Download it now?')) { Stop-Here 'It is not possible to go on without that program. Nothing was changed.' }
-        $zip = Join-Path $data 'platform-tools.zip'
         [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
         $ProgressPreference = 'SilentlyContinue'
-        try { Invoke-WebRequest -UseBasicParsing 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip' -OutFile $zip }
-        catch { Stop-Here 'The download failed. Check this PC''s internet connection and open this again.' }
-        Expand-Archive -Force $zip $data
-        Remove-Item $zip
+        # Extracted beside and moved only when whole: half a program would look ready the next time. No -OutFile: it fails in a folder with [ ].
+        try {
+            $reply = Invoke-WebRequest -UseBasicParsing 'https://dl.google.com/android/repository/platform-tools-latest-windows.zip'
+            [IO.File]::WriteAllBytes($zip, $reply.RawContentStream.ToArray())
+            foreach ($old in $new, $folder) { if (Test-Path -LiteralPath $old) { Remove-Item -Recurse -Force -LiteralPath $old } }
+            Expand-Archive -LiteralPath $zip -DestinationPath $new
+            for ($i = 1; ; $i++) {   # an antivirus may hold the new files for a moment
+                try { Move-Item -LiteralPath (Join-Path $new 'platform-tools') -Destination $folder; break } catch { if ($i -ge 5) { throw }; Start-Sleep -Seconds 1 }
+            }
+            Remove-Item -Recurse -Force -LiteralPath $zip, $new
+        } catch { $script:program = $null; Stop-Here 'The download failed. Check this PC''s internet connection and open this again.' }
         Ok 'Downloaded.'
     }
     if (-not $Ready) {
-        $owner = Get-AuthenticodeSignature $script:program
-        if ($owner.Status -ne 'Valid' -or $owner.SignerCertificate.Subject -notmatch 'O=Google LLC') { Stop-Here 'The downloaded program is not signed by Google, so it will not be used. Delete the "data" folder and try again.' }
+        $owner = Get-AuthenticodeSignature -LiteralPath $script:program
+        if ($owner.Status -ne 'Valid' -or $owner.SignerCertificate.Subject -notmatch 'O=Google LLC') {
+            $script:program = $null   # or Run-Steps would still run it, to close it
+            Stop-Here 'The downloaded program is not signed by Google, so it will not be used. Delete the "platform-tools" folder, inside "data", and try again.'
+        }
     }
     # Network only: a phone plugged into USB is not touched and gets no prompt.
     $env:ADB_USB = '0'
@@ -167,11 +212,15 @@ function Connect-Tv {
         do { $choice = Ask 'Type 1 or 2' } until ($choice -match '^[12]$')
         $script:tv = if ($choice -eq '1') { Connect-WithCode } else { Connect-OverNetwork }
     }
-    $script:model = Tv 'getprop ro.product.model'
-    $script:sdk = [int]((Tv 'getprop ro.build.version.sdk') -replace '\D', '')
+    $script:serial = ''   # of the TV of now: until it is known, there is no connecting again
     $script:serial = (Tv 'getprop ro.serialno') -replace '[^A-Za-z0-9]', ''
+    $script:model = Tv 'getprop ro.product.model'
+    $number = Tv 'getprop ro.build.version.sdk'
+    if ($number -notmatch '^\d{1,4}$') { Stop-Lost }
+    $script:sdk = [int]$number
     Ok 'Connected: {0}, Android {1}' $script:model (Tv 'getprop ro.build.version.release')
     $features = Tv 'pm list features'
+    if ($features -notmatch 'feature:') { Stop-Lost }   # without the list, a phone would not be recognized
     $script:fire = $features -match 'amazon\.hardware\.fire_tv'   # what the device says counts, not the answer
     if (-not $script:fire -and $features -notmatch 'android\.software\.leanback') {
         # Some boxes use plain Android. A phone gives itself away by its telephony.
@@ -182,14 +231,24 @@ function Connect-Tv {
     if (-not (Yes 'Is this your TV?')) { Stop-Here 'Then the address belonged to another device. Nothing was changed.' }
 }
 
-function Current-Home { ((Tv 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME') -split "`n")[-1].Trim() }
+function Current-Home {
+    $r = Tv 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME'
+    if (-not $r) { Stop-Lost }
+    ($r -split "`n")[-1].Trim()
+}
 function Before-File { Join-Path $data "before-$($script:serial).json" }
 
 function Close-Port {
     Title 'Close the door'
     Say 'Debugging was only needed to install. While it is on, another device on your Wi-Fi could try to change the TV.'
     if (-not (Yes 'Turn debugging off now? (recommended)')) { Warn 'It was left on. To turn it off: Developer options, on the TV.'; return }
-    Tv 'settings put global adb_wifi_enabled 0; settings put global adb_enabled 0' | Out-Null
+    # The mark comes first: turning debugging off cuts the conversation. So there is no asking again, only a second try from the start.
+    $heard = $false
+    for ($i = 0; $i -lt 2 -and -not $heard; $i++) {
+        if ($null -eq (Try-Tv 'true')) { break }
+        $heard = (Adb -s $script:tv shell "echo $MARK; settings put global adb_wifi_enabled 0; settings put global adb_enabled 0").Contains($MARK)
+    }
+    if (-not $heard) { Warn 'The TV did not answer.'; Warn 'It was left on. To turn it off: Developer options, on the TV.'; return }
     Start-Sleep -Seconds 3
     $c = New-Object Net.Sockets.TcpClient
     $ip, $p = $script:tv -split ':'
@@ -209,6 +268,6 @@ function Run-Steps([scriptblock]$steps) {
             Write-Host "$(T 'If it keeps happening, show this line to whoever helps you:') $_ ($($_.InvocationInfo.ScriptLineNumber))"
         }
     } finally {
-        if ($script:program -and (Test-Path $script:program)) { Adb kill-server | Out-Null }
+        if ($script:program -and (Test-Path -LiteralPath $script:program)) { Adb kill-server | Out-Null }
     }
 }
