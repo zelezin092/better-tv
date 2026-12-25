@@ -137,6 +137,9 @@ final class WallpaperPlayer {
     /** Local change: whether these are the person's own pictures. */
     boolean photos() { return photos != null; }
 
+    /** Local change: they were, and there is none left to play. Home then looks whether the theme's are due (MainActivity.minuteTick). */
+    boolean photosGone() { return photos != null && files.isEmpty(); }
+
     /** Local change: some came from the computer, or were taken off the TV from there. The one on screen may be among those. */
     private void readPhotosAgain() {
         if (photos == null || photosSeen == Photos.changes()) return;

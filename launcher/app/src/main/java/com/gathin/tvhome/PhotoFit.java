@@ -1,12 +1,15 @@
 package com.gathin.tvhome;
 
+import android.annotation.TargetApi;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.ColorSpace;
+import android.graphics.ImageDecoder;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.media.ExifInterface;
+import android.os.Build;
 
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
@@ -15,6 +18,9 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Local change: a photo made ready for the screen once, when it arrives (Photos): upright, in the screen's size and colours. One
@@ -23,22 +29,31 @@ import java.io.OutputStream;
 final class PhotoFit {
     static final int WIDTH = 1920, HEIGHT = 1080;
     /**
-     * Pixels of the original. A plain JPEG opens in strips, already smaller, so even a phone's 108 million are fine; the other
-     * kinds (progressive JPEG, HEIC, WebP) may be whole in memory at some moment, and a TV with 1 GB has room for 25.
+     * With the most pixels an original may have. A plain JPEG opens in strips, already smaller, so even a phone's 108 million are
+     * fine. One in passes (progressive, or a colour at a time) is kept whole while it opens, in up to 6 bytes a pixel. The other
+     * kinds may be whole in memory at some moment, in 4 bytes, and a TV with 1 GB has room for 25 million.
      */
-    static final long MOST_IN_STRIPS = 110_000_000L, MOST = 25_000_000L;
+    enum Kind {
+        STRIPS(110_000_000L), PASSES(16_000_000L), HEIC(25_000_000L), OTHER(25_000_000L);
+
+        final long most;
+
+        Kind(long most) { this.most = most; }
+    }
+
     /** The least of the photo that may be left on screen when it fills it: 4:3 keeps 75%, a square one would keep 56%. */
     private static final float SHOWN = .72f;
     /** Of what is cut from top and bottom, the part that comes off the top: faces are up there. */
     private static final float TOP = 1 / 3f;
     private static final int QUALITY = 90;
+    private static final List<String> HEIC = Arrays.asList("heic", "heix", "heim", "heis", "hevc", "hevx", "hevm", "hevs", "mif1", "msf1");
     /** Over the blurred copy. */
     private static final int DARK = 0x80000000;
 
     private PhotoFit() { }
 
-    static boolean opens(int width, int height, boolean strips) {
-        return width > 0 && height > 0 && (long) width * height <= (strips ? MOST_IN_STRIPS : MOST);
+    static boolean opens(int width, int height, Kind kind) {
+        return width > 0 && height > 0 && (long) width * height <= kind.most;
     }
 
     static boolean fills(int width, int height) {
@@ -58,6 +73,12 @@ final class PhotoFit {
         int sample = 1;
         while (width / (sample * 2) >= wanted * .9f || (long) (width / sample) * (height / sample) > WallpaperSize.MAX_PIXELS) sample *= 2;
         return sample;
+    }
+
+    /** The size for an upright photo to be opened in: the one it will have on the screen, or its own when that is smaller. */
+    static int[] target(int width, int height) {
+        float less = Math.min(1, place(width, height, fills(width, height))[2] / width);
+        return new int[] {Math.max(1, Math.round(width * less)), Math.max(1, Math.round(height * less))};
     }
 
     /** Whether the camera wrote it lying on its side (EXIF orientation). */
@@ -82,37 +103,83 @@ final class PhotoFit {
         return new float[] {xx * across, xy * across, x * across + place[0], yx * down, yy * down, y * down + place[1], 0, 0, 1};
     }
 
-    /** Whether it is a JPEG written from top to bottom, and not in passes over the whole picture (progressive). */
-    static boolean strips(InputStream from) {
+    /** By what is in the file, whatever its name was. */
+    static Kind kind(InputStream from) {
+        Kind kind = Kind.OTHER;
         try (DataInputStream in = new DataInputStream(new BufferedInputStream(from))) {
-            if (in.readUnsignedShort() != 0xFFD8) return false;
-            while (in.readUnsignedByte() == 0xFF) {
-                int mark = in.readUnsignedByte();
-                while (mark == 0xFF) mark = in.readUnsignedByte();
-                if (mark == 0xC0 || mark == 0xC1) return true;
-                if (mark == 0xDA || mark == 0xD9 || mark >= 0xC2 && mark <= 0xCF && mark != 0xC4 && mark != 0xC8 && mark != 0xCC) return false;
-                for (int left = in.readUnsignedShort() - 2; left > 0; left--) in.readByte();
-            }
+            int start = in.readUnsignedShort();
+            if (start == 0xFFD8) {
+                kind = Kind.PASSES;   // if it ends before saying: not one to take chances with
+                if (strips(in)) kind = Kind.STRIPS;
+            } else if (heic(in, (long) start << 16 | in.readUnsignedShort())) kind = Kind.HEIC;
         } catch (IOException e) {
-            // It ends before saying: not one to take chances with.
+            // As far as it goes.
+        }
+        return kind;
+    }
+
+    /** Whether a JPEG is written from top to bottom, all its colours together, and not in passes over the whole picture. */
+    private static boolean strips(DataInputStream in) throws IOException {
+        int colours = 0;
+        while (in.readUnsignedByte() == 0xFF) {
+            int mark = in.readUnsignedByte();
+            while (mark == 0xFF) mark = in.readUnsignedByte();
+            if (mark == 0xD9 || mark >= 0xC2 && mark <= 0xCF && mark != 0xC4 && mark != 0xC8 && mark != 0xCC) return false;
+            int left = in.readUnsignedShort() - 2;
+            if (mark == 0xDA) return colours > 0 && in.readUnsignedByte() == colours;   // the first pass over the picture
+            if (mark == 0xC0 || mark == 0xC1) {
+                in.readByte();   // bits, height and width
+                in.readInt();
+                colours = in.readUnsignedByte();
+                left -= 6;
+            }
+            for (; left > 0; left--) in.readByte();
         }
         return false;
+    }
+
+    /** A box called ftyp, of that size, with the brands of what can read the file. An AVIF may have some of the same. */
+    private static boolean heic(DataInputStream in, long size) throws IOException {
+        if (in.readInt() != 0x66747970) return false;
+        long left = size == 1 ? in.readLong() - 16 : size - 8;
+        boolean heic = false;
+        byte[] brand = new byte[4];
+        for (int i = 0; left >= 4 && i < 64; i++, left -= 4) {
+            in.readFully(brand);
+            if (i == 1) continue;   // the version of the first
+            String name = new String(brand, StandardCharsets.US_ASCII);
+            if (name.equals("avif") || name.equals("avis")) return false;
+            heic |= HEIC.contains(name);
+        }
+        return heic;
     }
 
     static void make(File from, OutputStream to) throws IOException {
         BitmapFactory.Options o = new BitmapFactory.Options();
         o.inJustDecodeBounds = true;
         BitmapFactory.decodeFile(from.getPath(), o);
-        if (!opens(o.outWidth, o.outHeight, strips(new FileInputStream(from)))) throw new IOException("not a photo for this TV");
-        int orientation = orientation(from);
-        boolean turned = turned(orientation), fills = turned ? fills(o.outHeight, o.outWidth) : fills(o.outWidth, o.outHeight);
-        float[] wanted = turned ? place(o.outHeight, o.outWidth, fills) : place(o.outWidth, o.outHeight, fills);
-        o.inSampleSize = sample(o.outWidth, o.outHeight, turned ? wanted[3] : wanted[2]);
-        o.inJustDecodeBounds = false;
-        o.inPreferredConfig = Bitmap.Config.ARGB_8888;
-        o.inPreferredColorSpace = ColorSpace.get(ColorSpace.Named.SRGB);
-        Bitmap photo = BitmapFactory.decodeFile(from.getPath(), o), screen = null;
-        if (photo == null) throw new IOException("the photo does not open");
+        Kind kind = kind(new FileInputStream(from));
+        if (!opens(o.outWidth, o.outHeight, kind)) throw new IOException("not a photo for this TV");
+        int orientation;
+        boolean fills;
+        Bitmap photo, screen = null;
+        if (kind == Kind.HEIC) {
+            if (Build.VERSION.SDK_INT < 28) throw new IOException("not a photo for this Android");
+            photo = Upright.open(from);
+            orientation = ExifInterface.ORIENTATION_NORMAL;   // it is turned already
+            fills = fills(photo.getWidth(), photo.getHeight());
+        } else {
+            orientation = orientation(from);
+            boolean turned = turned(orientation);
+            fills = turned ? fills(o.outHeight, o.outWidth) : fills(o.outWidth, o.outHeight);
+            float[] wanted = turned ? place(o.outHeight, o.outWidth, fills) : place(o.outWidth, o.outHeight, fills);
+            o.inSampleSize = sample(o.outWidth, o.outHeight, turned ? wanted[3] : wanted[2]);
+            o.inJustDecodeBounds = false;
+            o.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            o.inPreferredColorSpace = ColorSpace.get(ColorSpace.Named.SRGB);
+            photo = BitmapFactory.decodeFile(from.getPath(), o);
+            if (photo == null) throw new IOException("the photo does not open");
+        }
         try {
             screen = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(screen);
@@ -123,6 +190,22 @@ final class PhotoFit {
         } finally {
             photo.recycle();
             if (screen != null) screen.recycle();
+        }
+    }
+
+    /**
+     * A HEIC says how it is turned in its own way, besides EXIF, and BitmapFactory leaves the turn to whoever asks; this one
+     * (Android 9) gives it upright. On its own, for Android 8 not to look for what it does not have.
+     */
+    @TargetApi(28)
+    private static final class Upright {
+        static Bitmap open(File from) throws IOException {
+            return ImageDecoder.decodeBitmap(ImageDecoder.createSource(from), (decoder, info, source) -> {
+                int[] target = target(info.getSize().getWidth(), info.getSize().getHeight());
+                decoder.setTargetSize(target[0], target[1]);
+                decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);   // it is drawn on another bitmap, not on the screen
+                decoder.setTargetColorSpace(ColorSpace.get(ColorSpace.Named.SRGB));
+            });
         }
     }
 

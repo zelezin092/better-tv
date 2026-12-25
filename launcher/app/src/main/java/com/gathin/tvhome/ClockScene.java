@@ -140,7 +140,10 @@ final class ClockScene {
             source = GameDay.weather(ctx, weatherFrom, handler, this::showWeather);
             if (source != null) source.start();
         }
-        if (scene == Saver.Scene.WALLPAPER && wallpaperFile != null && !wallpaperShown) loadWallpaper();
+        if (scene == Saver.Scene.WALLPAPER && wallpaperFile != null) {
+            nextPicture(false);   // its photo may have gone since it was chosen, or while this was stopped
+            if (wallpaperFile != null && !wallpaperShown) loadWallpaper();
+        }
     }
 
     void stop() {
@@ -175,12 +178,20 @@ final class ClockScene {
         themeGlow = cfg.clockGlow;
         choose(ctx, cfg);
         if (!saver.surprise && saver.scene != Saver.Scene.WALLPAPER) return;
+        trueColor = cfg.wallpaperTrueColor;
+        wallpaperShade = (cfg.clockWallpaperDim * 255 / 100) << 24;
+        wallpaperRes = ctx.getResources();
+        pictures(cfg);
+    }
+
+    /** The pictures of the wallpaper scene and the first of them, if there are any. Again when the photos are all gone. */
+    private void pictures(Config cfg) {
         // What Home plays, and Config puts the single wallpaper in it when a theme has no collection.
         // Reading cfg.wallpaper first held the screensaver on wallpaper.jpg while Home rotated.
         // Local change: or the person's own pictures, whatever Home shows (Photos).
         List<File> pictures = Photos.forSaver(ctx.getSharedPreferences(Config.SETTINGS_NAME, Context.MODE_PRIVATE).getInt(Photos.SAVER, 0),
                 Photos.dir(ctx), cfg.wallpapers);
-        if (Photos.are(pictures, Photos.dir(ctx))) photos = Photos.dir(ctx);
+        photos = Photos.are(pictures, Photos.dir(ctx)) ? Photos.dir(ctx) : null;
         if (pictures.isEmpty()) {
             wallpaperFile = null;
         } else {
@@ -200,18 +211,22 @@ final class ClockScene {
             latitude = moods.isEmpty() ? "" : ctx.getString(R.string.latitude);
             longitude = moods.isEmpty() ? "" : ctx.getString(R.string.longitude);
         }
-        trueColor = cfg.wallpaperTrueColor;
-        wallpaperShade = (cfg.clockWallpaperDim * 255 / 100) << 24;
-        wallpaperRes = ctx.getResources();
-        if (wallpaperFile != null && (rotation.size() < 2 || rotationMs <= 0)) {
-            DisplayMetrics dm = wallpaperRes.getDisplayMetrics();
-            edgeX = Math.round(dm.widthPixels * SaverView.EDGE);
-            edgeY = Math.round(dm.heightPixels * SaverView.EDGE);
-            FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) ambient.getLayoutParams();
-            lp.setMargins(-edgeX, -edgeY, -edgeX, -edgeY);
-            ambient.setLayoutParams(lp);
-            driftWallpaper();
-        }
+        hold();
+    }
+
+    /** Local change: room past the edges of the screen for a picture that stays (driftWallpaper), and none for those that change. */
+    private void hold() {
+        boolean stays = wallpaperFile != null && Photos.stays(rotation.size(), rotationMs);
+        if (stays == (edgeX != 0)) return;
+        DisplayMetrics dm = wallpaperRes.getDisplayMetrics();
+        edgeX = stays ? Math.round(dm.widthPixels * SaverView.EDGE) : 0;
+        edgeY = stays ? Math.round(dm.heightPixels * SaverView.EDGE) : 0;
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) ambient.getLayoutParams();
+        lp.setMargins(-edgeX, -edgeY, -edgeX, -edgeY);
+        ambient.setLayoutParams(lp);
+        ambient.setTranslationX(0);
+        ambient.setTranslationY(0);
+        driftWallpaper();
     }
 
     /** Local change: one picture for days would burn in, so it moves by a pixel or two a minute; a collection changes by itself. */
@@ -280,10 +295,9 @@ final class ClockScene {
         cover.animate().alpha(1f).setStartDelay(0).setDuration(900).withEndAction(() -> {
             dress(next, dark);
             if (moving != null) moving.start();
-            if (next == Saver.Scene.WALLPAPER && wallpaperFile != null) {
-                nextPicture();
-                loadWallpaper();   // takes the black away when the picture is there
-            } else uncover();
+            if (next == Saver.Scene.WALLPAPER && wallpaperFile != null) nextPicture(true);
+            if (next == Saver.Scene.WALLPAPER && wallpaperFile != null) loadWallpaper();   // takes the black away when the picture is there
+            else uncover();
         });
     }
 
@@ -407,18 +421,27 @@ final class ClockScene {
 
     /** Step to the next picture once its turn is up; the tick already runs every minute. */
     private void advanceWallpaper() {
-        if (scene != Saver.Scene.WALLPAPER || rotation == null || rotationMs <= 0 || rotation.size() < 2) return;
+        if (scene != Saver.Scene.WALLPAPER || wallpaperFile == null) return;
         shownMs += MOVE_MS;
-        if (shownMs >= rotationMs && nextPicture()) loadWallpaper();
+        if (nextPicture(shownMs >= rotationMs)) loadWallpaper();
     }
 
-    /** False when there is no other one to show now. */
-    private boolean nextPicture() {
-        if (rotationMs <= 0 || rotation.size() < 2) return false;
+    /** False when there is no other one to show now; with no picture left at all, wallpaperFile is null. */
+    private boolean nextPicture(boolean due) {
+        if (photos != null) {
+            // Local change: this may be up for days, and meanwhile photos may have come or gone.
+            List<File> now = Photos.list(photos);
+            Photos.Turn turn = Photos.turn(now, wallpaperFile, due);
+            if (turn == Photos.Turn.THEME) {
+                takeOff();
+                return themes();
+            }
+            if (!now.contains(wallpaperFile)) takeOff();   // even if the next one does not open
+            rotation = now;
+            hold();
+            if (turn == Photos.Turn.STAY) return false;
+        } else if (!due || Photos.stays(rotation.size(), rotationMs)) return false;
         shownMs = 0;
-        // Local change: this may be up for days, and meanwhile photos may have come or gone.
-        List<File> now = photos == null ? rotation : Photos.list(photos);
-        if (!now.isEmpty()) rotation = now;
         // The same pick as Home's, so a shuffled collection stays shuffled and wallpaper_moods still
         // decides what may show at this hour.
         File next = WallpaperRotation.pick(playable(), wallpaperFile.getName(), order, random);
@@ -426,6 +449,27 @@ final class ClockScene {
         wallpaperFile = next;
         wallpaperShown = false;
         return true;
+    }
+
+    /** Local change: the picture leaves the screen and its memory, and the one still being decoded does not come to it. */
+    private void takeOff() {
+        wallpaperGeneration++;
+        wallpaperShown = false;
+        showPicture(null);
+        ambient.setBackground(glowOff ? null : glow);
+    }
+
+    /** Local change: the photos are all gone, so Config now has what the theme gives. False when that is no picture. */
+    private boolean themes() {
+        shownMs = 0;
+        try {
+            pictures(Config.load(ctx));
+        } catch (RuntimeException e) {
+            photos = null;
+            wallpaperFile = null;
+            hold();
+        }
+        return wallpaperFile != null;
     }
 
     /** WallpaperPlayer's filter: the pictures wallpaper_moods allows at this hour, or all of them. */
