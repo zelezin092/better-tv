@@ -258,6 +258,7 @@ final class Gemini {
                     goOn();
                     JSONObject result = run(use);
                     String name = use.getString("name"), told = result.getJSONObject("response").optString("output");
+                    if (name.equals(Notes.TOOL)) told = Notes.alone(told, use.optJSONObject("args") == null ? "" : use.getJSONObject("args").optString("texto"));
                     if ((name.equals(Countdown.TOOL) || name.equals(Notes.TOOL)) && !told.isEmpty()) done = done == null ? told : done + " " + told;
                     finished &= !Skills.READS.contains(use.getString("name")) && result.getJSONObject("response").has("output");
                     results.put(new JSONObject().put("functionResponse", result));

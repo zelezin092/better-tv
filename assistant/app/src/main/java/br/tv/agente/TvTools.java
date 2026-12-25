@@ -6,7 +6,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.database.Cursor;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.provider.Settings;
@@ -140,19 +139,8 @@ final class TvTools implements Skills.Tools {
                         .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
             case Luck.TOOL:
                 return open(new Intent(activity, LuckActivity.class));
-            case "previsao_do_tempo": {
-                StringBuilder out = new StringBuilder();
-                try (Cursor c = activity.getContentResolver().query(Uri.parse("content://br.tv.clima.painel/turns?itens=agora,amanha,chuva"),
-                        null, null, null, null)) {
-                    if (c == null) throw new IllegalStateException("o app Clima não respondeu");
-                    while (c.moveToNext()) {
-                        out.append(c.getString(c.getColumnIndexOrThrow("top_line"))).append(": ")
-                                .append(c.getString(c.getColumnIndexOrThrow("headline"))).append(". ")
-                                .append(c.getString(c.getColumnIndexOrThrow("detail"))).append('\n');
-                    }
-                }
-                return out.toString();
-            }
+            case "previsao_do_tempo":
+                return Quick.forAi(activity);
             case "abrir_configuracoes":
                 switch (text(in, "tela")) {
                     case "agente": return open(new Intent(activity, SettingsActivity.class));

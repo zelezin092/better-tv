@@ -30,6 +30,7 @@ public class IdeasTest {
         assertEquals("bilhetes anotar:comprar café", on("anota: comprar café"));
         assertEquals("bilhetes anotar:comprar café", on("Anota comprar café"));
         assertEquals("bilhetes anotar:comprar café", on("lembrete de comprar café, por favor"));
+        assertEquals("bilhetes anotar:comprar café", on("me lembra de comprar café"));
         assertEquals("bilhetes anotar:Pagar a conta de luz", on("Lembrete: Pagar a conta de luz."));
         assertEquals("bilhetes anotar:o gás acabou", on("por favor, anota aí que o gás acabou"));
         assertEquals("bilhetes anotar:para a Ana ligar para o Zé", on("deixa um bilhete para a Ana ligar para o Zé"));
@@ -46,7 +47,7 @@ public class IdeasTest {
     @Test public void otherSentencesAreLeftAlone() {
         for (String s : new String[] {"anota", "anota aí", "anota isso", "anota na agenda dentista amanhã", "anota dentista no calendário", "lembrete em 10 minutos",
                 "lembrete para tirar o bolo daqui a vinte minutos", "anota qual é a capital da França", "anota o número da pizzaria?", "quem anota os gols do Sport",
-                "o que é um bilhete único", "quanto custa um bilhete de metrô", "me lembra de comprar café"}) assertEquals(s, "IA", on(s));
+                "o que é um bilhete único", "quanto custa um bilhete de metrô", "me lembra do café", "me lembra de comprar café amanhã"}) assertEquals(s, "IA", on(s));
         assertEquals("agenda", on("minha agenda de hoje"));
         assertEquals("timer avisar", on("me avisa em 12 minutos"));
         assertEquals("timer cancelar", on("apaga o timer"));

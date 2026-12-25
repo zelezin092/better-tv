@@ -32,10 +32,22 @@ final class Notes {
             ABOUT = Pattern.compile(ERASE + " (?:o |a |esse |essa |meu |minha )?" + ONE + "(?: (?:(?:de|do|da|dos|das|sobre|para|pra|que) )?(?:(?:o|a|os|as) )?(.+))?"),
             // Only what the person did: "já vou comprar", "já estou no mercado" and "já acabou o café" do not end a note.
             DONE = Pattern.compile("(?:eu )?ja (?!(?:sei|hei|oi|ai|ali|aqui|vai|foi|sai|cai) )([a-z]+(?:ei|i|iz)) (.+)");
-    /** "Me lembra de pagar a conta": for the AI, which has the timers and the notes. */
+    /** "Me lembra de pagar a conta em 10 minutos": for the AI, which has the timers. */
     private static final Pattern REMIND = Pattern.compile("(?iu)^(?:(?:por favor|ei|ol[aá]|oi)[\\s,.!:-]+)*(?:me (?:lembra|lembre|lembrar)|(?:lembra|lembre|lembrar)[ -]me) (?:de|que|para|pra) (.+?)(?:[\\s,]+por favor)?[\\s.!]*$"),
             /** The same in more words, on the plain sentence: what is asked to be told later, or kept. */
             TELL = Pattern.compile("(?:(?:por favor|ei|ola|oi) )*(?:me (?:lembra|lembre|lembrar|avisa|avise|avisar|chama|chame)|(?:lembra|lembre|lembrar|avisa|avise|avisar) me) (?:de|do|da|dos|das|que|para|pra|em|daqui|dentro) .+|(?:.+ )?lembretes?(?: .+)?");
+    /** Asked in any of these ways, something to do is a note like any other, but only when no time is told: then it is for the AI. */
+    private static final Pattern PLAINLY = Pattern.compile("(?iu)^(?:(?:por favor|ei|ol[aá]|oi)[\\s,.!:-]+)*(?:(?:(?:voc[eê] )?(?:pode|poderia|consegue) )?me (?:lembra|lembre|lembrar)|(?:lembra|lembre|lembrar)[ -]me|n[aã]o (?:me deix(?:a|e|ar|em)|deix(?:a|e) eu) esquecer)"
+                    + " (?:de|para|pra|que (?:eu )?(?:preciso|devo|tenho (?:que|de))) (.+?)(?:[\\s,]+por favor)?[\\s.!?]*$"),
+            /** "Comprar pão", "não esquecer a chave": it starts with what is to be done. */
+            TO_DO = Pattern.compile(" (?:(?:eu|nao|me|nos|se) )*(?!(?:lugar|bar|mar|ar|par|celular|mulher|colher|acucar|qualquer|familiar|solar|popular|neymar|omar|oscar|cesar|edgar|osmar|gilmar|valdir|jair|vladimir|javier|xavier|victor|walter|wagner|ester|jennifer|roger|peter) )(?:[a-z]*[aei]r|por|propor|compor|repor) .*"),
+            /** "Me lembra de Neymar gols": a name with the ending of a verb. */
+            NAME = Pattern.compile("(?:(?:[Ee]u|[Nn][aã]o|[Mm]e|[Nn]os|[Ss]e)\\s+)*\\p{Lu}.*"),
+            TIME = Pattern.compile(".* (?:amanha|hoje|ontem|manha|tarde|noite|madrugada|meio dia|meia noite|cedo|agora|ja|jaja|logo|breve|depois|antes|daqui|durante|natal|pascoa|carnaval|reveillon|ano novo|aniversario|feriado|ferias|meia|instante|pouco|fim|final|inicio|comeco|intervalo|ao [a-z]+[aei]r|dentro|quando|enquanto|assim que|se|ate|sempre|cada|tod[ao]s?|diariamente|proxim[ao]s?|minutos?|min|horas?|dias?|semanas?|mes|meses|anos?"
+                    + "|segunda|terca|quarta|quinta|sexta|sabado|domingo|feira|janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|no (?:almoco|jantar|intervalo)"
+                    + "|(?:a|as|pra|pela|pelas|umas) uma|por volta|perto das?|segundos?|apos|momentos?|instantes|imediatamente|cedinho|amanhecer|anoitecer|entardecer|por do sol|primeir[ao]|terceir[ao]"
+                    // Any number: an hour, a day, how long. Not "um" and "uma", which are "a" as well, nor "quarto", a bedroom.
+                    + "|duas|dois|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezesseis|dezasseis|dezessete|dezassete|dezoito|dezenove|dezanove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|mil|duzia) .*");
     private static final List<String> SMALL = Arrays.asList("o", "a", "os", "as", "um", "uma", "de", "do", "da", "dos", "das", "e", "no", "na", "nos", "nas",
             "para", "pra", "pro", "com", "em", "ao", "que", "meu", "minha", "sobre");
 
@@ -52,7 +64,16 @@ final class Notes {
         // "Já comprei café" is also something people just say: only when a note is about that.
         m = DONE.matcher(s);
         if (m.matches() && !question.trim().endsWith("?") && s.split(" ").length <= 8 && !matches(notes, m.group(2)).isEmpty()) return command(REMOVE, m.group(2));
-        return write(question, s);
+        Shortcuts.Command c = write(question, s);
+        return c != null ? c : remind(question);
+    }
+
+    /** "Me lembra de comprar leite". A question ("me lembra quem ganhou") or something with a time stays for the AI. */
+    private static Shortcuts.Command remind(String question) {
+        Matcher m = PLAINLY.matcher(question.trim());
+        if (!m.matches()) return null;
+        String text = m.group(1).trim(), p = " " + Shortcuts.plain(text) + " ";
+        return !TO_DO.matcher(p).matches() || TIME.matcher(p).matches() || Phrases.DIGIT.matcher(text).find() || NAME.matcher(text).matches() || others(p) || later(p) ? null : command(ADD, text);
     }
 
     private static Shortcuts.Command write(String question, String s) {
@@ -87,9 +108,36 @@ final class Notes {
         return text == null ? null : command(ADD, text);
     }
 
+    /** The sentence kept as a note is a reminder, and not only something to write down. */
+    static boolean reminded(String question) {
+        if (!L.pt()) return Phrases.reminded(question);
+        Matcher m = WRITE.matcher(question.trim());
+        // "Anota um lembrete: comprar pão" asks for one as well, but not "anota que o Zé me lembra de tudo".
+        return m.matches() ? Shortcuts.plain(question.trim().substring(0, m.start(1))).contains("lembrete")
+                || Shortcuts.plain(m.group(1)).matches("(?:(?:um|o|para|pra) )*(?:lembrete|me (?:lembra|lembre|lembrar)|(?:lembra|lembre|lembrar) me)(?: .*)?") : PLAINLY.matcher(question.trim()).matches() || REMIND.matcher(question.trim()).matches();
+    }
+
+    /**
+     * What is said after a sentence was kept here. A note never warns, and who asked to be reminded must know it, whatever
+     * the time was called. noKey is why there was no timer; null when there is a key.
+     */
+    static String answer(String said, String question, String text, String noKey) {
+        return said + (kept(said, text) && reminded(question) ? " " + noWarning() : "")
+                + (noKey != null && timed(question) != null ? " " + noKey : "");
+    }
+
+    private static boolean kept(String said, String text) {
+        return said.equals(L.t("Anotado: %1$s.", text.replaceAll("\\s+", " ").trim())) || said.equals(L.t("Esse bilhete já está anotado."));
+    }
+
+    private static String noWarning() { return L.t("A TV não vai avisar: isso só fica escrito na tela inicial."); }
+
+    /** A note the AI kept, told without the AI because it did not come back: nobody knows if a reminder was asked for, so it is said. */
+    static String alone(String said, String text) { return kept(said, text) ? said + " " + noWarning() : said; }
+
     /** What the person asks to keep or to be reminded of is theirs: it is never looked up on the internet. */
     static boolean own(String question) {
-        if (!L.pt()) return Phrases.mine(question) || Phrases.later(question) || Phrases.noted(question) != null;
+        if (!L.pt()) return Phrases.mine(question) || Phrases.later(question) || Phrases.noted(question) != null || Phrases.reminder(question) != null;
         return WRITE.matcher(question.trim()).matches() || TELL.matcher(Shortcuts.plain(question)).matches()
                 || (" " + Shortcuts.plain(question) + " ").matches(".* (?:me (?:lembra|lembre|lembrar|lembrasse|lembrava)|(?:lembra|lembre|lembrar) me|nao (?:me deix(?:a|e|ar|em)|deix(?:a|e) eu) esquecer) .*");
     }

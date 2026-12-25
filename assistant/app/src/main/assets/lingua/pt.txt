@@ -236,3 +236,4 @@ desafio sobre cinema
 por que o céu é azul?
 me indica um filme de comédia
 quem ganhou o jogo de ontem?
+A TV não vai avisar: isso só fica escrito na tela inicial.

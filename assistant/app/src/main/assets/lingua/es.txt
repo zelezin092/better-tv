@@ -236,3 +236,4 @@ quiz sobre cine
 ¿por qué el cielo es azul?
 recomiéndame una película de comedia
 ¿quién ganó el partido de ayer?
+La TV no te avisará: solo queda escrito en la pantalla de inicio.

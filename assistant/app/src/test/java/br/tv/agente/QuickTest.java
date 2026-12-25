@@ -152,6 +152,38 @@ public class QuickTest {
     private static Quick.Row next(long left) { return new Quick.Row("amanha", "Recife · amanhã", "31° / 25°", "Chuva fraca", NOW + 1, NOW + left); }
     private static Quick.Row wet(long left, String tomorrow) { return new Quick.Row("chuva", "Recife · chuva hoje", "40% de chance de chuva", tomorrow, NOW + 3, NOW + left); }
 
+    /** The AI's own weather tool is as honest as the answer without it. */
+    @Test public void theAiIsToldWhenTheWeatherIsOld() throws Exception {
+        String fresh = Quick.forAi(() -> List.of(now(NEW), next(NEW), wet(NEW, "Amanhã 80%")), 5_000);
+        assertEquals("Recife · agora: 28°  Ensolarado. Máx 30° · Mín 24° · Umidade 70%\nRecife · amanhã: 31° / 25°. Chuva fraca\nRecife · chuva hoje: 40% de chance de chuva. Amanhã 80%\n", fresh);
+        String old = Quick.forAi(() -> List.of(now(OLD), next(OLD), wet(OLD, "")), 5_000);
+        assertTrue(old, old.startsWith("ATENÇÃO: a leitura é antiga, de até 3 horas atrás."));
+        assertTrue(old, old.contains("\nÚltima leitura: 28°  Ensolarado. Máx 30°"));
+        assertFalse("not as now: " + old, old.contains("· agora"));
+        String late = Quick.forAi(() -> List.of(now(OLD)), 5_000);
+        assertFalse("the high may be yesterday's: " + late, late.contains("Máx"));
+    }
+
+    @Test(timeout = 10_000) public void theAiIsToldWhenThereIsNoWeather() throws Exception {
+        String none = "O app Clima não tem a previsão agora";
+        assertTrue(Quick.forAi(() -> { throw new SecurityException("no app"); }, 5_000).startsWith(none + "."));
+        assertTrue(Quick.forAi(List::of, 5_000).startsWith(none + "."));
+        String offline = Quick.forAi(() -> List.of(new Quick.Row("agora", "Recife", "Sem internet para ver o clima", "", NOW, NOW + NEW)), 5_000);
+        assertTrue(offline, offline.startsWith(none + " e avisa: Sem internet para ver o clima. "));
+        java.util.concurrent.CountDownLatch never = new java.util.concurrent.CountDownLatch(1);
+        String slow = Quick.forAi(() -> { never.await(); return List.of(now(NEW)); }, 50);
+        assertTrue(slow, slow.contains("está demorando"));
+        // The internet may still know: first there, and only then "not available"; and never a guess.
+        for (String s : new String[] {offline, slow, Quick.forAi(List::of, 5_000)}) {
+            assertTrue(s, s.contains(Skills.SEARCH) && s.indexOf(Skills.SEARCH) < s.indexOf("não está disponível") && s.contains("Nunca invente"));
+        }
+        for (Skills.Spec k : Skills.SPECS) if (k.name.equals("previsao_do_tempo")) assertTrue(k.description, k.description.contains(Skills.SEARCH));
+        // The tool itself has no other way to the weather app.
+        String tools = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("src/main/java/br/tv/agente/TvTools.java")), java.nio.charset.StandardCharsets.UTF_8);
+        assertTrue(tools.contains("return Quick.forAi(activity);"));
+        assertFalse(tools.contains("br.tv.clima.painel"));
+    }
+
     @Test public void theWeatherIsSaidInASentence() {
         assertEquals("Recife, agora: 28°, Ensolarado. Máx 30°, Mín 24°, Umidade 70%. Chance de chuva hoje: 40%.", Quick.weather(Quick.WEATHER, List.of(now(NEW), wet(NEW, "Amanhã 80%"))));
         assertEquals("Recife, agora: 28°, Ensolarado. Máx 30°, Mín 24°, Umidade 70%.", Quick.weather(Quick.WEATHER, List.of(now(NEW))));

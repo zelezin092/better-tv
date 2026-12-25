@@ -139,17 +139,54 @@ final class Quick {
      * question to another app. What comes too late is dropped here, but the app keeps it for the next time.
      */
     static String weather(String kind, Callable<List<Row>> reading, long most) throws InterruptedException {
-        FutureTask<List<Row>> task = new FutureTask<>(reading);
-        Thread t = new Thread(task, "clima");
-        t.setDaemon(true);
-        t.start();
         try {
-            return weather(kind, task.get(most, TimeUnit.MILLISECONDS));
+            return weather(kind, soon(reading, most));
         } catch (TimeoutException late) {
             return L.t("O clima está demorando para chegar. Tente de novo daqui a um minuto.");
         } catch (ExecutionException noApp) {
             return unavailable();
         }
+    }
+
+    private static List<Row> soon(Callable<List<Row>> reading, long most) throws InterruptedException, TimeoutException, ExecutionException {
+        FutureTask<List<Row>> task = new FutureTask<>(reading);
+        Thread t = new Thread(task, "clima");
+        t.setDaemon(true);
+        t.start();
+        return task.get(most, TimeUnit.MILLISECONDS);
+    }
+
+    private static final String ELSEWHERE = " Se souber a cidade, procure a previsão com " + Skills.SEARCH + ". Só se também não achar, diga que o clima não está disponível agora. Nunca invente uma previsão.";
+
+    /** Today and tomorrow for the AI's own weather tool. Not on the main thread. */
+    static String forAi(Context c) throws InterruptedException { return forAi(() -> rows(c, "agora,amanha,chuva"), PATIENCE); }
+
+    /** The same rows and the same care, told to the AI, which puts them in the person's language. */
+    static String forAi(Callable<List<Row>> reading, long most) throws InterruptedException {
+        List<Row> rows;
+        try {
+            rows = soon(reading, most);
+        } catch (TimeoutException late) {
+            return "O app Clima está demorando demais para responder." + ELSEWHERE;
+        } catch (ExecutionException noApp) {
+            rows = List.of();
+        }
+        Row now = find(rows, "agora");
+        if (rows.isEmpty() || now != null && now.detail.isEmpty()) {
+            return "O app Clima não tem a previsão agora" + (now == null ? "." : " e avisa: " + end(now.headline))
+                    + ELSEWHERE;
+        }
+        boolean old = false;
+        for (Row r : rows) old |= r.old();
+        StringBuilder out = new StringBuilder(old ? "ATENÇÃO: a leitura é antiga, de até 3 horas atrás. Diga isso à pessoa e não a apresente como o tempo de agora.\n" : "");
+        for (Row r : rows) {
+            boolean first = old && r == now;
+            out.append(first ? "Última leitura" : r.top).append(": ").append(r.headline).append(". ");
+            // As in weather(): its high and low may be yesterday's.
+            if (!first || find(rows, "chuva") != null) out.append(r.detail);
+            out.append('\n');
+        }
+        return out.toString();
     }
 
     /** The weather app did not help: with a key, the AI may still find it on the internet. */
