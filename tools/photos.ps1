@@ -19,6 +19,9 @@ function Read-Folder {
         try { $script:here[(Get-FileHash -LiteralPath $f.FullName -ErrorAction Stop).Hash.ToLower()] = $f.FullName } catch { $script:locked++ }
     }
     $script:locked += @($missed).Count
+    # A link to a folder somewhere else is not entered. The person sees its pictures here, so nothing may be taken for gone.
+    $script:locked += @(Get-ChildItem -LiteralPath $folder -Recurse -Directory -ErrorAction SilentlyContinue |
+        Where-Object { $_.LinkType -and $_.FullName.Substring($folder.Length) -notmatch '\\\.' }).Count
 }
 
 # The photos of the TV, by sum, in $script:there. False when its home screen does not know about them.
@@ -74,7 +77,7 @@ Run-Steps {
     Read-Folder
     if (-not $script:here.Count) {
         Write-Host ''
-        Say 'Put your pictures (JPG, PNG, WEBP or HEIC) in this folder:'
+        Say 'Put a copy of your pictures (JPG, PNG, WEBP or HEIC) in this folder:'
         Write-Host "  $folder"
         Ask 'Press Enter when they are there, or to only take photos off the TV' | Out-Null
         Read-Folder
@@ -82,6 +85,7 @@ Run-Steps {
     Prepare-Adb $Adb
     Connect-Tv
     Title 'Your photos'
+    Tv "rm -rf $box" | Out-Null   # one that a lost connection left on its way: it still has everything the camera wrote, and must not wait for a new photo
     if ((Installed $LAUNCHER) -eq 'no') { Stop-Here 'The new home screen is not on this TV yet. Open INSTALL.' }
     if (-not (Read-Tv)) { Stop-Here 'The home screen of this TV does not know about photos yet. Open INSTALL to update it, and then open this again.' }
     Say 'Pictures in the folder: {0}. Photos on the TV: {1}.' $script:here.Count $script:there.Count
@@ -89,7 +93,7 @@ Run-Steps {
     $gone = @($script:there | Where-Object { -not $script:here.Contains($_) })
     if ($script:locked) { Warn 'Files that could not be read on this computer: {0}. To be safe, no photo will be taken off the TV now.' $script:locked }
     elseif ($gone.Count) {
-        Say 'On the TV and no longer in the folder: {0}' $gone.Count
+        Say 'On the TV and not in this folder: {0}' $gone.Count
         if (Yes 'Take them off the TV?') { Remove-Photos $gone }
     }
     try { Send-Photos @($script:here.Keys | Where-Object { $script:there -notcontains $_ }) } finally { Clear-Box }

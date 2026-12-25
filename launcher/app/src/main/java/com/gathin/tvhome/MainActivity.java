@@ -471,6 +471,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             if (festive) updateWifiLabel();
             sky.update();
             wallpaperPlayer.update();
+            // Local change: the person's own pictures were all taken off the TV: rebuild with the theme's. Only once, because
+            // inUse is false then and the new player has no photos; when they are there but do not open, it is true and Home stays.
+            if (wallpaperPlayer.photosGone() && !Photos.inUse(MainActivity.this)) {
+                recreate();
+                return;
+            }
             handler.postDelayed(this, MINUTE_MS);
         }
     };

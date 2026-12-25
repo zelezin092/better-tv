@@ -466,11 +466,11 @@ Isto envia as suas próprias imagens para a TV, para o papel de parede e a prote
 They go from this computer to the TV and nowhere else. The TV keeps a copy of each one in the size of its screen, without the data on where and when it was taken.
 Elas vão deste computador para a TV e para nenhum outro lugar. A TV guarda uma cópia de cada uma no tamanho da tela, sem os dados de onde e quando foi tirada.
 
-Put your pictures (JPG, PNG, WEBP or HEIC) in this folder:
-Coloque as suas imagens (JPG, PNG, WEBP ou HEIC) nesta pasta:
+Put a copy of your pictures (JPG, PNG, WEBP or HEIC) in this folder:
+Coloque uma cópia das suas imagens (JPG, PNG, WEBP ou HEIC) nesta pasta:
 
 Press Enter when they are there, or to only take photos off the TV
-Aperte Enter quando estiverem lá, ou para só tirar fotos da TV
+Aperte Enter quando estiverem lá, ou para só apagar fotos que estão na TV
 
 Your photos
 Suas fotos
@@ -488,10 +488,10 @@ Files of other kinds, left alone: {0}
 Arquivos de outros tipos, deixados de lado: {0}
 
 Files that could not be read on this computer: {0}. To be safe, no photo will be taken off the TV now.
-Arquivos que não puderam ser lidos neste computador: {0}. Por segurança, nenhuma foto será tirada da TV agora.
+Arquivos que não puderam ser lidos neste computador: {0}. Por segurança, nenhuma foto será apagada da TV agora.
 
-On the TV and no longer in the folder: {0}
-Na TV e não mais na pasta: {0}
+On the TV and not in this folder: {0}
+Na TV e fora desta pasta: {0}
 
 Take them off the TV?
 Tirar da TV?

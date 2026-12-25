@@ -31,6 +31,8 @@ read_folder() {
         has "$here" " $sum " && continue
         here="$here$sum "; files+=("$f"); sums+=("$sum")
     done < <(find "$folder/" -mindepth 1 -name '.*' -prune -o -type f -print0 2>/dev/null)   # without what a Mac or a phone keeps hidden
+    # A link to something somewhere else is not followed. The person sees its pictures here, so nothing may be taken for gone.
+    locked=$((locked + $(find "$folder/" -mindepth 1 -name '.*' -prune -o -type l -print 2>/dev/null | wc -l)))
     find "$folder/" >/dev/null 2>&1 || locked=$((locked + 1))   # a folder inside it that does not open
 }
 
@@ -83,7 +85,7 @@ mkdir -p "$folder" 2>/dev/null || stop_here 'The installer cannot write in its o
 read_folder
 if [ ${#sums[@]} = 0 ]; then
     echo
-    say 'Put your pictures (JPG, PNG, WEBP or HEIC) in this folder:'
+    say 'Put a copy of your pictures (JPG, PNG, WEBP or HEIC) in this folder:'
     printf '  %s\n' "$folder"
     ask 'Press Enter when they are there, or to only take photos off the TV'
     read_folder
@@ -91,6 +93,7 @@ fi
 prepare_adb
 connect_tv
 title 'Your photos'
+on_tv "rm -rf $box"   # one that a lost connection left on its way: it still has everything the camera wrote, and must not wait for a new photo
 installed $LAUNCHER
 [ $there = no ] && stop_here 'The new home screen is not on this TV yet. Open INSTALL.'
 read_tv || stop_here 'The home screen of this TV does not know about photos yet. Open INSTALL to update it, and then open this again.'
@@ -100,7 +103,7 @@ gone=()
 for sum in $there_sums; do has "$here" " $sum " || gone+=("$sum"); done
 if [ $locked != 0 ]; then warn 'Files that could not be read on this computer: {0}. To be safe, no photo will be taken off the TV now.' $locked
 elif [ ${#gone[@]} != 0 ]; then
-    say 'On the TV and no longer in the folder: {0}' ${#gone[@]}
+    say 'On the TV and not in this folder: {0}' ${#gone[@]}
     if yes 'Take them off the TV?'; then
         if [ ${#gone[@]} = "$count" ]; then on_tv "content delete --uri $uri"
         else

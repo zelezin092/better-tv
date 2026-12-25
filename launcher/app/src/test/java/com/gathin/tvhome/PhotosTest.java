@@ -71,6 +71,37 @@ public class PhotosTest {
         assertTrue(inFolder().isEmpty());
     }
 
+    @Test public void aSenderThatGoesSilentDoesNotHoldTheTurn() throws Exception {
+        AtomicInteger asked = new AtomicInteger();
+        InputStream half = new InputStream() {
+            private boolean sent;
+            @Override public int read() { throw new AssertionError("this would wait for ever"); }
+            @Override public int read(byte[] to, int at, int size) {
+                if (sent) throw new AssertionError("this would wait for ever");
+                sent = true;
+                System.arraycopy(FILE, 0, to, at, 9);
+                return 9;
+            }
+        };
+        Photos.Line line = ms -> {
+            assertEquals(Photos.SILENCE_MS, ms);
+            if (asked.get() == 1) assertEquals(Collections.singletonList("coming"), inFolder());
+            return asked.incrementAndGet() == 1;
+        };
+        assertFalse(Photos.keep(Photos.patient(half, line), dir, sum(FILE), SMALL));
+        assertEquals(2, asked.get());
+        assertTrue(inFolder().isEmpty());
+        assertTrue(Photos.keep(Photos.patient(new ByteArrayInputStream(FILE), ms -> true), dir, sum(FILE), SMALL));
+    }
+
+    @Test public void theTvKeepsRoomForItself() {
+        assertFalse(Photos.full(0, 512L << 20));
+        assertTrue(Photos.full(0, (512L << 20) - 1));
+        assertFalse(Photos.full(199, 1L << 40));
+        assertTrue(Photos.full(200, 1L << 40));
+        assertEquals("no more room for photos", Photos.FULL);   // tools/photos.* look for it
+    }
+
     @Test public void whatDoesNotOpenLeavesNothingBehind() throws Exception {
         int before = Photos.changes();
         List<Photos.Maker> bad = Arrays.asList(
@@ -148,6 +179,27 @@ public class PhotosTest {
         assertEquals(Collections.singletonList(photo), Photos.forSaver(1, dir, homes));
         assertEquals(homes, Photos.forSaver(0, dir, homes));
         for (String other : new String[] {null, "none", "dusk.jpg", photo.getName()}) assertTrue(Photos.chosen(other, dir).isEmpty());
+    }
+
+    @Test public void aPhotoThatIsGoneLeavesTheScreenAtOnce() throws Exception {
+        File a = new File(dir, sum(new byte[] {1}) + ".jpg"), b = new File(dir, sum(new byte[] {2}) + ".jpg");
+        a.createNewFile();
+        assertEquals(Photos.Turn.STAY, Photos.turn(Photos.list(dir), a, false));
+        assertEquals(Photos.Turn.STAY, Photos.turn(Photos.list(dir), a, true));   // the only one
+        b.createNewFile();
+        assertEquals(Photos.Turn.STAY, Photos.turn(Photos.list(dir), a, false));
+        assertEquals(Photos.Turn.NEXT, Photos.turn(Photos.list(dir), a, true));   // the one that came meanwhile
+        a.delete();
+        assertEquals(Photos.Turn.NEXT, Photos.turn(Photos.list(dir), a, false));   // not when its time is up: now
+        b.delete();
+        assertEquals(Photos.Turn.THEME, Photos.turn(Photos.list(dir), b, false));
+        assertEquals(Photos.Turn.THEME, Photos.turn(Photos.list(dir), b, true));
+    }
+
+    @Test public void theLastPictureLeftIsOneThatStays() {
+        assertTrue(Photos.stays(1, 60_000));
+        assertTrue(Photos.stays(5, 0));
+        assertFalse(Photos.stays(2, 60_000));
     }
 
     @Test public void theyAreNeverGivenBack() {
