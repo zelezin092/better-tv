@@ -188,7 +188,8 @@ Google : c'est gratuit.** Voir [les autres entreprises](#autres-entreprises-dia)
 1. Tapez le numéro de l'entreprise. L'installateur ouvre son site. Pour Gemini, c'est <https://aistudio.google.com/apikey>. Connectez-vous avec votre
    compte.
 2. Cliquez sur **Create API key** (créer une clé API) et copiez la clé. **N'ajoutez pas de carte et n'activez pas la facturation.**
-3. Revenez à la fenêtre de l'installateur, faites un clic droit dedans pour coller et appuyez sur **Entrée**.
+3. Revenez à la fenêtre de l'installateur, faites un clic droit dedans pour coller (sur Mac et Linux, collez comme d'habitude) et appuyez sur
+   **Entrée**.
 
 ![Créer la clé sur le site de Google et la coller dans la fenêtre de l'installateur](images/install/7-key.jpg)
 
@@ -228,8 +229,8 @@ Si quelque chose échoue en cours de route, ouvrez de nouveau `INSTALL`. Recomme
 
 L'installateur parle anglais, français, portugais ou espagnol, selon la langue de l'ordinateur. Sur Mac et Linux, les fichiers se terminent par `.sh`.
 
-**Nouvelle version ?** Téléchargez à nouveau le projet et ouvrez `INSTALL`. Les réglages, les notes et la clé restent sur la TV. L'écran d'accueil
-vous prévient quand une nouvelle version existe.
+**Nouvelle version ?** Téléchargez à nouveau le projet, copiez le sous-dossier `data` de l'ancien dossier dans le nouveau et ouvrez `INSTALL`. Les
+réglages, les notes et la clé restent sur la TV. L'écran d'accueil vous prévient quand une nouvelle version existe.
 
 Gardez le dossier du projet sur le PC. Le sous-dossier `data`, créé par l'installateur, se souvient de l'état de votre TV avant l'installation.
 N'envoyez ce sous-dossier à personne.
@@ -237,6 +238,7 @@ N'envoyez ce sous-dossier à personne.
 ### Ce que l'installateur fait sur la TV
 
 - Il installe les applications : écran d'accueil, météo et assistant. Il **ne supprime et ne désactive rien** de ce qui s'y trouve déjà.
+- Il associe le nouvel écran au bouton **Accueil**, si la TV le permet. Sur un Fire TV, il demande avant.
 - Il demande avant d'activer les boutons de la télécommande, de changer l'assistant et de désactiver le débogage.
 - Il télécharge sur le PC un programme de Google (`platform-tools`), si vous l'acceptez. Ce programme reste uniquement dans le dossier du projet.
 
@@ -335,12 +337,11 @@ un Fire TV, appuyez 7 fois sur le nom de l'appareil, dans **Ma Fire TV → À pr
 
 </details>
 
-<details><summary><b>« The TV did not answer » ou « does not look like a TV »</b></summary>
+<details><summary><b>« La TV n'a pas répondu » ou « ne ressemble pas à une TV »</b></summary>
 
-Ces messages veulent dire que la TV n'a pas répondu, ou que l'appareil ne ressemble pas à une TV. Vérifiez le Wi-Fi, l'adresse et que le débogage est
-toujours activé. Si elle ne répond jamais, l'appareil n'accepte peut-être pas l'installation par le réseau : fermez la fenêtre, rien n'a été modifié.
-L'installateur refuse aussi les appareils qui déclarent avoir un téléphone, pour ne jamais toucher à un téléphone par erreur. Certains boîtiers sont
-dans ce cas et ne peuvent pas être utilisés.
+Vérifiez le Wi-Fi, l'adresse et que le débogage est toujours activé. Si elle ne répond jamais, l'appareil n'accepte peut-être pas l'installation par
+le réseau : fermez la fenêtre, rien n'a été modifié. L'installateur refuse aussi les appareils qui déclarent avoir un téléphone, pour ne jamais
+toucher à un téléphone par erreur. Certains boîtiers sont dans ce cas et ne peuvent pas être utilisés.
 
 </details>
 
@@ -401,10 +402,12 @@ l'assistant d'avant. Vos autres applications ne changent pas.
   la télécommande et l'application ouverte. Cela reste sur la TV.
 - **Questions :** celles qui ont besoin de l'IA vont à l'entreprise choisie, et chacune a ses propres règles. Avec le quota gratuit de Gemini, Google peut
   utiliser le contenu pour améliorer ses produits, et des personnes peuvent le lire. Ne dites pas d'informations personnelles.
-- **Recherches de l'assistant :** les mots recherchés vont à Google Actualités et à Bing.
+- **Recherches de l'assistant :** les mots recherchés vont à Google Actualités et à Bing. Dans les questions avec « près de moi » ou « ma ville », le nom de la
+  ville y va aussi.
 - **Voix :** la parole est transformée en texte par le service vocal fourni avec la TV.
 - **Agenda :** lu uniquement sur la TV et jamais envoyé à l'IA. Il est désactivé au départ.
-- **Notes :** elles restent sur la TV et ne vont à l'entreprise d'IA que si vous posez à l'IA une question à leur sujet.
+- **Notes :** elles restent sur la TV. Elles vont à l'entreprise d'IA si vous posez à l'IA une question à leur sujet, ou si vous dites une durée dans la
+  note, comme « dans 10 minutes », car c'est alors l'IA qui lance le minuteur.
 - **Météo et marée :** la ville choisie va à Open-Meteo.
 - **Jours fériés et monnaie :** si vous activez ces lignes, les lettres de votre pays vont à [Nager.Date](https://date.nager.at/) et celles de sa monnaie à
   [AwesomeAPI](https://docs.awesomeapi.com.br/) ou [Exchange Rate API](https://www.exchangerate-api.com). Les jours fériés du Brésil sont déjà dans l'application.

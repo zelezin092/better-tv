@@ -3,7 +3,7 @@
 Without arguments it tests the installer of the system it runs on: the .ps1 on Windows, the .sh on Mac and Linux.
 Any other word picks the cases that have it in the name: python tests/run.py sh "Fire OS"
 """
-import json, os, random, re, shutil, subprocess, sys, tempfile
+import json, os, random, re, shutil, subprocess, sys, tempfile, zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,7 +28,11 @@ RSA = {'rsa_n': hex(P * Q), 'rsa_d': hex(pow(65537, -1, (P - 1) * (Q - 1)))}
 CODE = ['1', '127.0.0.1:37123', '123456']   # wireless debugging
 CABLE = ['2', '127.0.0.1']                  # plain network debugging
 
+HELPER = {'enabled_accessibility_services': 'a.b/.C', 'assistant': OLD_VOICE}
+OURS = {'before': STOCK, 'home': LAUNCHER + '/.MainActivity', 'apps': [LAUNCHER, ASSISTANT, WEATHER]}
+
 # name: (script, language, what the TV is like, the answers, a text of the end, what must be true of the TV afterwards)
+# A name that starts with ps1 or sh is only for that installer. s['screen'] is what the person saw, and s['kept'] whether the copy from before is still there.
 CASES = {
     'android 13, English': ('setup', 'en', {'mdns': True}, ['n', *CODE, 'y', 'y', 'y', 'y', '1', KEY, 'y'], 'Changed your mind? Open UNDO.',
         lambda s: s['home'].startswith(LAUNCHER) and s['settings'].get('assistant', '').startswith(ASSISTANT) and s.get('key') == ['gemini', KEY] and len(s['apps']) == 3
@@ -60,6 +64,40 @@ CASES = {
     'undo without a copy from before': ('undo', 'es', {'home': LAUNCHER + '/.MainActivity', 'apps': [LAUNCHER, ASSISTANT, WEATHER], 'settings': {'assistant': ASSISTANT + '/.X'}},
         ['s', 'n', *CABLE, 's', 's'], 'La depuración está desactivada', lambda s: not s['apps'] and s['settings'].get('assistant', '') == OLD_VOICE),
     'undo keeps the screen when there is no other': ('undo', 'fr', {'no_stock': True, 'home': LAUNCHER + '/.MainActivity', 'apps': [LAUNCHER]}, ['o', 'n', *CABLE, 'o'], "L'écran d'origine", lambda s: s['apps'] == [LAUNCHER]),
+    'the connection drops while the key is created': ('setup', 'en', {'drops': 'CHAVE'}, ['n', *CABLE, 'y', 'n', 'n', 'y', '1', KEY, 'y'], 'Debugging is off.', lambda s: s.get('key') == ['gemini', KEY]),
+    'the TV sleeps while the key is created': ('setup', 'fr', {'drops': 'CHAVE', 'asleep': 99}, ['n', *CABLE, 'o', 'n', 'n', 'o', '1', KEY, '', 'o'], 'Il est resté activé',
+        lambda s: 'key' not in s and "allumée, sur le même Wi-Fi" in s['screen'] and "La TV n'a pas répondu" in s['screen'] and 'Le débogage est désactivé' not in s['screen']),
+    'a company whose key can start with anything': ('key', 'en', {'apps': [ASSISTANT]}, ['n', *CABLE, 'y', 'y', '6', 'k' * 32, 'y'], 'Debugging is off.', lambda s: s.get('key') == ['mistral', 'k' * 32]),
+    'the assistant fails, the wallpapers are already there': ('setup', 'es', {'install_answer': 'INSTALL_FAILED_VERIFICATION_FAILURE', 'install_fails': 'assistant'}, ['n', *CABLE, 's'], 'La protección de la TV',
+        lambda s: s['apps'] == [WEATHER, LAUNCHER] and 'config.json' in s['theme']),
+    'the wallpapers cannot be copied': ('setup', 'en', {'push_fails': True}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO', lambda s: len(s['apps']) == 3 and 'The wallpapers could not be copied' in s['screen']),
+    'a folder that cannot be written': ('setup', 'pt', {'no_data': True}, [], 'Nada foi mudado', lambda s: not s['apps'] and 'gravar na própria pasta' in s['screen']),
+    'ps1: a download that is not from Google never runs': ('setup', 'en', {'download': 'good'}, ['y'], 'not signed by Google', lambda s: not s['apps']),
+    'sh: a clean download over a half one': ('setup', 'es', {'download': 'good'}, ['s', 'n', *CABLE, 's', 's', 'n', 'n', 's'], '¿Cambiaste de idea?', lambda s: len(s['apps']) == 3),
+    'a login page instead of the download': ('setup', 'fr', {'download': 'bad'}, ['o'], 'Le téléchargement a échoué', lambda s: not s['apps']),
+    'undo brings another home screen back': ('undo', 'en', {'before': 'other.home/.Main', 'home': LAUNCHER + '/.MainActivity', 'apps': [LAUNCHER, ASSISTANT, WEATHER], 'settings': {'assistant': ASSISTANT + '/.X'}},
+        ['y', 'n', *CABLE, 'y', 'y'], 'Debugging is off.', lambda s: s['home'] == 'other.home/.Main' and not s['apps'] and not s['kept']),
+    'the TV sleeps in the middle of undo': ('undo', 'pt', {'drops': 'pm path ' + LAUNCHER, 'asleep': 99, 'before': STOCK, 'home': LAUNCHER + '/.MainActivity', 'apps': [LAUNCHER, ASSISTANT, WEATHER]},
+        ['s', 'n', *CABLE, 's'], 'A TV parou de responder no meio', lambda s: s['apps'] == [LAUNCHER] and s['kept'] and 'A TV voltou' not in s['screen']),
+    # An error of adb is never taken for an answer of the TV: not kept, not written back, not a reason to go on.
+    'the connection drops while the copy from before is made': ('setup', 'es', {'drops': 'settings get secure assistant', 'asleep': 1}, ['n', *CABLE, 's'], 'La TV dejó de responder', lambda s: not s['kept'] and not s['apps']),
+    'the connection drops before the buttons are turned on': ('setup', 'en', {'settings': HELPER, 'after': 'keyevent HOME', 'drops': 'get secure enabled', 'asleep': 1}, ['n', *CABLE, 'y', 'y'], 'The TV stopped answering',
+        lambda s: s['settings'] == HELPER),
+    **{f'undo hears "{says}" in place of the accessibility helpers': ('undo', 'fr', {**OURS, 'settings': HELPER, 'drops': 'get secure enabled', 'asleep': 1, 'says': says}, ['o', 'n', *CABLE, 'o'], 'La TV a cessé de répondre',
+        lambda s: s['settings'] == HELPER and s['kept'] and len(s['apps']) == 3)
+       for says in ("error: device '127.0.0.1:5555' not found", 'error: closed', 'error: device unauthorized.', 'error: device still connecting', 'error: device still authorizing', '')},
+    'the connection drops when debugging is turned off': ('key', 'en', {'apps': [ASSISTANT], 'drops': 'adb_enabled 0', 'asleep': 99, 'says': 'error: closed'}, ['n', *CABLE, 'y', 'n', 'y'], 'It was left on',
+        lambda s: 'Debugging is off' not in s['screen']),
+    'the connection drops when debugging is turned off, and comes back': ('key', 'en', {'apps': [ASSISTANT], 'drops': 'adb_enabled 0', 'says': 'error: closed'}, ['n', *CABLE, 'y', 'n', 'y'], 'Debugging is off',
+        lambda s: s['settings'].get('adb_enabled') == '0'),
+    'undo cannot see whether an app is there': ('undo', 'es', {**OURS, 'drops': 'pm path ' + ASSISTANT, 'asleep': 1}, ['s', 'n', *CABLE, 's'], 'La TV dejó de responder', lambda s: len(s['apps']) == 3 and s['kept']),
+    'the connection drops when looking for the launcher': ('setup', 'pt', {'apps': [LAUNCHER], 'drops': 'pm path ' + LAUNCHER, 'asleep': 1}, ['n', *CABLE, 's'], 'A TV parou de responder', lambda s: not s['theme'] and s['apps'] == [LAUNCHER]),
+    'in doubt the theme is not sent': ('setup', 'en', {'apps': [LAUNCHER], 'pm_silent': True}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO', lambda s: not s['theme'] and ASSISTANT in s['apps']),
+    'another device at the address after the connection drops': ('setup', 'fr', {'drops': 'CHAVE', 'other': 'OTHER9'}, ['n', *CABLE, 'o', 'n', 'n', 'o', '1', KEY], 'Un autre appareil a répondu', lambda s: 'key' not in s),
+    'a device without a number after the connection drops': ('undo', 'en', {**OURS, 'drops': 'get secure enabled', 'other': ''}, ['y', 'n', *CABLE, 'y'], 'The TV stopped answering', lambda s: len(s['apps']) == 3 and s['kept']),
+    'undo keeps the copy when an app remains': ('undo', 'pt', {**OURS, 'stuck': WEATHER}, ['s', 'n', *CABLE, 's', 's'], 'Depuração desligada', lambda s: s['apps'] == [WEATHER] and s['kept']),
+    'the TV sleeps before the list of home screens': ('undo', 'es', {**OURS, 'drops': 'query-activities', 'asleep': 99}, ['s', 'n', *CABLE, 's'], 'La TV dejó de responder', lambda s: len(s['apps']) == 3 and s['kept'] and 'La pantalla original' not in s['screen']),
+    'a data folder where files cannot be made': ('setup', 'es', {'no_file': True}, [], 'No se cambió nada', lambda s: 'escribir en su propia carpeta' in s['screen']),
     'undo, no': ('undo', 'pt', {}, ['n'], 'Nada foi mudado', lambda s: True),
 }
 # Installs and undoes on the same TV: it must end as it began.
@@ -71,9 +109,10 @@ def bash():
     return r'C:\Program Files\Git\bin\bash.exe' if WINDOWS else os.environ.get('TEST_BASH', 'bash')
 
 
-def prepare(place, tv):
+def prepare(kind, place, tv):
     """A copy of the installer with empty apps, and the pretend TV beside it."""
-    repo = os.path.join(place, 'a folder with é & spaces')
+    # Git Bash does not translate a path with ' or [ for the Windows programs behind the pretend TV: there, the .sh gets an easier one.
+    repo = os.path.join(place, 'a folder with é & spaces' if kind == 'sh' and WINDOWS else "it's a folder with é & spaces [1]")
     os.makedirs(os.path.join(repo, 'apks'))
     shutil.copytree(os.path.join(ROOT, 'tools'), os.path.join(repo, 'tools'))
     for app in ('assistant', 'launcher', 'weather'):
@@ -92,14 +131,54 @@ def prepare(place, tv):
     with open(os.path.join(place, 'adb'), 'w', newline='\n') as f:
         f.write(f'#!/bin/sh\nexec "{sys.executable}" "{fake}" "$@"\n'.replace('\\', '/'))
     os.chmod(os.path.join(place, 'adb'), 0o755)
+    data = os.path.join(repo, 'data')
+    if tv.get('no_data'):
+        open(data, 'w').close()   # a file where the folder should be
+    if tv.get('no_file'):
+        os.makedirs(os.path.join(data, 'platform-tools.zip'))   # a folder where a file should be
+    if tv.get('before'):
+        os.makedirs(data)
+        with open(os.path.join(data, 'before-TEST01.json'), 'w') as f:
+            json.dump({'homeScreen': tv['before'], 'assistant': OLD_VOICE, 'screensaver': 'null'}, f)
+        with open(os.path.join(data, 'before-TEST01.txt'), 'w', newline='\n') as f:
+            f.write(f'homeScreen={tv["before"]}\nassistant={OLD_VOICE}\nscreensaver=null\n')
+    if tv.get('download'):
+        # What an interrupted extraction leaves behind, and the file that arrives in place of Google's.
+        for half in ('new/platform-tools', 'platform-tools'):
+            os.makedirs(os.path.join(data, half))
+            open(os.path.join(data, half, 'half'), 'w').close()
+        with open(os.path.join(place, 'download.zip'), 'w') as f:
+            f.write('<html>Log in to the hotel Wi-Fi</html>')
+        if tv['download'] == 'good':
+            with zipfile.ZipFile(os.path.join(place, 'download.zip'), 'w') as z:
+                z.writestr('platform-tools/adb.exe', 'not a program')
+                with open(os.path.join(place, 'adb')) as f:
+                    z.writestr(zipfile.ZipInfo('platform-tools/adb'), f.read())
+                z.getinfo('platform-tools/adb').external_attr = 0o755 << 16
+        # The only adb on the PATH is too old to be used, and curl gives the file above.
+        os.makedirs(os.path.join(place, 'bin'))
+        tools = {'adb': 'echo Version 29.0.0', 'curl': 'while [ "$1" != -o ]; do shift; done; cp "$DOWNLOAD" "$2"'}
+        if WINDOWS:   # not every Git Bash has unzip
+            tools['unzip'] = f'exec "{sys.executable}" -c "import sys, zipfile; zipfile.ZipFile(sys.argv[2]).extractall(sys.argv[4])" "$@" 2>/dev/null'.replace('\\', '/')
+        for name, code in tools.items():
+            with open(os.path.join(place, 'bin', name), 'w', newline='\n') as f:
+                f.write(f'#!/bin/sh\n{code}\n')
+            os.chmod(os.path.join(place, 'bin', name), 0o755)
+        with open(os.path.join(place, 'path.sh'), 'w', newline='\n') as f:
+            f.write('PATH=$(cd "$(dirname "$DOWNLOAD")/bin" && pwd):$PATH\n')
     return repo
 
 
 def play(kind, place, repo, script, language, answers):
     env = {**os.environ, 'FAKE_TV': os.path.join(place, 'tv.json'), 'PYTHONIOENCODING': 'utf-8'}
-    text = '\n'.join(answers) + '\n'
+    text = ''.join(a + '\n' for a in answers)
+    download = os.path.join(place, 'download.zip')
+    download = download if os.path.exists(download) else ''
     if kind == 'sh':
-        env.update(BETTER_TV_ADB=place.replace('\\', '/') + '/adb', MSYS2_ARG_CONV_EXCL='/data/local;content;am ;cmd ;settings ;rm ', LC_ALL='C.UTF-8' if sys.platform != 'darwin' else 'en_US.UTF-8')
+        env.update(BETTER_TV_ADB=place.replace('\\', '/') + '/adb', MSYS2_ARG_CONV_EXCL='/data/local;content;am ;cmd ;settings ;rm ;pm ;getprop;input;true;echo', LC_ALL='C.UTF-8' if sys.platform != 'darwin' else 'en_US.UTF-8')
+        if download:
+            del env['BETTER_TV_ADB']
+            env.update(DOWNLOAD=download.replace('\\', '/'), BASH_ENV=place.replace('\\', '/') + '/path.sh')
         name = 'undo' if script == 'undo' else 'setup'
         command = [bash(), f'{repo}/tools/{name}.sh'.replace('\\', '/'), '--language=' + language] + (['--key-only'] if script == 'key' else [])
         r = subprocess.run(command, input=text.encode(), capture_output=True, env=env, timeout=150)
@@ -109,10 +188,16 @@ def play(kind, place, repo, script, language, answers):
             f.write(text)
         name = 'undo' if script == 'undo' else 'setup'
         command = ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', os.path.join(HERE, 'read_host.ps1'), '-Script', os.path.join(repo, 'tools', name + '.ps1'),
-                   '-Answers', file, '-Adb', os.path.join(place, 'adb.cmd'), '-Language', language] + (['-KeyOnly'] if script == 'key' else [])
+                   '-Answers', file, '-Language', language] + (['-Download', download] if download else ['-Adb', os.path.join(place, 'adb.cmd')]) + (['-KeyOnly'] if script == 'key' else [])
         r = subprocess.run(command, capture_output=True, env=env, timeout=150)
+    output = (r.stdout + r.stderr).decode('utf-8', 'replace')
+    if kind == 'ps1' and 'LEFT:' not in output:
+        output += '\nunexpected end of the script'
     with open(os.path.join(place, 'tv.json'), encoding='utf-8') as f:
-        return (r.stdout + r.stderr).decode('utf-8', 'replace'), json.load(f)
+        state = json.load(f)
+    state['screen'] = output
+    state['kept'] = os.path.isfile(os.path.join(repo, 'data', 'before-TEST01.' + ('txt' if kind == 'sh' else 'json')))
+    return output, state
 
 
 def texts(language):
@@ -126,7 +211,7 @@ def problems(output, state, language, end, right):
     if end not in output:
         yield f'the text "{end}" is missing'
     if not right(state):
-        yield 'the TV did not end as expected: ' + json.dumps({k: v for k, v in state.items() if not k.startswith('rsa')})
+        yield 'the TV did not end as expected: ' + json.dumps({k: v for k, v in state.items() if not k.startswith('rsa') and k != 'screen'})
     if state['unknown']:
         yield f'commands the TV does not know: {state["unknown"]}'
     if 'NO ANSWER' in output or re.search('LEFT:[1-9]', output):
@@ -142,7 +227,7 @@ def problems(output, state, language, end, right):
 def check(kind, name):
     script, language, tv, answers, end, right = CASES[name]
     with tempfile.TemporaryDirectory() as place:
-        repo = prepare(place, tv)
+        repo = prepare(kind, place, tv)
         output, state = play(kind, place, repo, script, language, answers)
         found = list(problems(output, state, language, end, right))
         if name in ROUND_TRIP and not found:
@@ -184,7 +269,7 @@ if __name__ == '__main__':
     kinds = [a for a in sys.argv[1:] if a in ('ps1', 'sh')] or (['ps1'] if WINDOWS else ['sh'])
     words = [a for a in sys.argv[1:] if a not in ('ps1', 'sh')]
     with ThreadPoolExecutor(max(4, os.cpu_count() or 4)) as pool:
-        results = [check_texts()] + list(pool.map(lambda x: check(*x), [(k, n) for k in kinds for n in CASES if not words or any(w in n for w in words)]))
+        results = [check_texts()] + list(pool.map(lambda x: check(*x), [(k, n) for k in kinds for n in CASES if n.split(':')[0] not in {'ps1', 'sh'} - {k} and (not words or any(w in n for w in words))]))
     bad = 0
     for kind, name, found, output in results:
         print('ok  ' if not found else 'FAIL', kind, '-', name)

@@ -19,8 +19,17 @@ Não consegui baixar. Confira a internet do PC e abra de novo.
 Downloaded.
 Baixado.
 
-The downloaded program is not signed by Google, so it will not be used. Delete the "data" folder and try again.
-O programa baixado não tem a assinatura do Google, então não vou usá-lo. Apague a pasta "data" e tente de novo.
+The installer cannot write in its own folder. Move the project folder to another place, such as Documents, and open this again. Nothing was changed.
+O instalador não consegue gravar na própria pasta. Mude a pasta do projeto para outro lugar, como Documentos, e abra de novo. Nada foi mudado.
+
+Another device answered at the address of the TV, so this stopped. Open it again and type the address that the TV shows now.
+Outro aparelho respondeu no endereço da TV, então parei aqui. Abra de novo e digite o endereço que a TV mostra agora.
+
+The TV stopped answering halfway. Check that it is on and open this again: repeating it does no harm.
+A TV parou de responder no meio. Confira se ela está ligada e abra isto de novo: repetir não estraga nada.
+
+The downloaded program is not signed by Google, so it will not be used. Delete the "platform-tools" folder, inside "data", and try again.
+O programa baixado não tem a assinatura do Google, então não vou usá-lo. Apague a pasta "platform-tools", que fica dentro da "data", e tente de novo.
 
 It is four numbers separated by dots, like 192.168.1.50. Copy it from the TV screen.
 São quatro números separados por ponto, como 192.168.1.50. Copie da tela da TV.
