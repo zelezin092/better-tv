@@ -22,6 +22,8 @@ install_apps() {
         name=$(app_name "$a")
         # What is missing from last time goes before the launcher, whose installation then makes it start again and find everything.
         if [ "$a" = launcher ] && [ -z "$is_new" ] && [ -f "$arrived" ]; then send_theme; fi
+        # The screensaver is the launcher's: installing while it is on ends it, and then Android puts the TV to sleep and the connection is gone.
+        if [ "$a" = launcher ]; then on_tv 'input keyevent WAKEUP'; fi
         # Without --force-queryable the remote's buttons cannot see the assistant.
         if [ "$a" = assistant ] && [ "$sdk" -ge 30 ]; then reply=$(adb -s "$tv" install -r --force-queryable "$root/apks/$a.apk")
         else reply=$(adb -s "$tv" install -r "$root/apks/$a.apk"); fi

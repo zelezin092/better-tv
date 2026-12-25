@@ -136,6 +136,8 @@ CASES = {
     'giving up between the code and the address': ('setup', 'pt', {}, ['n', *CODE, LEAVES], 'A depuração pode ainda estar ligada', lambda s: not s['apps']),
     'giving up before the code': ('setup', 'es', {}, ['n', '1', LEAVES], 'Deja esa pantalla abierta', lambda s: not s['apps']),
     'a refusal that speaks of closed stays a refusal': ('setup', 'en', {'install_answer': 'INSTALL_FAILED_INTERNAL_ERROR: Session: closed\n'}, ['n', *CABLE, 'y'], 'The TV refused the Weather app', lambda s: 'stopped answering' not in s['screen']),
+    'an update while the screensaver is on': ('setup', 'en', {'apps': [LAUNCHER], 'dreams': True}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO', lambda s: len(s['apps']) == 3),
+    'undo while the screensaver is on': ('undo', 'es', {**OURS, 'dreams': True}, ['s', 'n', *CABLE, 's', 's'], 'La TV volvió', lambda s: not s['apps']),
     'undo, no': ('undo', 'pt', {}, ['n'], 'Nada foi mudado', lambda s: True),
 }
 # The same installer again, on the TV as the first time left it: (what changed on the TV, the answers, a text of the end, what must be true).

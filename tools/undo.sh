@@ -47,6 +47,8 @@ for p in $ASSISTANT $WEATHER $LAUNCHER; do
     installed $p
     [ $there = no ] && continue
     case $p in "$ASSISTANT") name=$(t 'Voice assistant');; "$WEATHER") name=$(t Weather);; *) name=$(t 'New home screen');; esac
+    # The screensaver is the launcher's: removing it while it is on ends it, and then Android puts the TV to sleep and the connection is gone.
+    if [ $p = $LAUNCHER ]; then on_tv 'input keyevent WAKEUP'; fi
     if has "$(adb -s "$tv" uninstall $p)" Success; then ok 'Removed: {0}' "$name"; else all=''; warn 'Could not remove: {0}. Remove it on the TV: Settings > Apps.' "$name"; fi
 done
 on_tv 'input keyevent HOME'

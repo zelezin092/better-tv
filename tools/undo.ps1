@@ -38,6 +38,8 @@ Run-Steps {
     $all = $true
     foreach ($p in $ASSISTANT, $WEATHER, $LAUNCHER) {
         if ((Installed $p) -eq 'no') { continue }
+        # The screensaver is the launcher's: removing it while it is on ends it, and then Android puts the TV to sleep and the connection is gone.
+        if ($p -eq $LAUNCHER) { Tv 'input keyevent WAKEUP' | Out-Null }
         if ((Adb -s $script:tv uninstall $p) -match 'Success') { Ok 'Removed: {0}' (T $names[$p]) } else { $all = $false; Warn 'Could not remove: {0}. Remove it on the TV: Settings > Apps.' (T $names[$p]) }
     }
     Tv 'input keyevent HOME' | Out-Null

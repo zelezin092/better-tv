@@ -16,6 +16,7 @@
 - Installer: wallpapers that did not arrive because the connection dropped are sent the next time. It asks before anything that would undo your settings.
 - Installer: it says that debugging is off only when it is sure, and reminds you of it when it stops halfway.
 - Installer: a TV that did not answer is no longer called a refusal.
+- Installer: updating or undoing while our screensaver was on put the TV to sleep and off the network. The TV is now woken first.
 
 ## 1.2.0 (December 2026: home screen 4.7.0, assistant 4.7.0, weather 1.6.0)
 

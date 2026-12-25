@@ -66,6 +66,9 @@ def one(c):
     if c == 'rm -f /data/local/tmp/theme.tmp':
         s['pushed'] = False
         return ''
+    if c == 'input keyevent WAKEUP':
+        s['dreams'] = False
+        return ''
     if re.match(r'(am force-stop|am start|input keyevent HOME)', c):
         return ''
     s['unknown'].append(c)
@@ -128,6 +131,8 @@ def run(a):
         if not os.path.isfile(a[-1]):
             return 'error: no such file'
         app = os.path.splitext(os.path.basename(a[-1]))[0]
+        if s.get('dreams') and app == 'launcher':   # its screensaver ends with it, and the TV goes to sleep
+            s['on'], s['gone'] = None, 99
         if APPS[app] not in s['apps']:
             s['apps'].append(APPS[app])
         if s.get('install_unheard') == app:   # it is installed, but the answer is lost on the way
@@ -137,6 +142,8 @@ def run(a):
         if a[3] == s.get('stuck'):
             return 'Failure [DELETE_FAILED_INTERNAL_ERROR]'
         s['apps'].remove(a[3])
+        if s.get('dreams') and a[3] == APPS['launcher']:
+            s['on'], s['gone'] = None, 99
         return 'Success'
     if a[2] == 'shell':
         return '\n'.join(filter(None, [s.get('warns')] + [one(c.strip()) for c in a[3].split(';')]))
