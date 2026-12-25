@@ -31,7 +31,10 @@ install_apps() {
             *UPDATE_INCOMPATIBLE*) stop_here 'The TV already has another version of the {0} app, made by someone else. Run UNDO, then INSTALL.' "$name";;
             *VERIFICATION*) stop_here "The TV's protection stopped the {0} app. If the TV shows a message, answer it; then open INSTALL again." "$name";;
             *INSUFFICIENT_STORAGE*) stop_here 'The TV is out of space. Uninstall an app you do not use and try again.';;
-            *) stop_here 'The TV refused the {0} app. Show this line to whoever helps you: {1}' "$name" "$(printf '%s\n' "$reply" | tail -1)";;
+            *)
+                # What adb says at the end of a line when the connection is gone. A refusal by the TV itself comes as "Failure [...]".
+                if ! has "$reply" 'Failure [' && printf '%s\n' "$reply" | grep -qE "(device '[^']*' not found|device offline|: closed)\.?[[:space:]]*\$"; then stop_lost; fi
+                stop_here 'The TV refused the {0} app. Show this line to whoever helps you: {1}' "$name" "$(printf '%s\n' "$reply" | tail -1)";;
         esac
     done
 }
@@ -201,7 +204,8 @@ connect_tv
 [ "$sdk" -lt 26 ] && stop_here 'This TV has an Android older than 8, and the apps do not work on it. Nothing was changed.'
 if [ -n "$key_only" ]; then
     installed $ASSISTANT
-    [ $there = yes ] || stop_here 'The assistant is not on this TV yet. Open INSTALL.'
+    [ $there = no ] && stop_here 'The assistant is not on this TV yet. Open INSTALL.'
+    [ $there = yes ] || stop_lost
     send_key; close_port; exit 0
 fi
 apps='weather launcher'

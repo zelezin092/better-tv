@@ -92,10 +92,11 @@ def run(a):
         s.pop('after', None)
     if a[2] == 'shell' and 'after' not in s and s.get('drops', '\0') in a[3]:
         # The connection falls once, before this command. "asleep" is how many times the TV then refuses to connect, "says" what adb answers
-        # meanwhile, "other" the number of the device found at the address afterwards, and "after" a command that must come first.
+        # meanwhile, "other" the number of the device found at the address afterwards, "then_warns" a line that comes with every answer from then on, and "after" a command that must come first.
         del s['drops']
         s['on'], s['gone'] = None, s.get('asleep', 0)
         s['serial'] = s.get('other', 'TEST01')
+        s['warns'] = s.get('then_warns', '')
     if a[2] == 'shell' and s.get('on') is None and 'says' in s:
         return s['says']
     if a[1] != s.get('on'):
@@ -110,6 +111,8 @@ def run(a):
         for option in a[3:-1]:
             if option != '-r' and not (option == '--force-queryable' and s['sdk'] >= 30):
                 return 'Error: Unknown option ' + option
+        if s.get('install_lost'):
+            return s['install_lost']
         if s.get('install_answer') and s.get('install_fails', '') in a[-1]:
             return 'adb: failed to install: Failure [' + s['install_answer'] + ']'
         if not os.path.isfile(a[-1]):
@@ -122,7 +125,7 @@ def run(a):
         s['apps'].remove(a[3])
         return 'Success'
     if a[2] == 'shell':
-        return '\n'.join(filter(None, (one(c.strip()) for c in a[3].split(';'))))
+        return '\n'.join(filter(None, [s.get('warns')] + [one(c.strip()) for c in a[3].split(';')]))
     s['unknown'].append(' '.join(a))
     return 'adb: unknown command'
 

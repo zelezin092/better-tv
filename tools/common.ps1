@@ -53,10 +53,20 @@ function Try-Tv($command) {
     $r = Ask-Tv $command
     if ($null -ne $r) { return $r }
     Adb disconnect $script:tv | Out-Null; Adb connect $script:tv | Out-Null
-    $same = "$(Ask-Tv 'getprop ro.serialno')" -replace '[^A-Za-z0-9]', ''
+    $number = "$(Ask-Tv 'getprop ro.serialno')"
+    $same = $number -replace '[^A-Za-z0-9]', ''
     if (-not $same -or -not $script:serial) { return $null }
+    if ($number.Contains("`n") -and $number.Contains($script:serial)) { Stop-Strange $number }   # the same TV, with a warning around the number
     if ($same -cne $script:serial) { Stop-Here 'Another device answered at the address of the TV, so this stopped. Open it again and type the address that the TV shows now.' }
     Ask-Tv $command
+}
+# For an answer that did come from the TV but has something else in it, such as a warning. Only for questions whose answer is no secret: the text is shown.
+function Stop-Strange($text) {
+    if (-not $text) { Stop-Lost }
+    if ($script:serial) { $text = $text.Replace($script:serial, '***') }
+    $text = $text -replace '\s*\n\s*', ' / ' -replace '[\x00-\x1f]', ''
+    if ($text.Length -gt 150) { $text = $text.Substring(0, 150) + '...' }
+    Stop-Here 'The TV answered something this installer does not understand, so it stopped. Show this text to whoever helps you: {0}' $text
 }
 function Stop-Lost { Stop-Here 'The TV stopped answering halfway. Check that it is on and open this again: repeating it does no harm.' }
 # The same, for when nothing may go on without the answer.
@@ -68,7 +78,7 @@ function Tv($command) {
 # A setting of the TV. It may be empty, but it never has spaces: a sentence there is an error, not a value to keep or to write back.
 function Setting($name) {
     $r = Tv "settings get secure $name"
-    if ($r -match "[\s']") { Stop-Lost }
+    if ($r -match "[\s']") { Stop-Strange $r }
     $r
 }
 # 'yes', 'no' or, in any doubt, 'unknown'. It is only 'no' when the TV finds itself (android) and not the app.
@@ -216,11 +226,11 @@ function Connect-Tv {
     $script:serial = (Tv 'getprop ro.serialno') -replace '[^A-Za-z0-9]', ''
     $script:model = Tv 'getprop ro.product.model'
     $number = Tv 'getprop ro.build.version.sdk'
-    if ($number -notmatch '^\d{1,4}$') { Stop-Lost }
+    if ($number -notmatch '^\d{1,4}$') { Stop-Strange $number }
     $script:sdk = [int]$number
     Ok 'Connected: {0}, Android {1}' $script:model (Tv 'getprop ro.build.version.release')
     $features = Tv 'pm list features'
-    if ($features -notmatch 'feature:') { Stop-Lost }   # without the list, a phone would not be recognized
+    if ($features -notmatch 'feature:') { Stop-Strange $features }   # without the list, a phone would not be recognized
     $script:fire = $features -match 'amazon\.hardware\.fire_tv'   # what the device says counts, not the answer
     if (-not $script:fire -and $features -notmatch 'android\.software\.leanback') {
         # Some boxes use plain Android. A phone gives itself away by its telephony.

@@ -24,6 +24,8 @@ function Install-Apps {
         if ($r -match 'UPDATE_INCOMPATIBLE') { Stop-Here 'The TV already has another version of the {0} app, made by someone else. Run UNDO, then INSTALL.' (T $names[$a]) }
         if ($r -match 'VERIFICATION') { Stop-Here 'The TV''s protection stopped the {0} app. If the TV shows a message, answer it; then open INSTALL again.' (T $names[$a]) }
         if ($r -match 'INSUFFICIENT_STORAGE') { Stop-Here 'The TV is out of space. Uninstall an app you do not use and try again.' }
+        # What adb says at the end of a line when the connection is gone. A refusal by the TV itself comes as "Failure [...]".
+        if ($r -notmatch 'Failure \[' -and $r -match "(?m)(device '[^']*' not found|device offline|: closed)\.?\s*$") { Stop-Lost }
         Stop-Here 'The TV refused the {0} app. Show this line to whoever helps you: {1}' (T $names[$a]) ($r -split "`n")[-1]
     }
 }
@@ -164,7 +166,9 @@ Run-Steps {
     Connect-Tv
     if ($script:sdk -lt 26) { Stop-Here 'This TV has an Android older than 8, and the apps do not work on it. Nothing was changed.' }
     if ($KeyOnly) {
-        if ((Installed $ASSISTANT) -ne 'yes') { Stop-Here 'The assistant is not on this TV yet. Open INSTALL.' }
+        $there = Installed $ASSISTANT
+        if ($there -eq 'no') { Stop-Here 'The assistant is not on this TV yet. Open INSTALL.' }
+        if ($there -ne 'yes') { Stop-Lost }
         Send-Key; Close-Port; return
     }
     $script:apps = @('weather', 'launcher')

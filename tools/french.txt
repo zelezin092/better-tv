@@ -25,6 +25,9 @@ L'installateur ne peut pas écrire dans son propre dossier. Déplacez le dossier
 Another device answered at the address of the TV, so this stopped. Open it again and type the address that the TV shows now.
 Un autre appareil a répondu à l'adresse de la TV, l'opération s'est donc arrêtée. Ouvrez ceci à nouveau et tapez l'adresse que la TV affiche maintenant.
 
+The TV answered something this installer does not understand, so it stopped. Show this text to whoever helps you: {0}
+La TV a répondu quelque chose que cet installateur ne comprend pas, il s'est donc arrêté. Montrez ce texte à la personne qui vous aide : {0}
+
 The TV stopped answering halfway. Check that it is on and open this again: repeating it does no harm.
 La TV a cessé de répondre en cours de route. Vérifiez qu'elle est allumée et ouvrez ceci à nouveau : recommencer ne fait aucun mal.
 
