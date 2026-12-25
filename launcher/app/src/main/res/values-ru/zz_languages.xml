@@ -186,6 +186,16 @@
     <string name="aquarium_label">Покормить рыбок</string>
     <string name="aquarium_help">OK бросает корм, и рыбки приплывают, на весь экран. Назад — выход.</string>
     <string name="aquarium_hint">OK — корм · Назад — выход</string>
+    <string name="snake_label">Змейка</string>
+    <string name="snake_help">Управляйте светящейся змейкой стрелками, чтобы она росла, на весь экран. Её можно открыть и кнопкой пульта.</string>
+    <string name="snake_hint">Стрелки — поворот · OK — старт · Назад — выход</string>
+    <string name="snake_score">Счёт: %1$d</string>
+    <string name="snake_best">Рекорд: %1$d</string>
+    <string name="snake_over">Игра окончена</string>
+    <string name="snake_again">OK — ещё раз · Назад — выход</string>
+    <string name="snake_full">Вы заполнили всё поле!</string>
+    <string name="snake_paused">Пауза</string>
+    <string name="snake_resume">OK — продолжить · Назад — выход</string>
     <string name="language_label">Язык</string>
     <string name="language_help">Для главного экрана, погоды и голосового агента. Агент тоже будет слушать и говорить на этом языке.</string>
     <string name="language_tv">Как на телевизоре</string>

@@ -186,6 +186,16 @@
     <string name="aquarium_label">Nourrir les poissons</string>
     <string name="aquarium_help">OK lâche de la nourriture et les poissons viennent, en plein écran. Retour pour quitter.</string>
     <string name="aquarium_hint">OK pour nourrir · Retour pour quitter</string>
+    <string name="snake_label">Jeu du serpent</string>
+    <string name="snake_help">Guidez un serpent lumineux avec les flèches et faites-le grandir, en plein écran. Un bouton de la télécommande peut aussi l’ouvrir.</string>
+    <string name="snake_hint">Flèches pour guider · OK pour commencer · Retour pour quitter</string>
+    <string name="snake_score">Score : %1$d</string>
+    <string name="snake_best">Record : %1$d</string>
+    <string name="snake_over">Partie terminée</string>
+    <string name="snake_again">OK pour rejouer · Retour pour quitter</string>
+    <string name="snake_full">Vous avez rempli tout le plateau !</string>
+    <string name="snake_paused">En pause</string>
+    <string name="snake_resume">OK pour continuer · Retour pour quitter</string>
     <string name="language_label">Langue</string>
     <string name="language_help">Pour l\'accueil, la météo et l\'agent vocal. L\'agent écoute et parle aussi dans cette langue.</string>
     <string name="language_tv">Comme la TV</string>

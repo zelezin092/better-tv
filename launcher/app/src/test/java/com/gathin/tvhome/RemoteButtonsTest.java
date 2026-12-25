@@ -31,6 +31,21 @@ public class RemoteButtonsTest {
         assertEquals("", RemoteButtons.ACTIONS[0]);
         assertEquals("sleep", RemoteButtons.ACTIONS[14]);
         assertEquals("luck", RemoteButtons.ACTIONS[15]);
+        assertEquals("snake", RemoteButtons.ACTIONS[16]);
+        assertEquals(R.string.snake_label, RemoteButtons.LABELS[16]);
+    }
+
+    /** What people have saved, word for word: each must still be found, with the name it had. */
+    @Test public void aButtonAlreadySetKeepsItsJob() {
+        String[] saved = {"", "none", "home", "back", "agent", "recents", "settings", "launcher", "playpause", "next", "previous", "mute",
+                "notifications", "power_menu", "sleep", "luck"};
+        int[] names = {R.string.key_original, R.string.key_none, R.string.key_home, R.string.key_back, R.string.key_agent, R.string.key_recents,
+                R.string.key_settings, R.string.key_launcher, R.string.key_playpause, R.string.key_next, R.string.key_previous, R.string.key_mute,
+                R.string.key_notifications, R.string.key_power_menu, R.string.key_sleep, R.string.key_luck};
+        for (int i = 0; i < saved.length; i++) {
+            assertEquals(saved[i], RemoteButtons.ACTIONS[i]);
+            assertEquals(names[i], RemoteButtons.LABELS[i]);
+        }
     }
 
     @Test public void everyActionHasAName() {

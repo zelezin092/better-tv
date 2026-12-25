@@ -488,6 +488,16 @@ Aquarium
 Fische füttern
 OK streut Futter und die Fische kommen, im Vollbild. Zurück beendet.
 OK streut Futter · Zurück beendet
+Schlangenspiel
+Eine leuchtende Schlange mit den Pfeiltasten lenken und wachsen lassen, im Vollbild. Auch eine Taste der Fernbedienung kann es öffnen.
+Pfeile lenken · OK startet · Zurück beendet
+Punkte: %1$d
+Rekord: %1$d
+Spiel vorbei
+OK spielt noch einmal · Zurück beendet
+Das ganze Feld ist voll!
+Pausiert
+OK setzt fort · Zurück beendet
 Sprache
 Für Startbildschirm, Wetter und Sprachagent. Der Agent hört und spricht dann auch in dieser Sprache.
 Wie der Fernseher

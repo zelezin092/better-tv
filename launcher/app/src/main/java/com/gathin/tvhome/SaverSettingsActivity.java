@@ -64,7 +64,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
             return true;
         });
         slider(R.string.saver_change, R.string.saver_change_help, Saver.CHANGES.length, () -> Saver.at(Saver.CHANGES, saver().change),
-                i -> choices.edit().putInt(Saver.CHANGE, Saver.CHANGES[i]).apply(), () -> saver().change == 0 ? getString(R.string.off) : minutes(saver().change));
+                i -> choices.edit().putInt(Saver.CHANGE, Saver.CHANGES[i]).apply(), () -> saver().change == 0 ? getString(R.string.off) : minutes(saver().change)).room(R.string.off);
         list(R.string.saver_colour, R.string.saver_colour_help, Saver.COLOUR, 0, COLOURS);
         list(R.string.saver_speed, R.string.saver_speed_help, Saver.SPEED, 1, SPEEDS);
         slider(R.string.saver_light, R.string.saver_light_help, Saver.LIGHTS.length,
@@ -79,7 +79,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
                 () -> choices.edit().putBoolean(Saver.WEATHER, !saver().weather).apply());
         slider(R.string.saver_idle, R.string.saver_idle_help, Saver.MINUTES.length,
                 () -> Saver.minutesAt(Saver.minutes(choices, themesMinutes)),
-                i -> choices.edit().putInt(Saver.IDLE, Saver.MINUTES[i]).apply(), () -> minutes(Saver.minutes(choices, themesMinutes)));
+                i -> choices.edit().putInt(Saver.IDLE, Saver.MINUTES[i]).apply(), () -> minutes(Saver.minutes(choices, themesMinutes))).room(R.string.saver_never);
         row(R.string.saver_try, 0, R.string.saver_try_help, null, () -> open(new Intent(this, ClockActivity.class)));
         row(R.string.fireworks_label, 0, R.string.fireworks_help, null, () -> open(new Intent(this, FireworksActivity.class)));
         row(R.string.aquarium_label, 0, R.string.aquarium_help, null, () -> open(new Intent(this, FireworksActivity.class)

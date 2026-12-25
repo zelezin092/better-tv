@@ -149,6 +149,7 @@ public class LauncherSettingsActivity extends Activity {
             choices.edit().putBoolean(Timers.ON, !choices.getBoolean(Timers.ON, true)).apply();
             refresh();
         });
+        row(R.string.snake_label, 0, R.string.snake_help, null, () -> open(new Intent(this, SnakeActivity.class)));
         row(R.string.dream_name, 0, R.string.clock_help, () -> clockLabel(clockFormat), () -> {
             String[] names = new String[CLOCK_FORMATS.length];
             for (int i = 0; i < names.length; i++) names[i] = clockLabel(CLOCK_FORMATS[i]);
@@ -267,6 +268,9 @@ public class LauncherSettingsActivity extends Activity {
         Words words;
         IntSupplier place;
         int places = 2;
+        private final TextView name;
+        /** The widest value of a slider so far, so that its bar stays where it is while it is moved. */
+        private int widest;
 
         /** kind: 0 a value or nothing, 1 a switch, 2 a slider. */
         Row(CharSequence label, int kind, int about) {
@@ -276,7 +280,7 @@ public class LauncherSettingsActivity extends Activity {
             setFocusable(true);
             setClickable(true);
             setDefaultFocusHighlight(this);
-            TextView name = text(18, PAPER, R.font.outfit_regular);
+            name = text(18, PAPER, R.font.outfit_regular);
             name.setText(label);
             name.setSingleLine();
             name.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -285,7 +289,6 @@ public class LauncherSettingsActivity extends Activity {
             value.setGravity(Gravity.END);
             value.setSingleLine();
             value.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            value.setMaxWidth(dp(230));
             track = kind == 0 ? null : new Track(getContext(), kind == 2);
             if (kind == 2) {
                 addView(track, new LayoutParams(dp(130), dp(28)));
@@ -303,6 +306,28 @@ public class LauncherSettingsActivity extends Activity {
             });
         }
 
+        /** Room from the start for a value that a slider will only have later. */
+        Row room(int longest) {
+            widest = Math.max(widest, wide(value, getString(longest)));
+            return this;
+        }
+
+        private int wide(TextView t, CharSequence words) { return (int) Math.ceil(android.text.Layout.getDesiredWidth(words, t.getPaint())) + 2; }
+
+        @Override
+        protected void onMeasure(int w, int h) {
+            if (value.getParent() == this) {
+                boolean slider = track != null;
+                int inner = MeasureSpec.getSize(w) - getPaddingStart() - getPaddingEnd(), named = wide(name, name.getText()) + (slider ? 0 : dp(12));
+                int wanted = wide(value, value.getText());
+                if (slider) wanted = widest = Math.max(dp(58), Math.max(widest, wanted));
+                int given = RowFit.value(inner, named, wanted, slider ? dp(70) : 0, slider ? dp(110) : dp(230));
+                value.getLayoutParams().width = given;
+                if (slider) track.getLayoutParams().width = RowFit.bar(inner, named, given, dp(70), dp(130));
+            }
+            super.onMeasure(w, h);
+        }
+
         /** A screen reader says "on" or "off" by itself: the switch is only a drawing. */
         @Override
         public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info) {
@@ -314,7 +339,13 @@ public class LauncherSettingsActivity extends Activity {
         }
 
         void show(boolean animate) {
-            if (words != null) value.setText(words.get());
+            if (words != null) {
+                String now = words.get();
+                if (!now.contentEquals(value.getText())) {
+                    value.setText(now);
+                    requestLayout();   // its width is set in onMeasure, so new words alone would not ask for it
+                }
+            }
             if (track != null) track.to(place.getAsInt() / (float) (places - 1), animate && ms(1) > 0);
         }
     }

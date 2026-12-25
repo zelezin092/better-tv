@@ -186,6 +186,16 @@
     <string name="aquarium_label">Dar de comer a los peces</string>
     <string name="aquarium_help">OK echa comida y los peces vienen, en pantalla completa. Atrás sale.</string>
     <string name="aquarium_hint">OK echa comida · Atrás sale</string>
+    <string name="snake_label">La serpiente</string>
+    <string name="snake_help">Guía una serpiente luminosa con las flechas y hazla crecer, en pantalla completa. Un botón del mando también puede abrirla.</string>
+    <string name="snake_hint">Las flechas guían · OK empieza · Atrás sale</string>
+    <string name="snake_score">Puntos: %1$d</string>
+    <string name="snake_best">Récord: %1$d</string>
+    <string name="snake_over">Fin del juego</string>
+    <string name="snake_again">OK juega otra vez · Atrás sale</string>
+    <string name="snake_full">¡Llenaste todo el tablero!</string>
+    <string name="snake_paused">En pausa</string>
+    <string name="snake_resume">OK continúa · Atrás sale</string>
     <string name="language_label">Idioma</string>
     <string name="language_help">Para la pantalla de inicio, el clima y el agente de voz. El agente también escucha y habla en este idioma.</string>
     <string name="language_tv">El mismo de la TV</string>

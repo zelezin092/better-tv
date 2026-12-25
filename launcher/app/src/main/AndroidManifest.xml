@@ -154,6 +154,15 @@
             android:noHistory="true"
             android:screenOrientation="landscape"
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+        <!-- Local change: the snake. No affinity: opened by a button of the remote, Back returns to the app that was in front. -->
+        <activity
+            android:name=".SnakeActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
         <activity
             android:name=".PanelSettingsActivity"
             android:exported="false"

@@ -186,6 +186,16 @@
     <string name="aquarium_label">魚にえさをやる</string>
     <string name="aquarium_help">OKでえさを落とすと、魚が集まります。全画面です。戻るで終了します。</string>
     <string name="aquarium_hint">OKでえさ · 戻るで終了</string>
+    <string name="snake_label">ヘビゲーム</string>
+    <string name="snake_help">光るヘビを矢印で動かして長くします。全画面です。リモコンのボタンでも開けます。</string>
+    <string name="snake_hint">矢印で操作 · OKで開始 · 戻るで終了</string>
+    <string name="snake_score">スコア %1$d</string>
+    <string name="snake_best">ベスト %1$d</string>
+    <string name="snake_over">ゲームオーバー</string>
+    <string name="snake_again">OKでもう一度 · 戻るで終了</string>
+    <string name="snake_full">盤面をすべて埋めました！</string>
+    <string name="snake_paused">一時停止中</string>
+    <string name="snake_resume">OKで再開 · 戻るで終了</string>
     <string name="language_label">言語</string>
     <string name="language_help">ホーム画面、天気、音声アシスタントの言語です。アシスタントもこの言語で聞いて話します。</string>
     <string name="language_tv">テレビと同じ</string>

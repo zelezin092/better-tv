@@ -499,6 +499,16 @@ Aquarium
 Nourrir les poissons
 OK lâche de la nourriture et les poissons viennent, en plein écran. Retour pour quitter.
 OK pour nourrir · Retour pour quitter
+Jeu du serpent
+Guidez un serpent lumineux avec les flèches et faites-le grandir, en plein écran. Un bouton de la télécommande peut aussi l’ouvrir.
+Flèches pour guider · OK pour commencer · Retour pour quitter
+Score : %1$d
+Record : %1$d
+Partie terminée
+OK pour rejouer · Retour pour quitter
+Vous avez rempli tout le plateau !
+En pause
+OK pour continuer · Retour pour quitter
 Langue
 Pour l'accueil, la météo et l'agent vocal. L'agent écoute et parle aussi dans cette langue.
 Comme la TV

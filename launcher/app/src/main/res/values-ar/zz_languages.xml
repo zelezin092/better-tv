@@ -186,6 +186,16 @@
     <string name="aquarium_label">أطعم الأسماك</string>
     <string name="aquarium_help">زر OK يُسقط الطعام فتأتي الأسماك، بملء الشاشة. رجوع للخروج.</string>
     <string name="aquarium_hint">OK يُسقط الطعام · رجوع للخروج</string>
+    <string name="snake_label">لعبة الثعبان</string>
+    <string name="snake_help">وجّه ثعبانًا مضيئًا بالأسهم واجعله يكبر، بملء الشاشة. ويمكن لأحد أزرار جهاز التحكم أن يفتحها أيضًا.</string>
+    <string name="snake_hint">الأسهم للتوجيه · OK للبدء · رجوع للخروج</string>
+    <string name="snake_score">النقاط: %1$d</string>
+    <string name="snake_best">الأفضل: %1$d</string>
+    <string name="snake_over">انتهت اللعبة</string>
+    <string name="snake_again">OK للعب مجددًا · رجوع للخروج</string>
+    <string name="snake_full">لقد ملأت اللوحة كلها!</string>
+    <string name="snake_paused">إيقاف مؤقت</string>
+    <string name="snake_resume">OK للمتابعة · رجوع للخروج</string>
     <string name="language_label">اللغة</string>
     <string name="language_help">للشاشة الرئيسية والطقس والمساعد الصوتي. يسمع المساعد ويتحدث بهذه اللغة أيضًا.</string>
     <string name="language_tv">مثل التلفاز</string>

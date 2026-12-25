@@ -186,6 +186,16 @@
     <string name="aquarium_label">물고기 먹이 주기</string>
     <string name="aquarium_help">OK를 누르면 먹이가 떨어지고 물고기가 모입니다. 전체 화면입니다. 뒤로를 누르면 나갑니다.</string>
     <string name="aquarium_hint">OK 먹이 주기 · 뒤로 나가기</string>
+    <string name="snake_label">스네이크 게임</string>
+    <string name="snake_help">화살표로 빛나는 뱀을 움직여 길게 키우세요. 전체 화면입니다. 리모컨 버튼으로도 열 수 있습니다.</string>
+    <string name="snake_hint">화살표 이동 · OK 시작 · 뒤로 나가기</string>
+    <string name="snake_score">점수 %1$d</string>
+    <string name="snake_best">최고 점수 %1$d</string>
+    <string name="snake_over">게임 오버</string>
+    <string name="snake_again">OK 다시 하기 · 뒤로 나가기</string>
+    <string name="snake_full">판을 가득 채웠습니다!</string>
+    <string name="snake_paused">일시정지</string>
+    <string name="snake_resume">OK 계속 · 뒤로 나가기</string>
     <string name="language_label">언어</string>
     <string name="language_help">홈 화면, 날씨, 음성 도우미에 적용됩니다. 도우미도 이 언어로 듣고 말합니다.</string>
     <string name="language_tv">TV와 같게</string>

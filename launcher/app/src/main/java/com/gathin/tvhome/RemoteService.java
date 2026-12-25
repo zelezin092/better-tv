@@ -208,6 +208,7 @@ public final class RemoteService extends AccessibilityService {
                 break;
             case "agent": open(new Intent(Intent.ACTION_ASSIST).setPackage("br.tv.agente")); break;
             case "luck": open(new Intent("br.tv.agente.CANAL").setPackage("br.tv.agente")); break;
+            case "snake": open(new Intent(this, SnakeActivity.class)); break;
             case "settings": open(SystemSettings.intent(this, Settings.ACTION_SETTINGS)); break;
             case "launcher":
                 open(new Intent(this, MainActivity.class).setAction("com.gathin.tvhome.action.LAUNCHER_SETTINGS"));

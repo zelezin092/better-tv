@@ -488,6 +488,16 @@ Akvaryum
 Balıkları besle
 OK yem atar ve balıklar gelir, tam ekranda. Geri: çıkış.
 OK yem atar · Geri: çıkış
+Yılan oyunu
+Parlayan yılanı oklarla yönlendirip büyütün, tam ekranda. Kumandanın bir tuşu da açabilir.
+Oklar yönlendirir · OK başlatır · Geri: çıkış
+Puan: %1$d
+Rekor: %1$d
+Oyun bitti
+OK yeniden oynatır · Geri: çıkış
+Tüm alanı doldurdunuz!
+Duraklatıldı
+OK sürdürür · Geri: çıkış
 Dil
 Ana ekran, hava durumu ve sesli asistan için. Asistan da bu dilde dinler ve konuşur.
 TV ile aynı

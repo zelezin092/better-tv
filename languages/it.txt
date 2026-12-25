@@ -488,6 +488,16 @@ Acquario
 Dai da mangiare ai pesci
 OK lascia cadere il cibo e i pesci arrivano, a schermo intero. Indietro per uscire.
 OK dà il cibo · Indietro per uscire
+Gioco del serpente
+Guida un serpente luminoso con le frecce e fallo crescere, a schermo intero. Può aprirlo anche un tasto del telecomando.
+Le frecce guidano · OK inizia · Indietro per uscire
+Punti: %1$d
+Record: %1$d
+Partita finita
+OK gioca ancora · Indietro per uscire
+Hai riempito tutto il campo!
+In pausa
+OK continua · Indietro per uscire
 Lingua
 Per la Home, il meteo e l'agente vocale. L'agente ascolta e parla anche in questa lingua.
 Come la TV

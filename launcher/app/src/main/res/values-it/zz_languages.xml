@@ -186,6 +186,16 @@
     <string name="aquarium_label">Dai da mangiare ai pesci</string>
     <string name="aquarium_help">OK lascia cadere il cibo e i pesci arrivano, a schermo intero. Indietro per uscire.</string>
     <string name="aquarium_hint">OK dà il cibo · Indietro per uscire</string>
+    <string name="snake_label">Gioco del serpente</string>
+    <string name="snake_help">Guida un serpente luminoso con le frecce e fallo crescere, a schermo intero. Può aprirlo anche un tasto del telecomando.</string>
+    <string name="snake_hint">Le frecce guidano · OK inizia · Indietro per uscire</string>
+    <string name="snake_score">Punti: %1$d</string>
+    <string name="snake_best">Record: %1$d</string>
+    <string name="snake_over">Partita finita</string>
+    <string name="snake_again">OK gioca ancora · Indietro per uscire</string>
+    <string name="snake_full">Hai riempito tutto il campo!</string>
+    <string name="snake_paused">In pausa</string>
+    <string name="snake_resume">OK continua · Indietro per uscire</string>
     <string name="language_label">Lingua</string>
     <string name="language_help">Per la Home, il meteo e l\'agente vocale. L\'agente ascolta e parla anche in questa lingua.</string>
     <string name="language_tv">Come la TV</string>

@@ -488,6 +488,16 @@ Acuario
 Dar de comer a los peces
 OK echa comida y los peces vienen, en pantalla completa. Atrás sale.
 OK echa comida · Atrás sale
+La serpiente
+Guía una serpiente luminosa con las flechas y hazla crecer, en pantalla completa. Un botón del mando también puede abrirla.
+Las flechas guían · OK empieza · Atrás sale
+Puntos: %1$d
+Récord: %1$d
+Fin del juego
+OK juega otra vez · Atrás sale
+¡Llenaste todo el tablero!
+En pausa
+OK continúa · Atrás sale
 Idioma
 Para la pantalla de inicio, el clima y el agente de voz. El agente también escucha y habla en este idioma.
 El mismo de la TV

@@ -353,6 +353,16 @@
     <string name="aquarium_label">Dar comida aos peixes</string>
     <string name="aquarium_help">OK solta a comida e os peixes vêm, em tela cheia. Voltar sai.</string>
     <string name="aquarium_hint">OK solta comida · Voltar sai</string>
+    <string name="snake_label">Jogo da cobrinha</string>
+    <string name="snake_help">Guie uma cobrinha luminosa com as setas e faça ela crescer, em tela cheia. Um botão do controle também pode abrir.</string>
+    <string name="snake_hint">Setas guiam · OK começa · Voltar sai</string>
+    <string name="snake_score">Pontos: %1$d</string>
+    <string name="snake_best">Recorde: %1$d</string>
+    <string name="snake_over">Fim de jogo</string>
+    <string name="snake_again">OK joga de novo · Voltar sai</string>
+    <string name="snake_full">Você encheu o tabuleiro!</string>
+    <string name="snake_paused">Em pausa</string>
+    <string name="snake_resume">OK continua · Voltar sai</string>
     <string name="language_label">Idioma</string>
     <string name="language_help">Vale para a tela inicial, o clima e o agente de voz. O agente também passa a ouvir e falar nesse idioma.</string>
     <string name="language_tv">O mesmo da TV</string>

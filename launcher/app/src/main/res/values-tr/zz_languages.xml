@@ -186,6 +186,16 @@
     <string name="aquarium_label">Balıkları besle</string>
     <string name="aquarium_help">OK yem atar ve balıklar gelir, tam ekranda. Geri: çıkış.</string>
     <string name="aquarium_hint">OK yem atar · Geri: çıkış</string>
+    <string name="snake_label">Yılan oyunu</string>
+    <string name="snake_help">Parlayan yılanı oklarla yönlendirip büyütün, tam ekranda. Kumandanın bir tuşu da açabilir.</string>
+    <string name="snake_hint">Oklar yönlendirir · OK başlatır · Geri: çıkış</string>
+    <string name="snake_score">Puan: %1$d</string>
+    <string name="snake_best">Rekor: %1$d</string>
+    <string name="snake_over">Oyun bitti</string>
+    <string name="snake_again">OK yeniden oynatır · Geri: çıkış</string>
+    <string name="snake_full">Tüm alanı doldurdunuz!</string>
+    <string name="snake_paused">Duraklatıldı</string>
+    <string name="snake_resume">OK sürdürür · Geri: çıkış</string>
     <string name="language_label">Dil</string>
     <string name="language_help">Ana ekran, hava durumu ve sesli asistan için. Asistan da bu dilde dinler ve konuşur.</string>
     <string name="language_tv">TV ile aynı</string>

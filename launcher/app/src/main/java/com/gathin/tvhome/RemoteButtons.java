@@ -14,11 +14,11 @@ final class RemoteButtons {
     static final String MAP = "remote_map_", SEEN = "remote_seen", APP = "app:";
     /** What a button can do, in the order of the list. "" is what it always did. */
     static final String[] ACTIONS = {"", "none", "home", "back", "agent", "recents", "settings", "launcher", "playpause", "next",
-            "previous", "mute", "notifications", "power_menu", "sleep", "luck"};
+            "previous", "mute", "notifications", "power_menu", "sleep", "luck", "snake"};
     static final int[] LABELS = {R.string.key_original, R.string.key_none, R.string.key_home, R.string.key_back, R.string.key_agent,
             R.string.key_recents, R.string.key_settings, R.string.key_launcher, R.string.key_playpause, R.string.key_next,
             R.string.key_previous, R.string.key_mute, R.string.key_notifications, R.string.key_power_menu, R.string.key_sleep,
-            R.string.key_luck};
+            R.string.key_luck, R.string.snake_label};
     static final String HOME = id(KeyEvent.KEYCODE_HOME, 0), BACK = id(KeyEvent.KEYCODE_BACK, 0), ASSIST = id(KeyEvent.KEYCODE_ASSIST, 0),
             NETFLIX = id(KeyEvent.KEYCODE_BUTTON_3, 0), PRIME = id(KeyEvent.KEYCODE_BUTTON_7, 0);
 
