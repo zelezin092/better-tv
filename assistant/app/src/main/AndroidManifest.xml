@@ -32,6 +32,8 @@
                 <action android:name="android.intent.action.ASSIST" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+            <!-- For the white ball that Android raises with the microphone button: without this it is empty. -->
+            <meta-data android:name="com.android.systemui.action_assist_icon" android:resource="@drawable/bola" />
         </activity>
         <activity android:name=".SettingsActivity" android:exported="false" android:theme="@style/TemaAjustes" />
         <activity android:name=".QuizActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="singleTop"

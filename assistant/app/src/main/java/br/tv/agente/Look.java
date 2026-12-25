@@ -151,6 +151,22 @@ final class Look {
         return new Shortcuts.Command(TOOL, Map.of("acao", named(core) ? SCENE : first ? GUESS : LOOSE, "cena", core), "");
     }
 
+    /**
+     * "Proteção de tela toque" was "Tóquio", and the recogniser had that as its second guess. Only for a scene that is not known,
+     * c, and only another sentence that names a known one: nothing else that may have been heard is ever done. Nor is a sentence
+     * that only lacks words of the first: "sem neve" is not "neve". Null for none.
+     */
+    static String meant(Shortcuts.Command c, List<String> heardAs) {
+        if (c == null || !c.tool.equals(TOOL) || !LOOSE.equals(c.input.get("acao")) && !GUESS.equals(c.input.get("acao"))) return null;
+        String name = together(c.input.get("cena"));
+        for (String s : heardAs) {
+            Shortcuts.Command other = s == null ? null : Shortcuts.of(s, "");
+            if (other != null && other.input.containsKey("cena") && name.contains(together(other.input.get("cena")))) continue;
+            if (other != null && other.tool.equals(TOOL) && SCENE.equals(other.input.get("acao"))) return s.trim();
+        }
+        return null;
+    }
+
     /** A name that the launcher is known to show, however its words are parted. Which scene it is, only the launcher says. */
     private static boolean named(String core) {
         for (String n : L.pt() ? NAMED : Phrases.words("named")) if (together(n).equals(together(core))) return true;

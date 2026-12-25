@@ -353,7 +353,7 @@ public final class VoiceActivity extends Activity {
                 if (mine != turn) return;
                 String s = best(b);
                 if (s.isEmpty()) idle(L.t("Não ouvi nada. Aperte OK em Falar para tentar de novo."));
-                else ask(s);
+                else ask(s, b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION));
             }
 
             @Override
@@ -435,6 +435,7 @@ public final class VoiceActivity extends Activity {
     private static Intent speechIntent() {
         return new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE, L.speech());
     }
 
@@ -457,7 +458,7 @@ public final class VoiceActivity extends Activity {
         if (request != SPEAK_SCREEN) return;
         screenOpen = false;
         ArrayList<String> all = data == null ? null : data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-        if (result == RESULT_OK && all != null && !all.isEmpty()) ask(all.get(0));
+        if (result == RESULT_OK && all != null && !all.isEmpty()) ask(all.get(0), all);
         else if (deaf) noMicrophone();
         else idle(L.t("Não ouvi nada. Aperte OK em Falar para tentar de novo."));
     }
@@ -508,7 +509,10 @@ public final class VoiceActivity extends Activity {
     static volatile String rehearsal;
 
     /** Runs a plain command right here when the sentence is one; anything else goes to the AI. */
-    private void ask(String question) {
+    private void ask(String question) { ask(question, java.util.List.of()); }
+
+    /** heardAs: all that the recogniser may have heard, the question first. */
+    private void ask(String question, java.util.List<String> heardAs) {
         asked = SystemClock.elapsedRealtime();
         dropEars();
         heard.setText(question);
@@ -525,6 +529,11 @@ public final class VoiceActivity extends Activity {
             Shortcuts.Command c = null;
             try {
                 c = erase ? null : Shortcuts.of(question, TvTools.known(this), Notes.load(this), KeyVault.has(this));
+                String meant = Look.meant(c, heardAs);
+                if (meant != null) {
+                    c = Shortcuts.of(meant, "");
+                    main.post(() -> { if (mine == turn && !isDestroyed()) heard.setText(meant); });
+                }
                 notes |= c != null && c.tool.equals(Notes.TOOL);
                 if (erase) {
                     own = timer = true;

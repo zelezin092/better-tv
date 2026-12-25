@@ -1,0 +1,5 @@
+<!-- The waves of icone.xml, darker and without its background, for a white ball. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="56dp" android:height="56dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:strokeColor="#99E0562B" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M7,24C13,34 17,34 24,24S35,14 41,24" />
+    <path android:strokeColor="#FFE88A1A" android:strokeWidth="3.2" android:strokeLineCap="round" android:pathData="M7,24C13,12 17,12 24,24S35,36 41,24" />
+</vector>

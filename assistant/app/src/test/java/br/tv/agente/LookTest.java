@@ -287,6 +287,29 @@ public class LookTest {
     }
 
     /** The AI can do the same and no more, with the launcher's own words for the scenes. */
+    /** What the recogniser heard as well, best first: only a known scene takes the place of one that is not known. */
+    @Test public void aSceneThatWasMisheard() {
+        assertEquals("proteção de tela Tokyo", meant("proteção de tela toque", "proteção de tela Tokyo", "proteção de tela Paris"));
+        assertEquals("proteção de tela Tóquio", meant("proteção de tela toque", null, "", "proteção de tela toques", " proteção de tela Tóquio "));
+        assertNull("no other", meant("proteção de tela toque"));
+        assertNull("none is known", meant("proteção de tela toque", "proteção de tela troque"));
+        assertNull("what was heard is known already", meant("proteção de tela Paris", "proteção de tela Tóquio"));
+        for (String no : new String[] {"proteção de tela sem neve", "proteção de tela menos neve"}) assertNull(no, meant(no, "proteção de tela neve"));
+        assertNull("nothing but scenes", meant("proteção de tela toque", "solta fogos", "abre o YouTube", "aumenta o volume", "me lembra de comprar leite"));
+        for (String other : new String[] {"toque", "abre a Netflix", "quem descobriu o Brasil", "me lembra de comprar pão"}) {
+            assertNull(other, meant(other, "proteção de tela Tóquio"));
+        }
+        use("en");
+        assertEquals("screensaver Tokyo", meant("screensaver talk you", "screensaver Tokyo"));
+        assertNull(meant("screensaver without snow", "screensaver snow"));
+    }
+
+    private static String meant(String first, String... others) {
+        List<String> all = new ArrayList<>(List.of(first));
+        Collections.addAll(all, others);
+        return Look.meant(Shortcuts.of(first, APPS), all);
+    }
+
     @Test public void theToolOfTheAi() throws Exception {
         List<String> scenes = new ArrayList<>();
         String list = read(LAUNCHER + "java/com/gathin/tvhome/Saver.java");

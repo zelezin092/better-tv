@@ -57,10 +57,11 @@ final class Skills {
                     "texto", field("O texto do bilhete, até 80 letras; para tirar, o número dele ou palavras que ele tem; para ler, um traço"))),
             new Spec(Look.TOOL, "Muda a aparência da TV, só a pedido da pessoa: escolhe a cena da proteção de tela, solta fogos na tela, abre o aquário para dar comida aos peixes, "
                 + "abre o jogo da cobrinha ou passa para o próximo papel de parede. Não faz mais nada, e não serve para perguntas sobre uma cidade, um bicho ou fogos. "
-                + "Se a cena pedida não estiver na lista, diga isso e não escolha outra. Repita para a pessoa o que a ferramenta respondeu.",
+                + "O pedido vem do reconhecimento de voz, que erra nomes: se o nome soar como o de uma cena da lista, é ela, como toque, que é Tóquio. "
+                + "Se não for nenhuma da lista, não use a ferramenta: diga que não conhece essa cena. Nunca ponha SURPRISE no lugar de um nome que não entendeu. Repita para a pessoa o que a ferramenta respondeu.",
                 Map.of("acao", Map.of("type", "string", "enum", List.of(Look.SCENE, Look.FIREWORKS, Look.FISH, Look.SNAKE, Look.WALLPAPER)),
                     "cena", Map.of("type", "string", "enum", java.util.stream.Stream.concat(Look.SCENES.stream(), java.util.stream.Stream.of("NENHUMA")).collect(java.util.stream.Collectors.toList()),
-                        "description", "Para a ação cena; SURPRISE é outra a cada vez, BLACK é tudo preto, STARS é uma viagem nas estrelas, RAIN é chuva digital e as cidades são janelas para elas. NENHUMA para as outras ações"))),
+                        "description", "Para a ação cena; SURPRISE é outra a cada vez, só para quem pediu surpresa ou para variar, BLACK é tudo preto, STARS é uma viagem nas estrelas, RAIN é chuva digital e as cidades são janelas para elas. NENHUMA para as outras ações"))),
             new Spec("abrir_configuracoes", "Abre uma tela de configurações.", Map.of("tela",
                 Map.of("type", "string", "enum", List.of("tv", "wifi", "agente")))));
 
