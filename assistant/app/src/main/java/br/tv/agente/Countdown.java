@@ -116,6 +116,9 @@ final class Countdown {
     /** Whether the launcher's button service, which switches the TV off, is on. Not on the main thread. */
     static boolean canSwitchOff(Context c) { return "ok".equals(state(c, "can")); }
 
+    /** Whether a timer can be set now: the button service is on and the timers are allowed. Changes nothing. Not on the main thread. */
+    static boolean works(Context c) { return "ok".equals(state(c, "left")); }
+
     static boolean switchOff(Context c) { return "ok".equals(state(c, "now")); }
 
     private static String state(Context c, String method) {

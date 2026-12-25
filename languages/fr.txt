@@ -238,6 +238,24 @@ Maximum %1$s, minimum %2$s.
 Dernier relevé, vieux de 3 heures au plus. %1$s
 La météo n'est pas disponible pour le moment. Vérifiez que l'app Météo est installée et s'ouvre.
 La météo met trop de temps à arriver. Réessayez dans une minute.
+Essayez : « %1$s »
+quelle heure est-il ?
+quel jour on est ?
+combien font 12 fois 8 ?
+pile ou face
+note acheter du lait
+préviens-moi dans 10 minutes
+éteins la télé dans 30 minutes
+est-ce qu'il va pleuvoir demain ?
+quel temps fait-il ?
+mon agenda d'aujourd'hui
+cherche des recettes sur YouTube
+chaîne surprise
+raconte-moi une histoire sur les dragons
+quiz sur le cinéma
+pourquoi le ciel est bleu ?
+conseille-moi une comédie
+qui a gagné le match hier ?
 [C]
 %1$s · maintenant
 %1$s · demain

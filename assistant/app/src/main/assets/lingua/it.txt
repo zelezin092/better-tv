@@ -218,3 +218,21 @@ Massima di %1$s, minima di %2$s.
 Ultima lettura, di al massimo 3 ore fa. %1$s
 Il meteo non è disponibile adesso. Controlla che l'app Meteo sia installata e si apra.
 Il meteo sta impiegando troppo tempo. Riprova tra un minuto.
+Prova: «%1$s»
+che ore sono?
+che giorno è oggi?
+quanto fa 12 per 8?
+lancia una moneta
+annota comprare il latte
+avvisami tra 10 minuti
+spegni la TV tra 30 minuti
+pioverà domani?
+che tempo fa?
+la mia agenda di oggi
+cerca ricette su YouTube
+canale a sorpresa
+raccontami una storia su un drago
+quiz su film famosi
+perché il cielo è blu?
+consigliami una commedia
+chi ha vinto la partita di ieri?

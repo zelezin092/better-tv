@@ -238,6 +238,24 @@ Höchstens %1$s, mindestens %2$s.
 Letzte Messung, bis zu 3 Stunden alt. %1$s
 Das Wetter ist gerade nicht verfügbar. Prüfe, ob die Wetter-App installiert ist und sich öffnet.
 Das Wetter braucht zu lange. Versuche es in einer Minute noch einmal.
+Zum Beispiel: „%1$s“
+wie spät ist es?
+welcher Tag ist heute?
+wie viel ist 12 mal 8?
+wirf eine Münze
+notiere Milch kaufen
+erinnere mich in 10 Minuten
+schalte den Fernseher in 30 Minuten aus
+wird es morgen regnen?
+wie ist das Wetter?
+meine Termine heute
+suche nach Rezepten auf YouTube
+Überraschungskanal
+erzähl mir eine Geschichte über Drachen
+Quiz über Filme
+warum ist der Himmel blau?
+empfiehl mir eine Komödie
+wer hat gestern das Spiel gewonnen?
 [C]
 %1$s · jetzt
 %1$s · morgen

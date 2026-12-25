@@ -218,3 +218,21 @@ Máxima de %1$s, mínima de %2$s.
 Última lectura, de hasta 3 horas atrás. %1$s
 El tiempo no está disponible ahora. Comprueba que la app del tiempo está instalada y se abre.
 El tiempo tarda demasiado en llegar. Inténtalo de nuevo en un minuto.
+Prueba: «%1$s»
+¿qué hora es?
+¿qué día es hoy?
+¿cuánto es 12 por 8?
+lanza una moneda
+anota comprar leche
+avísame en 10 minutos
+apaga la tele en 30 minutos
+¿va a llover mañana?
+¿qué tiempo hace?
+mi agenda de hoy
+busca recetas en YouTube
+canal sorpresa
+cuéntame un cuento de dragones
+quiz sobre cine
+¿por qué el cielo es azul?
+recomiéndame una película de comedia
+¿quién ganó el partido de ayer?

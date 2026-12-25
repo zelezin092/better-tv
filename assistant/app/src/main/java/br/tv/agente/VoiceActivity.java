@@ -43,7 +43,7 @@ public final class VoiceActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private SharedPreferences options;
-    private TextView heard, status, talk, by;
+    private TextView heard, status, talk, by, tip;
     private WaveView wave;
     private View root, content;
     private String shown = "";
@@ -63,6 +63,8 @@ public final class VoiceActivity extends Activity {
     /** Grows with every new question or cancel; an answer for an older one is dropped. */
     private volatile int turn;
     private boolean busy, opening, screenOpen;
+    /** The turn an example may still be shown in; -1 once something was heard or it no longer listens. */
+    private int tipFor = -1;
     /** The turn after whose answer the panel closes by itself. */
     private int leavesAt = -1;
     /** Until when a yes erases every note; 0 when nothing was asked. */
@@ -165,7 +167,18 @@ public final class VoiceActivity extends Activity {
         by = Ui.text(this, 14, Ui.MUTED, R.font.outfit_regular);
         by.setGravity(Gravity.END);
         buttons.addView(by, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        column.addView(heard);
+        tip = example(17);
+        // In the empty line where the words heard will be. The line keeps the height it has without it, whatever the letters.
+        FrameLayout line = new FrameLayout(this) {
+            @Override protected void onMeasure(int w, int h) {
+                super.onMeasure(w, h);
+                setMeasuredDimension(getMeasuredWidth(), heard.getMeasuredHeight());
+            }
+        };
+        line.setClipChildren(false);
+        line.addView(heard);
+        line.addView(tip, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
+        column.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams middle = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         middle.topMargin = Ui.dp(this, 8);
         // Room for the ribbons between the answer and the buttons.
@@ -186,6 +199,38 @@ public final class VoiceActivity extends Activity {
         root.animate().alpha(1).setDuration(240);
         column.setTranslationY(Ui.dp(this, 48));
         column.animate().translationY(0).setDuration(520).setInterpolator(Ui.SETTLE);
+    }
+
+    /** Where an example goes: one line, only to be read with the eyes. */
+    private TextView example(float size) {
+        TextView t = Ui.text(this, size, Ui.MUTED, R.font.outfit_regular);
+        t.setMaxLines(1);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        t.setVisibility(View.INVISIBLE);
+        return t;
+    }
+
+    /** Finds an example and shows it in t if wanted still says so by then. */
+    private void suggest(TextView t, java.util.function.BooleanSupplier wanted) {
+        // What is said next answers "erase every note?": no time for other ideas.
+        if (erasing()) return;
+        new Thread(() -> {
+            String text = Tips.next(this);
+            if (text != null) main.post(() -> {
+                if (isDestroyed() || !wanted.getAsBoolean()) return;
+                t.setText(text);
+                t.setVisibility(View.VISIBLE);
+                t.setAlpha(0);
+                t.animate().alpha(1).setDuration(240);
+            });
+        }).start();
+    }
+
+    private void dropTip() {
+        tipFor = -1;
+        tip.animate().cancel();
+        tip.setVisibility(View.INVISIBLE);
     }
 
     private void show(String text) {
@@ -279,7 +324,10 @@ public final class VoiceActivity extends Activity {
         ears = SpeechRecognizer.createSpeechRecognizer(this);
         ears.setRecognitionListener(new RecognitionListener() {
             @Override public void onReadyForSpeech(Bundle b) { alive(); }
-            @Override public void onBeginningOfSpeech() { alive(); }
+            @Override public void onBeginningOfSpeech() {
+                alive();
+                if (mine == turn) dropTip();
+            }
             @Override public void onRmsChanged(float v) {
                 alive();
                 if (mine == turn) wave.beat((v + 1) / 10);
@@ -292,7 +340,10 @@ public final class VoiceActivity extends Activity {
             public void onPartialResults(Bundle b) {
                 alive();
                 String s = best(b);
-                if (mine == turn && !s.isEmpty()) heard.setText(s);
+                if (mine == turn && !s.isEmpty()) {
+                    dropTip();
+                    heard.setText(s);
+                }
             }
 
             @Override
@@ -319,6 +370,8 @@ public final class VoiceActivity extends Activity {
         });
         ears.startListening(speechIntent().putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true));
         alive();
+        tipFor = mine;
+        suggest(tip, () -> tipFor == mine);
         main.postDelayed(watch, GONE_MS);
     }
 
@@ -341,10 +394,20 @@ public final class VoiceActivity extends Activity {
         line.setHint(L.t("Escreva a sua pergunta"));
         line.setSingleLine(true);
         line.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);
-        FrameLayout box = new FrameLayout(this);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
         int m = Ui.dp(this, 24);
         box.setPadding(m, m, m, 0);
-        box.addView(line);
+        box.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // Here, because the keyboard covers the panel. Its place is kept from the start, so nothing moves when it comes or goes.
+        TextView idea = example(15);
+        idea.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        box.addView(idea, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 32)));
+        line.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { idea.setVisibility(View.INVISIBLE); }
+            @Override public void afterTextChanged(android.text.Editable s) { }
+        });
         android.app.AlertDialog mine = new android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert).setView(box)
                 .setPositiveButton(android.R.string.ok, (d, w) -> written(line)).setNegativeButton(android.R.string.cancel, null).create();
         line.setOnEditorActionListener((v, action, key) -> {
@@ -359,6 +422,7 @@ public final class VoiceActivity extends Activity {
         mine.getWindow().setGravity(Gravity.TOP);
         mine.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
         mine.show();
+        suggest(idea, () -> page == mine && mine.isShowing() && line.length() == 0);
     }
 
     private void written(android.widget.EditText line) {
@@ -631,6 +695,7 @@ public final class VoiceActivity extends Activity {
     private boolean erasing() { return SystemClock.elapsedRealtime() < eraseUntil; }
 
     private void dropEars() {
+        dropTip();
         main.removeCallbacks(watch);
         try {
             if (ears != null) ears.destroy();

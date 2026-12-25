@@ -238,6 +238,24 @@ High of %1$s, low of %2$s.
 Last reading, up to 3 hours old. %1$s
 The weather is unavailable right now. Check that the Weather app is installed and opens.
 The weather is taking too long to arrive. Try again in a minute.
+Try: “%1$s”
+what time is it?
+what day is today?
+what is 12 times 8?
+flip a coin
+write down buy milk
+remind me in 10 minutes
+turn off the TV in 30 minutes
+will it rain tomorrow?
+what's the weather like?
+what's on my calendar today?
+search for recipes on YouTube
+lucky channel
+tell me a story about dragons
+quiz about movies
+why is the sky blue?
+suggest a comedy movie
+who won the game yesterday?
 [F]
 up|volume up|turn it up|turn up the volume|turn the volume up|louder
 down|volume down|turn it down|turn down the volume|turn the volume down|quieter|lower the volume

@@ -238,6 +238,24 @@ En yüksek %1$s, en düşük %2$s.
 Son ölçüm, en fazla 3 saat önce. %1$s
 Hava durumu şu anda alınamıyor. Hava Durumu uygulamasının yüklü olduğunu ve açıldığını kontrol edin.
 Hava durumunun gelmesi çok uzun sürüyor. Bir dakika sonra tekrar deneyin.
+Şunu deneyin: “%1$s”
+saat kaç?
+bugün günlerden ne?
+12 çarpı 8 kaç eder?
+yazı tura at
+not al süt al
+10 dakika sonra haber ver
+30 dakika sonra televizyonu kapat
+yarın yağmur yağacak mı?
+hava nasıl?
+bugünkü takvimim
+YouTube'da yemek tarifi ara
+sürpriz kanal
+bana ejderhalar hakkında bir hikaye anlat
+sinema hakkında yarışma
+gökyüzü neden mavi?
+bana bir komedi filmi öner
+dünkü maçı kim kazandı?
 [C]
 %1$s · şimdi
 %1$s · yarın
