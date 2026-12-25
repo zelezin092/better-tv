@@ -463,6 +463,12 @@ La prochaine marée haute ou basse, dans les villes côtières. Une estimation :
 Notes vocales
 Ce que vous avez demandé à l'agent de noter. Dites : \"note acheter du café\". Toute personne devant la TV les voit.
 Chaîne surprise
+Style de l'horloge
+La façon de dessiner l'heure.
+Classique
+Superposé
+À aiguilles
+À volets
 Langue
 Pour l'accueil, la météo et l'agent vocal. L'agent écoute et parle aussi dans cette langue.
 Comme la TV

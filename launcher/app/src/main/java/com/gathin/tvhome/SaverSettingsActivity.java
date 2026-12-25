@@ -25,6 +25,8 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
     private static final int[] COLOURS = {R.string.saver_colour_own, R.string.saver_colour_amber, R.string.saver_colour_blue,
             R.string.saver_colour_green, R.string.saver_colour_purple, R.string.saver_colour_pink, R.string.saver_colour_white};
     private static final int[] SPEEDS = {R.string.saver_slow, R.string.saver_normal, R.string.saver_fast};
+    /** As Saver.Face. */
+    private static final int[] FACES = {R.string.saver_face_classic, R.string.saver_face_stacked, R.string.saver_face_analogue, R.string.saver_face_flip};
     private static final int[] SIZES = {R.string.panel_size_small, R.string.panel_size_normal, R.string.panel_size_large};
 
     private Saver.Scene themes = Saver.Scene.GLOW;
@@ -35,6 +37,8 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
     private ImageView picture;
     private View shade;
     private LinearLayout words;
+    private TextClock time;
+    private ClockFace face;
     private TextView weather;
 
     @Override int title() { return R.string.saver_label; }
@@ -69,6 +73,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
         list(R.string.saver_night, R.string.saver_night_help, Saver.NIGHT, 0, Saver.NIGHTS.length, this::nightName);
         toggle(R.string.saver_clock, R.string.saver_clock_help, () -> saver().clock ? 1 : 0,
                 () -> choices.edit().putBoolean(Saver.CLOCK, !saver().clock).apply());
+        list(R.string.saver_face, R.string.saver_face_help, Saver.FACE, 0, FACES);
         list(R.string.saver_clock_size, R.string.saver_clock_size_help, Saver.SIZE, 1, SIZES);
         if (!config.gameDay.isEmpty()) toggle(R.string.saver_weather, R.string.saver_weather_help, () -> saver().weather ? 1 : 0,
                 () -> choices.edit().putBoolean(Saver.WEATHER, !saver().weather).apply());
@@ -163,12 +168,15 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
         words = new LinearLayout(this);
         words.setOrientation(LinearLayout.VERTICAL);
         words.setPivotX(0);
-        TextClock time = new TextClock(this);
+        time = new TextClock(this);
         time.setTextSize(36);
         time.setTextColor(0xE6FFFFFF);
         time.setTypeface(getResources().getFont(R.font.outfit_light));
         time.setIncludeFontPadding(false);
         words.addView(time);
+        String mode = Config.load(this).clockFormat;
+        face = new ClockFace(this, mode, .3f);   // 36 of the 120 the real one has
+        words.addView(face, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         weather = text(9, 0x99FFFFFF, R.font.outfit_regular);
         weather.setText(R.string.saver_weather_example);
         words.addView(weather);
@@ -179,7 +187,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
         shade = new View(this);
         shade.setBackgroundColor(0xFF000000);
         screen.addView(shade);
-        ClockFormat.apply(words, Config.load(this).clockFormat);
+        ClockFormat.apply(words, mode);
         return screen;
     }
 
@@ -200,6 +208,11 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
             }, "saver-preview").start();
         }
         words.setVisibility(s.clock ? View.VISIBLE : View.GONE);
+        boolean classic = s.face == Saver.Face.CLASSIC;
+        time.setVisibility(classic ? View.VISIBLE : View.GONE);
+        face.setVisibility(classic ? View.GONE : View.VISIBLE);
+        if (!classic) face.show(s.face);
+        ClockFace.align(words, s.face);
         words.setScaleX(s.size);
         words.setScaleY(s.size);
         weather.setVisibility(s.weather ? View.VISIBLE : View.GONE);

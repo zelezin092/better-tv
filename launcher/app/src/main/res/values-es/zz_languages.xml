@@ -176,6 +176,12 @@
     <string name="panel_notes">Notas por voz</string>
     <string name="panel_notes_help">Lo que le pediste al agente que anotara. Di: \"anota comprar café\". Cualquiera frente a la TV las ve.</string>
     <string name="key_luck">Canal sorpresa</string>
+    <string name="saver_face">Estilo del reloj</string>
+    <string name="saver_face_help">Cómo se dibuja la hora.</string>
+    <string name="saver_face_classic">Clásico</string>
+    <string name="saver_face_stacked">Apilado</string>
+    <string name="saver_face_analogue">De agujas</string>
+    <string name="saver_face_flip">De láminas</string>
     <string name="language_label">Idioma</string>
     <string name="language_help">Para la pantalla de inicio, el clima y el agente de voz. El agente también escucha y habla en este idioma.</string>
     <string name="language_tv">El mismo de la TV</string>

@@ -79,6 +79,14 @@ public class SaverTest {
         assertEquals(Saver.CHANGES.length - 1, Saver.at(Saver.CHANGES, 500));
     }
 
+    @Test public void theClassicClockStaysUntilAnotherFaceIsChosen() {
+        assertEquals(Saver.Face.CLASSIC, saver().face);
+        Saver.Face[] faces = {Saver.Face.CLASSIC, Saver.Face.STACKED, Saver.Face.ANALOGUE, Saver.Face.FLIP};
+        for (int i = 0; i < faces.length; i++) assertEquals(faces[i], saver(Saver.FACE, i).face);
+        assertEquals(Saver.Face.CLASSIC, saver(Saver.FACE, -1).face);
+        assertEquals(Saver.Face.FLIP, saver(Saver.FACE, 9).face);
+    }
+
     @Test public void theNightIsDimWhateverTheBrightness() {
         float[] day = {.6f, .4f, .2f, 0}, night = {.8f, .8f, .8f, .8f};
         for (int i = 0; i < Saver.LIGHTS.length; i++) {

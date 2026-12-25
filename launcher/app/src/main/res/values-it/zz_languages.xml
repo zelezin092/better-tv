@@ -176,6 +176,12 @@
     <string name="panel_notes">Note vocali</string>
     <string name="panel_notes_help">Quello che hai chiesto all\'agente di annotare. Di\': \"annota comprare il caffè\". Le vede chiunque sia davanti alla TV.</string>
     <string name="key_luck">Canale a sorpresa</string>
+    <string name="saver_face">Stile dell\'orologio</string>
+    <string name="saver_face_help">Come viene disegnata l\'ora.</string>
+    <string name="saver_face_classic">Classico</string>
+    <string name="saver_face_stacked">Impilato</string>
+    <string name="saver_face_analogue">A lancette</string>
+    <string name="saver_face_flip">A palette</string>
     <string name="language_label">Lingua</string>
     <string name="language_help">Per la Home, il meteo e l\'agente vocale. L\'agente ascolta e parla anche in questa lingua.</string>
     <string name="language_tv">Come la TV</string>

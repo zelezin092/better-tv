@@ -176,6 +176,12 @@
     <string name="panel_notes">الملاحظات الصوتية</string>
     <string name="panel_notes_help">ما طلبت من المساعد تدوينه. قل: \"دوّن شراء القهوة\". يراها كل من أمام التلفاز.</string>
     <string name="key_luck">قناة الحظ</string>
+    <string name="saver_face">شكل الساعة</string>
+    <string name="saver_face_help">طريقة رسم الوقت.</string>
+    <string name="saver_face_classic">كلاسيكي</string>
+    <string name="saver_face_stacked">فوق بعض</string>
+    <string name="saver_face_analogue">بعقارب</string>
+    <string name="saver_face_flip">بطاقات قلّابة</string>
     <string name="language_label">اللغة</string>
     <string name="language_help">للشاشة الرئيسية والطقس والمساعد الصوتي. يسمع المساعد ويتحدث بهذه اللغة أيضًا.</string>
     <string name="language_tv">مثل التلفاز</string>

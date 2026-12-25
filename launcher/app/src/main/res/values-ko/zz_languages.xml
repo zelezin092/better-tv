@@ -176,6 +176,12 @@
     <string name="panel_notes">음성 메모</string>
     <string name="panel_notes_help">도우미에게 적어 달라고 한 내용입니다. 이렇게 말하세요: \"커피 사기 메모해 줘\". TV 앞의 누구나 볼 수 있습니다.</string>
     <string name="key_luck">행운의 채널</string>
+    <string name="saver_face">시계 모양</string>
+    <string name="saver_face_help">시간을 그리는 방식입니다.</string>
+    <string name="saver_face_classic">클래식</string>
+    <string name="saver_face_stacked">위아래</string>
+    <string name="saver_face_analogue">바늘 시계</string>
+    <string name="saver_face_flip">플립</string>
     <string name="language_label">언어</string>
     <string name="language_help">홈 화면, 날씨, 음성 도우미에 적용됩니다. 도우미도 이 언어로 듣고 말합니다.</string>
     <string name="language_tv">TV와 같게</string>

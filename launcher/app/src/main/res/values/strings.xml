@@ -351,6 +351,12 @@
     <string name="panel_notes">Spoken notes</string>
     <string name="panel_notes_help">What you asked the agent to write down. Say: \"anota comprar café\". Anyone in front of the TV sees them.</string>
     <string name="key_luck">Lucky channel</string>
+    <string name="saver_face">Clock face</string>
+    <string name="saver_face_help">How the time is drawn.</string>
+    <string name="saver_face_classic">Classic</string>
+    <string name="saver_face_stacked">Stacked</string>
+    <string name="saver_face_analogue">Analogue</string>
+    <string name="saver_face_flip">Flip</string>
     <string name="language_label">Language</string>
     <string name="language_help">For Home, the weather and the voice agent. The agent also listens and talks in this language.</string>
     <string name="language_tv">Same as the TV</string>

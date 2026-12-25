@@ -176,6 +176,12 @@
     <string name="panel_notes">Голосовые заметки</string>
     <string name="panel_notes_help">То, что вы попросили агента записать. Скажите: \"запиши купить кофе\". Их видят все перед телевизором.</string>
     <string name="key_luck">Случайный канал</string>
+    <string name="saver_face">Вид часов</string>
+    <string name="saver_face_help">Как рисуется время.</string>
+    <string name="saver_face_classic">Классический</string>
+    <string name="saver_face_stacked">В столбик</string>
+    <string name="saver_face_analogue">Со стрелками</string>
+    <string name="saver_face_flip">Перекидной</string>
     <string name="language_label">Язык</string>
     <string name="language_help">Для главного экрана, погоды и голосового агента. Агент тоже будет слушать и говорить на этом языке.</string>
     <string name="language_tv">Как на телевизоре</string>
