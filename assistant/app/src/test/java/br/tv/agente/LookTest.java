@@ -228,7 +228,7 @@ public class LookTest {
             }
         }
         // To play is not to open, and an app called only "Game" is another one.
-        String[][] ours = {{"pt", "Cobrinha", "joga cobrinha"}, {"pt", "Fogos", "lance os fogos"}, {"pt", "Fogos", "solta os fogos"}, {"en", "Snake", "play snake"}, {"en", "Game", "open the snake game"}, {"pt", "Jogo", "abre o jogo da cobrinha"}, {"zh", "蛇", "打开贪吃蛇"}, {"en", "Tank", "feed the fish"}};
+        String[][] ours = {{"pt", "Cobrinha", "joga cobrinha"}, {"pt", "Fogos", "lance os fogos"}, {"pt", "Fogos", "solta os fogos"}, {"en", "Snake", "play snake"}, {"en", "Game", "open the snake game"}, {"en", "START", "start the fireworks"}, {"en", "Start", "start the snake game"}, {"en", "Launch", "launch fireworks"}, {"en", "Open", "open the snake game"}, {"tr", "Hava", "havai fişekleri başlat"}, {"pt", "Jogo", "abre o jogo da cobrinha"}, {"zh", "蛇", "打开贪吃蛇"}, {"en", "Tank", "feed the fish"}};
         for (String[] a : ours) {
             use(a[0]);
             assertEquals(a[1] + ": " + a[2], Look.TOOL, Shortcuts.of(a[2], APPS + a[1] + " = jogo\n").tool);
