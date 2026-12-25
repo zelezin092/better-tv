@@ -256,6 +256,7 @@ quiz sur le cinéma
 pourquoi le ciel est bleu ?
 conseille-moi une comédie
 qui a gagné le match hier ?
+La TV ne vous préviendra pas : c'est seulement écrit sur l'écran d'accueil.
 [C]
 %1$s · maintenant
 %1$s · demain
@@ -572,6 +573,9 @@ plus|plus
 minus|moins
 times|fois|multiplié par
 over|divisé par
+remind|rappelle-moi d' *|rappelez-moi de *|rappelez-moi d' *|s'il te plaît rappelle-moi de *|s'il te plaît rappelle-moi d' *|tu peux me rappeler de *|tu peux me rappeler d' *|peux-tu me rappeler de *|peux-tu me rappeler d' *|pouvez-vous me rappeler de *|pouvez-vous me rappeler d' *|fais-moi penser à *|faites-moi penser à *|ne me laisse pas oublier de *|ne me laisse pas oublier d' *|ne me laissez pas oublier de *|ne me laissez pas oublier d' *
+doubt| demain | aujourd'hui | soir | matin | midi | minuit | nuit | après | avant | quand | lorsque | dès | minute | minutes | heure | heures | jour | jours | semaine | semaines | week end | mois | an | ans | année | tard | tôt | bientôt | maintenant | toujours | chaque | tous | toutes | prochain | prochaine | en rentrant | en arrivant | en partant | jusqu | si | qui | que | quoi | quel | quelle | quels | quelles | combien | où | comment | pourquoi | lundi | mardi | mercredi | jeudi | vendredi | samedi | dimanche | janvier | février | mars | avril | mai | juin | juillet | août | septembre | octobre | novembre | décembre | noël | pâques | nouvel an | anniversaire | vacances | férié | demi | demie | quart | instant | moment | dans cinq | dans dix | dans quinze | dans vingt | pendant | fin | petit déjeuner | au déjeuner | au dîner | mi temps | rentrée | deux | trois | quatre | cinq | six | sept | huit | neuf | dix | onze | douze | treize | quatorze | quinze | seize | vingt | vingts | trente | quarante | cinquante | soixante | cent | cents | mille | premier | première | second | seconde | secondes | vers | pause | peu | hier | immédiatement | tout de suite | coup d'envoi | aube | crépuscule | coucher du soleil | lever du soleil |ième |zaine |taine 
+reminder| rappel | rappels 
 [N]
 Café filtre|Pain maison|Étirements du matin|Oiseaux du monde|Marchés de rue|Potager à la maison|Jazz du matin|Dessins animés classiques|Balade en forêt 4K|Yoga facile|Crêpes|Lever de soleil à la plage 4K|Guitare acoustique|Curiosités animales|Balade à vélo en ville 4K
 Comment c'est fait|Recette de gâteau simple|Tours de magie expliqués|Science à la maison|Voyage en train cabine 4K|Origami facile|Villes historiques|Récif de corail 4K|Plus beaux buts|Projets de menuiserie|Instruments de musique rares|Décollage avion cockpit|Dominos géants|Bébés animaux mignons|Peinture de paysage

@@ -546,8 +546,8 @@ public final class VoiceActivity extends Activity {
                     String result = new TvTools(this, () -> opening = true, () -> { }).run(c.tool, c.input);
                     shown = own ? result : c.shown;
                     if (c.tool.equals(Quick.TOOL) && Quick.nothing(result) && KeyVault.has(this)) shown = null;
-                    // Kept as a note because there is no AI to set the timer: it must not look as if the TV would warn.
-                    if (Notes.ADD.equals(c.input.get("acao")) && !KeyVault.has(this) && Notes.timed(question) != null) shown += " " + noKey();
+                    // It must not look as if the TV would warn.
+                    if (Notes.ADD.equals(c.input.get("acao"))) shown = Notes.answer(shown, question, c.input.get("texto"), KeyVault.has(this) ? null : noKey());
                 }
             } catch (Exception e) {
                 android.util.Log.w("Agente", "comando direto falhou: " + e.getClass().getSimpleName());

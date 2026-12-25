@@ -31,7 +31,7 @@ def xml(s):
     return s
 L = {a: order(a) for a in ('launcher', 'weather')}
 pt = open('assistant/app/src/main/assets/lingua/pt.txt', encoding='utf-8').read().split('\n')[:-1]
-JOBS = 'up down mute unmute pause play next prev tomorrow nextweek week today time date weather forecast rain rainnext coin dice off warn left cancel notes wipe remove note quiz story luck youtube settings open yes fresh known later mine sum plus minus times over'.split()
+JOBS = 'up down mute unmute pause play next prev tomorrow nextweek week today time date weather forecast rain rainnext coin dice off warn left cancel notes wipe remove note quiz story luck youtube settings open yes fresh known later mine sum plus minus times over remind doubt reminder'.split()
 for f in sorted(glob.glob('languages/*.txt')):
     lang = os.path.basename(f)[:-4]
     sec, cur = {}, None

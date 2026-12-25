@@ -256,6 +256,7 @@ quiz about movies
 why is the sky blue?
 suggest a comedy movie
 who won the game yesterday?
+The TV will not alert you: it only stays written on the home screen.
 [F]
 up|volume up|turn it up|turn up the volume|turn the volume up|louder
 down|volume down|turn it down|turn down the volume|turn the volume down|quieter|lower the volume
@@ -301,6 +302,9 @@ plus|plus
 minus|minus
 times|times|multiplied by
 over|divided by
+remind|please remind me to *|hey remind me to *|can you remind me to *|can you please remind me to *|could you remind me to *|could you please remind me to *|will you remind me to *|would you remind me to *|remind me that i need to *|remind me that i have to *|remind me i need to *|remind me i have to *|don't let me forget to *|do not let me forget to *|please don't let me forget to *
+doubt| tomorrow | today | tonight | morning | afternoon | evening | night | noon | midnight | lunchtime | dinnertime | bedtime | weekend | minute | minutes | hour | hours | day | days | week | weeks | month | months | year | years | later | soon | now | when | whenever | while | until | till | before | after | once | every | always | daily | weekly | monthly | next | if | who | whose | what | which | how | where | why | whether | monday | tuesday | wednesday | thursday | friday | saturday | sunday | mondays | tuesdays | wednesdays | thursdays | fridays | saturdays | sundays | january | february | march | april | may | june | july | august | september | october | november | december | am | pm | o clock | at one | at two | at three | at four | at five | at six | at seven | at eight | at nine | at ten | at eleven | at twelve | by noon | as soon as | christmas | easter | new year | new years | halloween | thanksgiving | birthday | holiday | holidays | halftime | half | at breakfast | at lunch | at dinner | at supper | at school | at work | at home | in a bit | in a moment | in a while | in a sec | in a second | in five | in ten | in fifteen | in twenty | in thirty | in one | in two | in three | by one | by two | by three | by four | by five | by six | by seven | by eight | by nine | by ten | during | on my way | at the end | on the way | one | two | three | four | five | six | seven | eight | nine | ten | eleven | twelve | thirteen | fourteen | fifteen | sixteen | seventeen | eighteen | nineteen | twenty | thirty | forty | fifty | sixty | seventy | eighty | ninety | hundred | thousand | dozen | quarter | second | seconds | first | third | fourth | fifth | sixth | seventh | eighth | ninth | tenth | eleventh | twelfth | thirteenth | fourteenth | fifteenth | sixteenth | seventeenth | eighteenth | nineteenth | twentieth | thirtieth | kickoff | kick off | shortly | early | earlier | sunset | sunrise | dawn | dusk | immediately | asap | right away | straight away | sometime | someday | eventually | yesterday | momentarily | upon 
+reminder| reminder | reminders 
 [N]
 Pour-over coffee|Homemade bread|Morning stretch|Birds of the world|Street markets|Vegetable garden at home|Morning jazz|Classic cartoons|Forest walk 4K|Easy yoga|Pancakes|Beach sunrise 4K|Acoustic guitar|Animal facts|City bike ride 4K
 How it's made|Simple cake recipe|Magic tricks explained|Science at home|Train cab ride 4K|Easy origami|Historic cities|Coral reef 4K|Best football goals|Woodworking projects|Rare musical instruments|Airplane takeoff cockpit|Giant dominoes|Cute baby animals|Landscape painting

@@ -12,7 +12,9 @@ import java.util.regex.Pattern;
  * The plain commands in the languages other than Portuguese, from assets/lingua/xx-frases.txt. Each line is a job and the
  * whole sentences for it: "youtube|search * on youtube". * is any text and # a number. What is not there goes to Gemini.
  * The lines of PIECES are not jobs: most are pieces to look for in a sentence, where a space at the start or the end counts;
- * "sum" is what can be around a sum, and the four after it the words between its numbers, all for {@link Quick}.
+ * "sum" is what can be around a sum, and the four after it the words between its numbers, all for {@link Quick};
+ * "remind" is other ways of asking for a note, taken only when nothing of "doubt", a time or a question, is in the sentence;
+ * "reminder" is that noun, only for {@link #reminded}: in "mine" it would keep "the best reminder app" from being searched.
  */
 final class Phrases {
     private static final class Form {
@@ -37,7 +39,26 @@ final class Phrases {
         }
     }
 
-    static final List<String> PIECES = List.of("fresh", "known", "later", "mine", "sum", "plus", "minus", "times", "over");
+    static final List<String> PIECES = List.of("fresh", "known", "later", "mine", "sum", "plus", "minus", "times", "over", "remind", "doubt", "reminder");
+    /** A digit of any script: most likely an hour or a day, which is for the AI. */
+    static final Pattern DIGIT = Pattern.compile("\\p{N}");
+    /** "Recuérdeme Javier Bardem": a name with the ending of a verb. */
+    private static final Pattern NAME = Pattern.compile("^\\p{Lu}");
+    private static final List<String> NAMED = List.of("es", "fr", "it", "ru");
+    /**
+     * Where the sentences of "remind" alone do not tell something to do from something to be told, as "remind me the name of
+     * the actor", what the plain sentence needs as well: a verb in the place where the thing to do has it.
+     */
+    private static final Map<String, Pattern> TO_DO = Map.of(
+            "fr", Pattern.compile(" (?:d|de|a) (?:(?:ne|pas|me|m|l|le|la|les|lui|leur|y|en|nous) )*(?!(?:hier|mer|fer|hiver|cancer|super|premier|dernier|papier|soir|devoir|cher|plaisir|avenir|souvenir|espoir|xavier|omar|olivier)(?: |$))(?:[a-z]+(?:er|ir)|(?:re)?(?:lire|dire|ecrire|faire|mettre|prendre|rendre|vendre|attendre|eteindre|repondre|boire|cuire|conduire|suivre))(?: |$)"),
+            "it", Pattern.compile("(?:\\bdi )(?:(?:non|mi|ti|ci|lo|la|li|le) )*[a-z]+(?:are|ere|ire|rre|ar(?:e?l[oaie]|mi|ti|ci|gli)|er(?:l[oaie]|mi|ti|ci|gli)|ir(?:l[oaie]|mi|ti|ci|gli)|arsi|ersi|irsi)(?: |$)"),
+            "ar", Pattern.compile("(?:^| )ب?[اأ]ن (?:لا )?[اأآ](?!ل)"),
+            "es", Pattern.compile("(?:recordarme|recordar|recuerdeme|recuerdame|olvidar) (?!(?:lugar|mujer|ayer|azucar|bar|mar|celular|javier|omar|neymar|oscar|cesar|edgar|hector|victor|ester|walter|xavier|jennifer)(?: |$))[a-zñ]*[aei]r(?:me|te|se|lo|la|los|las|le|les)?(?: |$)"),
+            "ru", Pattern.compile("(?:напомни|напомните|напомнить|забыть|мне|пожалуиста) (?!(?:мать|часть|путь|суть|роль|область|новость|новости|власть|смерть|жизнь|речь|дочь|ночь|вести|кости|гости|сети|дети|пути|сеть|кровь|повесть|память|очередь|площадь|скорость|стоимость|мощность|помощь|печь|вещь|честь|[а-я]+ость)(?: |$))[а-я]+(?:ть|ти|чь|ться|тись)(?: |$)"),
+            "tr", Pattern.compile("m[ae][ym][ıi] (?:hatırlat|unutturma)"),
+            "zh", Pattern.compile("(?:提醒我|忘了|忘记)(?:一下)?(?:买|交|打|给|吃|关(?!于)|带|拿|取|去|做|写|付|洗|倒|喝|浇|喂|寄|充)(?![的过了])"),
+            "ja", Pattern.compile("[をにへ].*(?:[うくぐすつぬぶむ]|(?<![あいや])る)(?:ことを|のを|ように)(?:リマインド|思い出|忘れ)"),
+            "ko", Pattern.compile("(?:는 (?:거|것|걸)|기) (?:잊지|까먹지) |[으하가사]라고 (?:알려|상기시켜|리마인드)|(?:사|하|가|먹|내|주|오|보|걸|끄|버리)기 (?:상기시켜|리마인드)"));
     /** "Anota qué día viene": without its accent it would look like "anota que". */
     private static final Pattern WHAT = Pattern.compile("(?iu)^\\P{L}*\\p{L}+\\s+qué(?!\\p{L})");
     private static List<String> from = List.of();
@@ -79,7 +100,8 @@ final class Phrases {
             Shortcuts.Command c = command(f.job, m.groupCount() == 0 ? "" : m.group(1).trim(), question, apps);
             if (c != null) return c;
         }
-        return Quick.sum(question);
+        String about = later(question) ? null : reminder(question);
+        return about != null && !has("doubt", about) && !DIGIT.matcher(about).find() ? note(Notes.ADD, about) : Quick.sum(question);
     }
 
     /** What is around a sum, with a 1 in its place. */
@@ -111,6 +133,26 @@ final class Phrases {
         }
         return null;
     }
+
+    /** What to do in "can you remind me to *", with a time in it or not; null when it is not plainly something to do. */
+    static String reminder(String question) {
+        String s = plain(question);
+        Pattern verb = TO_DO.get(L.code());
+        if (verb != null && !verb.matcher(s).find()) return null;
+        for (Form f : forms()) {
+            Matcher m = f.pattern.matcher(s);
+            if (f.job.equals("remind") && m.matches()) {
+                // "Rappelle-moi d'appeler": one word as it is written, and two in the phrase.
+                String apart = L.code().equals("fr") ? question.replaceFirst("(?iu)((?:moi|rappeler|oublier)\\s+d)['’](?=\\p{L})", "$1 ") : question;
+                String own = Shortcuts.own(apart, m.group(1).trim());
+                return NAMED.contains(L.code()) && NAME.matcher(own).find() ? null : own;
+            }
+        }
+        return null;
+    }
+
+    /** The sentence kept as a note says "remind me" somewhere, and not only "write down", or writes down "a reminder": one warning too many does no harm. */
+    static boolean reminded(String question) { return mine(question) || (noted(question) != null ? has("reminder", question) : reminder(question) != null); }
 
     static boolean yes(String question) {
         String s = plain(question);

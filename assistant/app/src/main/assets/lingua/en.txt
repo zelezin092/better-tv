@@ -236,3 +236,4 @@ quiz about movies
 why is the sky blue?
 suggest a comedy movie
 who won the game yesterday?
+The TV will not alert you: it only stays written on the home screen.

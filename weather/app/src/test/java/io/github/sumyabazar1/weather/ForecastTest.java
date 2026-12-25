@@ -83,15 +83,35 @@ public class ForecastTest {
     @Test
     public void rowsCarryTheSkyAtTheirEnd() {
         Object[] row = {"Recife", "", 1L, 2L, 3, "", 20, "28°", "", "agora"};
-        Object[] sky = HomeProvider.withSky(row, 61, true, "2026-12-23T05:03", "2026-12-23T17:36");
-        assertEquals(14, sky.length);
+        Object[] sky = HomeProvider.withSky(row, 61, true, "2026-12-23T05:03", "2026-12-23T17:36", 1_798_100_000_000L);
+        assertEquals(15, sky.length);
         assertEquals("agora", sky[9]);
         assertEquals(61, sky[10]);
         assertEquals(1, sky[11]);
         assertEquals("05:03", sky[12]);
         assertEquals("17:36", sky[13]);
-        assertEquals("", HomeProvider.withSky(row, 0, false, "", null)[12]);
+        assertEquals(1_798_100_000_000L, sky[14]);
+        assertEquals("", HomeProvider.withSky(row, 0, false, "", null, 1)[12]);
         assertEquals("", HomeProvider.hour(null));
+    }
+
+    /** The launcher takes the first seven columns by their place and the others by name; the assistant all by name. */
+    @Test
+    public void aNewColumnGoesAfterTheOnesOthersKnow() {
+        assertEquals(java.util.Arrays.asList("top_line", "word", "start_ms", "end_ms", "colour", "calendar", "turn_seconds",
+                "headline", "detail", "kind", "code", "is_day", "sunrise", "sunset", "read_ms"), java.util.Arrays.asList(HomeProvider.COLUMNS));
+        Object[] notice = HomeProvider.notice("Recife", "", 1L, 2L, 3, "", 20, "Offline", "", "agora");
+        assertEquals(15, notice.length);
+        assertEquals("agora", notice[9]);
+        for (int i = 10; i < 15; i++) assertEquals(null, notice[i]);
+    }
+
+    /** The reading of 40 minutes ago, after the clock was put back an hour, is not a new one. */
+    @Test
+    public void aClockPutBackMakesNoReadingNew() {
+        assertEquals(40 * 60_000L, HomeProvider.age(-20 * 60_000L, 40 * 60_000L));
+        assertEquals(70 * 60_000L, HomeProvider.age(10 * 60_000L, 70 * 60_000L));
+        assertEquals("nor does one put forward", 95 * 60_000L, HomeProvider.age(95 * 60_000L, 35 * 60_000L));
     }
 
     private static long at(String utc) { return java.time.Instant.parse(utc).toEpochMilli(); }

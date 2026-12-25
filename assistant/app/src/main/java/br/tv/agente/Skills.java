@@ -45,12 +45,13 @@ final class Skills {
             new Spec("reproducao", "Controla o vídeo ou a música que está tocando.", Map.of("acao",
                 Map.of("type", "string", "enum", List.of("tocar", "pausar", "proximo", "anterior")))),
             new Spec("previsao_do_tempo", "Lê a previsão de hoje e de amanhã para a cidade escolhida no app Clima "
-                + "da TV. Não serve para outras cidades.", Map.of()),
+                + "da TV. Não serve para outras cidades. Se ela disser que a leitura é antiga, conte isso à pessoa. Se ela não tiver a previsão, procure com " + SEARCH + " antes de dizer que o clima não está disponível.", Map.of()),
             new Spec(Countdown.TOOL, "Marca, consulta ou cancela os timers da TV: um avisa na tela, o outro desliga a TV. "
                 + "Repita para a pessoa o que a ferramenta respondeu.",
                 Map.of("acao", Map.of("type", "string", "enum", List.of(Countdown.WARN, Countdown.OFF, Countdown.LEFT, Countdown.CANCEL)),
                     "minutos", field("Daqui a quantos minutos, de 1 a 180, só em algarismos; 0 para consultar ou cancelar"))),
             new Spec(Notes.TOOL, "Os bilhetes que a pessoa deixou anotados na TV. Use só quando ela falar deles ou pedir para anotar algo. "
+                + "Um bilhete nunca avisa: se ela pediu para ser lembrada, diga que a TV não vai avisar e que ele só fica escrito na tela inicial. "
                 + "Repita para a pessoa o que a ferramenta respondeu.",
                 Map.of("acao", Map.of("type", "string", "enum", List.of(Notes.ADD, Notes.READ, Notes.REMOVE)),
                     "texto", field("O texto do bilhete, até 80 letras; para tirar, o número dele ou palavras que ele tem; para ler, um traço"))),

@@ -236,3 +236,4 @@ quiz sur le cinéma
 pourquoi le ciel est bleu ?
 conseille-moi une comédie
 qui a gagné le match hier ?
+La TV ne vous préviendra pas : c'est seulement écrit sur l'écran d'accueil.

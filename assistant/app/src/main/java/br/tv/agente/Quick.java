@@ -139,17 +139,54 @@ final class Quick {
      * question to another app. What comes too late is dropped here, but the app keeps it for the next time.
      */
     static String weather(String kind, Callable<List<Row>> reading, long most) throws InterruptedException {
-        FutureTask<List<Row>> task = new FutureTask<>(reading);
-        Thread t = new Thread(task, "clima");
-        t.setDaemon(true);
-        t.start();
         try {
-            return weather(kind, task.get(most, TimeUnit.MILLISECONDS));
+            return weather(kind, soon(reading, most));
         } catch (TimeoutException late) {
             return L.t("O clima está demorando para chegar. Tente de novo daqui a um minuto.");
         } catch (ExecutionException noApp) {
             return unavailable();
         }
+    }
+
+    private static List<Row> soon(Callable<List<Row>> reading, long most) throws InterruptedException, TimeoutException, ExecutionException {
+        FutureTask<List<Row>> task = new FutureTask<>(reading);
+        Thread t = new Thread(task, "clima");
+        t.setDaemon(true);
+        t.start();
+        return task.get(most, TimeUnit.MILLISECONDS);
+    }
+
+    private static final String ELSEWHERE = " Se souber a cidade, procure a previsão com " + Skills.SEARCH + ". Só se também não achar, diga que o clima não está disponível agora. Nunca invente uma previsão.";
+
+    /** Today and tomorrow for the AI's own weather tool. Not on the main thread. */
+    static String forAi(Context c) throws InterruptedException { return forAi(() -> rows(c, "agora,amanha,chuva"), PATIENCE); }
+
+    /** The same rows and the same care, told to the AI, which puts them in the person's language. */
+    static String forAi(Callable<List<Row>> reading, long most) throws InterruptedException {
+        List<Row> rows;
+        try {
+            rows = soon(reading, most);
+        } catch (TimeoutException late) {
+            return "O app Clima está demorando demais para responder." + ELSEWHERE;
+        } catch (ExecutionException noApp) {
+            rows = List.of();
+        }
+        Row now = find(rows, "agora");
+        if (rows.isEmpty() || now != null && now.detail.isEmpty()) {
+            return "O app Clima não tem a previsão agora" + (now == null ? "." : " e avisa: " + end(now.headline))
+                    + ELSEWHERE;
+        }
+        boolean old = false;
+        for (Row r : rows) old |= r.old();
+        StringBuilder out = new StringBuilder(old ? "ATENÇÃO: a leitura é antiga, de até 3 horas atrás. Diga isso à pessoa e não a apresente como o tempo de agora.\n" : "");
+        for (Row r : rows) {
+            boolean first = old && r == now;
+            out.append(first ? "Última leitura" : r.top).append(": ").append(r.headline).append(". ");
+            // As in weather(): its high and low may be yesterday's.
+            if (!first || find(rows, "chuva") != null) out.append(r.detail);
+            out.append('\n');
+        }
+        return out.toString();
     }
 
     /** The weather app did not help: with a key, the AI may still find it on the internet. */
@@ -161,39 +198,53 @@ final class Quick {
 
     static String dice(Random random) { return String.valueOf(1 + random.nextInt(6)); }
 
+    private static final long GOOD = 30 * 60_000L;
+
     /** One line of the weather app, which its HomeProvider writes for the home screen. */
     static final class Row {
         final String kind, top, headline, detail;
-        final long start, end;
+        /** read is when the weather was read, 0 when it is not told: by a weather app from before it had read_ms, or in a notice. */
+        final long start, end, read;
 
-        Row(String kind, String top, String headline, String detail, long start, long end) {
+        Row(String kind, String top, String headline, String detail, long start, long end) { this(kind, top, headline, detail, start, end, 0); }
+
+        Row(String kind, String top, String headline, String detail, long start, long end, long read) {
             this.kind = kind;
             this.top = top;
             this.headline = headline;
             this.detail = detail;
             this.start = start;
             this.end = end;
+            this.read = read;
         }
 
         /**
-         * The app does not say how old its reading is, only when to ask again. Up to 30 minutes, it is that long after the
-         * reading. When it could not get a new one it gives the old one, for up to three hours, and asks again in exactly
-         * five minutes, or at midnight if that comes first; just before midnight the two cannot be told apart.
+         * A reading is good for 30 minutes, and then it is asked again half an hour after it, or at midnight if that comes
+         * first. When the app could not get a new one it gives the old one, for up to three hours, and asks again in exactly
+         * five minutes, or at midnight. Just before midnight only the time of the reading, which older weather apps do not
+         * tell, says which of the two it is. Just after it, a reading of yesterday is old whatever its age.
          */
         boolean old() {
-            long left = end - start;
+            long left = end - start, age = start + 1000 - read;
+            if (read > 0 && age >= 0) return age >= GOOD || left > 300_900 && left <= 301_000 && end != read + GOOD;
             return left > 300_900 && left <= 301_000 || left <= 300_900 && end % 60_000 == 0;
         }
     }
 
     private static List<Row> rows(Context c, String items) {
-        List<Row> out = new ArrayList<>();
         try (Cursor q = c.getContentResolver().query(Uri.parse("content://br.tv.clima.painel/turns?itens=" + items), null, null, null, null)) {
             if (q == null) throw new IllegalStateException("o app Clima não respondeu");
-            while (q.moveToNext()) {
-                out.add(new Row(text(q, "kind"), text(q, "top_line"), text(q, "headline"), text(q, "detail"),
-                        q.getLong(q.getColumnIndexOrThrow("start_ms")), q.getLong(q.getColumnIndexOrThrow("end_ms"))));
-            }
+            return rows(q);
+        }
+    }
+
+    static List<Row> rows(Cursor q) {
+        List<Row> out = new ArrayList<>();
+        int read = q.getColumnIndex("read_ms");
+        while (q.moveToNext()) {
+            out.add(new Row(text(q, "kind"), text(q, "top_line"), text(q, "headline"), text(q, "detail"),
+                    q.getLong(q.getColumnIndexOrThrow("start_ms")), q.getLong(q.getColumnIndexOrThrow("end_ms")),
+                    read < 0 || q.isNull(read) ? 0 : q.getLong(read)));
         }
         return out;
     }

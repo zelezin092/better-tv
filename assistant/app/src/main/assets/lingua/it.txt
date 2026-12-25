@@ -236,3 +236,4 @@ quiz su film famosi
 perché il cielo è blu?
 consigliami una commedia
 chi ha vinto la partita di ieri?
+La TV non ti avviserà: resta solo scritto nella schermata Home.
