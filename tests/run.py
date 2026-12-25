@@ -9,6 +9,8 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 WINDOWS = os.name == 'nt'
+if WINDOWS:
+    import _winapi
 STOCK = 'com.google.android.apps.tv.launcherx/.home.HomeActivity'
 OLD_VOICE = 'com.google.android.katniss/.X'
 LAUNCHER, ASSISTANT, WEATHER = 'com.gathin.tvhome', 'br.tv.agente', 'br.tv.clima'
@@ -41,6 +43,7 @@ ENDS = ('Debugging is off.', 'It was left on. To turn it off: Developer options,
 # The folder of the person's photos: names as they come from phones and people, and what is in the files. BAD is one that the TV cannot open.
 ODD = {'IMG 0001.jpg': b'1', 'praia é açaí.JPG': b'2', '\U0001F384 natal.png': b'3', "it's 100% & [1].webp": b'4', 'trip/IMG 0001.jpg': b'5', 'trip/copy of the first.jpeg': b'1',
        'IMG_7.HEIC': b'6', 'half of it.jpg': b'BAD', 'clip.mov': b'm', '._IMG 0001.jpg': b'x', '.thumbnails/tiny.jpg': b'y'}
+LINK = object()
 
 
 def sums(*data):
@@ -155,12 +158,12 @@ CASES = {
     'a refusal that speaks of closed stays a refusal': ('setup', 'en', {'install_answer': 'INSTALL_FAILED_INTERNAL_ERROR: Session: closed\n'}, ['n', *CABLE, 'y'], 'The TV refused the Weather app', lambda s: 'stopped answering' not in s['screen']),
     'photos, the first time': ('photos', 'en', {**HERE_ALREADY, 'pictures': ODD}, ['n', *CABLE, 'y', 'y'], 'Debugging is off.',
         lambda s: untouched(s, b'1', b'2', b'3', b'4', b'5', b'6') and all(t in s['screen'] for t in ('Pictures in the folder: 7. Photos on the TV: 0.', 'left alone: 1', 'could not open: 1.', '[OK] Photos on the TV: 6', 'Sending 7 of 7', 'My photos'))),
-    'photos, the folder is made and waits for them': ('photos', 'pt', {**HERE_ALREADY}, ['', 'n', *CABLE, 's', 's'], '[OK] Fotos na TV: 0', lambda s: untouched(s) and s['folder'] and 'Coloque as suas imagens' in s['screen'] and 'Enviando' not in s['screen']
+    'photos, the folder is made and waits for them': ('photos', 'pt', {**HERE_ALREADY}, ['', 'n', *CABLE, 's', 's'], '[OK] Fotos na TV: 0', lambda s: untouched(s) and s['folder'] and 'Coloque uma cópia das suas imagens' in s['screen'] and 'Enviando' not in s['screen']
         and 'Minhas fotos' not in s['screen']),
     'photos, no home screen': ('photos', 'es', {'pictures': {'a.jpg': b'1'}}, ['n', *CABLE, 's'], 'La nueva pantalla de inicio todavía no está en esta TV', lambda s: not s['pushes']),
     'photos, an old home screen': ('photos', 'fr', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1'}, 'photos': None}, ['n', *CABLE, 'o'], 'ne connaît pas encore les photos', lambda s: not s['pushes'] and s['settings'] == HELPER),
     'photos, some are gone from the folder': ('photos', 'es', {**HERE_ALREADY, 'pictures': {f'{i}.jpg': b'%d' % i for i in range(3)}, 'photos': sums(*(b'%d' % i for i in range(1, 25)))}, ['n', *CABLE, 's', 's', 's'], '[OK] Fotos en la TV: 3',
-        lambda s: untouched(s, b'0', b'1', b'2') and 'ya no en la carpeta: 22' in s['screen'] and s['pushes'] == [1]),
+        lambda s: untouched(s, b'0', b'1', b'2') and 'no en esta carpeta: 22' in s['screen'] and s['pushes'] == [1]),
     'photos, the ones that are gone may stay': ('photos', 'fr', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1'}, 'photos': sums(b'7', b'8')}, ['n', *CABLE, 'o', 'n', 'o'], '[OK] Photos sur la TV : 3', lambda s: untouched(s, b'1', b'7', b'8')),
     'photos, all off the TV': ('photos', 'en', {**HERE_ALREADY, 'pictures': {}, 'photos': sums(b'7', b'8')}, ['', 'n', *CABLE, 'y', 'y', 'y'], '[OK] Photos on the TV: 0', lambda s: untouched(s) and 'My photos' not in s['screen']),
     'photos, no room for all': ('photos', 'pt', {**HERE_ALREADY, 'pictures': {f'{i}.jpg': b'%d' % i for i in range(9)}, 'most': 4}, ['n', *CABLE, 's', 's'], '[OK] Fotos na TV: 4',
@@ -168,7 +171,9 @@ CASES = {
     'photos, the TV is full': ('photos', 'es', {**HERE_ALREADY, 'pictures': {'No sé.jpg': b'1'}, 'disk_full': True}, ['n', *CABLE, 's', 's'], '[OK] Fotos en la TV: 0', lambda s: untouched(s) and 'no caben más fotos' in s['screen']),
     'photos, one that is too big is not sent': ('photos', 'fr', {**HERE_ALREADY, 'pictures': {'huge.png': (40 << 20) + 1, 'a.jpg': b'1'}}, ['n', *CABLE, 'o', 'o'], '[OK] Photos sur la TV : 1', lambda s: untouched(s, b'1') and s['pushes'] == [1] and "pas pu ouvrir : 1" in s['screen']),
     'photos, one cannot be read on the computer': ('photos', 'en', {**HERE_ALREADY, 'pictures': {'taken by another app.jpg': b'7', 'a.jpg': b'1'}, 'held': 'taken by another app.jpg', 'photos': sums(b'7', b'8')}, ['n', *CABLE, 'y', 'y'], '[OK] Photos on the TV: 3',
-        lambda s: untouched(s, b'1', b'7', b'8') and 'could not be read on this computer: 1' in s['screen'] and 'no longer in the folder' not in s['screen']),
+        lambda s: untouched(s, b'1', b'7', b'8') and 'could not be read on this computer: 1' in s['screen'] and 'not in this folder' not in s['screen']),
+    'photos, a folder in there is a link to another': ('photos', 'en', {**HERE_ALREADY, 'pictures': {'album': LINK, 'a.jpg': b'1'}, 'photos': sums(b'7', b'8')}, ['n', *CABLE, 'y', 'y'], '[OK] Photos on the TV: 3',
+        lambda s: untouched(s, b'1', b'7', b'8') and 'could not be read on this computer: 1' in s['screen'] and 'not in this folder' not in s['screen']),
     'photos, the connection drops and comes back': ('photos', 'pt', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1', 'b.jpg': b'2', 'c.jpg': b'3'}, 'drops': sums(b'2')[0]}, ['n', *CABLE, 's', 's'], '[OK] Fotos na TV: 3', lambda s: untouched(s, b'1', b'2', b'3')),
     'photos, the connection drops while one is on its way': ('photos', 'fr', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1', 'b.jpg': b'2'}, 'drops': 'b.jpg'}, ['n', *CABLE, 'o', 'o'], '[OK] Photos sur la TV : 2', lambda s: untouched(s, b'1', b'2')),
     'photos, the connection is lost halfway': ('photos', 'es', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1', 'b.jpg': b'2'}, 'drops': sums(b'2')[0], 'asleep': 99}, ['n', *CABLE, 's'], 'La TV dejó de responder', lambda s: 'Fotos en la TV: 2' not in s['screen'] and '[OK] Fotos' not in s['screen']),
@@ -187,7 +192,7 @@ AGAIN = {
     'the look is not wanted, and the pictures fail': ({'push_fails': False}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO',   # not asked again, and not forgotten
         lambda s: sorted(s['theme']) == THEME[1:] and 'To see one, choose it in "Launcher settings"' in s['screen'] and not s['listed']),
     'photos, the first time': ({'pictures': {'other name.jpg': b'1', 'b.jpg': b'2', 'new.jpg': b'9'}, 'pushes': []}, ['n', *CABLE, 'y', 'y', 'y'], '[OK] Photos on the TV: 3',
-        lambda s: untouched(s, b'1', b'2', b'9') and 'no longer in the folder: 4' in s['screen'] and s['pushes'] == [1]),
+        lambda s: untouched(s, b'1', b'2', b'9') and 'not in this folder: 4' in s['screen'] and s['pushes'] == [1]),
     'photos, the connection is lost halfway': ({'gone': 0, 'pushes': []}, ['n', *CABLE, 's', 's'], '[OK] Fotos en la TV: 2', lambda s: untouched(s, b'1', b'2')),
     'photos, the folder is made and waits for them': ({'pictures': {'a.jpg': b'1'}}, ['n', *CABLE, 's', 's'], '[OK] Fotos na TV: 1', lambda s: untouched(s, b'1')),
     'android 11, Portuguese, network debugging, no key': ({}, ['n', *CABLE, 's', 'n', 'n', 'n', 's'], 'Mudou de ideia?', lambda s: sorted(s['theme']) == THEME),   # all there: nothing is sent or asked
@@ -202,7 +207,7 @@ def bash():
 
 
 def fill(kind, repo, pictures):
-    """Puts these in the folder of the person's photos, in place of what was there; a number is a file with nothing but that size."""
+    """Puts these in the folder of the person's photos, in place of what was there; a number is a file with nothing but that size, and LINK a link to a folder outside."""
     folder = os.path.join(repo, 'photos')
     if pictures is None:
         open(folder, 'w').close()   # a file where the folder should be
@@ -214,6 +219,13 @@ def fill(kind, repo, pictures):
             name = re.sub(r"['\[\]]", '', name)   # as in prepare
         file = os.path.join(folder, *name.split('/'))
         os.makedirs(os.path.dirname(file), exist_ok=True)
+        if data is LINK:
+            away = os.path.join(os.path.dirname(repo), 'pictures elsewhere')
+            os.makedirs(away, exist_ok=True)
+            with open(os.path.join(away, 'c.jpg'), 'wb') as f:
+                f.write(b'7')
+            _winapi.CreateJunction(away, file) if WINDOWS else os.symlink(away, file)
+            continue
         with open(file, 'wb') as f:
             f.truncate(data) if isinstance(data, int) else f.write(data)
 

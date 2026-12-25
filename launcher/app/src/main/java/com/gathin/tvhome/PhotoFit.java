@@ -34,7 +34,7 @@ final class PhotoFit {
      * kinds may be whole in memory at some moment, in 4 bytes, and a TV with 1 GB has room for 25 million.
      */
     enum Kind {
-        STRIPS(110_000_000L), PASSES(16_000_000L), HEIC(25_000_000L), OTHER(25_000_000L);
+        STRIPS(110_000_000L), PASSES(16_500_000L), HEIC(25_000_000L), OTHER(25_000_000L);
 
         final long most;
 

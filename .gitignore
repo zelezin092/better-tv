@@ -9,7 +9,7 @@ local.properties
 *.iml
 
 # Never publish: your pictures (PHOTOS), keys, passwords and your TV's data
-photos/
+/photos
 *.jks
 *.keystore
 *.p12

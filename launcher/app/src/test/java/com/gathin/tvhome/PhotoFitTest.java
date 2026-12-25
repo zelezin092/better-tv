@@ -78,6 +78,7 @@ public class PhotoFitTest {
         assertTrue(PhotoFit.opens(5712, 4284, Kind.OTHER));
         assertFalse(PhotoFit.opens(5712, 4284, Kind.PASSES));
         assertTrue(PhotoFit.opens(4608, 3456, Kind.PASSES));
+        assertTrue(PhotoFit.opens(4640, 3480, Kind.PASSES));   // also sold as 16 megapixels
         for (Kind k : Kind.values()) {
             assertFalse(PhotoFit.opens(16320, 12240, k));
             assertFalse(PhotoFit.opens(65535, 65535, k));
