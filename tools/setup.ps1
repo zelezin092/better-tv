@@ -15,6 +15,8 @@ function Install-Apps {
     foreach ($a in $script:apps) {
         # What is missing from last time goes before the launcher, whose installation then makes it start again and find everything.
         if ($a -eq 'launcher' -and -not $script:isNew -and (Test-Path -PathType Leaf -LiteralPath (Theme-File))) { Send-Theme }
+        # The screensaver is the launcher's: installing while it is on ends it, and then Android puts the TV to sleep and the connection is gone.
+        if ($a -eq 'launcher') { Tv 'input keyevent WAKEUP' | Out-Null }
         $extra = @(if ($a -eq 'assistant' -and $script:sdk -ge 30) { '--force-queryable' })   # without it the remote's buttons cannot see the app; the outer @() keeps it from being split into letters
         $r = Adb -s $script:tv install -r @extra (Join-Path $root "apks\$a.apk")
         if ($r -match 'Success') {

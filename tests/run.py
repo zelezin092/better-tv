@@ -175,6 +175,8 @@ CASES = {
     'photos, the TV sleeps before the last count': ('photos', 'en', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1'}, 'after': 'content write', 'drops': 'content query', 'asleep': 99}, ['n', *CABLE, 'y'], 'The TV stopped answering', lambda s: '[OK] Photos' not in s['screen']),
     'photos, a folder that cannot be made': ('photos', 'pt', {'pictures': None}, [], 'gravar na própria pasta', lambda s: not s['pushes']),
     'undo takes the photos too': ('undo', 'es', {**OURS, 'no_stock': True, 'photos': sums(b'1', b'2'), 'box': 'x good'}, ['s', 'n', *CABLE, 's'], 'La pantalla original', lambda s: len(s['apps']) == 3 and not s['photos'] and s['box'] is None and 'las fotos que enviaste' in s['screen']),
+    'an update while the screensaver is on': ('setup', 'en', {'apps': [LAUNCHER], 'dreams': True}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO', lambda s: len(s['apps']) == 3),
+    'undo while the screensaver is on': ('undo', 'es', {**OURS, 'dreams': True}, ['s', 'n', *CABLE, 's', 's'], 'La TV volvió', lambda s: not s['apps']),
     'undo, no': ('undo', 'pt', {}, ['n'], 'Nada foi mudado', lambda s: True),
 }
 # The same installer again, on the TV as the first time left it: (what changed on the TV, the answers, a text of the end, what must be true).
