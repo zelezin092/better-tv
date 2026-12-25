@@ -19,8 +19,8 @@ import java.util.Locale;
 final class Looks {
     static final String METHOD = "look", SCENE = "scene", FIREWORKS = "fireworks", FISH = "fish", SNAKE = "snake", WALLPAPER = "wallpaper";
     static final String DONE = "done", UNKNOWN = "unknown", NONE = "none", LATE = "late";
-    /** Words of the scenes' names that say little by themselves: "everything", "digital" or "north" is not yet a scene. As plain leaves them. */
-    private static final List<String> VAGUE = Arrays.asList("northern", "digital", "papel", "parede", "tudo", "viagem", "vaga", "lumes", "cada",
+    /** Words of the scenes' names that say little by themselves: "everything", "digital" or "brightness" is not yet a scene. As plain leaves them. */
+    private static final List<String> VAGUE = Arrays.asList("northern", "digital", "brilho", "brillo", "papel", "parede", "tudo", "viagem", "vaga", "lumes", "cada",
             "pantalla", "todo", "ecran", "tout", "numerique", "digitaler", "ganz", "mich", "tutto", "digitale",
             "полностью", "поле", "цифровои", "меня",
             "duvar", "kagıdı", "tamamen", "kuzey", "ates", "dijital", "beni", "acılan", "كامل", "رقمي",
@@ -74,8 +74,10 @@ final class Looks {
     static int find(String said, String[][] names) {
         String s = plain(said);
         if (s.isEmpty()) return -1;
+        // However its words are parted: "vagalumes" is "Vaga-lumes".
+        String together = s.replace(" ", "");
         for (int i = 0; i < names.length; i++) {
-            for (String name : names[i]) if (name != null && plain(name).equals(s)) return i;
+            for (String name : names[i]) if (name != null && plain(name).replace(" ", "").equals(together)) return i;
         }
         // Chinese, Japanese and Korean, where a word is short and the next one may follow without a space.
         boolean signs = s.matches("[\\p{IsHan}\\p{IsHiragana}\\p{IsKatakana}\\p{IsHangul}ー ]+");

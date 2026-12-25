@@ -62,6 +62,8 @@ public final class VoiceActivity extends Activity {
     private long lastUse, asked;
     /** Grows with every new question or cancel; an answer for an older one is dropped. */
     private volatile int turn;
+    /** The turn whose question the AI has: when another began, what it asked for opens nothing. */
+    private volatile int asking;
     private boolean busy, opening, screenOpen;
     /** The turn an example may still be shown in; -1 once something was heard or it no longer listens. */
     private int tipFor = -1;
@@ -484,7 +486,7 @@ public final class VoiceActivity extends Activity {
         if (agent != null && (SystemClock.elapsedRealtime() - lastUse > NEW_SUBJECT_MS || !chosen.equals(agent.choice) || company != agent.company || agent.keys != KeyVault.sent)) agent = null;
         if (agent == null) {
             lastUse = SystemClock.elapsedRealtime();
-            agent = Gemini.chosen(this, TvTools.known(this), new TvTools(this, () -> opening = true,
+            agent = Gemini.chosen(this, TvTools.known(this), new TvTools(this, () -> asking == turn, () -> opening = true,
                     () -> main.post(() -> { if (shown.equals(L.t("Pensando"))) show(L.t("Pesquisando na internet")); })));
         }
         return agent;
@@ -535,8 +537,7 @@ public final class VoiceActivity extends Activity {
                     if (!asks) shown = Notes.run(this, Notes.CLEAR, "");
                 } else if (c != null) {
                     // The app that was playing gets the sound back before it is told to play or pause.
-                    timer = c.tool.equals(Countdown.TOOL) || c.tool.equals(Notes.TOOL) || c.tool.equals(Quick.TOOL)
-                            || c.tool.equals(Look.TOOL) && !Look.opens(c.input.get("acao"));
+                    timer = c.tool.equals(Countdown.TOOL) || c.tool.equals(Notes.TOOL) || c.tool.equals(Quick.TOOL) || c.tool.equals(Look.TOOL);
                     own = timer || c.tool.equals(Agenda.TOOL);
                     if (!own) audio.abandonAudioFocusRequest(focus);
                     if (c.tool.equals(Quick.TOOL) && Quick.slow(c.input.get("tipo"))) main.post(() -> {
@@ -544,8 +545,8 @@ public final class VoiceActivity extends Activity {
                         show(L.t("Pensando"));
                         wave.mode(WaveView.THINK);
                     });
-                    String result = new TvTools(this, () -> opening = true, () -> { }).run(c.tool, c.input);
-                    // A screen that opened takes the place of the panel; what the launcher says about the rest is told.
+                    String result = new TvTools(this, () -> mine == turn, () -> opening = true, () -> { }).run(c.tool, c.input);
+                    // A screen that opened takes the place of the panel, and the sound goes back with idle(); anything else is told first.
                     if (c.tool.equals(Look.TOOL)) own = timer = !opening;
                     shown = own ? result : c.shown;
                     if (c.tool.equals(Look.TOOL) && Look.nothing(c.input, result, KeyVault.has(this))) shown = null;
@@ -622,6 +623,7 @@ public final class VoiceActivity extends Activity {
             String answer, model = "";
             try {
                 Gemini b = brain();
+                asking = mine;
                 b.city = City.asked(this);
                 answer = b.ask(when, question, () -> mine != turn);
                 lastUse = SystemClock.elapsedRealtime();

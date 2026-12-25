@@ -20,10 +20,15 @@ final class TvTools implements Skills.Tools {
     private static final String YOUTUBE = "com.google.android.youtube.tv", FIRE_YOUTUBE = "com.amazon.firetv.youtube";
     private final Activity activity;
     private final Runnable leaving, searching;
+    private final java.util.function.BooleanSupplier wanted;
 
-    /** leaving runs just before another screen opens on purpose, so the answer is still spoken; searching, before a search. */
-    TvTools(Activity activity, Runnable leaving, Runnable searching) {
+    /**
+     * wanted: whether the request is still the last one, as the launcher may take its time and nothing may open over the next.
+     * leaving runs just before another screen opens on purpose, so the answer is still spoken; searching, before a search.
+     */
+    TvTools(Activity activity, java.util.function.BooleanSupplier wanted, Runnable leaving, Runnable searching) {
         this.activity = activity;
+        this.wanted = wanted;
         this.leaving = leaving;
         this.searching = searching;
     }
@@ -189,6 +194,7 @@ final class TvTools implements Skills.Tools {
         activity.runOnUiThread(() -> {
             try {
                 if (activity.isFinishing() || activity.isDestroyed()) throw new IllegalStateException("a pessoa fechou o agente");
+                if (!wanted.getAsBoolean()) throw new IllegalStateException("a pessoa já pediu outra coisa");
                 start.run();
                 leaving.run();
             } catch (Exception e) {

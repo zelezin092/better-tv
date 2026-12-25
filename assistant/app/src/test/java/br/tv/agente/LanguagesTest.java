@@ -122,7 +122,7 @@ public class LanguagesTest {
             case "youtube": return "buscar_no_youtube";
             case "settings": return "abrir_configuracoes";
             case "open": return "nf";
-            case "scene": return Look.TOOL + " {acao=" + Look.SCENE + ",";
+            case "scene": return Look.TOOL + " {acao=";
             case "saver": return Look.TOOL + " {acao=";
             case "fireworks": return Look.TOOL + " {acao=" + Look.FIREWORKS;
             case "fish": return Look.TOOL + " {acao=" + Look.FISH;

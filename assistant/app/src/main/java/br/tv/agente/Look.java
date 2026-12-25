@@ -18,73 +18,147 @@ import java.util.regex.Pattern;
 final class Look {
     static final String TOOL = "aparencia_da_tv", SCENE = "cena", FIREWORKS = "fogos", FISH = "peixes", SNAKE = "cobrinha", WALLPAPER = "papel_de_parede";
     /**
-     * Scenes too, of sentences that may be about something else: "proteção de tela não funciona" and "Tokyo screensaver". When
-     * the launcher has no such scene, the first is for the AI if there is one, and the second is as if it had not been tried.
+     * Scenes too, when the name is none the launcher is known to show, so that the sentence may be about something else:
+     * "proteção de tela travou", and "what is screensaver", where what may be a name comes first. See {@link #nothing}.
      */
     static final String LOOSE = "talvez_cena", GUESS = "quem_sabe_cena";
     static final String SURPRISE = "SURPRISE";
     /** The launcher's own words for its scenes (Saver.Scene), for the AI: one it does not have changes nothing. */
     static final List<String> SCENES = List.of("WALLPAPER", "GLOW", "BLACK", "STARS", "AURORA", "FIREFLIES", "SNOW", "BUBBLES", "RAIN", "FIREWORKS", "AQUARIUM",
             "RECIFE", "SAO_PAULO", "NEW_YORK", "TORONTO", "PARIS", "LONDON", "TOKYO", SURPRISE);
+    /** The jobs of {@link Phrases} that are for here: they are asked for with a "please" too. */
+    static final List<String> JOBS = List.of("scene", "saver", "fireworks", "fish", "snake", "wallpaper");
     private static final int MOST_WORDS = 4, MOST_SIGNS = 12;
-    private static final String SAVER = "(?:protecao de tela|protetor de tela|descanso de tela|screensaver|screen saver)", NOW = "(?: (?:agora|ai|na (?:tv|televisao|tela)))?",
-            PUT = "(?:coloca|coloque|colocar|bota|bote|botar|poe|ponha|por|muda|mude|mudar|troca|troque|trocar|usa|use|usar|escolhe|escolha|escolher)";
-    private static final Pattern PICK = Pattern.compile(PUT + " (?:a |o |na |no )?" + SAVER + " (.+)"), AS = Pattern.compile(PUT + " (.+) (?:na|no|como) " + SAVER),
-            BARE = Pattern.compile(SAVER + " (.+)"),
-            BOOM = Pattern.compile("(?:solta|solte|soltar|lanca|lance|lancar|estoura|estoure|estourar|acende|acenda|acender) (?:os |uns )?fogos(?: de artificio)?" + NOW),
+    private static final String SAVER = "(?:protecao de tela|protetor de tela|descanso de tela|screensaver|screen saver)", MY = "(?:(?:a|o|na|no|uma|um) )?(?:minha |meu )?",
+            PUT = "(?:coloca|coloque|colocar|bota|bote|botar|poe|ponha|por|usa|use|usar|escolhe|escolha|escolher|ativa|ative|ativar|liga|ligue|ligar|mostra|mostre|mostrar|quero(?: ver)?)",
+            CHANGE = "(?:muda|mude|mudar|troca|troque|trocar)";
+    /** "Troca a proteção de tela de neve" is of the snow that is there now, and not for it. */
+    private static final Pattern PICK = Pattern.compile("(?:" + PUT + " " + MY + SAVER + "|" + CHANGE + " " + MY + SAVER + "(?! (?:de|do|da|dos|das) )) (.+)"),
+            AS = Pattern.compile(PUT + " (.+) (?:na|no|como) (?:minha |meu )?" + SAVER), BARE = Pattern.compile(SAVER + " (.+)"),
+            BOOM = Pattern.compile("(?:solta|solte|soltar|lanca|lance|lancar|estoura|estoure|estourar|acende|acenda|acender) (?:os |uns )?fogos(?: de artificio)?"),
             FEED = Pattern.compile("(?:(?:da|de|dar|joga|jogue|jogar|bota|bote|botar|coloca|coloque|colocar|poe) (?:a )?(?:comida|racao) (?:para|pra|pro|pros|ao|aos) (?:o |os )?"
-                    + "|(?:alimenta|alimente|alimentar) (?:o |os ))(?:peixe|peixes|peixinho|peixinhos)" + NOW),
-            PLAY = Pattern.compile("(?:(?:joga|jogue|jogar|quero jogar|vamos jogar|bora jogar) (?:o jogo da |a |o |jogo da )?(?:cobrinha|snake)|(?:abre|abra|abrir) (?:o jogo da |a |jogo da )?cobrinha|jogo da cobrinha)" + NOW),
-            NEXT = Pattern.compile("(?:(?:(?:coloca|coloque|bota|bote|mostra|mostre) (?:o )?)?(?:proximo|outro)|(?:troca|troque|trocar|muda|mude|mudar)(?: o| de)?|(?:passa|passe|passar) (?:o|pro proximo|para o proximo))"
-                    + " (?:papel de parede|fundo de tela|wallpaper)" + NOW),
+                    + "|(?:alimenta|alimente|alimentar) (?:o |os ))(?:peixe|peixes|peixinho|peixinhos)"),
+            PLAY = Pattern.compile("(?:joga|jogue|jogar|quero jogar|vamos jogar|bora jogar) (?:(?:o )?jogo da |a |o )?(?:cobrinha|snake)|(?:(?:joga|jogue|jogar|quero jogar|vamos jogar|bora jogar) (?:o )?)?jogo da cobra"
+                    + "|(?:abre|abra|abrir) (?:(?:o )?jogo da |a )?cobrinha|(?:abre|abra|abrir) (?:o )?jogo da cobra|jogo da cobrinha"),
+            NEXT = Pattern.compile("(?:(?:(?:coloca|coloque|bota|bote|poe|ponha|por|mostra|mostre|quero) (?:o |um )?)?(?:proximo|outro)|" + CHANGE + "(?: o| de)?(?: meu)?|(?:passa|passe|passar) (?:o|pro proximo|para o proximo))"
+                    + " (?:papel de parede|fundo de tela|wallpaper)"),
             SURPRISES = Pattern.compile("(?:uma )?surpresa|aleatori[ao]|qualquer(?: uma)?");
     /** What the launcher's Portuguese names do not say: the screen is black in the feminine, and the city has another spelling. */
     private static final Map<String, String> ALSO = Map.of("preta", "BLACK", "toda preta", "BLACK", "nova iorque", "NEW_YORK");
-    /** "To the", "of", "with": before the name in the languages that have them. No name begins with one. */
-    private static final Pattern LINK = Pattern.compile("^(?:(?:the|to|of|with|o|a|os|as|do|da|dos|das|de|para|pra|pro|pras|pros|com|no|na|em|el|la|los|las|del|al|con|un|una|le|les|l|du|des|d|avec|sur|en|au"
-            + "|der|die|das|den|dem|von|vom|mit|auf|il|lo|gli|i|di|della|dell|dello|dei|degli|delle|su|на|с|со|على|الى|من|مع) )+");
-    /** Where the verb comes last or nothing parts the words, what follows "screensaver" may be the verb: "Bildschirmschoner ausschalten". */
-    private static final List<String> VERB_LAST = List.of("de", "tr", "zh", "ja", "ko");
+    /** The launcher's names in Portuguese, and the pieces of them that are said; those of the other languages are in "named". */
+    private static final List<String> NAMED = List.of("papel de parede", "brilho suave", "tudo preto", "preto", "viagem nas estrelas", "estrelas", "aurora boreal", "aurora", "vaga lumes", "neve", "bolhas",
+            "chuva digital", "chuva", "fogos de artificio", "fogos", "aquario", "recife", "sao paulo", "nova york", "toronto", "paris", "londres", "toquio", "surpresa a cada vez");
+    /** "Please" and "now" in Portuguese; those of the other languages are in "please". */
+    private static final List<String> PLEASE = List.of("por favor", "por gentileza", "faz favor", "obrigado", "obrigada", "agora", "ai", "na tv", "na televisao", "na tela", "pra mim", "para mim");
+    /**
+     * "To the", "of", "my", and "window on": what comes before the name, language by language, because the "no" of Portuguese is a
+     * "not" in others. None of these may deny the name or ask for another: no "sem", "from" or "without".
+     */
+    private static final Map<String, Pattern> LINK = Map.of(
+            "pt", link("janela|o|a|os|as|do|da|dos|das|de|para|pra|pro|pras|pros|por|pelo|pela|pelos|pelas|com|no|na|nos|nas|em|num|numa|um|uma|ao|aos|meu|minha"),
+            "en", link("window|the|to|on|of|with|a|an|my"),
+            "es", link("ventana|el|la|los|las|de|del|a|al|con|en|un|una|por|mi"),
+            "fr", link("fenetre|le|la|les|l|de|du|des|d|avec|sur|en|au|aux|a|un|une|mon|ma"),
+            "de", link("fenster|der|die|das|den|dem|ein|eine|einen|einem|einer|von|vom|mit|auf|nach|zu|zum|zur|in|ins|im|mein|meine|meinen"),
+            "it", link("finestra|il|lo|la|l|i|gli|le|di|del|dello|della|dell|dei|degli|delle|con|su|sul|sullo|sulla|sull|un|uno|una|a|al|allo|alla|all|in|mio|mia"),
+            "ru", link("окно|на|с|со|в|во"),
+            "ar", link("نافذة|على|الى|مع"));
+
+    private static Pattern link(String words) { return Pattern.compile("^(?:(?:" + words + ") )+"); }
+
+    /** Words for "open", "start" and "switch on", of all the languages: then an installed app of that name comes first. */
+    private static final Pattern OPENS = Pattern.compile("(?:^| )(?:abre|abra|abrir|open|start|launch|inicia|ouvre|lance|offne|starte|starten|apri|avvia|открои|запусти|включи|ac|baslat|افتح|شغل|ابدا|열어 ?줘|실행해 ?줘|시작해 ?줘|시작|켜 ?줘)(?= |$)"
+            + "|打开|开始|启动|を開いて|を始めて|を起動して");
+    /** An app called only "Game" is not the one that "open the snake game" means. */
+    private static final Pattern GAME = Pattern.compile("games?|jogos?|juegos?|jeux?|spiele?|giochi|gioco|игр[аы]|oyun(?:lar|u)?|لعبة|العاب|游戏|ゲーム|게임");
 
     interface Opener { void open(PendingIntent screen) throws Exception; }
 
     private Look() { }
 
     /** The Portuguese sentence as {@link Shortcuts#plain} leaves it; null when it is about something else, or not only about this. */
-    static Shortcuts.Command asked(String s) {
-        if (BOOM.matcher(s).matches()) return command(FIREWORKS);
-        if (FEED.matcher(s).matches()) return command(FISH);
-        if (PLAY.matcher(s).matches()) return command(SNAKE);
-        if (NEXT.matcher(s).matches()) return command(WALLPAPER);
-        Matcher m = PICK.matcher(s);
-        // "Para *" is a scene; "coloca a proteção de tela mais escura" and "coloca o relógio na proteção de tela" are not.
-        if (m.matches()) return scene(LINK.matcher(m.group(1)).find() ? SCENE : LOOSE, m.group(1));
-        m = AS.matcher(s);
-        if (m.matches()) return scene(LOOSE, m.group(1));
-        m = BARE.matcher(s);
-        return m.matches() ? bare(s, m.group(1)) : null;
+    static Shortcuts.Command asked(String sentence, String apps) {
+        String s = polite(sentence);
+        // Without the apps: "lance os fogos" is to set them off, though French opens apps with that word.
+        if (BOOM.matcher(s).matches()) return command(FIREWORKS, s, "");
+        if (FEED.matcher(s).matches()) return command(FISH, s, apps);
+        if (PLAY.matcher(s).matches()) return command(SNAKE, s, apps);
+        if (NEXT.matcher(s).matches()) return command(WALLPAPER, s, apps);
+        for (Pattern p : new Pattern[] {PICK, AS, BARE}) {
+            Matcher m = p.matcher(s);
+            if (m.matches()) return scene(s, m.group(1));
+        }
+        return null;
     }
 
-    static Shortcuts.Command command(String what) { return new Shortcuts.Command(TOOL, Map.of("acao", what, "cena", "-"), done(what, "")); }
-
-    /** "Muda a proteção de tela para *": a scene for sure, whether there is one of that name or not. */
-    static Shortcuts.Command scene(String name) { return scene(SCENE, name); }
-
-    /** "Proteção de tela *" or "* screensaver", with s the whole sentence: it may still be about something else. */
-    static Shortcuts.Command bare(String s, String name) {
-        if (s.startsWith(name)) return name.split(" ").length > 2 ? null : scene(GUESS, name);
-        return scene(LINK.matcher(name).replaceFirst("").contains(" ") || VERB_LAST.contains(L.code()) ? LOOSE : SCENE, name);
+    /** The sentence without its "please", "thank you" and "now", which may come first or last. */
+    static String polite(String sentence) {
+        List<String> words = L.pt() ? PLEASE : Phrases.words("please");
+        String s = L.code().equals("ko") ? sentence.replaceFirst("주세요$", "줘") : sentence, gap = spaces() ? " " : "", before;
+        do {
+            before = s;
+            for (String w : words) {
+                if (s.endsWith(gap + w)) s = s.substring(0, s.length() - w.length()).trim();
+                if (s.startsWith(w + gap)) s = s.substring(w.length()).trim();
+            }
+        } while (!before.equals(s));
+        return s;
     }
 
-    /** Null for what cannot be the name of a scene: too long, or with a number in it, as "iphone 15" and "10 minutos". */
-    private static Shortcuts.Command scene(String how, String name) {
-        String core = LINK.matcher(name).replaceFirst("");
-        boolean spaces = !L.code().equals("zh") && !L.code().equals("ja");
-        if (Phrases.DIGIT.matcher(name).find() || spaces && core.split(" ").length > MOST_WORDS || !spaces && core.length() > MOST_SIGNS) return null;
-        boolean any = L.pt() ? SURPRISES.matcher(name).matches() || SURPRISES.matcher(core).matches()
-                : Phrases.words("surprise").contains(name) || Phrases.words("surprise").contains(core);
-        return new Shortcuts.Command(TOOL, Map.of("acao", any ? SCENE : how, "cena", any ? SURPRISE : L.pt() ? ALSO.getOrDefault(core, core) : core), "");
+    private static boolean spaces() { return !L.code().equals("zh") && !L.code().equals("ja"); }
+
+    /** One of the other four, with s the whole sentence: "open the snake game" is for an app of that name, if there is one. */
+    static Shortcuts.Command command(String what, String s, String apps) {
+        Shortcuts.Command app = opens(what) ? app(s, apps) : null;
+        return app != null ? app : new Shortcuts.Command(TOOL, Map.of("acao", what, "cena", "-"), done(what, ""));
     }
+
+    /** The installed app with the longest name that is whole in the sentence, or the only one whose name has all that was asked to open. */
+    private static Shortcuts.Command app(String s, String apps) {
+        if (!OPENS.matcher(s).find()) return null;
+        String best = "", pkg = "", label = "";
+        for (String line : apps.split("\n")) {
+            int cut = line.lastIndexOf(" = ");
+            String name = cut < 0 ? "" : Phrases.plain(line.substring(0, cut));
+            if (name.length() <= Math.max(1, best.length()) || GAME.matcher(name).matches()) continue;
+            // "Открой змейку" and "yılan oyununu aç": the name with the ending that the sentence gives it.
+            String ending = L.code().equals("ru") ? name.replaceAll("а(?= |$)", "[ау]").replaceAll("я(?= |$)", "[яю]") : Pattern.quote(name) + (L.code().equals("tr") ? "\\p{L}{0,3}" : "");
+            if (!Pattern.compile(spaces() ? "(?:^| )" + ending + "(?: |$)" : ending).matcher(s).find()) continue;
+            best = name;
+            label = line.substring(0, cut).trim();
+            pkg = line.substring(cut + 3).trim();
+        }
+        return best.isEmpty() ? Shortcuts.app(core(OPENS.matcher(s).replaceAll(" ").trim()), apps) : new Shortcuts.Command("abrir_app", "pacote", pkg, L.t("Abrindo %1$s.", label));
+    }
+
+    private static String core(String name) {
+        Pattern link = LINK.get(L.code());
+        return link == null ? name : link.matcher(name).replaceFirst("");
+    }
+
+    /**
+     * The scene that s, the whole sentence, gives this name. Null for what cannot be the name of one: too long, or with a number
+     * in it, as "iphone 15" and "10 minutos".
+     */
+    static Shortcuts.Command scene(String s, String name) {
+        String core = core(name);
+        boolean first = s.startsWith(name);
+        if (Phrases.DIGIT.matcher(name).find() || spaces() && core.split(" ").length > (first ? 2 : MOST_WORDS) || !spaces() && core.length() > MOST_SIGNS) return null;
+        List<String> any = Phrases.words("surprise");
+        if (L.pt() ? SURPRISES.matcher(name).matches() || SURPRISES.matcher(core).matches() : any.contains(name) || any.contains(core)) core = SURPRISE;
+        else if (L.pt()) core = ALSO.getOrDefault(core, core);
+        return new Shortcuts.Command(TOOL, Map.of("acao", named(core) ? SCENE : first ? GUESS : LOOSE, "cena", core), "");
+    }
+
+    /** A name that the launcher is known to show, however its words are parted. Which scene it is, only the launcher says. */
+    private static boolean named(String core) {
+        for (String n : L.pt() ? NAMED : Phrases.words("named")) if (together(n).equals(together(core))) return true;
+        for (String n : SCENES) if (together(n).equalsIgnoreCase(together(core))) return true;
+        return false;
+    }
+
+    /** Without the spaces, and without the Arabic article, which may or may not be said. */
+    private static String together(String name) { return name.replaceAll("(^| )(?:ال)+", "$1").replaceAll("[ _]", ""); }
 
     /** Asks the launcher and says what it answered. A screen is opened by opener, from the panel: Android refuses it to who is behind. */
     static String run(Context c, String what, String scene, Opener opener) throws Exception {
@@ -138,11 +212,14 @@ final class Look {
         }
     }
 
-    /** The sentence was not about a scene after all, or could not be tried: it goes on as if this did not exist. */
+    /**
+     * The sentence goes on as if this did not exist. A scene that the launcher does not have is a question for the AI, whatever
+     * the sentence looks like; without one, that is said, unless the name came first. What went wrong with the launcher, or an
+     * old one, is told to who named a scene for sure, and the other sentences go on in the same way.
+     */
     static boolean nothing(Map<String, String> in, String said, boolean key) {
         String how = in.get("acao");
-        if (!GUESS.equals(how) && !(LOOSE.equals(how) && key)) return false;
-        for (String state : new String[] {"unknown", "", "old"}) if (said.equals(say(SCENE, state, ""))) return true;
-        return false;
+        if (said.equals(say(SCENE, "unknown", ""))) return key || GUESS.equals(how);
+        return (GUESS.equals(how) || LOOSE.equals(how) && key) && (said.equals(say(SCENE, "", "")) || said.equals(say(SCENE, "old", "")));
     }
 }

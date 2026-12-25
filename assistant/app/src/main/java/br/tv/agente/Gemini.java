@@ -231,7 +231,7 @@ final class Gemini {
     private String loop(JSONObject asked, List<Model> order) throws IOException, JSONException {
         List<JSONObject> contents = new ArrayList<>(history);
         contents.add(asked);
-        // What a timer or a note answered: already a sentence, and it must be told even when the next trip fails.
+        // What a timer, the look of the TV or a note answered: already a sentence, and it must be told even when the next trip fails.
         String timers = "", notes = "";
         boolean noted = false;
         for (int call = 0; call < MAX_CALLS; call++) {
@@ -261,7 +261,7 @@ final class Gemini {
                     JSONObject result = run(use);
                     String name = use.getString("name"), told = result.getJSONObject("response").optString("output");
                     if (name.equals(Notes.TOOL)) noted |= Notes.kept(told, use.optJSONObject("args") == null ? "" : use.getJSONObject("args").optString("texto"));
-                    if (name.equals(Countdown.TOOL) && !told.isEmpty()) timers += " " + told;
+                    if ((name.equals(Countdown.TOOL) || name.equals(Look.TOOL)) && !told.isEmpty()) timers += " " + told;
                     if (name.equals(Notes.TOOL) && !told.isEmpty()) notes += " " + told;
                     finished &= !Skills.READS.contains(use.getString("name")) && result.getJSONObject("response").has("output");
                     results.put(new JSONObject().put("functionResponse", result));

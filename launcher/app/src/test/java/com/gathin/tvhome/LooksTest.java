@@ -76,6 +76,10 @@ public class LooksTest {
         // As it is said: without the accents, with the article, or only a piece of it.
         String[][] pt = names(LANGUAGES[1]), en = names(LANGUAGES[0]), ar = names(LANGUAGES[8]), zh = names(LANGUAGES[9]), ja = names(LANGUAGES[10]), ko = names(LANGUAGES[11]);
         assertEquals("AQUARIUM", found("aquario", pt));
+        assertEquals("FIREFLIES", found("vagalumes", pt));
+        assertEquals("FIREFLIES", found("fire flies", en));
+        assertEquals("STARS", found("star field", en));
+        assertEquals("AURORA", found("北 极光", zh));
         assertEquals("SAO_PAULO", found("sao paulo", pt));
         assertEquals("FIREWORKS", found("fogos", pt));
         assertEquals(Saver.SURPRISE, found("surpresa", pt));
@@ -98,8 +102,8 @@ public class LooksTest {
             }
         }
         // The word of seven windows, half the name of a city, and words that would fit anything.
-        String[][] asked = {{"0", "window", "window on", "york", "all", "digital", "on", "me"}, {"1", "janela", "nova", "paulo", "tudo", "cada", "tela", "de", "do", "viagem"},
-                {"2", "ventana", "nueva", "todo", "pantalla"}, {"3", "fenêtre", "tout", "écran"}, {"4", "Fenster", "ganz", "mich"}, {"5", "finestra", "tutto", "San"},
+        String[][] asked = {{"0", "window", "window on", "york", "all", "digital", "on", "me"}, {"1", "janela", "nova", "paulo", "tudo", "cada", "tela", "de", "do", "viagem", "brilho", "sem neve", "nao neve"},
+                {"2", "ventana", "nueva", "todo", "pantalla", "brillo", "no negro"}, {"3", "fenêtre", "tout", "écran"}, {"4", "Fenster", "ganz", "mich"}, {"5", "finestra", "tutto", "San"},
                 {"6", "окно", "меня", "поле"}, {"7", "pencere", "ateş", "kuzey", "beni"}, {"8", "نافذة", "كامل"}, {"9", "之窗", "给我", "数字", "火"}, {"10", "の窓", "窓", "デジタル"}, {"11", "창", "선택"}};
         for (String[] a : asked) {
             String[] l = LANGUAGES[Integer.parseInt(a[0])];
@@ -111,8 +115,8 @@ public class LooksTest {
     @Test public void thePiecesThatAreEnough() throws Exception {
         String[] pieces = {
                 "GLOW=soft AURORA=lights",
-                "GLOW=brilho,suave BLACK=preto STARS=estrelas AURORA=boreal RAIN=chuva FIREWORKS=artificio,fogos SURPRISE=surpresa",
-                "WALLPAPER=fondo GLOW=brillo,suave BLACK=negro STARS=cielo,estrellado AURORA=boreal RAIN=lluvia FIREWORKS=artificiales,fuegos",
+                "GLOW=suave BLACK=preto STARS=estrelas AURORA=boreal RAIN=chuva FIREWORKS=artificio,fogos SURPRISE=surpresa",
+                "WALLPAPER=fondo GLOW=suave BLACK=negro STARS=cielo,estrellado AURORA=boreal RAIN=lluvia FIREWORKS=artificiales,fuegos",
                 "WALLPAPER=fond GLOW=douce,lueur BLACK=noir STARS=ciel,etoile AURORA=aurore,boreale RAIN=pluie FIREWORKS=artifice,feux SURPRISE=surprenez",
                 "GLOW=leuchten,sanftes BLACK=schwarz RAIN=regen SURPRISE=uberrasch",
                 "GLOW=bagliore,tenue BLACK=nero STARS=cielo,stellato AURORA=boreale RAIN=pioggia FIREWORKS=artificio,fuochi",
