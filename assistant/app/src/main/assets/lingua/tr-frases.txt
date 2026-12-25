@@ -36,7 +36,7 @@ yes|evet|evet lütfen|tabii|onaylıyorum|sil|hepsini sil|olur
 fresh|haber|skor|sonuç|kim kazandı|fiyat|ne kadar eder|kaç para|kur|dolar|bitcoin|son dakika|en son|güncel|bugün|dün|bu hafta|bu yıl|ne zaman çıkıyor|internet
 known| hava durumu| hava nasıl| hava kaç derece| hava sıcak| hava soğuk|yağmur yağ|yağmur var|yağmurlu|sıcaklık|günlerden ne|bugün ayın kaçı
 later|# dakika sonra|#dk sonra|# saat sonra| yarım saat sonra| çeyrek saat sonra| bir buçuk saat sonra| birkaç dakika sonra| bir dakika sonra| iki dakika sonra| üç dakika sonra| dört dakika sonra| beş dakika sonra| altı dakika sonra| yedi dakika sonra| sekiz dakika sonra| dokuz dakika sonra| on dakika sonra| on beş dakika sonra| yirmi dakika sonra| otuz dakika sonra| bir saat sonra| iki saat sonra| üç saat sonra| dört saat sonra| beş saat sonra| altı saat sonra| yedi saat sonra| sekiz saat sonra| dokuz saat sonra| on saat sonra
-mine|hatırlat
+mine|hatırlat|unutturma|unutmama izin verme
 sum|* kaç eder|* kaç yapar|* kaç|* kaçtır|* ne eder|* eşittir|* hesapla|hesapla *
 plus|artı
 minus|eksi

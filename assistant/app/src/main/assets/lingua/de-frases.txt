@@ -36,7 +36,7 @@ yes|ja|ja bitte|klar|bestätigen|löschen|alle löschen|mach das
 fresh|nachrichten|schlagzeile|spielstand|ergebnis|wer hat gewonnen|preis|wie viel kostet|was kostet|kurs|bitcoin|aktuell|neueste|letzte|heute|gestern|diese woche|dieses jahr|erscheint|internet
 known| wetter| regnet| regnen| regen |regenschirm| schneit| schneien|temperatur|welcher tag ist heute|welchen tag haben|welches datum
 later| in #min | in # minute| in # stunde| in einer halben stunde| in einer viertelstunde| in einer dreiviertelstunde| in eineinhalb stunden| in anderthalb stunden| in ein paar minuten| in einer minute| in zwei minute| in drei minute| in vier minute| in fünf minute| in sechs minute| in sieben minute| in acht minute| in neun minute| in zehn minute| in fünfzehn minute| in zwanzig minute| in dreißig minute| in einer stunde| in zwei stunde| in drei stunde| in vier stunde| in fünf stunde| in sechs stunde| in sieben stunde| in acht stunde| in neun stunde| in zehn stunde
-mine|erinnere mich|erinner mich|mich erinnern|mich daran|mich bitte daran|erinnerst du mich| an * erinnern
+mine|erinnere mich|erinner mich|mich erinnern|mich daran|mich bitte daran|erinnerst du mich| an * erinnern|lass mich * nicht vergessen|lass mich nicht vergessen
 sum|was ist *|was ergibt *|was macht *|wie viel ist *|wie viel sind *|wie viel ergibt *|wieviel ist *|wieviel sind *|berechne *|rechne *|* ist gleich
 plus|plus
 minus|minus|weniger

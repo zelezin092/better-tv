@@ -274,6 +274,7 @@ el micrófono, el botón **Hablar** se convierte en **Escribir** y escribes la p
 |---|---|---|
 | «sube el volumen», «abre YouTube» | Se hace al momento, sin IA | No |
 | «avísame en 12 minutos», «apaga la TV en 30 minutos» | Un temporizador encima de cualquier app | No |
+| «qué hora es», «qué tiempo hace», «cuánto es 12 por 8» | Respuesta al momento, sin IA. El tiempo viene de la app del tiempo | No |
 | «anota comprar café» | Una nota en la pantalla de inicio | No |
 | «canal sorpresa» | Una búsqueda sorpresa en YouTube | No |
 | «quiz sobre fútbol» | Un juego de preguntas para dos equipos | Sí |

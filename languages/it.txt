@@ -506,7 +506,7 @@ yes|sì|sì grazie|certo|conferma|cancella|cancella tutto|cancellale|vai
 fresh|notizi|titoli|punteggio|risultato|chi ha vinto|prezzo|quanto costa|cambio|bitcoin|ultimo|ultima|ultime|attuale|recente|oggi|ieri|questa settimana|quest'anno|uscita|internet
 known| piove|pioggia| meteo |temperatura|che tempo fa |che tempo farà|com'è il tempo|il tempo oggi|il tempo domani|che giorno è oggi|data di oggi
 later| tra un'ora | tra # ore | tra #min | tra due ore | tra tre ore | tra quattro ore | tra cinque ore | tra sei ore | tra sette ore | tra otto ore | tra nove ore | tra dieci ore | fra un'ora | fra # ore | fra #min | fra due ore | fra tre ore | fra quattro ore | fra cinque ore | fra sei ore | fra sette ore | fra otto ore | fra nove ore | fra dieci ore | tra mezz'ora| tra mezzora| tra un quarto d'ora| tra # minut| tra un minuto| tra pochi minuti| tra qualche minuto| tra due minuti| tra tre minuti| tra quattro minuti| tra cinque minuti| tra sei minuti| tra sette minuti| tra otto minuti| tra nove minuti| tra dieci minuti| tra quindici minuti| tra venti minuti| tra trenta minuti| fra mezz'ora| fra mezzora| fra un quarto d'ora| fra # minut| fra un minuto| fra pochi minuti| fra qualche minuto| fra due minuti| fra tre minuti| fra quattro minuti| fra cinque minuti| fra sei minuti| fra sette minuti| fra otto minuti| fra nove minuti| fra dieci minuti| fra quindici minuti| fra venti minuti| fra trenta minuti
-mine|ricordami|ricordarmi|mi ricordi
+mine|ricordami|ricordarmi|mi ricordi|non farmi dimenticare|non lasciarmi dimenticare|fammi ricordare
 sum|quanto fa *|quanto fanno *|quanto è *|calcola *|* quanto fa|* fa quanto|* uguale|* è uguale a
 plus|più
 minus|meno

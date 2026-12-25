@@ -255,6 +255,9 @@ public class LanguagesTest {
                 {"fr", "rappelle-moi demain de payer internet"}, {"de", "erinnere mich heute an die Internetrechnung"}, {"it", "ricordami domani di pagare internet oggi"},
                 {"tr", "yarın internet faturasını ödememi hatırlat"}, {"ru", "напомни завтра оплатить интернет"}, {"ar", "ذكرني غدا بدفع فاتورة الإنترنت"},
                 {"zh", "明天提醒我交今天的网费"}, {"ja", "今日のインターネット代をリマインドして"}, {"ko", "오늘 인터넷 요금 잊지 않게 해 줘"},
+                {"es", "no me dejes olvidar la medicina de hoy"}, {"fr", "fais-moi penser à payer internet aujourd'hui"},
+                {"it", "non farmi dimenticare la medicina di oggi"}, {"de", "lass mich die Medizin heute nicht vergessen"}, {"tr", "bugün ilacımı unutturma"},
+                {"ru", "не дай мне забыть сегодня про лекарство"}, {"ar", "لا تدعني أنسى دواء اليوم"}, {"zh", "别让我忘记今天吃药"}, {"ko", "오늘 약 먹으라고 알려 줘"},
                 {"pt", "me lembra amanhã de pagar a internet"}, {"pt", "você pode me lembrar de pagar a internet hoje"}, {"pt", "daqui a 10 minutos me lembra de ver o jogo"}};
         for (String[] a : all) {
             use(a[0]);

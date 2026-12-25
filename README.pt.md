@@ -273,6 +273,7 @@ e você digita.
 |---|---|---|
 | "aumenta o volume", "abre o YouTube" | Faz na hora, sem usar IA | Não |
 | "me avisa em 12 minutos", "desliga a TV em meia hora" | Timer por cima de qualquer app | Não |
+| "que horas são", "como está o tempo", "quanto é 12 vezes 8" | Resposta na hora, sem usar IA. O clima vem do app Clima | Não |
 | "anota comprar café" | Bilhete na tela inicial | Não |
 | "canal da sorte" | Uma busca surpresa no YouTube | Não |
 | "desafio sobre futebol" | Jogo de perguntas para dois times | Sim |

@@ -56,7 +56,7 @@ final class Quick {
             BEFORE = Pattern.compile("(?:[\\p{L}\\p{M}\\s'’,:;¿¡?!.…،。、，？！؟]*[\\p{L}\\p{M}\\s:¿¡])?"), AFTER = Pattern.compile("[\\p{L}\\p{M}\\s'’,?.=…،。、，？؟＝]*"),
             WORDS = Pattern.compile("[\\p{L}\\p{M}\\s]+"),
             // These are also dates, scores and names: "24/7", "3 x 1", "4x4".
-            DOUBTFUL = Pattern.compile("[-–/xXх]"), ANYTHING = Pattern.compile("|what is|what s|was ist|は|は何|은|는|은 뭐야|는 뭐야|كم|是多少"),
+            DOUBTFUL = Pattern.compile("[-−–－/／xXх]"), ANYTHING = Pattern.compile("|what is|what s|was ist|は|は何|은|는|은 뭐야|는 뭐야|كم|是多少"),
             ASKED = Pattern.compile("(?:(?:me )?(?:diz|diga|fala|fale) )?(?:quanto|quantos)(?: que)? (?:e|da|sao) 1|qual (?:e )?o resultado de 1|(?:calcula|calcule|calcular|soma|some) 1|1(?: (?:e|da) quanto| e igual a(?: quanto)?| igual a(?: quanto)?)?");
     private static final String[] SIGNS = {"+＋", "-−–－", "xX×*✕х", "÷/／"}, JOBS = {"plus", "minus", "times", "over"};
     private static final List<List<String>> PT = List.of(List.of("mais"), List.of("menos"), List.of("vezes", "multiplicado por"), List.of("dividido por", "dividido"));
@@ -151,6 +151,9 @@ final class Quick {
             return unavailable();
         }
     }
+
+    /** The weather app did not help: with a key, the AI may still find it on the internet. */
+    static boolean nothing(String answer) { return answer.equals(unavailable()); }
 
     private static String unavailable() { return L.t("O clima não está disponível agora. Veja se o app Clima está instalado e abre."); }
 

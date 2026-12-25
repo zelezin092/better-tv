@@ -283,6 +283,7 @@ n'est pas utilisable, le bouton **Parler** devient **Écrire** et vous tapez vot
 |---|---|---|
 | « monte le son », « ouvre YouTube » | Fait tout de suite, sans IA | Non |
 | « préviens-moi dans 12 minutes », « éteins la TV dans 30 minutes » | Un minuteur par-dessus n'importe quelle application | Non |
+| « quelle heure est-il », « quel temps fait-il », « combien font 12 fois 8 » | Réponse immédiate, sans IA. La météo vient de l'application Météo | Non |
 | « note acheter du café » | Une note sur l'écran d'accueil | Non |
 | « chaîne surprise » | Une recherche surprise sur YouTube | Non |
 | « quiz sur le football » | Un jeu de questions pour deux équipes | Oui |

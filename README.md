@@ -272,6 +272,7 @@ used, the **Talk** button becomes **Type** and you write.
 |---|---|---|
 | "volume up", "open YouTube" | Done at once, without AI | No |
 | "remind me in 12 minutes", "turn off the TV in 30 minutes" | A timer on top of any app | No |
+| "what time is it", "what's the weather", "what is 12 times 8" | Answered at once, without AI. The weather comes from the Weather app | No |
 | "write down buy coffee" | A note on the home screen | No |
 | "lucky channel" | A surprise search on YouTube | No |
 | "quiz about football" | A question game for two teams | Yes |

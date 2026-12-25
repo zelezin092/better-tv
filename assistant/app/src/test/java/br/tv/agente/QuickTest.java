@@ -134,10 +134,11 @@ public class QuickTest {
         }
         use("en");
         all("3.33", "what is 10 divided by 3");
+        all("96", "what is 12 times 8");
         for (String s : new String[] {"what is 9/11", "what's 24/7", "what is a 4x4", "what is 4x4", "what is 7-11", "what is minus 5 plus 3", "what is the square root of 9 plus 2", "what is 5 plus 3 dollars", "how much is $5 + 3",
                 "what is 5 plus 3 times 2", "what is half of 5 plus 3", "10 / 0", "what is 5 to 3", "how much is 20 percent of 50", "what is 2 and 2"}) assertEquals(s, "IA", on(s));
         use("ja");
-        all("IA", "9/11は", "2かける3たす4は");
+        all("IA", "9/11は", "9／11", "9／11は何", "3－1", "3−1", "2かける3たす4は");
         use("ko");
         all("IA", "9/11은");
         use("zh");
@@ -186,6 +187,7 @@ public class QuickTest {
     @Test public void withoutTheRowItSaysThatThereIsNoWeather() throws Exception {
         for (String kind : new String[] {Quick.WEATHER, Quick.FORECAST, Quick.RAIN, Quick.RAIN_NEXT}) {
             assertEquals(NONE, Quick.weather(kind, List.of()));
+            assertTrue(Quick.nothing(Quick.weather(kind, List.of())));
             assertEquals(NONE, Quick.weather(kind, () -> { throw new IllegalStateException("no app"); }, 5000));
         }
         assertEquals(NONE, Quick.weather(Quick.RAIN_NEXT, List.of(wet(NEW, ""))));
