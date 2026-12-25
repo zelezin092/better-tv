@@ -116,19 +116,20 @@ final class Look {
     /** The installed app with the longest name that is whole in the sentence, or the only one whose name has all that was asked to open. */
     private static Shortcuts.Command app(String s, String apps) {
         if (!OPENS.matcher(s).find()) return null;
-        String best = "", pkg = "", label = "";
+        // Without the word for "open": an app called "Start" is not the one that "start the fireworks" means.
+        String asked = OPENS.matcher(s).replaceAll(" ").trim(), best = "", pkg = "", label = "";
         for (String line : apps.split("\n")) {
             int cut = line.lastIndexOf(" = ");
             String name = cut < 0 ? "" : Phrases.plain(line.substring(0, cut));
             if (name.length() <= Math.max(1, best.length()) || GAME.matcher(name).matches()) continue;
             // "Открой змейку" and "yılan oyununu aç": the name with the ending that the sentence gives it.
-            String ending = L.code().equals("ru") ? name.replaceAll("а(?= |$)", "[ау]").replaceAll("я(?= |$)", "[яю]") : Pattern.quote(name) + (L.code().equals("tr") ? "\\p{L}{0,3}" : "");
-            if (!Pattern.compile(spaces() ? "(?:^| )" + ending + "(?: |$)" : ending).matcher(s).find()) continue;
+            String ending = L.code().equals("ru") ? name.replaceAll("а(?= |$)", "[ау]").replaceAll("я(?= |$)", "[яю]") : Pattern.quote(name) + (L.code().equals("tr") ? "(?:(?<![aeıioöuü])[ıiuü]|[yn][ıiuü])?" : "");
+            if (!Pattern.compile(spaces() ? "(?:^| )" + ending + "(?: |$)" : ending).matcher(asked).find()) continue;
             best = name;
             label = line.substring(0, cut).trim();
             pkg = line.substring(cut + 3).trim();
         }
-        return best.isEmpty() ? Shortcuts.app(core(OPENS.matcher(s).replaceAll(" ").trim()), apps) : new Shortcuts.Command("abrir_app", "pacote", pkg, L.t("Abrindo %1$s.", label));
+        return best.isEmpty() ? Shortcuts.app(core(asked), apps) : new Shortcuts.Command("abrir_app", "pacote", pkg, L.t("Abrindo %1$s.", label));
     }
 
     private static String core(String name) {
