@@ -114,7 +114,7 @@ final class Notes {
         Matcher m = WRITE.matcher(question.trim());
         // "Anota um lembrete: comprar pão" asks for one as well, but not "anota que o Zé me lembra de tudo".
         return m.matches() ? Shortcuts.plain(question.trim().substring(0, m.start(1))).contains("lembrete")
-                || Shortcuts.plain(m.group(1)).matches("(?:(?:um|o|outro|mais|novo|para|pra|eu|e) )*(?:lembretes?|me (?:lembra|lembre|lembrar|avisa|avise|avisar)|(?:lembra|lembre|lembrar|avisa|avise|avisar) me|nao (?:me deix(?:a|e|es|ar|em)|deix(?:a|e) eu) esquecer|(?:para|pra) (?:eu|mim) (?:nao )?(?:me )?(?:lembrar|esquecer))(?: .*)?") : PLAINLY.matcher(question.trim()).matches() || REMIND.matcher(question.trim()).matches();
+                || Shortcuts.plain(m.group(1)).matches("(?:(?:um|o|outro|mais|novo|para|pra|eu|e) )*(?:lembretes?|me (?:lembra|lembre|lembrar|avisa|avise|avisar)|(?:lembra|lembre|lembrar|avisa|avise|avisar) me|nao (?:me deix(?:a|e|es|ar|em)|deix(?:a|e) eu) esquecer|(?:para|pra) (?:(?:eu|mim|(?:a )?gente) )?(?:nao )?(?:me )?(?:lembrar|esquecer))(?: .*)?|.+ (?:para|pra) (?:(?:eu|mim|(?:a )?gente) )?nao (?:me )?esquecer") : PLAINLY.matcher(question.trim()).matches() || REMIND.matcher(question.trim()).matches();
     }
 
     /**

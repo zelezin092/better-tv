@@ -640,7 +640,12 @@ public class LanguagesTest {
                 {"pt", "anota me avisa de comprar pão"},
                 {"pt", "anota pra eu não esquecer de comprar pão"},
                 {"pt", "anota pra mim lembrar de comprar pão"},
-                {"pt", "anota não me deixes esquecer de comprar pão"}}) {
+                {"pt", "anota não me deixes esquecer de comprar pão"},
+                {"pt", "anota pra não esquecer de comprar pão"},
+                {"pt", "anota para não me esquecer de comprar pão"},
+                {"pt", "anota pra lembrar de comprar pão"},
+                {"pt", "anota pra gente não esquecer de comprar pão"},
+                {"pt", "anota comprar pão pra eu não esquecer"}}) {
             use(a[0]);
             all.add(a[0]);
             Shortcuts.Command c = Shortcuts.of(a[1], APPS, List.of(), true);
@@ -672,7 +677,7 @@ public class LanguagesTest {
     }
 
     @Test public void whatIsOnlyWrittenDownSaysNothingOfWarning() throws Exception {
-        for (String[] a : new String[][] {{"pt", "anota comprar pão"}, {"pt", "anota que o Zé me lembra de tudo"}, {"pt", "anota que a Ana me avisa de tudo"}, {"pt", "anota não esquecer a chave"}, {"en", "write down buy milk"}, {"es", "anota comprar leche"}, {"fr", "note acheter du lait"},
+        for (String[] a : new String[][] {{"pt", "anota comprar pão"}, {"pt", "anota que o Zé me lembra de tudo"}, {"pt", "anota pra mim comprar pão"}, {"pt", "anota não esquecer a chave"}, {"pt", "anota que a Ana me avisa de tudo"}, {"pt", "anota não esquecer a chave"}, {"en", "write down buy milk"}, {"es", "anota comprar leche"}, {"fr", "note acheter du lait"},
                 {"de", "notiere Milch kaufen"}, {"it", "annota comprare il latte"}, {"ru", "запиши купить молоко"}, {"tr", "not al süt al"}, {"ar", "اكتب ملاحظة شراء الحليب"}, {"zh", "记下买牛奶"}, {"ja", "牛乳を買うとメモして"}, {"ko", "우유 사기 메모해 줘"}}) {
             use(a[0]);
             Shortcuts.Command c = Shortcuts.of(a[1], APPS, List.of(), true);

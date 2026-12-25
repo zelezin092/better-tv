@@ -117,8 +117,8 @@ public final class HomeProvider extends ContentProvider {
     /** How old the reading is: with the TV's clock put back it would look newer than it is. */
     static long age(long byTheClock, long real) { return Math.max(byTheClock, real); }
 
-    private void add(MatrixCursor out, Object... row) {
-        out.addRow(withSky(row, report.code, report.day, report.sunrise, report.sunset, fetchedAt));
+    private void add(MatrixCursor out, long read, Object... row) {
+        out.addRow(withSky(row, report.code, report.day, report.sunrise, report.sunset, read));
     }
 
     @Override
@@ -172,17 +172,19 @@ public final class HomeProvider extends ContentProvider {
             return out;
         }
         // Asked again at midnight, and without internet then, only the days still to come are named.
-        long end = Math.min(stale ? now + 5 * MINUTE : fetchedAt + Forecast.REFRESH_MS, report.midnight(now));
+        // On the clock of now, which may have been put back since the reading.
+        long read = now - age(now);
+        long end = Math.min(stale ? now + 5 * MINUTE : read + Forecast.REFRESH_MS, report.midnight(now));
         java.util.List<Forecast.Day> ahead = report.after(report.date(now));
         java.time.LocalDate tomorrow = report.date(now).plusDays(1);
         String sky = ctx.getString(Forecast.sky(report.code, report.day));
-        if (items.contains(",agora,")) add(out, ctx.getString(R.string.home_now, name), "", start, end, 0xFF4FC3F7, "", 20,
+        if (items.contains(",agora,")) add(out, read, ctx.getString(R.string.home_now, name), "", start, end, 0xFF4FC3F7, "", 20,
                 Forecast.degrees(report.tempC, false) + "°  " + sky,
                 ctx.getString(R.string.home_detail, Forecast.degrees(report.today.maxC, false),
                         Forecast.degrees(report.today.minC, false), report.humidity), "agora");
         if (!ahead.isEmpty() && ahead.get(0).date.equals(tomorrow) && items.contains(",amanha,")) {
             Forecast.Day d = ahead.get(0);
-            add(out, ctx.getString(R.string.home_tomorrow, name), "", start + 1, end, 0xFFFFB74D, "", 20,
+            add(out, read, ctx.getString(R.string.home_tomorrow, name), "", start + 1, end, 0xFFFFB74D, "", 20,
                     Forecast.degrees(d.maxC, false) + "° / " + Forecast.degrees(d.minC, false) + "°",
                     ctx.getString(Forecast.sky(d.code, true)), "amanha");
         }
@@ -193,11 +195,11 @@ public final class HomeProvider extends ContentProvider {
                 high.append(high.length() > 0 ? "  ·  " : "").append(day).append(' ').append(Forecast.degrees(d.maxC, false)).append('°');
                 low.append(low.length() > 0 ? " · " : "").append(Forecast.degrees(d.minC, false)).append('°');
             }
-            add(out, ctx.getString(R.string.home_days, name), "", start + 2, end, 0xFFFFB74D, "", 20,
+            add(out, read, ctx.getString(R.string.home_days, name), "", start + 2, end, 0xFFFFB74D, "", 20,
                     high.toString(), ctx.getString(R.string.home_lows, low), "dias");
         }
         if (report.rainToday >= 0 && !report.over(now) && items.contains(",chuva,")) {
-            add(out, ctx.getString(R.string.home_rain_top, name), "", start + 3, end, 0xFF64B5F6, "", 20,
+            add(out, read, ctx.getString(R.string.home_rain_top, name), "", start + 3, end, 0xFF64B5F6, "", 20,
                     ctx.getString(R.string.home_rain, report.rainToday),
                     report.rainTomorrow < 0 ? "" : ctx.getString(R.string.home_rain_tomorrow, report.rainTomorrow), "chuva");
         }
@@ -205,22 +207,22 @@ public final class HomeProvider extends ContentProvider {
             java.time.LocalTime up = java.time.LocalTime.parse(report.sunrise.substring(11, 16));
             java.time.LocalTime down = java.time.LocalTime.parse(report.sunset.substring(11, 16));
             int light = (int) Math.max(0, java.time.Duration.between(up, down).toMinutes());
-            add(out, ctx.getString(R.string.home_sun_top, name), "", start + 4, end, 0xFFFFD54F, "", 20,
+            add(out, read, ctx.getString(R.string.home_sun_top, name), "", start + 4, end, 0xFFFFD54F, "", 20,
                     ctx.getString(R.string.home_sun, up.toString(), down.toString()),
                     ctx.getString(R.string.home_light, light / 60, light % 60), "sol");
         }
         if (items.contains(",ar,")) {
             String air = report.aqi < 0 ? "" : " · " + ctx.getString(R.string.aqi_line, report.aqi, ctx.getString(Forecast.aqiLabel(report.aqi)));
-            add(out, ctx.getString(R.string.home_feels_top, name), "", start + 5, end, 0xFF80CBC4, "", 20,
+            add(out, read, ctx.getString(R.string.home_feels_top, name), "", start + 5, end, 0xFF80CBC4, "", 20,
                     ctx.getString(R.string.home_feels, Forecast.degrees(report.feelsC, false)),
                     ctx.getString(R.string.home_wind, report.windKmh) + air, "ar");
         }
-        if (items.contains(",mare,")) tide(ctx, out, lat, lon, name, start + 6, end);
+        if (items.contains(",mare,")) tide(ctx, out, read, lat, lon, name, start + 6, end);
         return out;
     }
 
     /** Nothing at all for a place without sea, or when the tide could not be read. */
-    private void tide(Context ctx, MatrixCursor out, double lat, double lon, String name, long start, long end) {
+    private void tide(Context ctx, MatrixCursor out, long read, double lat, double lon, String name, long start, long end) {
         if (seaOf != report) {
             seaOf = report;
             try {
@@ -244,7 +246,7 @@ public final class HomeProvider extends ContentProvider {
         }
         // Asked again when it turns, for the next one.
         long turns = t.when.toInstant(sea.zone).toEpochMilli();
-        add(out, ctx.getString(R.string.tide_top, name), "", start, Math.max(start + 2000, Math.min(end, turns)), 0xFF4DD0E1, "", 20,
+        add(out, read, ctx.getString(R.string.tide_top, name), "", start, Math.max(start + 2000, Math.min(end, turns)), 0xFF4DD0E1, "", 20,
                 ctx.getString(t.high ? R.string.tide_high : R.string.tide_low, Tide.hour(t.when, pt)),
                 then + ctx.getString(R.string.tide_estimate), "mare");
     }
