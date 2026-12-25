@@ -253,7 +253,7 @@ download it. On a Linux computer with an ARM processor, install your system's `a
 - Panel under the clock: weather, tide, calendar, holidays, exchange rates, news and notes. The news can be about **your city**, and the holidays and money are your country's.
 - You choose what each button on the remote does. Power, volume, arrows and OK do not change.
 - Screensaver with 17 scenes. Seven are windows on a city: **Recife, São Paulo, New York, Toronto, Paris, London and Tokyo**. They follow the time on
-  your TV, the moon and the rain outside.
+  your TV, the moon and the rain outside. The clock has four faces: Classic, Stacked, Analogue and Flip.
 - Fireworks from the remote's arrows and a countdown to New Year.
 
 ![Windows on Paris, New York and Tokyo](images/city-windows.jpg)
@@ -434,8 +434,8 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 
 | Folder | What it is |
 |---|---|
-| [`launcher/`](launcher/) | The home screen, version 4.6.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | The assistant, version 4.6.0 |
+| [`launcher/`](launcher/) | The home screen, version 4.7.0, modified from [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | The assistant, version 4.7.0 |
 | [`weather/`](weather/) | Weather and tide, version 1.6.0, modified from Clean Your TV's Weather add-on |
 | [`apks/`](apks/) | The three apps already built, which the installer uses |
 | [`tools/`](tools/) | What the `INSTALL`, `CHANGE-KEY` and `UNDO` files run |

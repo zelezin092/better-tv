@@ -255,7 +255,7 @@ descargarlo. En un ordenador Linux con procesador ARM, instala antes el paquete 
 - Panel bajo el reloj: tiempo, marea, agenda, feriados, cotización de monedas, noticias y notas. Las noticias pueden ser de **tu ciudad**, y los feriados y la moneda son los de tu país.
 - Tú eliges qué hace cada botón del control. Encendido, volumen, flechas y OK no cambian.
 - Protector de pantalla con 17 escenas. Siete son ventanas a una ciudad: **Recife, São Paulo, Nueva York, Toronto, París, Londres y Tokio**. Siguen la hora
-  de tu TV, la luna y la lluvia de afuera.
+  de tu TV, la luna y la lluvia de afuera. El reloj tiene cuatro estilos: Clásico, Apilado, De agujas y De láminas.
 - Fuegos artificiales con las flechas del control y cuenta atrás para Año Nuevo.
 
 ![Ventanas a París, Nueva York y Tokio](images/city-windows.jpg)
@@ -438,8 +438,8 @@ apps no cambian.
 
 | Carpeta | Qué es |
 |---|---|
-| [`launcher/`](launcher/) | La pantalla de inicio, versión 4.6.0, modificada a partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | El asistente, versión 4.6.0 |
+| [`launcher/`](launcher/) | La pantalla de inicio, versión 4.7.0, modificada a partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | El asistente, versión 4.7.0 |
 | [`weather/`](weather/) | Tiempo y marea, versión 1.6.0, modificada a partir del complemento Weather de Clean Your TV |
 | [`apks/`](apks/) | Las tres apps ya compiladas, que usa el instalador |
 | [`tools/`](tools/) | Lo que ejecutan los archivos `INSTALL`, `CHANGE-KEY` y `UNDO` |

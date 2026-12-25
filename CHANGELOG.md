@@ -1,8 +1,15 @@
 # Changes
 
-## 1.1.1 (not released yet)
+## 1.2.0 (December 2026: home screen 4.7.0, assistant 4.7.0, weather 1.6.0)
+
+**New**
+- Screensaver: four faces for the clock: Classic, Stacked, Analogue and Flip.
+- Assistant: the time, the date, the weather, the chance of rain, one sum, a coin and a die are answered at once, without a key and without AI, in every
+  language.
+- Assistant: while it listens, a line suggests something to say, and only what your TV can do.
 
 **Fixed**
+- Assistant: more ways of saying "remind me" no longer start a web search, in nine languages.
 - Installer: on a TV that adds a warning to every answer, it said that the TV stopped answering. It still stops, but now shows what the TV said.
 - `CHANGE-KEY`: it said that the assistant was not on the TV when the TV had not answered.
 - Installer: a connection lost while an app was being installed looked like a refusal by the TV.

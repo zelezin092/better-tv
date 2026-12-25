@@ -264,7 +264,7 @@ l'installateur propose de le télécharger. Sur un ordinateur Linux à processeu
 - Panneau sous l'horloge : météo, marée, agenda, jours fériés, taux de change, actualités et notes. Les actualités peuvent porter sur **votre ville** ; les jours fériés et la monnaie sont ceux de votre pays.
 - Vous choisissez ce que fait chaque bouton de la télécommande. Marche/arrêt, volume, flèches et OK ne changent pas.
 - Écran de veille avec 17 scènes. Sept sont des fenêtres sur une ville : **Recife, São Paulo, New York, Toronto, Paris, Londres et Tokyo**. Elles suivent
-  l'heure de votre TV, la lune et la pluie dehors.
+  l'heure de votre TV, la lune et la pluie dehors. L'horloge a quatre styles : Classique, Superposé, À aiguilles et À volets.
 - Feux d'artifice avec les flèches de la télécommande et compte à rebours du Nouvel An.
 
 ![Fenêtres sur Paris, New York et Tokyo](images/city-windows.jpg)
@@ -449,8 +449,8 @@ Vous avez trouvé un problème de sécurité ? Voir [SECURITY.md](SECURITY.md) (
 
 | Dossier | Contenu |
 |---|---|
-| [`launcher/`](launcher/) | L'écran d'accueil, version 4.6.0, modifié à partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | L'assistant, version 4.6.0 |
+| [`launcher/`](launcher/) | L'écran d'accueil, version 4.7.0, modifié à partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | L'assistant, version 4.7.0 |
 | [`weather/`](weather/) | Météo et marée, version 1.6.0, modifiée à partir de l'extension Weather de Clean Your TV |
 | [`apks/`](apks/) | Les trois applications déjà compilées, utilisées par l'installateur |
 | [`tools/`](tools/) | Ce que lancent les fichiers `INSTALL`, `CHANGE-KEY` et `UNDO` |

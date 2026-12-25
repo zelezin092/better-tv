@@ -254,7 +254,7 @@ oferece baixar. Num computador Linux com processador ARM, instale antes o pacote
 - Painel embaixo do relógio: clima, maré, agenda, feriados, cotação de moedas, notícias e bilhetes. As notícias podem ser da **sua cidade**, e os feriados e a moeda são os do seu país.
 - Você escolhe o que cada botão do controle faz. Desligar, volume, setas e OK não mudam.
 - Proteção de tela com 17 cenas. Sete são janelas para uma cidade: **Recife, São Paulo, Nova York, Toronto, Paris, Londres e Tóquio**. Elas seguem a hora da
-  sua TV, a lua e a chuva lá fora.
+  sua TV, a lua e a chuva lá fora. O relógio tem quatro estilos: Clássico, Empilhado, De ponteiros e De placas.
 - Fogos de artifício pelas setas do controle e contagem regressiva para o Ano-Novo.
 
 ![Janelas para Paris, Nova York e Tóquio](images/city-windows.jpg)
@@ -437,8 +437,8 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
 
 | Pasta | O que é |
 |---|---|
-| [`launcher/`](launcher/) | A tela inicial, versão 4.6.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | O assistente, versão 4.6.0 |
+| [`launcher/`](launcher/) | A tela inicial, versão 4.7.0, modificada do [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
+| [`assistant/`](assistant/) | O assistente, versão 4.7.0 |
 | [`weather/`](weather/) | Clima e maré, versão 1.6.0, modificado do complemento Weather do Clean Your TV |
 | [`apks/`](apks/) | Os três apps já compilados, que o instalador usa |
 | [`tools/`](tools/) | O que os arquivos `INSTALL`, `CHANGE-KEY` e `UNDO` executam |
