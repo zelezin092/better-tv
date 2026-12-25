@@ -14,7 +14,8 @@ import java.util.regex.Pattern;
  * The lines of PIECES are not jobs: most are pieces to look for in a sentence, where a space at the start or the end counts;
  * "sum" is what can be around a sum, and the four after it the words between its numbers, all for {@link Quick};
  * "remind" is other ways of asking for a note, taken only when nothing of "doubt", a time or a question, is in the sentence;
- * "reminder" is that noun, only for {@link #reminded}: in "mine" it would keep "the best reminder app" from being searched.
+ * "reminder" is that noun, only for {@link #reminded}: in "mine" it would keep "the best reminder app" from being searched;
+ * "surprise" is other ways of asking for the screensaver that is another one each time, for {@link Look}.
  */
 final class Phrases {
     private static final class Form {
@@ -39,7 +40,7 @@ final class Phrases {
         }
     }
 
-    static final List<String> PIECES = List.of("fresh", "known", "later", "mine", "sum", "plus", "minus", "times", "over", "remind", "doubt", "reminder");
+    static final List<String> PIECES = List.of("fresh", "known", "later", "mine", "sum", "plus", "minus", "times", "over", "remind", "doubt", "reminder", "surprise");
     /** A digit of any script: most likely an hour or a day, which is for the AI. */
     static final Pattern DIGIT = Pattern.compile("\\p{N}");
     /** "Recuérdeme Javier Bardem": a name with the ending of a verb. */
@@ -215,6 +216,12 @@ final class Phrases {
             case "youtube": return new Shortcuts.Command("buscar_no_youtube", "busca", own, L.t("Procurando no YouTube."));
             case "settings": return new Shortcuts.Command("abrir_configuracoes", "tela", "tv", L.t("Abrindo as configurações."));
             case "open": return Shortcuts.app(part, apps);
+            case "scene": return Look.scene(part);
+            case "saver": return Look.bare(plain(question), part);
+            case "fireworks": return Look.command(Look.FIREWORKS);
+            case "fish": return Look.command(Look.FISH);
+            case "snake": return Look.command(Look.SNAKE);
+            case "wallpaper": return Look.command(Look.WALLPAPER);
             default: return null;
         }
     }

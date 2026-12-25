@@ -161,6 +161,22 @@ final class WallpaperPlayer {
         return WallpaperMood.select(files, moods, WallpaperMood.timeOfDay(now.getHour() * 60 + now.getMinute(), sun[0], sun[1]));
     }
 
+    /**
+     * Local change: the next picture asked for by voice. Its turn comes at once, and Home shows it by the rotation it
+     * already has, as soon as it is on screen again. False, with nothing changed, when there is no other picture for now.
+     */
+    static boolean next(Context context, Config config) {
+        List<File> playable = config.wallpapers;
+        if (!config.wallpaperMoods.isEmpty()) {
+            LocalDateTime now = LocalDateTime.now();
+            int[] sun = WallpaperMood.sun(now.toLocalDate(), context.getString(R.string.latitude), context.getString(R.string.longitude), ZoneId.systemDefault());
+            playable = WallpaperMood.select(playable, config.wallpaperMoods, WallpaperMood.timeOfDay(now.getHour() * 60 + now.getMinute(), sun[0], sun[1]));
+        }
+        if (!WallpaperRotation.another(config.wallpaperRotationMinutes, playable)) return false;
+        context.getSharedPreferences("wallpaper_rotation", Context.MODE_PRIVATE).edit().putLong("changed", 0).apply();
+        return true;
+    }
+
     void close() {
         active = false;
         closed = true;

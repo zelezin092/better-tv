@@ -237,3 +237,12 @@ por que o céu é azul?
 me indica um filme de comédia
 quem ganhou o jogo de ontem?
 A TV não vai avisar: isso só fica escrito na tela inicial.
+Proteção de tela: %1$s.
+Não conheço essa cena. A lista está nas configurações da tela inicial, em Proteção de tela.
+Soltando fogos.
+Abrindo o aquário. OK dá comida aos peixes.
+Abrindo o jogo da cobrinha.
+Certo, a tela inicial vai mostrar o próximo papel de parede.
+Não há outro papel de parede para mostrar agora. Escolha um nas configurações da tela inicial.
+Não consegui falar com a tela inicial. Nada foi mudado.
+Atualize a tela inicial primeiro: esta versão ainda não faz isso.

@@ -82,6 +82,9 @@ final class WallpaperRotation {
         return ORDER_SEQUENTIAL.equals(order) ? next(images, previous) : pick(images, previous, random);
     }
 
+    /** Whether the turn of another picture can come: the collection rotates and has more than one for now. */
+    static boolean another(int minutes, List<File> playable) { return minutes > 0 && playable.size() > 1; }
+
     static boolean due(long previous, long now, long interval) {
         // The minute tick is a Handler postDelayed, so it drifts by tens of milliseconds and often lands a few
         // hundred short of the interval. Compared exactly, that pass is skipped and the picture waits a whole

@@ -237,3 +237,12 @@ gökyüzü neden mavi?
 bana bir komedi filmi öner
 dünkü maçı kim kazandı?
 TV seni uyarmayacak: bu yalnızca ana ekranda yazılı kalır.
+Ekran koruyucu: %1$s.
+Bu sahneyi tanımıyorum. Liste, ana ekran ayarlarında, Ekran koruyucu bölümünde.
+Havai fişekler atılıyor.
+Akvaryum açılıyor. OK balıkları besler.
+Yılan oyunu açılıyor.
+Tamam, ana ekran sonraki duvar kâğıdını gösterecek.
+Şu anda gösterilecek başka duvar kâğıdı yok. Ana ekran ayarlarından birini seçin.
+Ana ekrana ulaşamadım. Hiçbir şey değişmedi.
+Önce ana ekranı güncelleyin: bu sürüm bunu henüz yapamıyor.

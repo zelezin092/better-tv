@@ -113,8 +113,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
     }
 
     private void pickScene(int i) {
-        choices.edit().putString(Saver.SCENE, i == Saver.Scene.values().length ? Saver.SURPRISE : Saver.Scene.values()[i].name()).apply();
-        changed();
+        Saver.keep(choices, i == Saver.Scene.values().length ? null : Saver.Scene.values()[i]);
         refresh();
     }
 

@@ -45,3 +45,10 @@ over|bölü
 remind|* hatırlat|bana * hatırlat|lütfen * hatırlat|lütfen bana * hatırlat|* hatırlatır mısın|bana * hatırlatır mısın|* unutturma|bana * unutturma
 doubt|yarın|bugün|akşam|sabah|gece|dakika|saat|hafta|zaman|öğle| pazar|cumartesi|perşembe|çarşamba|ğimde |ğımda |ğumda |ğümde |ince |ınca |unca |ünce | gün | günü | günde | her gün | her | ay | ayın | yıl | sonra | önce | şimdi | hemen | erken | geç | iken | eğer | cuma | cumaya | salı | ocak | şubat | mart | nisan | mayıs | haziran | temmuz | ağustos | eylül | ekim | kasım | aralık | birde | ikide | üçte | dörtte | beşte | altıda | yedide | sekizde | dokuzda | onda | kim | kimin | kimi | kime | ne | neyi | neler | hangi | kaç | nerede | nereye | nasıl | neden | niye | niçin |bayram|yılbaşı|doğum gün|tatil|maç sonu|arada |yarım|buçuk|birazdan|dönüşte|girişte| iki| üç| dört| beş| altı| yedi| sekiz| dokuz| yirmi| otuz| kırk| elli| yetmiş| seksen| doksan| bir buçuk | on | ona | onbir | oniki | onbeş | yüz | yüzde | bin | gibi | az sonra | dün | mola | molada | saniye | biri | bire | ilk | derhal |saniye|birinci|düzine|çeyrek|ğinde |ğında |ğunda |ğünde |erken |arken |rken |leyin |devre ara|güneş bat|güneş doğ
 reminder|hatırlatıcı|hatırlatma
+scene|ekran koruyucuyu * yap|ekran koruyucusunu * yap|ekran koruyucuyu * olarak ayarla|ekran koruyucuyu * olarak değiştir|ekran koruyucuyu * ile değiştir|ekran koruyucu olarak * seç|ekran koruyucu olarak * ayarla|ekran koruyucu * olsun
+saver|ekran koruyucu *|* ekran koruyucu|* ekran koruyucusu
+fireworks|havai fişek at|havai fişek patlat|havai fişekleri at|havai fişekleri patlat|havai fişekleri ateşle|havai fişekleri başlat|havai fişek gösterisi başlat
+fish|balıkları besle|balığı besle|balıklara yem ver|balıklara yemek ver|balıklara yem at
+snake|yılan oyunu|yılan oyna|yılan oyunu oyna|yılan oynayalım|hadi yılan oynayalım|yılan oynamak istiyorum|yılan oyununu aç|yılan oyununu başlat|yılan oyunu aç|snake oyna
+wallpaper|sonraki duvar kağıdı|sıradaki duvar kağıdı|başka duvar kağıdı|diğer duvar kağıdı|duvar kağıdını değiştir|duvar kağıdı değiştir|sonraki arka plan|arka planı değiştir
+surprise|sürpriz|bir sürpriz|rastgele

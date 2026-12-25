@@ -535,7 +535,8 @@ public final class VoiceActivity extends Activity {
                     if (!asks) shown = Notes.run(this, Notes.CLEAR, "");
                 } else if (c != null) {
                     // The app that was playing gets the sound back before it is told to play or pause.
-                    timer = c.tool.equals(Countdown.TOOL) || c.tool.equals(Notes.TOOL) || c.tool.equals(Quick.TOOL);
+                    timer = c.tool.equals(Countdown.TOOL) || c.tool.equals(Notes.TOOL) || c.tool.equals(Quick.TOOL)
+                            || c.tool.equals(Look.TOOL) && !Look.opens(c.input.get("acao"));
                     own = timer || c.tool.equals(Agenda.TOOL);
                     if (!own) audio.abandonAudioFocusRequest(focus);
                     if (c.tool.equals(Quick.TOOL) && Quick.slow(c.input.get("tipo"))) main.post(() -> {
@@ -544,7 +545,10 @@ public final class VoiceActivity extends Activity {
                         wave.mode(WaveView.THINK);
                     });
                     String result = new TvTools(this, () -> opening = true, () -> { }).run(c.tool, c.input);
+                    // A screen that opened takes the place of the panel; what the launcher says about the rest is told.
+                    if (c.tool.equals(Look.TOOL)) own = timer = !opening;
                     shown = own ? result : c.shown;
+                    if (c.tool.equals(Look.TOOL) && Look.nothing(c.input, result, KeyVault.has(this))) shown = null;
                     if (c.tool.equals(Quick.TOOL) && Quick.nothing(result) && KeyVault.has(this)) shown = null;
                     // It must not look as if the TV would warn.
                     if (Notes.ADD.equals(c.input.get("acao"))) shown = Notes.answer(shown, question, c.input.get("texto"), KeyVault.has(this) ? null : noKey());
@@ -556,8 +560,8 @@ public final class VoiceActivity extends Activity {
                     shown = L.t("Não consegui mexer nos bilhetes. Tente de novo.");
                     own = timer = true;
                     asks = false;
-                } else if (c != null && !KeyVault.has(this)) {
-                    // Without the key there is no Gemini to try it another way: the key is not what went wrong.
+                } else if (c != null && (c.tool.equals(Look.TOOL) || !KeyVault.has(this))) {
+                    // Without the key there is no Gemini to try it another way: the key is not what went wrong. Nor is it when a screen did not open.
                     shown = L.t(c.tool.equals("buscar_no_youtube") && !TvTools.hasYoutube(this) ? "O YouTube não está instalado nesta TV."
                             : "Tive um problema inesperado. Tente de novo.");
                     own = timer = true;

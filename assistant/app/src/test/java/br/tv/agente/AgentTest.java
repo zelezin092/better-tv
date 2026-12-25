@@ -24,7 +24,7 @@ public class AgentTest {
         JSONObject result = contents.getJSONObject(2).getJSONArray("parts").getJSONObject(0).getJSONObject("functionResponse");
         assertEquals("f1", result.getString("id"));
         assertEquals("ok", result.getJSONObject("response").getString("output"));
-        assertEquals(9, last.getJSONArray("tools").getJSONObject(0).getJSONArray("functionDeclarations").length());
+        assertEquals(10, last.getJSONArray("tools").getJSONObject(0).getJSONArray("functionDeclarations").length());
         assertEquals("MINIMAL", last.getJSONObject("generationConfig").getJSONObject("thinkingConfig").getString("thinkingLevel"));
     }
 
