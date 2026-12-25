@@ -157,6 +157,7 @@
         <!-- Local change: the snake. No affinity: opened by a button of the remote, Back returns to the app that was in front. -->
         <activity
             android:name=".SnakeActivity"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|uiMode"
             android:exported="false"
             android:excludeFromRecents="true"
             android:launchMode="singleTop"
