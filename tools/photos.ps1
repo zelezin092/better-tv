@@ -82,6 +82,7 @@ Run-Steps {
     Prepare-Adb $Adb
     Connect-Tv
     Title 'Your photos'
+    Tv "rm -rf $box" | Out-Null   # one that a lost connection left on its way: it still has everything the camera wrote, and must not wait for a new photo
     if ((Installed $LAUNCHER) -eq 'no') { Stop-Here 'The new home screen is not on this TV yet. Open INSTALL.' }
     if (-not (Read-Tv)) { Stop-Here 'The home screen of this TV does not know about photos yet. Open INSTALL to update it, and then open this again.' }
     Say 'Pictures in the folder: {0}. Photos on the TV: {1}.' $script:here.Count $script:there.Count

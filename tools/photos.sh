@@ -91,6 +91,7 @@ fi
 prepare_adb
 connect_tv
 title 'Your photos'
+on_tv "rm -rf $box"   # one that a lost connection left on its way: it still has everything the camera wrote, and must not wait for a new photo
 installed $LAUNCHER
 [ $there = no ] && stop_here 'The new home screen is not on this TV yet. Open INSTALL.'
 read_tv || stop_here 'The home screen of this TV does not know about photos yet. Open INSTALL to update it, and then open this again.'

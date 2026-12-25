@@ -174,6 +174,8 @@ CASES = {
     'photos, the connection is lost halfway': ('photos', 'es', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1', 'b.jpg': b'2'}, 'drops': sums(b'2')[0], 'asleep': 99}, ['n', *CABLE, 's'], 'La TV dejó de responder', lambda s: 'Fotos en la TV: 2' not in s['screen'] and '[OK] Fotos' not in s['screen']),
     'photos, the TV sleeps before the last count': ('photos', 'en', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1'}, 'after': 'content write', 'drops': 'content query', 'asleep': 99}, ['n', *CABLE, 'y'], 'The TV stopped answering', lambda s: '[OK] Photos' not in s['screen']),
     'photos, a folder that cannot be made': ('photos', 'pt', {'pictures': None}, [], 'gravar na própria pasta', lambda s: not s['pushes']),
+    'photos, one was left on its way and there is none to send': ('photos', 'en', {**HERE_ALREADY, 'pictures': {'a.jpg': b'1'}, 'photos': sums(b'1'), 'box': 'x good'}, ['n', *CABLE, 'y', 'y'], '[OK] Photos on the TV: 1', lambda s: untouched(s, b'1') and s['box'] is None and not s['pushes']),
+    'photos, one was left on its way and the home screen is gone': ('photos', 'pt', {'pictures': {'a.jpg': b'1'}, 'box': 'x good'}, ['n', *CABLE, 's'], 'nova tela inicial ainda não está nesta TV', lambda s: s['box'] is None and not s['pushes']),
     'undo takes the photos too': ('undo', 'es', {**OURS, 'no_stock': True, 'photos': sums(b'1', b'2'), 'box': 'x good'}, ['s', 'n', *CABLE, 's'], 'La pantalla original', lambda s: len(s['apps']) == 3 and not s['photos'] and s['box'] is None and 'las fotos que enviaste' in s['screen']),
     'undo, no': ('undo', 'pt', {}, ['n'], 'Nada foi mudado', lambda s: True),
 }
