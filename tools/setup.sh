@@ -155,7 +155,7 @@ send_key() {
         plain=$(printf '%s' "$plain" | tr -d ' \r\t')
         if [ -z "$plain" ]; then warn 'No key for now. Open CHANGE-KEY whenever you like.'; break; fi
         good=''
-        printf '%s' "$plain" | grep -qE "^$starts[A-Za-z0-9._-]{16,190}\$" && good=1
+        printf '%s' "$plain" | grep -qE "^${starts}[A-Za-z0-9._-]{16,190}\$" && good=1
         [ -n "$never" ] && printf '%s' "$plain" | grep -qE "^($never)" && good=''
         if [ -z "$good" ]; then plain=''; warn 'That does not look like the whole {0} key. Copy it again on the site.' "$name"; continue; fi
         # Through a pipe: as an argument, other programs on the computer could see it.

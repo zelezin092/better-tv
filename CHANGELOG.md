@@ -25,7 +25,7 @@
 - Installer: if the assistant could not be installed, opening `INSTALL` again left the home screen without the wallpapers.
 - Installer for Windows: a downloaded program without Google's signature was refused, but still opened once when closing. Now it never runs.
 - Installer: an interrupted download or extraction no longer leaves half of Google's program behind.
-- Installer for Windows: it works in a folder with `[` or `]` in its name.
+- Installer for Windows: it works in a folder with `[` or `]` in its name, and when opened from PowerShell 7.
 - Installer: when it cannot write in its own folder, it says so and stops before touching the TV.
 - Guide: when a note goes to the AI company, and that the city's name goes along in "near me" searches.
 - Guide: how to keep `UNDO`'s memory when you download a new version.

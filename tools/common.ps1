@@ -1,5 +1,6 @@
 ﻿# Used by INSTALL and UNDO: talks to the person, prepares Google's adb and connects to the TV.
 $ErrorActionPreference = 'Stop'
+$env:PSModulePath = "$PSHOME\Modules"   # opened from PowerShell 7, this one would find the modules of that one, which do not load here
 $root = Split-Path $PSScriptRoot
 $data = Join-Path $root 'data'
 $port = 5138   # an adb of this installer's own: it does not disturb another one open on the PC
