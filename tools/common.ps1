@@ -222,6 +222,7 @@ function Connect-Tv {
         do { $choice = Ask 'Type 1 or 2' } until ($choice -match '^[12]$')
         $script:tv = if ($choice -eq '1') { Connect-WithCode } else { Connect-OverNetwork }
     }
+    $script:door = $true   # debugging is on: whoever stops from here on is reminded of it, until Close-Port says how it ended
     $script:serial = ''   # of the TV of now: until it is known, there is no connecting again
     $script:serial = (Tv 'getprop ro.serialno') -replace '[^A-Za-z0-9]', ''
     $script:model = Tv 'getprop ro.product.model'
@@ -247,24 +248,30 @@ function Current-Home {
     ($r -split "`n")[-1].Trim()
 }
 function Before-File { Join-Path $data "before-$($script:serial).json" }
+# Only while the theme has not arrived whole on a TV where the launcher was new: the files that did arrive, one per line.
+function Theme-File { Join-Path $data "theme-$($script:serial).txt" }
 
 function Close-Port {
     Title 'Close the door'
     Say 'Debugging was only needed to install. While it is on, another device on your Wi-Fi could try to change the TV.'
-    if (-not (Yes 'Turn debugging off now? (recommended)')) { Warn 'It was left on. To turn it off: Developer options, on the TV.'; return }
+    if (-not (Yes 'Turn debugging off now? (recommended)')) { Warn 'It was left on. To turn it off: Developer options, on the TV.'; $script:door = $false; return }
     # The mark comes first: turning debugging off cuts the conversation. So there is no asking again, only a second try from the start.
     $heard = $false
     for ($i = 0; $i -lt 2 -and -not $heard; $i++) {
         if ($null -eq (Try-Tv 'true')) { break }
         $heard = (Adb -s $script:tv shell "echo $MARK; settings put global adb_wifi_enabled 0; settings put global adb_enabled 0").Contains($MARK)
     }
-    if (-not $heard) { Warn 'The TV did not answer.'; Warn 'It was left on. To turn it off: Developer options, on the TV.'; return }
+    $script:door = $false
+    if (-not $heard) { Warn 'The TV did not answer.'; Warn 'It was not possible to confirm that debugging is off. Look on the TV, in Developer options.'; return }
     Start-Sleep -Seconds 3
     $c = New-Object Net.Sockets.TcpClient
     $ip, $p = $script:tv -split ':'
-    try { $open = $c.ConnectAsync($ip, [int]$p).Wait(2500) } catch { $open = $false } finally { $c.Close() }
+    # Only a refusal proves it: the TV is there and the door is closed. Silence may be a TV that went off before obeying. Windows itself takes about 2 seconds to tell a refusal.
+    $open = $refused = $false
+    try { $open = $c.ConnectAsync($ip, [int]$p).Wait(6000) } catch { $refused = "$($_.Exception.GetBaseException().SocketErrorCode)" -eq 'ConnectionRefused' } finally { $c.Close() }
     if ($open) { Warn 'The TV still answers. Turn debugging off on the TV, in Developer options, and restart it.' }
-    else { Ok 'Debugging is off.' }
+    elseif ($refused) { Ok 'Debugging is off.' }
+    else { Warn 'It was not possible to confirm that debugging is off. Look on the TV, in Developer options.' }
 }
 
 # Runs everything and turns an error into one sentence, with no red programmer text.
@@ -279,5 +286,6 @@ function Run-Steps([scriptblock]$steps) {
         }
     } finally {
         if ($script:program -and (Test-Path -LiteralPath $script:program)) { Adb kill-server | Out-Null }
+        if ($script:door) { Warn 'Debugging may still be on. To turn it off: Developer options, on the TV.' }
     }
 }

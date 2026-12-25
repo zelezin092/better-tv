@@ -51,6 +51,6 @@ for p in $ASSISTANT $WEATHER $LAUNCHER; do
 done
 on_tv 'input keyevent HOME'
 ok 'The TV is back to its previous screen.'
-[ -n "$all" ] && rm -f "$before"
+[ -n "$all" ] && rm -f "$before" "$arrived"
 close_port
 exit 0

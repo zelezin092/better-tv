@@ -32,6 +32,11 @@ WARNING = 'WARNING: linker: /system/lib/libtest.so has text relocations. ' + 'x'
 HELPER = {'enabled_accessibility_services': 'a.b/.C', 'assistant': OLD_VOICE}
 OURS = {'before': STOCK, 'home': LAUNCHER + '/.MainActivity', 'apps': [LAUNCHER, ASSISTANT, WEATHER]}
 
+THEME = ['config.json'] + sorted('wallpapers/' + f for f in os.listdir(os.path.join(ROOT, 'theme', 'wallpapers')))
+# How a talk with the TV may end about debugging: the person is told exactly one of these.
+ENDS = ('Debugging is off.', 'It was left on. To turn it off: Developer options, on the TV.', 'The TV still answers. Turn debugging off on the TV, in Developer options, and restart it.',
+        'It was not possible to confirm that debugging is off. Look on the TV, in Developer options.', 'Debugging may still be on. To turn it off: Developer options, on the TV.')
+
 # name: (script, language, what the TV is like, the answers, a text of the end, what must be true of the TV afterwards)
 # A name that starts with ps1 or sh is only for that installer. s['screen'] is what the person saw, and s['kept'] whether the copy from before is still there.
 CASES = {
@@ -66,12 +71,19 @@ CASES = {
         ['s', 'n', *CABLE, 's', 's'], 'La depuración está desactivada', lambda s: not s['apps'] and s['settings'].get('assistant', '') == OLD_VOICE),
     'undo keeps the screen when there is no other': ('undo', 'fr', {'no_stock': True, 'home': LAUNCHER + '/.MainActivity', 'apps': [LAUNCHER]}, ['o', 'n', *CABLE, 'o'], "L'écran d'origine", lambda s: s['apps'] == [LAUNCHER]),
     'the connection drops while the key is created': ('setup', 'en', {'drops': 'CHAVE'}, ['n', *CABLE, 'y', 'n', 'n', 'y', '1', KEY, 'y'], 'Debugging is off.', lambda s: s.get('key') == ['gemini', KEY]),
-    'the TV sleeps while the key is created': ('setup', 'fr', {'drops': 'CHAVE', 'asleep': 99}, ['n', *CABLE, 'o', 'n', 'n', 'o', '1', KEY, '', 'o'], 'Il est resté activé',
+    'the TV sleeps while the key is created': ('setup', 'fr', {'drops': 'CHAVE', 'asleep': 99}, ['n', *CABLE, 'o', 'n', 'n', 'o', '1', KEY, '', 'o'], 'Impossible de confirmer que le débogage est désactivé',
         lambda s: 'key' not in s and "allumée, sur le même Wi-Fi" in s['screen'] and "La TV n'a pas répondu" in s['screen'] and 'Le débogage est désactivé' not in s['screen']),
     'a company whose key can start with anything': ('key', 'en', {'apps': [ASSISTANT]}, ['n', *CABLE, 'y', 'y', '6', 'k' * 32, 'y'], 'Debugging is off.', lambda s: s.get('key') == ['mistral', 'k' * 32]),
     'the assistant fails, the wallpapers are already there': ('setup', 'es', {'install_answer': 'INSTALL_FAILED_VERIFICATION_FAILURE', 'install_fails': 'assistant'}, ['n', *CABLE, 's'], 'La protección de la TV',
         lambda s: s['apps'] == [WEATHER, LAUNCHER] and 'config.json' in s['theme']),
-    'the wallpapers cannot be copied': ('setup', 'en', {'push_fails': True}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO', lambda s: len(s['apps']) == 3 and 'The wallpapers could not be copied' in s['screen']),
+    'the wallpapers cannot be copied': ('setup', 'en', {'push_fails': True}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO', lambda s: len(s['apps']) == 3 and 'The wallpapers could not be copied' in s['screen'] and 'it sends what is missing' in s['screen']),
+    'the connection drops among the wallpapers, and comes back': ('setup', 'fr', {'drops': '03-moon-lake'}, ['n', *CABLE, 'o', 'n', 'n', 'n', 'o'], "Vous avez changé d'avis", lambda s: sorted(s['theme']) == THEME),
+    'the connection is lost among the wallpapers': ('setup', 'en', {'drops': '03-moon-lake', 'asleep': 99}, ['n', *CABLE, 'y'], 'Debugging may still be on',
+        lambda s: s['theme'] == ['config.json', 'wallpapers/01-dusk-peaks.jpg', 'wallpapers/02-golden-coast.jpg'] and 'The wallpapers could not be copied' in s['screen']),
+    'the answer of the home screen is lost, nothing is erased': ('setup', 'es', {'install_unheard': 'launcher'}, ['n', *CABLE, 's'], 'Puede que la depuración siga activada', lambda s: not s['theme'] and LAUNCHER in s['apps']),
+    'the answer of the home screen is lost, the look is wanted': ('setup', 'pt', {'install_unheard': 'launcher'}, ['n', *CABLE, 's'], 'A depuração pode ainda estar ligada', lambda s: not s['theme'] and LAUNCHER in s['apps']),
+    'the TV goes off when debugging is turned off': ('key', 'en', {'apps': [ASSISTANT], 'dies': True}, ['n', *CABLE, 'y', 'n', 'y'], 'It was not possible to confirm that debugging is off',
+        lambda s: 'Debugging is off.' not in s['screen'] and 'adb_enabled' not in s['settings']),
     'a folder that cannot be written': ('setup', 'pt', {'no_data': True}, [], 'Nada foi mudado', lambda s: not s['apps'] and 'gravar na própria pasta' in s['screen']),
     'ps1: a download that is not from Google never runs': ('setup', 'en', {'download': 'good'}, ['y'], 'not signed by Google', lambda s: not s['apps']),
     'sh: a clean download over a half one': ('setup', 'es', {'download': 'good'}, ['s', 'n', *CABLE, 's', 's', 'n', 'n', 's'], '¿Cambiaste de idea?', lambda s: len(s['apps']) == 3),
@@ -87,7 +99,7 @@ CASES = {
     **{f'undo hears "{says}" in place of the accessibility helpers': ('undo', 'fr', {**OURS, 'settings': HELPER, 'drops': 'get secure enabled', 'asleep': 1, 'says': says}, ['o', 'n', *CABLE, 'o'], 'La TV a cessé de répondre',
         lambda s: s['settings'] == HELPER and s['kept'] and len(s['apps']) == 3)
        for says in ("error: device '127.0.0.1:5555' not found", 'error: closed', 'error: device unauthorized.', 'error: device still connecting', 'error: device still authorizing', '')},
-    'the connection drops when debugging is turned off': ('key', 'en', {'apps': [ASSISTANT], 'drops': 'adb_enabled 0', 'asleep': 99, 'says': 'error: closed'}, ['n', *CABLE, 'y', 'n', 'y'], 'It was left on',
+    'the connection drops when debugging is turned off': ('key', 'en', {'apps': [ASSISTANT], 'drops': 'adb_enabled 0', 'asleep': 99, 'says': 'error: closed'}, ['n', *CABLE, 'y', 'n', 'y'], 'It was not possible to confirm that debugging is off',
         lambda s: 'Debugging is off' not in s['screen']),
     'the connection drops when debugging is turned off, and comes back': ('key', 'en', {'apps': [ASSISTANT], 'drops': 'adb_enabled 0', 'says': 'error: closed'}, ['n', *CABLE, 'y', 'n', 'y'], 'Debugging is off',
         lambda s: s['settings'].get('adb_enabled') == '0'),
@@ -105,10 +117,17 @@ CASES = {
         lambda s: 'key' not in s and 'WARNING: linker' in s['screen'] and 'TEST01' not in s['screen'] and '***' in s['screen'].split('does not understand')[1] and 'Another device' not in s['screen']),
     'undo on a TV that begins to warn': ('undo', 'es', {**OURS, 'settings': HELPER, 'drops': 'get secure enabled', 'then_warns': WARNING}, ['s', 'n', *CABLE, 's'], 'no entiende', lambda s: s['settings'] == HELPER and s['kept']),
     'change the key when the TV does not say if the assistant is there': ('key', 'fr', {'apps': [ASSISTANT], 'pm_silent': True}, ['n', *CABLE, 'o'], 'La TV a cessé de répondre', lambda s: 'key' not in s),
-    **{f'the connection is lost while an app is installed: {says}': ('setup', 'es', {'install_lost': says}, ['n', *CABLE, 's'], 'La TV dejó de responder', lambda s: s['home'] == STOCK)
-       for says in ("adb.exe: device '127.0.0.1:5555' not found", 'adb: device offline', 'Performing Streamed Install\nadb: connect error for write: closed')},
+    **{f'the connection is lost while an app is installed: {says}': ('setup', 'es', {'install_lost': says}, ['n', *CABLE, 's'], 'La TV dejó de responder', lambda s: s['home'] == STOCK and 'rechazó' not in s['screen'])
+       for says in ('', 'Performing Streamed Install', 'adb: failed to install weather.apk: ', "adb.exe: device '127.0.0.1:5555' not found", 'adb: device offline', 'Performing Streamed Install\nadb: connect error for write: closed')},
     'a refusal that speaks of closed stays a refusal': ('setup', 'en', {'install_answer': 'INSTALL_FAILED_INTERNAL_ERROR: Session: closed\n'}, ['n', *CABLE, 'y'], 'The TV refused the Weather app', lambda s: 'stopped answering' not in s['screen']),
     'undo, no': ('undo', 'pt', {}, ['n'], 'Nada foi mudado', lambda s: True),
+}
+# The same installer again, on the TV as the first time left it: (what changed on the TV, the answers, a text of the end, what must be true).
+AGAIN = {
+    'the connection is lost among the wallpapers': ({'gone': 0}, ['n', *CABLE, 'y', 'n', 'n', 'n', 'y'], 'Open UNDO', lambda s: sorted(s['theme']) == THEME),
+    'the answer of the home screen is lost, nothing is erased': ({'install_unheard': ''}, ['n', *CABLE, 's', 'n', 'n', 'n', 'n', 's'], '¿Cambiaste de idea?', lambda s: sorted(s['theme']) == THEME[1:]),
+    'the answer of the home screen is lost, the look is wanted': ({'install_unheard': ''}, ['n', *CABLE, 's', 's', 'n', 'n', 'n', 's'], 'Mudou de ideia?', lambda s: sorted(s['theme']) == THEME),
+    'android 11, Portuguese, network debugging, no key': ({}, ['n', *CABLE, 's', 'n', 'n', 'n', 's'], 'Mudou de ideia?', lambda s: sorted(s['theme']) == THEME),   # all there: nothing is sent or asked
 }
 # Installs and undoes on the same TV: it must end as it began.
 ROUND_TRIP = ['android 13, English', 'Fire OS 8', 'other accessibility helpers stay']
@@ -198,7 +217,7 @@ def play(kind, place, repo, script, language, answers):
             f.write(text)
         name = 'undo' if script == 'undo' else 'setup'
         command = ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', os.path.join(HERE, 'read_host.ps1'), '-Script', os.path.join(repo, 'tools', name + '.ps1'),
-                   '-Answers', file, '-Language', language] + (['-Download', download] if download else ['-Adb', os.path.join(place, 'adb.cmd')]) + (['-KeyOnly'] if script == 'key' else [])
+                   '-Answers', file, '-Language', language] + (['-Download', download] if download else ['-Adb', os.path.join(place, 'adb.cmd')]) + (['-KeyOnly'] if script == 'key' else []) + (['-Dead'] if json.load(open(env['FAKE_TV'], encoding='utf-8')).get('dies') else [])
         r = subprocess.run(command, capture_output=True, env=env, timeout=150)
     output = (r.stdout + r.stderr).decode('utf-8', 'replace')
     if kind == 'ps1' and 'LEFT:' not in output:
@@ -222,6 +241,10 @@ def problems(output, state, language, end, right):
         yield f'the text "{end}" is missing'
     if not right(state):
         yield 'the TV did not end as expected: ' + json.dumps({k: v for k, v in state.items() if not k.startswith('rsa') and k != 'screen'})
+    known = {} if language == 'en' else texts({'pt': 'portuguese', 'es': 'spanish', 'fr': 'french'}[language])
+    told = sum(output.count(known.get(e, e)) for e in ENDS)
+    if told != bool(state.get('reached')):
+        yield f'how debugging was left is said {told} times'
     if state['unknown']:
         yield f'commands the TV does not know: {state["unknown"]}'
     if 'NO ANSWER' in output or re.search('LEFT:[1-9]', output):
@@ -240,6 +263,13 @@ def check(kind, name):
         repo = prepare(kind, place, tv)
         output, state = play(kind, place, repo, script, language, answers)
         found = list(problems(output, state, language, end, right))
+        if name in AGAIN and not found:
+            changes, answers, end, right = AGAIN[name]
+            state['settings'].pop('adb_enabled', None)
+            with open(os.path.join(place, 'tv.json'), 'w', encoding='utf-8') as f:
+                json.dump({**state, 'on': None, **changes}, f)
+            output, state = play(kind, place, repo, script, language, answers)
+            found = [f'the second time: {f}' for f in problems(output, state, language, end, right)]
         if name in ROUND_TRIP and not found:
             state['settings'].pop('adb_enabled', None)
             with open(os.path.join(place, 'tv.json'), 'w', encoding='utf-8') as f:

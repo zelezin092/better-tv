@@ -16,10 +16,12 @@ save_before() {
 }
 
 install_apps() {
-    local a reply name
+    local a reply name last
     title 'Install the apps'
     for a in $apps; do
         name=$(app_name "$a")
+        # What is missing from last time goes before the launcher, whose installation then makes it start again and find everything.
+        if [ "$a" = launcher ] && [ -z "$is_new" ] && [ -f "$arrived" ]; then send_theme; fi
         # Without --force-queryable the remote's buttons cannot see the assistant.
         if [ "$a" = assistant ] && [ "$sdk" -ge 30 ]; then reply=$(adb -s "$tv" install -r --force-queryable "$root/apks/$a.apk")
         else reply=$(adb -s "$tv" install -r "$root/apks/$a.apk"); fi
@@ -32,22 +34,37 @@ install_apps() {
             *VERIFICATION*) stop_here "The TV's protection stopped the {0} app. If the TV shows a message, answer it; then open INSTALL again." "$name";;
             *INSUFFICIENT_STORAGE*) stop_here 'The TV is out of space. Uninstall an app you do not use and try again.';;
             *)
-                # What adb says at the end of a line when the connection is gone. A refusal by the TV itself comes as "Failure [...]".
+                # What adb says at the end of a line when the connection is gone, or nothing where the answer should be. A refusal by the TV itself comes as "Failure [...]".
+                last=$(printf '%s\n' "$reply" | sed 's/[[:space:]]*$//; /^$/d' | tail -1)
+                if ! has "$reply" 'Failure ['; then case $last in ''|Performing*Install|*.apk:) stop_lost;; esac; fi
                 if ! has "$reply" 'Failure [' && printf '%s\n' "$reply" | grep -qE "(device '[^']*' not found|device offline|: closed)\.?[[:space:]]*\$"; then stop_lost; fi
-                stop_here 'The TV refused the {0} app. Show this line to whoever helps you: {1}' "$name" "$(printf '%s\n' "$reply" | tail -1)";;
+                stop_here 'The TV refused the {0} app. Show this line to whoever helps you: {1}' "$name" "$last";;
         esac
     done
 }
 
+# config.json makes the launcher forget what the person chose in its settings; the pictures do not. So, on a launcher that is not new, it only goes if the person agrees.
 send_theme() {
-    local f name
+    local f name good i
     for f in "$root/theme/config.json" "$root"/theme/wallpapers/*; do
         name=${f#"$root/theme/"}
-        adb -s "$tv" push "$f" /data/local/tmp/theme.tmp >/dev/null
-        try_tv "content write --uri content://$LAUNCHER.theme/$name < /data/local/tmp/theme.tmp; rm -f /data/local/tmp/theme.tmp" || said=error
-        case $said in *[Ee]rror*|*Exception*|*'No such file'*) warn 'The wallpapers could not be copied. Everything else works.'; return;; esac
+        grep -qxF "$name" "$arrived" && continue
+        good=''
+        if [ "$name" = config.json ] && [ -z "$is_new" ]; then
+            yes 'The look of the home screen may not have arrived last time. Sending it now undoes what was changed in "Launcher settings". Send it?' || good=1
+        fi
+        for i in 1 2; do   # the connection may drop on the way: the file goes again, from the start
+            [ -n "$good" ] && break
+            if has "$(adb -s "$tv" push "$f" /data/local/tmp/theme.tmp)" '1 file pushed'; then
+                try_tv "content write --uri content://$LAUNCHER.theme/$name < /data/local/tmp/theme.tmp; rm -f /data/local/tmp/theme.tmp" || break
+                case $said in *[Ee]rror*|*Exception*|*'No such file'*) ;; *) good=1;; esac
+            else try_tv true || break; fi
+        done
+        if [ -z "$good" ]; then warn 'The wallpapers could not be copied. Everything else works.'; say '  Open INSTALL again later: it sends what is missing.'; return; fi
+        printf '%s\n' "$name" >> "$arrived"
     done
-    on_tv "am force-stop $LAUNCHER"
+    rm -f "$arrived"
+    if [ -n "$is_new" ]; then on_tv "am force-stop $LAUNCHER"; fi   # later it would turn its accessibility off
     ok 'Wallpapers.'
 }
 
@@ -213,6 +230,7 @@ if [ "$sdk" -ge 28 ]; then apps="$apps assistant"
 else warn 'This Android is older than 9. The home screen and the weather will be installed; the assistant does not work on it.'; fi
 save_before
 is_new=''; installed $LAUNCHER; [ $there = no ] && is_new=1   # in doubt, not new: the theme would erase the person's settings
+[ -n "$is_new" ] && : > "$arrived"
 install_apps
 title 'Turn everything on'
 if [ -n "$fire" ]; then enable_fire_home; else enable_home; enable_buttons; fi
