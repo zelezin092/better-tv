@@ -86,6 +86,47 @@ public class GiveUpTest {
         assertEquals("Certo, aviso em 10 minutos.", gemini(MODEL, n -> n == 1 ? use(Notes.TOOL) : reply("{\"text\":\"\"}")).ask("agora", "guarda isso"));
     }
 
+    private static String keep(String text) { return "{\"functionCall\":{\"name\":\"" + Notes.TOOL + "\",\"args\":{\"acao\":\"anotar\",\"texto\":\"" + text + "\"}}}"; }
+
+    /** The tools as they really answer: notes kept in a list, and a timer. */
+    private Gemini noting(Script script) throws Exception {
+        List<String> notes = new ArrayList<>();
+        gemini(MODEL, script);
+        return new Gemini("chave", "http://127.0.0.1:" + server.getLocalPort(), "", MODEL, (name, in) ->
+                name.equals(Notes.TOOL) ? Notes.apply(notes, String.valueOf(in.get("acao")), String.valueOf(in.get("texto"))) : "Certo, aviso em 10 minutos.");
+    }
+
+    @Test(timeout = 60_000) public void theAisNotesSayOnceThatTheTvWillNotWarn() throws Exception {
+        String warning = " A TV não vai avisar: isso só fica escrito na tela inicial.", timer = "{\"functionCall\":{\"name\":\"" + Countdown.TOOL + "\",\"args\":{}}}";
+        String[][] kept = {
+                {keep("comprar pão"), "Anotado: comprar pão."},
+                {keep("comprar pão") + "," + keep("pagar a luz"), "Anotado: comprar pão. Anotado: pagar a luz."},
+                {keep("comprar pão") + "," + keep("comprar pão"), "Anotado: comprar pão. Esse bilhete já está anotado."},
+                {keep("comprar pão") + "," + timer, "Anotado: comprar pão. Certo, aviso em 10 minutos."},
+                {timer + "," + keep("comprar pão"), "Certo, aviso em 10 minutos. Anotado: comprar pão."}};
+        // The next trip fails, says nothing, or is cut short.
+        for (String next : new String[] {"503 {}", reply("{\"text\":\"\"}"), "200 {\"candidates\":[]}"}) for (String[] k : kept) {
+            Gemini.forgetRests();
+            asked.set(0);
+            assertEquals(k[1] + warning, noting(n -> n == 1 ? reply(k[0]) : next).ask("agora", "guarda isso"));
+            server.close();
+        }
+        // One in each trip, until there are no more trips.
+        Gemini.forgetRests();
+        asked.set(0);
+        String said = noting(n -> reply(keep("bilhete " + n))).ask("agora", "guarda isso");
+        assertTrue(said, said.startsWith("Anotado: bilhete 1. Anotado: bilhete 2.") && said.endsWith("." + warning));
+        assertEquals(said, said.indexOf(warning), said.lastIndexOf(warning));
+        server.close();
+        // Only a timer, or a note that was not kept.
+        for (String none : new String[] {timer, keep("x".concat("y".repeat(100)))}) {
+            Gemini.forgetRests();
+            asked.set(0);
+            assertFalse(noting(n -> n == 1 ? reply(none) : "503 {}").ask("agora", "guarda isso").contains(warning));
+            server.close();
+        }
+    }
+
     @Test(timeout = 20_000) public void theModelsOwnWordsStillWin() throws Exception {
         assertEquals("Feito!", gemini(MODEL, n -> n == 1 ? use(Countdown.TOOL) : reply("{\"text\":\"Feito!\"}")).ask("agora", "timer"));
     }

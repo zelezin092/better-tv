@@ -14,10 +14,13 @@ import android.net.Uri;
  * should ask again.
  */
 public final class HomeProvider extends ContentProvider {
-    private static final String[] COLUMNS = {"top_line", "word", "start_ms", "end_ms", "colour", "calendar",
-            "turn_seconds", "headline", "detail", "kind", "code", "is_day", "sunrise", "sunset"};
-    /** Where the launcher's screensaver scenes find the sky: the last four columns, the same in every row. */
-    private static final int SKY = COLUMNS.length - 4;
+    static final String[] COLUMNS = {"top_line", "word", "start_ms", "end_ms", "colour", "calendar",
+            "turn_seconds", "headline", "detail", "kind", "code", "is_day", "sunrise", "sunset", "read_ms"};
+    /**
+     * Where the launcher's screensaver scenes find the sky, four columns that are the same in every row, and after them
+     * when the weather was read, for the assistant. Others know the first columns by their place: a new one goes to the end.
+     */
+    private static final int SKY = 10, READ = 14;
     private static final String TURNS = "content://br.tv.clima.painel/turns";
     private static final long MINUTE = 60_000L;
     private static final long STALE_LIMIT = 3 * 60 * MINUTE;
@@ -68,13 +71,17 @@ public final class HomeProvider extends ContentProvider {
     /** The city or the weather changed in the app: a launcher on screen asks again, one off screen asks when it is back. */
     static void changed(Context ctx) { ctx.getContentResolver().notifyChange(Uri.parse(TURNS), null); }
 
-    /** A row with the sky at its end: the WMO code, 1 by day, and the hours of the sun as "05:03", empty when unknown. */
-    static Object[] withSky(Object[] row, int code, boolean day, String sunrise, String sunset) {
+    /** A row that only says why there is no weather: the sky and the time of the reading stay null. */
+    static Object[] notice(Object... row) { return java.util.Arrays.copyOf(row, COLUMNS.length); }
+
+    /** A row with the sky after it: the WMO code, 1 by day, and the hours of the sun as "05:03", empty when unknown; then when it was read. */
+    static Object[] withSky(Object[] row, int code, boolean day, String sunrise, String sunset, long read) {
         Object[] out = java.util.Arrays.copyOf(row, COLUMNS.length);
         out[SKY] = code;
         out[SKY + 1] = day ? 1 : 0;
         out[SKY + 2] = hour(sunrise);
         out[SKY + 3] = hour(sunset);
+        out[READ] = read;
         return out;
     }
 
@@ -82,7 +89,7 @@ public final class HomeProvider extends ContentProvider {
     static String hour(String iso) { return iso == null || iso.length() < 16 ? "" : iso.substring(11, 16); }
 
     private void add(MatrixCursor out, Object... row) {
-        out.addRow(withSky(row, report.code, report.day, report.sunrise, report.sunset));
+        out.addRow(withSky(row, report.code, report.day, report.sunrise, report.sunset, fetchedAt));
     }
 
     @Override
@@ -97,8 +104,8 @@ public final class HomeProvider extends ContentProvider {
         if (!placed(place)) {
             long ms = System.currentTimeMillis();
             MatrixCursor none = new MatrixCursor(COLUMNS);
-            none.addRow(java.util.Arrays.copyOf(new Object[] {ctx.getString(R.string.app_name), "", ms - 1000, ms + MINUTE, 0xFF90A4AE, "", 20,
-                    ctx.getString(R.string.pick_first), "", "agora"}, COLUMNS.length));
+            none.addRow(notice(ctx.getString(R.string.app_name), "", ms - 1000, ms + MINUTE, 0xFF90A4AE, "", 20,
+                    ctx.getString(R.string.pick_first), "", "agora"));
             return none;
         }
         double lat = Double.longBitsToDouble(place.getLong("lat", 0));
@@ -130,9 +137,8 @@ public final class HomeProvider extends ContentProvider {
         MatrixCursor out = new MatrixCursor(COLUMNS);
         long start = now - 1000;
         if (report == null) {
-            // Without the sky: those columns stay null.
-            out.addRow(java.util.Arrays.copyOf(new Object[] {name, "", start, now + MINUTE, 0xFF90A4AE, "", 20,
-                    ctx.getString(R.string.home_offline), "", "agora"}, COLUMNS.length));
+            out.addRow(notice(name, "", start, now + MINUTE, 0xFF90A4AE, "", 20,
+                    ctx.getString(R.string.home_offline), "", "agora"));
             return out;
         }
         // Asked again at midnight, and without internet then, only the days still to come are named.

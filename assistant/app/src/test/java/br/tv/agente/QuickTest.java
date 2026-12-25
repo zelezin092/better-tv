@@ -195,6 +195,56 @@ public class QuickTest {
         assertEquals("Yarın yağmur ihtimali: %80.", Quick.weather(Quick.RAIN_NEXT, List.of(wet(NEW, "Yarın %80"))));
     }
 
+    private static Quick.Row read(long start, long end, long read) { return new Quick.Row("agora", "Recife · agora", "28°", "Máx 30°", start, end, read); }
+
+    /** With the time of the reading, "just before midnight" is no longer a guess. */
+    @Test public void theTimeOfTheReadingTellsWhetherItIsOld() {
+        long min = 60_000, midnight = NOW / min * min + 120_000;
+        assertFalse("read 10 minutes ago", read(NOW, midnight, NOW - 10 * min).old());
+        assertEquals("Recife, agora: 28°. Máx 30°.", Quick.weather(Quick.WEATHER, List.of(read(NOW, midnight, NOW - 10 * min))));
+        assertTrue("read two hours ago", read(NOW, midnight, NOW - 120 * min).old());
+        assertTrue("just over half an hour", read(NOW, midnight, NOW - 30 * min).old());
+        assertTrue("offline", read(NOW, NOW + 301_000, NOW - 40 * min).old());
+        // Read at 23:50 and asked at 00:05 without internet: 15 minutes old, with the high and low of yesterday.
+        assertTrue("yesterday's", read(NOW, NOW + 301_000, NOW - 15 * min).old());
+        // A new one with five minutes to go is not the old one that asks again in five minutes.
+        assertFalse("25 minutes old", read(NOW, NOW + 300_950, NOW + 300_950 - 30 * min).old());
+        // Not told, or a clock that was put back: the rule from before.
+        for (long unknown : new long[] {0, NOW + 60 * min}) {
+            assertTrue(read(NOW, midnight, unknown).old());
+            assertTrue(read(NOW, NOW + 301_000, unknown).old());
+            assertFalse(read(NOW, NOW + 20 * min, unknown).old());
+        }
+    }
+
+    /** Only what {@link Quick#rows} uses of a cursor, with one row. */
+    private static android.database.Cursor cursor(List<String> columns, Object... row) {
+        int[] at = {-1};
+        return (android.database.Cursor) java.lang.reflect.Proxy.newProxyInstance(QuickTest.class.getClassLoader(), new Class<?>[] {android.database.Cursor.class}, (self, method, a) -> {
+            switch (method.getName()) {
+                case "moveToNext": return ++at[0] < 1;
+                case "getColumnIndex": return columns.indexOf(a[0]);
+                case "getColumnIndexOrThrow":
+                    if (!columns.contains(a[0])) throw new IllegalArgumentException("" + a[0]);
+                    return columns.indexOf(a[0]);
+                case "isNull": return row[(int) a[0]] == null;
+                case "getString": return (String) row[(int) a[0]];
+                case "getLong": return row[(int) a[0]] == null ? 0L : (long) row[(int) a[0]];
+                default: throw new UnsupportedOperationException(method.getName());
+            }
+        });
+    }
+
+    @Test public void theWeatherAppFromBeforeStillWorks() {
+        List<String> before = List.of("kind", "top_line", "headline", "detail", "start_ms", "end_ms"), with = List.of("kind", "top_line", "headline", "detail", "start_ms", "end_ms", "read_ms");
+        Quick.Row old = Quick.rows(cursor(before, "agora", "Recife", "28°", "x", NOW, NOW + NEW)).get(0);
+        assertEquals(0, old.read);
+        assertEquals(NOW + NEW, old.end);
+        assertFalse(old.old());
+        assertEquals(NOW - 5, Quick.rows(cursor(with, "agora", "Recife", "28°", "x", NOW, NOW + NEW, NOW - 5)).get(0).read);
+        assertEquals("a notice", 0, Quick.rows(cursor(with, "agora", "Recife", "Offline", "", NOW, NOW + NEW, null)).get(0).read);
+    }
+
     /** Offline the weather app gives its last reading, and after three hours only says that there is none. */
     @Test public void anOldReadingIsNeverSaidAsTheWeatherNow() {
         String old = "Última leitura, de até 3 horas atrás. ";

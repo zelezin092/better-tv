@@ -613,13 +613,63 @@ public class LanguagesTest {
             assertNotNull(a[1], c);
             String text = c.input.get("texto"), noted = Notes.apply(new java.util.ArrayList<>(), Notes.ADD, text), warning = L.t("A TV não vai avisar: isso só fica escrito na tela inicial.");
             assertEquals(a[1], noted + " " + warning, Notes.answer(noted, a[1], text, null));
-            assertEquals(a[1], noted + " " + warning, Notes.alone(noted, text));
-            assertEquals("something else", Notes.alone("something else", text));
+            assertEquals(a[1], noted + " " + warning, Notes.alone(noted, Notes.kept(noted, text)));
+            assertEquals("something else", Notes.alone("something else", Notes.kept("something else", text)));
+        }
+    }
+
+    @Test public void aReminderThatIsWrittenDownSaysItToo() {
+        Set<String> all = new HashSet<>();
+        for (String[] a : new String[][] {
+                {"en", "note a reminder to buy milk"},
+                {"en", "write down a reminder to buy milk"},
+                {"es", "anota un recordatorio comprar pan"},
+                {"fr", "note un rappel acheter du lait"},
+                {"de", "notiere eine Erinnerung Milch kaufen"},
+                {"it", "annota un promemoria comprare il latte"},
+                {"ru", "запиши напоминание купить молоко"},
+                {"tr", "not al hatırlatıcı süt al"},
+                {"ar", "اكتب ملاحظة تذكير بشراء الحليب"},
+                {"zh", "记下提醒买牛奶"},
+                {"ja", "牛乳を買うリマインダーをメモして"},
+                {"ko", "우유 사기 알림 메모해 줘"},
+                {"pt", "anota para eu me lembrar de comprar pão"},
+                {"pt", "anota não me deixa esquecer de comprar pão"},
+                {"pt", "anota outro lembrete comprar pão"},
+                {"pt", "anota e me lembra de comprar pão"},
+                {"pt", "anota me avisa de comprar pão"}}) {
+            use(a[0]);
+            all.add(a[0]);
+            Shortcuts.Command c = Shortcuts.of(a[1], APPS, List.of(), true);
+            assertNotNull(a[1], c);
+            assertEquals(a[1], Notes.ADD, c.input.get("acao"));
+            String noted = Notes.apply(new java.util.ArrayList<>(), Notes.ADD, c.input.get("texto"));
+            assertEquals(a[1], noted + " " + L.t("A TV não vai avisar: isso só fica escrito na tela inicial."), Notes.answer(noted, a[1], c.input.get("texto"), null));
+        }
+        assertEquals("every language", L.ALL.length, all.size());
+    }
+
+    /** "Reminder" alone makes nothing private: a question about it is searched as any other. */
+    @Test public void aQuestionAboutRemindersIsStillSearched() {
+        for (String[] a : new String[][] {
+                {"en", "what is the best reminder app price today"},
+                {"es", "cuál es el precio de la app recordatorio hoy"},
+                {"fr", "quel est le prix du rappel de vaccin aujourd'hui"},
+                {"de", "was kostet die Erinnerung App heute"},
+                {"it", "qual è il prezzo della app promemoria oggi"},
+                {"ru", "сколько стоит приложение напоминания сегодня"},
+                {"ar", "كم سعر تطبيق تذكير اليوم"},
+                {"zh", "今天提醒应用的价格是多少"},
+                {"ja", "今日のリマインダーアプリの価格は"},
+                {"ko", "오늘 알림 앱 가격이 얼마야"}}) {
+            use(a[0]);
+            assertFalse(a[1], Notes.own(a[1]));
+            assertTrue(a[1], Search.fresh(a[1]));
         }
     }
 
     @Test public void whatIsOnlyWrittenDownSaysNothingOfWarning() throws Exception {
-        for (String[] a : new String[][] {{"pt", "anota comprar pão"}, {"pt", "anota que o Zé me lembra de tudo"}, {"en", "write down buy milk"}, {"es", "anota comprar leche"}, {"fr", "note acheter du lait"},
+        for (String[] a : new String[][] {{"pt", "anota comprar pão"}, {"pt", "anota que o Zé me lembra de tudo"}, {"pt", "anota que a Ana me avisa de tudo"}, {"pt", "anota não esquecer a chave"}, {"en", "write down buy milk"}, {"es", "anota comprar leche"}, {"fr", "note acheter du lait"},
                 {"de", "notiere Milch kaufen"}, {"it", "annota comprare il latte"}, {"ru", "запиши купить молоко"}, {"tr", "not al süt al"}, {"ar", "اكتب ملاحظة شراء الحليب"}, {"zh", "记下买牛奶"}, {"ja", "牛乳を買うとメモして"}, {"ko", "우유 사기 메모해 줘"}}) {
             use(a[0]);
             Shortcuts.Command c = Shortcuts.of(a[1], APPS, List.of(), true);

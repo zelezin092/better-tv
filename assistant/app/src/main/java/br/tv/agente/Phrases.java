@@ -13,7 +13,8 @@ import java.util.regex.Pattern;
  * whole sentences for it: "youtube|search * on youtube". * is any text and # a number. What is not there goes to Gemini.
  * The lines of PIECES are not jobs: most are pieces to look for in a sentence, where a space at the start or the end counts;
  * "sum" is what can be around a sum, and the four after it the words between its numbers, all for {@link Quick};
- * "remind" is other ways of asking for a note, taken only when nothing of "doubt", a time or a question, is in the sentence.
+ * "remind" is other ways of asking for a note, taken only when nothing of "doubt", a time or a question, is in the sentence;
+ * "reminder" is that noun, only for {@link #reminded}: in "mine" it would keep "the best reminder app" from being searched.
  */
 final class Phrases {
     private static final class Form {
@@ -38,7 +39,7 @@ final class Phrases {
         }
     }
 
-    static final List<String> PIECES = List.of("fresh", "known", "later", "mine", "sum", "plus", "minus", "times", "over", "remind", "doubt");
+    static final List<String> PIECES = List.of("fresh", "known", "later", "mine", "sum", "plus", "minus", "times", "over", "remind", "doubt", "reminder");
     /** A digit of any script: most likely an hour or a day, which is for the AI. */
     static final Pattern DIGIT = Pattern.compile("\\p{N}");
     /** "Recuérdeme Javier Bardem": a name with the ending of a verb. */
@@ -150,8 +151,8 @@ final class Phrases {
         return null;
     }
 
-    /** The sentence kept as a note says "remind me" somewhere, and not only "write down": one warning too many does no harm. */
-    static boolean reminded(String question) { return mine(question) || noted(question) == null && reminder(question) != null; }
+    /** The sentence kept as a note says "remind me" somewhere, and not only "write down", or writes down "a reminder": one warning too many does no harm. */
+    static boolean reminded(String question) { return mine(question) || (noted(question) != null ? has("reminder", question) : reminder(question) != null); }
 
     static boolean yes(String question) {
         String s = plain(question);

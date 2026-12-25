@@ -198,39 +198,53 @@ final class Quick {
 
     static String dice(Random random) { return String.valueOf(1 + random.nextInt(6)); }
 
+    private static final long GOOD = 30 * 60_000L;
+
     /** One line of the weather app, which its HomeProvider writes for the home screen. */
     static final class Row {
         final String kind, top, headline, detail;
-        final long start, end;
+        /** read is when the weather was read, 0 when it is not told: by a weather app from before it had read_ms, or in a notice. */
+        final long start, end, read;
 
-        Row(String kind, String top, String headline, String detail, long start, long end) {
+        Row(String kind, String top, String headline, String detail, long start, long end) { this(kind, top, headline, detail, start, end, 0); }
+
+        Row(String kind, String top, String headline, String detail, long start, long end, long read) {
             this.kind = kind;
             this.top = top;
             this.headline = headline;
             this.detail = detail;
             this.start = start;
             this.end = end;
+            this.read = read;
         }
 
         /**
-         * The app does not say how old its reading is, only when to ask again. Up to 30 minutes, it is that long after the
-         * reading. When it could not get a new one it gives the old one, for up to three hours, and asks again in exactly
-         * five minutes, or at midnight if that comes first; just before midnight the two cannot be told apart.
+         * A reading is good for 30 minutes, and then it is asked again half an hour after it, or at midnight if that comes
+         * first. When the app could not get a new one it gives the old one, for up to three hours, and asks again in exactly
+         * five minutes, or at midnight. Just before midnight only the time of the reading, which older weather apps do not
+         * tell, says which of the two it is. Just after it, a reading of yesterday is old whatever its age.
          */
         boolean old() {
-            long left = end - start;
+            long left = end - start, age = start + 1000 - read;
+            if (read > 0 && age >= 0) return age >= GOOD || left > 300_900 && left <= 301_000 && end != read + GOOD;
             return left > 300_900 && left <= 301_000 || left <= 300_900 && end % 60_000 == 0;
         }
     }
 
     private static List<Row> rows(Context c, String items) {
-        List<Row> out = new ArrayList<>();
         try (Cursor q = c.getContentResolver().query(Uri.parse("content://br.tv.clima.painel/turns?itens=" + items), null, null, null, null)) {
             if (q == null) throw new IllegalStateException("o app Clima não respondeu");
-            while (q.moveToNext()) {
-                out.add(new Row(text(q, "kind"), text(q, "top_line"), text(q, "headline"), text(q, "detail"),
-                        q.getLong(q.getColumnIndexOrThrow("start_ms")), q.getLong(q.getColumnIndexOrThrow("end_ms"))));
-            }
+            return rows(q);
+        }
+    }
+
+    static List<Row> rows(Cursor q) {
+        List<Row> out = new ArrayList<>();
+        int read = q.getColumnIndex("read_ms");
+        while (q.moveToNext()) {
+            out.add(new Row(text(q, "kind"), text(q, "top_line"), text(q, "headline"), text(q, "detail"),
+                    q.getLong(q.getColumnIndexOrThrow("start_ms")), q.getLong(q.getColumnIndexOrThrow("end_ms")),
+                    read < 0 || q.isNull(read) ? 0 : q.getLong(read)));
         }
         return out;
     }

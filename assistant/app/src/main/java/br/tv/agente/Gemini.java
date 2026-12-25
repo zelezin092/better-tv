@@ -233,20 +233,21 @@ final class Gemini {
         contents.add(asked);
         // What a timer or a note answered: already a sentence, and it must be told even when the next trip fails.
         String done = null;
+        boolean noted = false;
         for (int call = 0; call < MAX_CALLS; call++) {
             // Only the first request is a race: after it one model holds the turn, with its signatures and actions.
             JSONObject reply;
             try {
                 reply = call == 0 ? race(order, contents) : send(answered, contents);
             } catch (IOException | JSONException e) {
-                if (done != null) return done;
+                if (done != null) return Notes.alone(done, noted);
                 throw e;
             }
             JSONArray candidates = reply.optJSONArray("candidates");
             JSONObject candidate = candidates == null ? null : candidates.optJSONObject(0);
             JSONObject content = candidate == null ? null : candidate.optJSONObject("content");
             JSONArray parts = content == null ? null : content.optJSONArray("parts");
-            if (parts == null || !"STOP".equals(candidate.optString("finishReason"))) return done;
+            if (parts == null || !"STOP".equals(candidate.optString("finishReason"))) return Notes.alone(done, noted);
             StringBuilder text = new StringBuilder();
             JSONArray results = new JSONArray();
             boolean finished = true;
@@ -258,19 +259,19 @@ final class Gemini {
                     goOn();
                     JSONObject result = run(use);
                     String name = use.getString("name"), told = result.getJSONObject("response").optString("output");
-                    if (name.equals(Notes.TOOL)) told = Notes.alone(told, use.optJSONObject("args") == null ? "" : use.getJSONObject("args").optString("texto"));
+                    if (name.equals(Notes.TOOL)) noted |= Notes.kept(told, use.optJSONObject("args") == null ? "" : use.getJSONObject("args").optString("texto"));
                     if ((name.equals(Countdown.TOOL) || name.equals(Notes.TOOL)) && !told.isEmpty()) done = done == null ? told : done + " " + told;
                     finished &= !Skills.READS.contains(use.getString("name")) && result.getJSONObject("response").has("output");
                     results.put(new JSONObject().put("functionResponse", result));
                 }
             }
-            if (results.length() == 0) return text.toString().trim().isEmpty() ? done : text.toString().trim();
+            if (results.length() == 0) return text.toString().trim().isEmpty() ? Notes.alone(done, noted) : text.toString().trim();
             // An action that worked needs no second trip to be confirmed.
             if (finished) return text.toString().trim().isEmpty() ? L.t("Pronto.") : text.toString().trim();
             contents.add(content);
             contents.add(new JSONObject().put("role", "user").put("parts", results));
         }
-        return done;
+        return Notes.alone(done, noted);
     }
 
     private static final class Outcome {

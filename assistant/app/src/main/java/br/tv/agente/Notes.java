@@ -114,7 +114,7 @@ final class Notes {
         Matcher m = WRITE.matcher(question.trim());
         // "Anota um lembrete: comprar pão" asks for one as well, but not "anota que o Zé me lembra de tudo".
         return m.matches() ? Shortcuts.plain(question.trim().substring(0, m.start(1))).contains("lembrete")
-                || Shortcuts.plain(m.group(1)).matches("(?:(?:um|o|para|pra) )*(?:lembrete|me (?:lembra|lembre|lembrar)|(?:lembra|lembre|lembrar) me)(?: .*)?") : PLAINLY.matcher(question.trim()).matches() || REMIND.matcher(question.trim()).matches();
+                || Shortcuts.plain(m.group(1)).matches("(?:(?:um|o|outro|mais|novo|para|pra|eu|e) )*(?:lembretes?|me (?:lembra|lembre|lembrar|avisa|avise|avisar)|(?:lembra|lembre|lembrar|avisa|avise|avisar) me|nao (?:me deix(?:a|e|ar|em)|deix(?:a|e) eu) esquecer)(?: .*)?") : PLAINLY.matcher(question.trim()).matches() || REMIND.matcher(question.trim()).matches();
     }
 
     /**
@@ -126,14 +126,14 @@ final class Notes {
                 + (noKey != null && timed(question) != null ? " " + noKey : "");
     }
 
-    private static boolean kept(String said, String text) {
+    static boolean kept(String said, String text) {
         return said.equals(L.t("Anotado: %1$s.", text.replaceAll("\\s+", " ").trim())) || said.equals(L.t("Esse bilhete já está anotado."));
     }
 
     private static String noWarning() { return L.t("A TV não vai avisar: isso só fica escrito na tela inicial."); }
 
-    /** A note the AI kept, told without the AI because it did not come back: nobody knows if a reminder was asked for, so it is said. */
-    static String alone(String said, String text) { return kept(said, text) ? said + " " + noWarning() : said; }
+    /** What the tools did, told without the AI because it did not come back. With a note in it, nobody knows if a reminder was asked for, so it is said, once. */
+    static String alone(String done, boolean noted) { return done != null && noted ? done + " " + noWarning() : done; }
 
     /** What the person asks to keep or to be reminded of is theirs: it is never looked up on the internet. */
     static boolean own(String question) {
