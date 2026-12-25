@@ -446,7 +446,7 @@ apps no cambian.
 | Carpeta | Qué es |
 |---|---|
 | [`launcher/`](launcher/) | La pantalla de inicio, versión 4.9.0, modificada a partir de [Clean Your TV](https://github.com/Gathin23/cleanyourtv) |
-| [`assistant/`](assistant/) | El asistente, versión 4.9.0 |
+| [`assistant/`](assistant/) | El asistente, versión 4.9.1 |
 | [`weather/`](weather/) | Tiempo y marea, versión 1.7.0, modificada a partir del complemento Weather de Clean Your TV |
 | [`apks/`](apks/) | Las tres apps ya compiladas, que usa el instalador |
 | [`tools/`](tools/) | Lo que ejecutan los archivos `INSTALL`, `CHANGE-KEY` y `UNDO` |

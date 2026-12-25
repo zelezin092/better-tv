@@ -286,7 +286,6 @@ public class LookTest {
         }
     }
 
-    /** The AI can do the same and no more, with the launcher's own words for the scenes. */
     /** What the recogniser heard as well, best first: only a known scene takes the place of one that is not known. */
     @Test public void aSceneThatWasMisheard() {
         assertEquals("proteção de tela Tokyo", meant("proteção de tela toque", "proteção de tela Tokyo", "proteção de tela Paris"));
@@ -310,6 +309,7 @@ public class LookTest {
         return Look.meant(Shortcuts.of(first, APPS), all);
     }
 
+    /** The AI can do the same and no more, with the launcher's own words for the scenes. */
     @Test public void theToolOfTheAi() throws Exception {
         List<String> scenes = new ArrayList<>();
         String list = read(LAUNCHER + "java/com/gathin/tvhome/Saver.java");

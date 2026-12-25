@@ -1,5 +1,11 @@
 # Changes
 
+## 1.4.1 (December 2026: home screen 4.9.0, assistant 4.9.1, weather 1.7.0)
+
+**Fixed**
+- Assistant: a screensaver whose name was misheard, such as "Tokyo", could become the surprise. The other words that may have been heard are now tried too, and a name that matches no scene is said to be unknown.
+- Assistant: the white ball that Android shows with the microphone button now has a drawing. Not yet seen with the real button.
+
 ## 1.4.0 (December 2026: home screen 4.9.0, assistant 4.9.0, weather 1.7.0)
 
 **New**
