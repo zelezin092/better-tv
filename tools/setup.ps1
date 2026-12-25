@@ -13,6 +13,8 @@ function Install-Apps {
     Title 'Install the apps'
     $names = @{ weather = 'Weather'; launcher = 'Home screen'; assistant = 'Voice assistant' }
     foreach ($a in $script:apps) {
+        # What is missing from last time goes before the launcher, whose installation then makes it start again and find everything.
+        if ($a -eq 'launcher' -and -not $script:isNew -and (Test-Path -LiteralPath (Theme-File))) { Send-Theme }
         $extra = @(if ($a -eq 'assistant' -and $script:sdk -ge 30) { '--force-queryable' })   # without it the remote's buttons cannot see the app; the outer @() keeps it from being split into letters
         $r = Adb -s $script:tv install -r @extra (Join-Path $root "apks\$a.apk")
         if ($r -match 'Success') {
@@ -24,21 +26,33 @@ function Install-Apps {
         if ($r -match 'UPDATE_INCOMPATIBLE') { Stop-Here 'The TV already has another version of the {0} app, made by someone else. Run UNDO, then INSTALL.' (T $names[$a]) }
         if ($r -match 'VERIFICATION') { Stop-Here 'The TV''s protection stopped the {0} app. If the TV shows a message, answer it; then open INSTALL again.' (T $names[$a]) }
         if ($r -match 'INSUFFICIENT_STORAGE') { Stop-Here 'The TV is out of space. Uninstall an app you do not use and try again.' }
-        # What adb says at the end of a line when the connection is gone. A refusal by the TV itself comes as "Failure [...]".
-        if ($r -notmatch 'Failure \[' -and $r -match "(?m)(device '[^']*' not found|device offline|: closed)\.?\s*$") { Stop-Lost }
-        Stop-Here 'The TV refused the {0} app. Show this line to whoever helps you: {1}' (T $names[$a]) ($r -split "`n")[-1]
+        # What adb says at the end of a line when the connection is gone, or nothing where the answer should be. A refusal by the TV itself comes as "Failure [...]".
+        $last = ($r.Trim() -split "`n")[-1].Trim()
+        if ($r -notmatch 'Failure \[' -and ($r -match "(?m)(device '[^']*' not found|device offline|: closed)\.?\s*$" -or $last -match '^$|^Performing .*Install$|\.apk:$')) { Stop-Lost }
+        Stop-Here 'The TV refused the {0} app. Show this line to whoever helps you: {1}' (T $names[$a]) $last
     }
 }
 
+# config.json makes the launcher forget what the person chose in its settings; the pictures do not. So, on a launcher that is not new, it only goes if the person agrees.
 function Send-Theme {
     $uri = "content://$LAUNCHER.theme"
+    $arrived = @(Get-Content -LiteralPath (Theme-File))
     $files = @('config.json') + (Get-ChildItem -LiteralPath (Join-Path $root 'theme\wallpapers') -File | ForEach-Object { "wallpapers/$($_.Name)" })
     foreach ($f in $files) {
-        Adb -s $script:tv push (Join-Path $root "theme\$f") /data/local/tmp/theme.tmp | Out-Null
-        $r = Try-Tv "content write --uri $uri/$f < /data/local/tmp/theme.tmp; rm -f /data/local/tmp/theme.tmp"
-        if ($null -eq $r -or $r -match 'Error|Exception|No such file') { Warn 'The wallpapers could not be copied. Everything else works.'; return }
+        if ($arrived -contains $f) { continue }
+        $good = $f -eq 'config.json' -and -not $script:isNew -and -not (Yes 'The look of the home screen may not have arrived last time. Sending it now undoes what was changed in "Launcher settings". Send it?')
+        for ($i = 0; $i -lt 2 -and -not $good; $i++) {   # the connection may drop on the way: the file goes again, from the start
+            if ((Adb -s $script:tv push (Join-Path $root "theme\$f") /data/local/tmp/theme.tmp) -match '1 file pushed') {
+                $r = Try-Tv "content write --uri $uri/$f < /data/local/tmp/theme.tmp; rm -f /data/local/tmp/theme.tmp"
+                $good = $null -ne $r -and $r -notmatch 'Error|Exception|No such file'
+            } else { $r = Try-Tv 'true' }
+            if ($null -eq $r) { break }
+        }
+        if (-not $good) { Warn 'The wallpapers could not be copied. Everything else works.'; Say '  Open INSTALL again later: it sends what is missing.'; return }
+        Add-Content -LiteralPath (Theme-File) $f
     }
-    Tv "am force-stop $LAUNCHER" | Out-Null
+    Remove-Item -LiteralPath (Theme-File)
+    if ($script:isNew) { Tv "am force-stop $LAUNCHER" | Out-Null }   # later it would turn its accessibility off
     Ok 'Wallpapers.'
 }
 
@@ -176,6 +190,7 @@ Run-Steps {
     else { Warn 'This Android is older than 9. The home screen and the weather will be installed; the assistant does not work on it.' }
     Save-Before
     $script:isNew = (Installed $LAUNCHER) -eq 'no'   # in doubt, not new: the theme would erase the person's settings
+    if ($script:isNew) { [IO.File]::WriteAllText((Theme-File), '') }
     Install-Apps
     Title 'Turn everything on'
     if ($script:fire) { Enable-FireHome } else { Enable-Home; Enable-Buttons }

@@ -178,6 +178,12 @@ Turn debugging off now? (recommended)
 It was left on. To turn it off: Developer options, on the TV.
 Se quedó activada. Para desactivarla: Opciones para desarrolladores, en la TV.
 
+It was not possible to confirm that debugging is off. Look on the TV, in Developer options.
+No se pudo confirmar que la depuración esté desactivada. Míralo en la TV, en Opciones para desarrolladores.
+
+Debugging may still be on. To turn it off: Developer options, on the TV.
+Puede que la depuración siga activada. Para desactivarla: Opciones para desarrolladores, en la TV.
+
 The TV still answers. Turn debugging off on the TV, in Developer options, and restart it.
 La TV todavía responde. Desactiva la depuración en la TV, en Opciones para desarrolladores, y reiníciala.
 
@@ -219,6 +225,12 @@ La TV rechazó la app {0}. Enseña esta línea a quien te ayude: {1}
 
 The wallpapers could not be copied. Everything else works.
 No se pudieron copiar los fondos de pantalla. Todo lo demás funciona.
+
+Open INSTALL again later: it sends what is missing.
+Abre INSTALL de nuevo más tarde: envía lo que falta.
+
+The look of the home screen may not have arrived last time. Sending it now undoes what was changed in "Launcher settings". Send it?
+Puede que el aspecto de la pantalla de inicio no llegara la última vez. Enviarlo ahora deshace lo que se cambió en "Ajustes del lanzador". ¿Enviarlo?
 
 Wallpapers.
 Fondos de pantalla.

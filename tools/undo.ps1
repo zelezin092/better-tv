@@ -42,6 +42,6 @@ Run-Steps {
     }
     Tv 'input keyevent HOME' | Out-Null
     Ok 'The TV is back to its previous screen.'
-    if ($all) { Remove-Item -ErrorAction SilentlyContinue -LiteralPath (Before-File) }
+    if ($all) { Remove-Item -ErrorAction SilentlyContinue -LiteralPath (Before-File), (Theme-File) }
     Close-Port
 }

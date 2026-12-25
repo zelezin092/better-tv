@@ -53,7 +53,7 @@ def one(c):
     if m := re.match(r'pm path (\S+)( \|\| \(pm path android > /dev/null && echo none\))?$', c):
         return 'package:/data/app/x.apk' if m[1] in s['apps'] and not s.get('pm_silent') else 'none' if m[2] and not s.get('pm_silent') else ''
     if m := re.match(r'content write --uri content://com\.gathin\.tvhome\.theme/(\S+) < /data/local/tmp/theme\.tmp$', c):
-        if s.get('push_fails'):
+        if s.get('push_fails') or not s.get('pushed'):
             return "/system/bin/sh: can't open /data/local/tmp/theme.tmp: No such file or directory"
         s['theme'].append(m[1])
         return ''
@@ -63,7 +63,10 @@ def one(c):
     if m := re.search(r"CHAVE --es empresa ([a-z]+) --es dados '([^']+)'$", c):
         s['key'] = [m[1], oaep_open(base64.b64decode(m[2]))]
         return f'Broadcast completed: result=0, data="GUARDADA {s.get("key_answer", "ACEITA")}"'
-    if re.match(r'(rm -f /data/local/tmp/theme.tmp|am force-stop|am start|input keyevent HOME)', c):
+    if c == 'rm -f /data/local/tmp/theme.tmp':
+        s['pushed'] = False
+        return ''
+    if re.match(r'(am force-stop|am start|input keyevent HOME)', c):
         return ''
     s['unknown'].append(c)
     return 'sh: not found'
@@ -90,7 +93,7 @@ def run(a):
         return 'adb: unknown command'
     if a[2] == 'shell' and s.get('after', '') in a[3]:
         s.pop('after', None)
-    if a[2] == 'shell' and 'after' not in s and s.get('drops', '\0') in a[3]:
+    if a[2] in ('shell', 'push') and 'after' not in s and s.get('drops', '\0') in a[3]:
         # The connection falls once, before this command. "asleep" is how many times the TV then refuses to connect, "says" what adb answers
         # meanwhile, "other" the number of the device found at the address afterwards, "then_warns" a line that comes with every answer from then on, and "after" a command that must come first.
         del s['drops']
@@ -101,23 +104,33 @@ def run(a):
         return s['says']
     if a[1] != s.get('on'):
         return f"error: device '{a[1]}' not found"
+    if s.get('dies') and a[2] == 'shell' and 'adb_enabled 0' in a[3]:
+        # The TV goes off right after its first word, before obeying the rest.
+        s['on'], s['gone'] = None, 99
+        return one(a[3].split(';')[0])
     if a[2] == 'get-state':
+        s['reached'] = True
         return 'device'
     if a[2] == 'push' and s.get('push_fails'):
         return 'adb: failed to copy: No space left on device'
     if a[2] == 'push':
-        return '1 file pushed' if os.path.isfile(a[3]) and a[4] == '/data/local/tmp/theme.tmp' else 'error: no such file'
+        s['pushed'] = os.path.isfile(a[3]) and a[4] == '/data/local/tmp/theme.tmp'
+        return a[3] + ': 1 file pushed, 0 skipped.' if s['pushed'] else 'error: no such file'
     if a[2] == 'install':
         for option in a[3:-1]:
             if option != '-r' and not (option == '--force-queryable' and s['sdk'] >= 30):
                 return 'Error: Unknown option ' + option
-        if s.get('install_lost'):
+        if 'install_lost' in s:
             return s['install_lost']
         if s.get('install_answer') and s.get('install_fails', '') in a[-1]:
             return 'adb: failed to install: Failure [' + s['install_answer'] + ']'
         if not os.path.isfile(a[-1]):
             return 'error: no such file'
-        s['apps'].append(APPS[os.path.splitext(os.path.basename(a[-1]))[0]])
+        app = os.path.splitext(os.path.basename(a[-1]))[0]
+        if APPS[app] not in s['apps']:
+            s['apps'].append(APPS[app])
+        if s.get('install_unheard') == app:   # it is installed, but the answer is lost on the way
+            return ''
         return 'Performing Streamed Install\nSuccess'
     if a[2] == 'uninstall':
         if a[3] == s.get('stuck'):

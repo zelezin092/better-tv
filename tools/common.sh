@@ -6,7 +6,7 @@ LAUNCHER=com.gathin.tvhome; ASSISTANT=br.tv.agente; WEATHER=br.tv.clima
 BUTTONS=$LAUNCHER/$LAUNCHER.RemoteService
 HOMEKEY=$LAUNCHER/$LAUNCHER.HomeKeyService   # Fire TV only: brings the new screen when Amazon's appears
 OURS="^($LAUNCHER|$ASSISTANT|$WEATHER)/"
-fire=''; tv=''; program=''; voice=''
+fire=''; door=''; tv=''; program=''; voice=''
 shopt -u patsub_replacement 2>/dev/null   # bash 5.2 would read & as "what was found"
 
 # The language of the computer, or of --language (en, es, fr or pt). The translations are the ones of the Windows installer.
@@ -97,7 +97,10 @@ installed() {
     on_tv "pm path $1 || (pm path android > /dev/null && echo none)"
     case $said in package:*|*$'\n'package:*) there=yes;; none) there=no;; *) there=unknown;; esac
 }
-finish() { [ -n "$program" ] && adb kill-server >/dev/null; }
+finish() {
+    [ -n "$program" ] && adb kill-server >/dev/null
+    [ -n "$door" ] && warn 'Debugging may still be on. To turn it off: Developer options, on the TV.'
+}
 trap finish EXIT
 trap 'exit 130' INT TERM
 
@@ -250,12 +253,14 @@ connect_tv() {
         while [ "$answer" != 1 ] && [ "$answer" != 2 ]; do ask 'Type 1 or 2'; done
         if [ "$answer" = 1 ]; then connect_with_code; else connect_over_network; fi
     fi
+    door=1   # debugging is on: whoever stops from here on is reminded of it, until close_port says how it ended
     on_tv 'getprop ro.serialno'; serial=$(printf '%s' "$said" | tr -cd A-Za-z0-9)
     on_tv 'getprop ro.build.version.sdk'; sdk=$said
     case $sdk in ''|*[!0-9]*) stop_strange;; esac
     on_tv 'getprop ro.product.model'; model=$said
     on_tv 'getprop ro.build.version.release'
     before=$data/before-$serial.txt
+    arrived=$data/theme-$serial.txt   # only while the theme has not arrived whole on a TV where the launcher was new: the files that did arrive, one per line
     ok 'Connected: {0}, Android {1}' "$model" "$said"
     on_tv 'pm list features'; features=$said
     has "$features" feature: || stop_strange   # without the list, a phone would not be recognized
@@ -276,18 +281,22 @@ current_home() {
 }
 
 close_port() {
-    local i heard=''
+    local i reply heard=''
     title 'Close the door'
     say 'Debugging was only needed to install. While it is on, another device on your Wi-Fi could try to change the TV.'
-    if ! yes 'Turn debugging off now? (recommended)'; then warn 'It was left on. To turn it off: Developer options, on the TV.'; return; fi
+    if ! yes 'Turn debugging off now? (recommended)'; then warn 'It was left on. To turn it off: Developer options, on the TV.'; door=''; return; fi
     # The mark comes first: turning debugging off cuts the conversation. So there is no asking again, only a second try from the start.
     for i in 1 2; do
         try_tv true || break
         if has "$(adb -s "$tv" shell "echo $MARK; settings put global adb_wifi_enabled 0; settings put global adb_enabled 0")" $MARK; then heard=1; break; fi
     done
-    if [ -z "$heard" ]; then warn 'The TV did not answer.'; warn 'It was left on. To turn it off: Developer options, on the TV.'; return; fi
+    door=''
+    if [ -z "$heard" ]; then warn 'The TV did not answer.'; warn 'It was not possible to confirm that debugging is off. Look on the TV, in Developer options.'; return; fi
     sleep 3
     adb disconnect "$tv" >/dev/null
-    if has "$(adb connect "$tv")" 'connected to'; then warn 'The TV still answers. Turn debugging off on the TV, in Developer options, and restart it.'
-    else ok 'Debugging is off.'; fi
+    # Only a refusal proves it: the TV is there and the door is closed. Silence may be a TV that went off before obeying.
+    reply=$(adb connect "$tv")
+    if has "$reply" 'connected to'; then warn 'The TV still answers. Turn debugging off on the TV, in Developer options, and restart it.'
+    elif has "$reply" refused; then ok 'Debugging is off.'
+    else warn 'It was not possible to confirm that debugging is off. Look on the TV, in Developer options.'; fi
 }

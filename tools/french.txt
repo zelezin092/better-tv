@@ -178,6 +178,12 @@ Désactiver le débogage maintenant ? (recommandé)
 It was left on. To turn it off: Developer options, on the TV.
 Il est resté activé. Pour le désactiver : Options pour les développeurs, sur la TV.
 
+It was not possible to confirm that debugging is off. Look on the TV, in Developer options.
+Impossible de confirmer que le débogage est désactivé. Vérifiez sur la TV, dans Options pour les développeurs.
+
+Debugging may still be on. To turn it off: Developer options, on the TV.
+Le débogage est peut-être encore activé. Pour le désactiver : Options pour les développeurs, sur la TV.
+
 The TV still answers. Turn debugging off on the TV, in Developer options, and restart it.
 La TV répond encore. Désactivez le débogage sur la TV, dans Options pour les développeurs, puis redémarrez-la.
 
@@ -219,6 +225,12 @@ La TV a refusé l'application {0}. Montrez cette ligne à la personne qui vous a
 
 The wallpapers could not be copied. Everything else works.
 Les fonds d'écran n'ont pas pu être copiés. Tout le reste fonctionne.
+
+Open INSTALL again later: it sends what is missing.
+Ouvrez de nouveau INSTALL plus tard : il envoie ce qui manque.
+
+The look of the home screen may not have arrived last time. Sending it now undoes what was changed in "Launcher settings". Send it?
+L'apparence de l'écran d'accueil n'est peut-être pas arrivée la dernière fois. L'envoyer maintenant annule ce qui a été changé dans « Paramètres du lanceur ». L'envoyer ?
 
 Wallpapers.
 Fonds d'écran.

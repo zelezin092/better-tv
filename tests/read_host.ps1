@@ -1,5 +1,5 @@
 # Runs one of the Windows installer's scripts, answering its questions from a file, one answer per line.
-param($Script, $Answers, $Adb, $Language, [switch]$KeyOnly, $Download)
+param($Script, $Answers, $Adb, $Language, [switch]$KeyOnly, $Download, [switch]$Dead)
 [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false
 $global:queue = [Collections.Queue]@(Get-Content -Encoding UTF8 $Answers)
 function global:Read-Host($Prompt, [switch]$AsSecureString) {
@@ -21,6 +21,18 @@ $global:held = $true
 function global:Move-Item {
     if ($global:held) { $global:held = $false; throw 'the file is in use' }
     Microsoft.PowerShell.Management\Move-Item @args
+}
+# A TV that went off: a connection to it gets neither a yes nor a refusal.
+if ($Dead) {
+    function global:New-Object {
+        if ($args[0] -ne 'Net.Sockets.TcpClient') { return Microsoft.PowerShell.Utility\New-Object @args }
+        $silent = [pscustomobject]@{}
+        $silent | Add-Member ScriptMethod Wait { $false }
+        $client = [pscustomobject]@{ Silent = $silent }
+        $client | Add-Member ScriptMethod ConnectAsync { $this.Silent }
+        $client | Add-Member ScriptMethod Close { }
+        $client
+    }
 }
 $options = @{ Adb = $Adb; Language = $Language }
 if ($KeyOnly) { $options.KeyOnly = $true }

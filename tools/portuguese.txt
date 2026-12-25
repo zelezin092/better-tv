@@ -178,6 +178,12 @@ Posso desligar a depuração agora? (recomendado)
 It was left on. To turn it off: Developer options, on the TV.
 Ficou ligada. Para desligar: Opções do desenvolvedor, na TV.
 
+It was not possible to confirm that debugging is off. Look on the TV, in Developer options.
+Não deu para confirmar que a depuração está desligada. Olhe na TV, em Opções do desenvolvedor.
+
+Debugging may still be on. To turn it off: Developer options, on the TV.
+A depuração pode ainda estar ligada. Para desligar: Opções do desenvolvedor, na TV.
+
 The TV still answers. Turn debugging off on the TV, in Developer options, and restart it.
 A porta ainda responde. Desligue a depuração na TV, em Opções do desenvolvedor, e reinicie a TV.
 
@@ -219,6 +225,12 @@ A TV recusou o app {0}. Mostre esta linha a quem for ajudar: {1}
 
 The wallpapers could not be copied. Everything else works.
 Os papéis de parede não entraram. O resto funciona.
+
+Open INSTALL again later: it sends what is missing.
+Abra o INSTALL de novo mais tarde: ele envia o que falta.
+
+The look of the home screen may not have arrived last time. Sending it now undoes what was changed in "Launcher settings". Send it?
+A aparência da tela inicial pode não ter chegado da última vez. Enviar agora desfaz o que foi mudado em "Configurações do launcher". Enviar?
 
 Wallpapers.
 Papéis de parede.
