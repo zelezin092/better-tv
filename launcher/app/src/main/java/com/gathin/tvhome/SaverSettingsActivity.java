@@ -179,7 +179,7 @@ public final class SaverSettingsActivity extends LauncherSettingsActivity {
         words.addView(face, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         weather = text(9, 0x99FFFFFF, R.font.outfit_regular);
         weather.setText(R.string.saver_weather_example);
-        words.addView(weather);
+        words.addView(weather, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));   // may be wider than the time
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.CENTER_VERTICAL | Gravity.LEFT);
         lp.leftMargin = dp(30);
