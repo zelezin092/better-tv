@@ -257,6 +257,15 @@ warum ist der Himmel blau?
 empfiehl mir eine Komödie
 wer hat gestern das Spiel gewonnen?
 Der Fernseher erinnert nicht von selbst: Es steht nur auf dem Startbildschirm.
+Bildschirmschoner: %1$s.
+Diese Szene kenne ich nicht. Die Liste steht in den Einstellungen des Startbildschirms unter Bildschirmschoner.
+Das Feuerwerk geht los.
+Ich öffne das Aquarium. OK füttert die Fische.
+Ich öffne das Schlangenspiel.
+OK, der Startbildschirm zeigt das nächste Hintergrundbild.
+Es gibt gerade kein anderes Hintergrundbild. Wähle eines in den Einstellungen des Startbildschirms.
+Der Startbildschirm war nicht erreichbar. Es wurde nichts geändert.
+Aktualisiere zuerst den Startbildschirm: Diese Version kann das noch nicht.
 [C]
 %1$s · jetzt
 %1$s · morgen
@@ -560,6 +569,15 @@ over|durch|geteilt durch|dividiert durch
 remind|erinnere mich daran *|erinner mich daran *|erinnere mich bitte daran *|bitte erinnere mich daran *|kannst du mich daran erinnern *|kannst du mich bitte daran erinnern *|könntest du mich daran erinnern *|lass mich nicht vergessen *
 doubt|morgen|abend|mittag|nacht|woche|wochentag| heute | früh | später | minute | minuten | stunde | stunden | viertelstunde | tag | tage | tagen | täglich | monat | monate | monaten | jahr | jahre | jahren | uhr | um | wenn | sobald | bevor | nachdem | nach | vor | bis | bald | gleich | jetzt | immer | jeden | jede | jedes | nächste | nächsten | nächster | nächstes | gestern | am | ob | wer | wen | wem | wessen | was | wie | wieviel | wo | wohin | woher | warum | wieso | welche | welcher | welches | welchen | welchem | wann | januar | februar | märz | april | mai | juni | juli | august | september | oktober | november | dezember | weihnachten | ostern | silvester | neujahr | geburtstag | geburtstags | feiertag | ferien | urlaub | feierabend | halbzeit | halbe | halben | halb | moment | weile | während | ende | frühstück | mittagessen | abendessen | zu hause | zuhause | in fünf | in zehn | in fünfzehn | in zwanzig | beim | dass | montag | dienstag | mittwoch | donnerstag | freitag | samstag | sonntag | montags | dienstags | mittwochs | donnerstags | freitags | samstags | sonntags | eins | zwei | zwo | drei | vier | fünf | sechs | sieben | acht | neun | zehn | elf | zwölf | erste | ersten | zweite | zweiten | dritte | dritten | vierte | vierten | fünfte | fünften | sechste | sechsten | siebte | siebten | achte | achten | neunte | neunten | zehnten | elften | zwölften | gegen | ab | sofort | nachher | danach | dann | demnächst | zwischendurch | anpfiff | abpfiff |zehn|zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig|hundert|tausend|dutzend|viertel|sekunde|pause|sonnenuntergang|sonnenaufgang
 reminder|erinnerung
+scene|stell den bildschirmschoner auf *|stelle den bildschirmschoner auf *|setz den bildschirmschoner auf *|setze den bildschirmschoner auf *|ändere den bildschirmschoner auf *|ändere den bildschirmschoner in *|ändere den bildschirmschoner zu *|wechsle den bildschirmschoner zu *|wechsel den bildschirmschoner zu *|nimm * als bildschirmschoner|mach * als bildschirmschoner|zeig * als bildschirmschoner|stell meinen bildschirmschoner auf *|stelle meinen bildschirmschoner auf *|ändere meinen bildschirmschoner auf *|ändere meinen bildschirmschoner in *|ändere meinen bildschirmschoner zu *|wechsle meinen bildschirmschoner zu *
+saver|bildschirmschoner *|* bildschirmschoner|zeig den bildschirmschoner *|zeige den bildschirmschoner *|aktiviere den bildschirmschoner *|nimm den bildschirmschoner *|ich will den bildschirmschoner *|ich möchte den bildschirmschoner *
+fireworks|zünde das feuerwerk|zünde ein feuerwerk|zünde feuerwerk|feuerwerk zünden|starte das feuerwerk|starte ein feuerwerk|feuerwerk starten|mach ein feuerwerk
+fish|füttere die fische|fütter die fische|fische füttern|die fische füttern|gib den fischen futter|gib den fischen etwas zu fressen
+snake|spiel snake|spiele snake|snake spielen|ich will snake spielen|lass uns snake spielen|schlangenspiel|spiel das schlangenspiel|starte das schlangenspiel|öffne das schlangenspiel|schlangenspiel starten|schlangenspiel spielen
+wallpaper|nächstes hintergrundbild|anderes hintergrundbild|hintergrundbild wechseln|hintergrundbild ändern|wechsle das hintergrundbild|wechsel das hintergrundbild|ändere das hintergrundbild|nächster hintergrund|hintergrund wechseln|zeig das nächste hintergrundbild|ändere mein hintergrundbild|wechsle mein hintergrundbild|zeig ein anderes hintergrundbild|zeige das nächste hintergrundbild|nimm ein anderes hintergrundbild
+surprise|überraschung|eine überraschung|zufällig|zufall
+named|Hintergrundbild|Sanftes Leuchten|Ganz schwarz|Sternenfeld|Polarlicht|Glühwürmchen|Schnee|Seifenblasen|Digitaler Regen|Feuerwerk|Aquarium|Recife|São Paulo|New York|Toronto|Paris|London|Tokio|Überrasch mich
+please|bitte|danke|jetzt|auf dem fernseher
 [N]
 Filterkaffee|Brot selber backen|Dehnen am Morgen|Vögel der Welt|Wochenmärkte|Gemüsegarten zu Hause|Jazz am Morgen|Klassische Zeichentrickfilme|Waldspaziergang 4K|Yoga für Anfänger|Pfannkuchen|Sonnenaufgang am Strand 4K|Akustikgitarre|Wissenswertes über Tiere|Fahrradtour durch die Stadt 4K
 Wie wird das gemacht|Einfaches Kuchenrezept|Zaubertricks erklärt|Experimente zu Hause|Führerstandsmitfahrt 4K|Einfaches Origami|Historische Städte|Korallenriff 4K|Schönste Fußballtore|Holzarbeiten|Seltene Musikinstrumente|Flugzeugstart Cockpit|Riesen-Domino|Süße Tierbabys|Landschaftsmalerei

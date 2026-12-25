@@ -16,7 +16,8 @@ import java.util.concurrent.TimeUnit;
  * Local change: where the voice agent sets the timers. Only {@link #call}, and only for the agent signed with this
  * launcher's own key. The answer always says what really happened: "state" is ok, off (RemoteService is not running),
  * disabled (switched off in the settings) or refused, with the milliseconds left in "kitchen" and "sleep". "now" switches the TV off and
- * "can" says whether that would work.
+ * "can" says whether that would work. "look" changes what the TV looks like (Looks), which needs neither the timers nor
+ * their service.
  */
 public final class TimerProvider extends ContentProvider {
     private static final String AGENT = "br.tv.agente";
@@ -35,13 +36,14 @@ public final class TimerProvider extends ContentProvider {
         }
         int minutes = extras == null ? 0 : extras.getInt("minutes");
         // The timers live on the main thread; one that could not be reached in time is withdrawn, not left to happen later.
-        FutureTask<Bundle> task = new FutureTask<>(() -> answer(method, arg, minutes));
+        FutureTask<Bundle> task = new FutureTask<>(() -> method.equals(Looks.METHOD)
+                ? Looks.answer(getContext(), arg, extras == null ? null : extras.getString(Looks.SCENE)) : answer(method, arg, minutes));
         new Handler(Looper.getMainLooper()).post(task);
         try {
             return task.get(2, TimeUnit.SECONDS);
         } catch (Exception late) {
             task.cancel(false);
-            return state("refused");
+            return state(method.equals(Looks.METHOD) ? Looks.LATE : "refused");
         }
     }
 
@@ -72,7 +74,7 @@ public final class TimerProvider extends ContentProvider {
         return b;
     }
 
-    private static Bundle state(String state) {
+    static Bundle state(String state) {
         Bundle b = new Bundle();
         b.putString("state", state);
         return b;

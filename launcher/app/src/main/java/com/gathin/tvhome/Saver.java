@@ -87,6 +87,12 @@ final class Saver {
 
     static Scene themes(Config c) { return c.clockWallpaper ? Scene.WALLPAPER : c.clockGlow ? Scene.GLOW : Scene.BLACK; }
 
+    /** The owner's pick, on the settings page or by voice; null is another one each time. Home reads it again on its way back. */
+    static void keep(SharedPreferences choices, Scene scene) {
+        choices.edit().putString(SCENE, scene == null ? SURPRISE : scene.name())
+                .putLong(Config.LIVE_REVISION_KEY, choices.getLong(Config.LIVE_REVISION_KEY, 0) + 1).apply();
+    }
+
     static Scene named(String name, Scene otherwise) {
         for (Scene s : Scene.values()) if (s.name().equals(name)) return s;
         return otherwise;

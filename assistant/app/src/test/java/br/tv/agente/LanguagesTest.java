@@ -122,6 +122,12 @@ public class LanguagesTest {
             case "youtube": return "buscar_no_youtube";
             case "settings": return "abrir_configuracoes";
             case "open": return "nf";
+            case "scene": return Look.TOOL + " {acao=";
+            case "saver": return Look.TOOL + " {acao=";
+            case "fireworks": return Look.TOOL + " {acao=" + Look.FIREWORKS;
+            case "fish": return Look.TOOL + " {acao=" + Look.FISH;
+            case "snake": return Look.TOOL + " {acao=" + Look.SNAKE;
+            case "wallpaper": return Look.TOOL + " {acao=" + Look.WALLPAPER;
             default: throw new AssertionError(job);
         }
     }
@@ -158,7 +164,7 @@ public class LanguagesTest {
                 for (int i = 1; i < all.length; i++) {
                     if (!all[i].contains("*")) continue;
                     Shortcuts.Command c = Shortcuts.of(all[i].replace("*", "Netflix"), APPS);
-                    String got = c.input.getOrDefault("busca", c.input.getOrDefault("tema", c.input.get("texto")));
+                    String got = c.input.getOrDefault("busca", c.input.getOrDefault("tema", c.input.getOrDefault("cena", c.input.get("texto"))));
                     assertEquals(l[0] + " " + all[i], "netflix", got.toLowerCase(Locale.ROOT));
                 }
             }

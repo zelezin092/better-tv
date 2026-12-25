@@ -257,6 +257,15 @@ perché il cielo è blu?
 consigliami una commedia
 chi ha vinto la partita di ieri?
 La TV non ti avviserà: resta solo scritto nella schermata Home.
+Salvaschermo: %1$s.
+Non conosco questa scena. L'elenco è nelle impostazioni della schermata Home, sotto Salvaschermo.
+Lancio i fuochi d'artificio.
+Apro l'acquario. OK dà da mangiare ai pesci.
+Apro il gioco del serpente.
+Va bene, la schermata Home mostrerà il prossimo sfondo.
+Non c'è un altro sfondo da mostrare adesso. Scegline uno nelle impostazioni della schermata Home.
+Non sono riuscito a contattare la schermata Home. Non è cambiato nulla.
+Prima aggiorna la schermata Home: questa versione non lo fa ancora.
 [C]
 %1$s · adesso
 %1$s · domani
@@ -559,6 +568,15 @@ over|diviso|diviso per
 remind|per favore ricordami di *|mi ricordi di *|puoi ricordarmi di *|mi puoi ricordare di *|potresti ricordarmi di *|mi potresti ricordare di *|non farmi dimenticare di *|non lasciarmi dimenticare di *|fammi ricordare di *|ricordami che devo *
 doubt| domani | oggi | stasera | stamattina | stanotte | sera | mattina | mattino | pomeriggio | mezzogiorno | mezzanotte | notte | minuto | minuti | ora | ore | un'ora | mezz'ora | giorno | giorni | settimana | settimane | mese | mesi | anno | anni | dopo | prima | quando | appena | mentre | presto | tardi | adesso | sempre | ogni | tra | fra | entro | fino | alle | all'una | prossimo | prossima | se | chi | cosa | che | quale | qual | quali | quanto | quanta | quanti | quante | come | dove | perché | lunedì | martedì | mercoledì | giovedì | venerdì | sabato | domenica | gennaio | febbraio | marzo | aprile | maggio | giugno | luglio | agosto | settembre | ottobre | novembre | dicembre | natale | pasqua | capodanno | ferragosto | compleanno | vacanze | festa | mezza | mezzo | momento | attimo | poco | durante | fine | colazione | pranzo | cena | intervallo | uno | due | tre | quattro | cinque | sei | sette | otto | nove | dieci | undici | dodici | tredici | quattordici | quindici | sedici | diciassette | diciotto | diciannove | cento | mille | mila | dozzina | decina | primo | secondo | secondi | terzo | quarto | verso | per l'una | l'una | dopodomani | ieri | weekend | subito | breve | pausa | alba | tramonto | mezzora | calcio d'inizio | vent| trent| quarant| cinquant| sessant| settant| ottant| novant
 reminder| promemoria 
+scene|cambia il salvaschermo in *|cambia lo screensaver in *|imposta il salvaschermo su *|imposta lo screensaver su *|metti * come salvaschermo|metti * come screensaver|usa * come salvaschermo|usa * come screensaver|imposta * come salvaschermo|imposta * come screensaver|cambia il mio salvaschermo in *|cambia il mio screensaver in *|imposta il mio salvaschermo su *|imposta il mio screensaver su *
+saver|salvaschermo *|screensaver *|metti il salvaschermo *|metti lo screensaver *|attiva il salvaschermo *|attiva lo screensaver *|mostra il salvaschermo *|mostra lo screensaver *|usa il salvaschermo *|usa lo screensaver *|voglio il salvaschermo *|voglio lo screensaver *
+fireworks|lancia i fuochi d'artificio|lancia dei fuochi d'artificio|lancia fuochi d'artificio|lanciare i fuochi d'artificio|fai partire i fuochi d'artificio|accendi i fuochi d'artificio|spara i fuochi d'artificio|fai i fuochi d'artificio
+fish|dai da mangiare ai pesci|dare da mangiare ai pesci|dai da mangiare ai pesciolini|nutri i pesci|dai il cibo ai pesci
+snake|gioca a snake|giocare a snake|giochiamo a snake|voglio giocare a snake|gioca al serpente|giochiamo al serpente|gioco del serpente|apri il gioco del serpente|avvia il gioco del serpente
+wallpaper|prossimo sfondo|sfondo successivo|altro sfondo|un altro sfondo|cambia sfondo|cambia lo sfondo|cambiare sfondo|cambiare lo sfondo|passa al prossimo sfondo|metti il prossimo sfondo|cambia il mio sfondo|metti un altro sfondo|mostra un altro sfondo|mostra il prossimo sfondo
+surprise|sorpresa|a sorpresa|una sorpresa|casuale|a caso
+named|Sfondo|Bagliore tenue|Tutto nero|Cielo stellato|Aurora boreale|Lucciole|Neve|Bolle|Pioggia digitale|Fuochi d'artificio|Acquario|Recife|San Paolo|New York|Toronto|Parigi|Londra|Tokyo|Sorprendimi
+please|per favore|per piacere|per cortesia|grazie|adesso|ora|subito|sulla tv
 [N]
 Caffè con la moka|Pane fatto in casa|Stretching del mattino|Uccelli del mondo|Mercati di strada|Orto in casa|Jazz del mattino|Cartoni animati classici|Passeggiata nel bosco 4K|Yoga facile|Focaccia|Alba in spiaggia 4K|Chitarra acustica|Curiosità sugli animali|Giro in bici in città 4K
 Come è fatto|Ricetta torta semplice|Trucchi di magia spiegati|Scienza in casa|Viaggio in treno cabina 4K|Origami facili|Città storiche|Barriera corallina 4K|I gol più belli|Progetti di falegnameria|Strumenti musicali rari|Decollo aereo cabina|Domino gigante|Cuccioli teneri|Pittura di paesaggi

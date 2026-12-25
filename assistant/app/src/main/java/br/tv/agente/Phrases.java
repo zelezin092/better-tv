@@ -14,7 +14,9 @@ import java.util.regex.Pattern;
  * The lines of PIECES are not jobs: most are pieces to look for in a sentence, where a space at the start or the end counts;
  * "sum" is what can be around a sum, and the four after it the words between its numbers, all for {@link Quick};
  * "remind" is other ways of asking for a note, taken only when nothing of "doubt", a time or a question, is in the sentence;
- * "reminder" is that noun, only for {@link #reminded}: in "mine" it would keep "the best reminder app" from being searched.
+ * "reminder" is that noun, only for {@link #reminded}: in "mine" it would keep "the best reminder app" from being searched;
+ * the last three are for {@link Look}: "surprise" is other ways of asking for the screensaver that is another one each time,
+ * "named" the launcher's names for the others, and "please" what is said before or after a request and is no part of it.
  */
 final class Phrases {
     private static final class Form {
@@ -39,7 +41,7 @@ final class Phrases {
         }
     }
 
-    static final List<String> PIECES = List.of("fresh", "known", "later", "mine", "sum", "plus", "minus", "times", "over", "remind", "doubt", "reminder");
+    static final List<String> PIECES = List.of("fresh", "known", "later", "mine", "sum", "plus", "minus", "times", "over", "remind", "doubt", "reminder", "surprise", "named", "please");
     /** A digit of any script: most likely an hour or a day, which is for the AI. */
     static final Pattern DIGIT = Pattern.compile("\\p{N}");
     /** "Recuérdeme Javier Bardem": a name with the ending of a verb. */
@@ -90,10 +92,10 @@ final class Phrases {
 
     /** What the sentence asks for, or null when it is for Gemini. */
     static Shortcuts.Command of(String question, String apps) {
-        String s = plain(question);
+        String s = plain(question), polite = Look.polite(s);
         for (Form f : forms()) {
             if (PIECES.contains(f.job) || f.job.equals("yes")) continue;
-            Matcher m = f.pattern.matcher(s);
+            Matcher m = f.pattern.matcher(Look.JOBS.contains(f.job) ? polite : s);
             if (!m.matches() || f.that && WHAT.matcher(question).find()) continue;
             // "Remind me to take out the cake in 10 minutes" is for a timer, and a note never warns.
             if (f.job.equals("note") && later(question)) return null;
@@ -215,6 +217,11 @@ final class Phrases {
             case "youtube": return new Shortcuts.Command("buscar_no_youtube", "busca", own, L.t("Procurando no YouTube."));
             case "settings": return new Shortcuts.Command("abrir_configuracoes", "tela", "tv", L.t("Abrindo as configurações."));
             case "open": return Shortcuts.app(part, apps);
+            case "scene": case "saver": return Look.scene(Look.polite(plain(question)), part);
+            case "fireworks": return Look.command(Look.FIREWORKS, Look.polite(plain(question)), apps);
+            case "fish": return Look.command(Look.FISH, Look.polite(plain(question)), apps);
+            case "snake": return Look.command(Look.SNAKE, Look.polite(plain(question)), apps);
+            case "wallpaper": return Look.command(Look.WALLPAPER, Look.polite(plain(question)), apps);
             default: return null;
         }
     }

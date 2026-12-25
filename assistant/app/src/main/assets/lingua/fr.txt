@@ -237,3 +237,12 @@ pourquoi le ciel est bleu ?
 conseille-moi une comédie
 qui a gagné le match hier ?
 La TV ne vous préviendra pas : c'est seulement écrit sur l'écran d'accueil.
+Écran de veille : %1$s.
+Je ne connais pas cette scène. La liste est dans les paramètres de l'écran d'accueil, sous Écran de veille.
+Je lance le feu d'artifice.
+J'ouvre l'aquarium. OK nourrit les poissons.
+J'ouvre le jeu du serpent.
+D'accord, l'écran d'accueil affichera le fond d'écran suivant.
+Il n'y a pas d'autre fond d'écran à afficher pour l'instant. Choisissez-en un dans les paramètres de l'écran d'accueil.
+Impossible de joindre l'écran d'accueil. Rien n'a été changé.
+Mettez d'abord à jour l'écran d'accueil : cette version ne sait pas encore le faire.

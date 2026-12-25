@@ -20,10 +20,15 @@ final class TvTools implements Skills.Tools {
     private static final String YOUTUBE = "com.google.android.youtube.tv", FIRE_YOUTUBE = "com.amazon.firetv.youtube";
     private final Activity activity;
     private final Runnable leaving, searching;
+    private final java.util.function.BooleanSupplier wanted;
 
-    /** leaving runs just before another screen opens on purpose, so the answer is still spoken; searching, before a search. */
-    TvTools(Activity activity, Runnable leaving, Runnable searching) {
+    /**
+     * wanted: whether the request is still the last one, as the launcher may take its time and nothing may open over the next.
+     * leaving runs just before another screen opens on purpose, so the answer is still spoken; searching, before a search.
+     */
+    TvTools(Activity activity, java.util.function.BooleanSupplier wanted, Runnable leaving, Runnable searching) {
         this.activity = activity;
+        this.wanted = wanted;
         this.leaving = leaving;
         this.searching = searching;
     }
@@ -123,6 +128,10 @@ final class TvTools implements Skills.Tools {
                 return Agenda.answer(activity, text(in, "quando"));
             case Countdown.TOOL:
                 return Countdown.run(activity, text(in, "acao"), String.valueOf(in.get("minutos")));
+            case Look.TOOL:
+                return Look.run(activity, text(in, "acao"), String.valueOf(in.get("cena")), screen -> onScreen(() -> activity.startIntentSender(
+                        screen.getIntentSender(), null, 0, 0, 0, android.os.Build.VERSION.SDK_INT < 34 ? null : android.app.ActivityOptions.makeBasic()
+                                .setPendingIntentBackgroundActivityStartMode(android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED).toBundle())));
             case Quick.TOOL:
                 return Quick.run(activity, text(in, "tipo"), String.valueOf(in.get("resposta")));
             case Notes.TOOL: {
@@ -175,13 +184,18 @@ final class TvTools implements Skills.Tools {
         return ((String) v).trim();
     }
 
-    private String open(Intent i) throws Exception {
+    private interface Start { void run() throws Exception; }
+
+    private String open(Intent i) throws Exception { return onScreen(() -> activity.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))); }
+
+    private String onScreen(Start start) throws Exception {
         Exception[] failed = new Exception[1];
         java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
         activity.runOnUiThread(() -> {
             try {
                 if (activity.isFinishing() || activity.isDestroyed()) throw new IllegalStateException("a pessoa fechou o agente");
-                activity.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                if (!wanted.getAsBoolean()) throw new IllegalStateException("a pessoa já pediu outra coisa");
+                start.run();
                 leaving.run();
             } catch (Exception e) {
                 failed[0] = e;

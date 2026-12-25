@@ -237,3 +237,12 @@ why is the sky blue?
 suggest a comedy movie
 who won the game yesterday?
 The TV will not alert you: it only stays written on the home screen.
+Screensaver: %1$s.
+I don't know that scene. The list is in the home screen settings, under Screensaver.
+Setting off fireworks.
+Opening the aquarium. OK feeds the fish.
+Opening the snake game.
+OK, the home screen will show the next wallpaper.
+There is no other wallpaper to show now. Choose one in the home screen settings.
+I couldn't reach the home screen. Nothing was changed.
+Update the home screen first: this version can't do that yet.

@@ -237,3 +237,12 @@ perché il cielo è blu?
 consigliami una commedia
 chi ha vinto la partita di ieri?
 La TV non ti avviserà: resta solo scritto nella schermata Home.
+Salvaschermo: %1$s.
+Non conosco questa scena. L'elenco è nelle impostazioni della schermata Home, sotto Salvaschermo.
+Lancio i fuochi d'artificio.
+Apro l'acquario. OK dà da mangiare ai pesci.
+Apro il gioco del serpente.
+Va bene, la schermata Home mostrerà il prossimo sfondo.
+Non c'è un altro sfondo da mostrare adesso. Scegline uno nelle impostazioni della schermata Home.
+Non sono riuscito a contattare la schermata Home. Non è cambiato nulla.
+Prima aggiorna la schermata Home: questa versione non lo fa ancora.

@@ -76,6 +76,7 @@ final class Shortcuts {
         if (more == null) more = Story.asked(question, s);
         if (more == null) more = Luck.asked(s);
         if (more == null) more = Quick.asked(question, s);
+        if (more == null) more = Look.asked(s, apps);
         if (more != null) return more;
         if (s.matches("(?:aumenta|aumente|aumentar|sobe|suba|subir)" + SOUND + "|mais alto|volume mais alto")) {
             return new Command("volume", "acao", "aumentar", "Volume aumentado.");

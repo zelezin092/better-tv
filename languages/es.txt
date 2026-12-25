@@ -257,6 +257,15 @@ quiz sobre cine
 recomiéndame una película de comedia
 ¿quién ganó el partido de ayer?
 La TV no te avisará: solo queda escrito en la pantalla de inicio.
+Protector de pantalla: %1$s.
+No conozco esa escena. La lista está en la configuración de la pantalla de inicio, en Protector de pantalla.
+Lanzando fuegos artificiales.
+Abriendo el acuario. OK da de comer a los peces.
+Abriendo el juego de la serpiente.
+Listo, la pantalla de inicio mostrará el siguiente fondo.
+No hay otro fondo para mostrar ahora. Elige uno en la configuración de la pantalla de inicio.
+No pude comunicarme con la pantalla de inicio. No se cambió nada.
+Primero actualiza la pantalla de inicio: esta versión todavía no hace eso.
 [C]
 %1$s · ahora
 %1$s · mañana
@@ -560,6 +569,15 @@ over|entre|dividido entre|dividido por
 remind|recuérdeme *|por favor recuérdame *|por favor recuérdeme *|puedes recordarme *|me puedes recordar *|podrías recordarme *|me podrías recordar *|puede recordarme *|no me dejes olvidar *
 doubt| mañana | hoy | noche | tarde | mediodía | medianoche | madrugada | minuto | minutos | hora | horas | día | días | semana | semanas | mes | meses | año | años | luego | después | antes | cuando | mientras | pronto | ahora | siempre | cada | todos | todas | hasta | próximo | próxima | al | si | quién | quiénes | que | cuál | cuáles | cuánto | cuánta | cuántos | cuántas | cómo | dónde | porque | por qué | a la una | a las | lunes | martes | miércoles | jueves | viernes | sábado | domingo | enero | febrero | marzo | abril | mayo | junio | julio | agosto | septiembre | octubre | noviembre | diciembre | navidad | nochebuena | nochevieja | reyes | pascua | semana santa | cumpleaños | vacaciones | feriado | en un rato | en un momento | rato | media | en cinco | en diez | en quince | en veinte | durante | final | fin | desayuno | almuerzo | cena | descanso | uno | dos | tres | cuatro | cinco | seis | siete | ocho | nueve | diez | once | doce | trece | catorce | quince | dieciséis | diecisiete | dieciocho | diecinueve | veinte | treinta | cuarenta | cincuenta | sesenta | setenta | ochenta | noventa | cien | ciento | mil | docena | medio | primero | segundo | segundos | tercero | ahorita | ahora mismo | enseguida | ratito | al rato | momentito | temprano | amanecer | anochecer | atardecer | ayer | sobre la una | para la una | a eso de | sobre las | para las | inmediatamente | pausa | dentro de | veinti
 reminder| recordatorio | recordatorios 
+scene|cambia el protector de pantalla a *|cambia el protector de pantalla al *|cambia el protector de pantalla por *|cambia el salvapantallas a *|cambia el salvapantallas al *|cambia el salvapantallas por *|pon el protector de pantalla de *|pon el protector de pantalla del *|pon el salvapantallas de *|pon el salvapantallas del *|usa * como protector de pantalla|usa * como salvapantallas|pon * como protector de pantalla|pon * como salvapantallas|pon * de protector de pantalla|pon * de salvapantallas|cambia mi protector de pantalla a *|cambia mi protector de pantalla al *|cambia mi protector de pantalla por *|cambia mi salvapantallas a *|cambia mi salvapantallas al *|cambia mi salvapantallas por *
+saver|protector de pantalla *|salvapantallas *|pon el protector de pantalla *|pon el salvapantallas *|activa el protector de pantalla *|activa el salvapantallas *|muestra el protector de pantalla *|muestra el salvapantallas *|usa el protector de pantalla *|usa el salvapantallas *|quiero el protector de pantalla *|quiero el salvapantallas *
+fireworks|lanza fuegos artificiales|lanza los fuegos artificiales|lanza unos fuegos artificiales|lanzar fuegos artificiales|tira fuegos artificiales|suelta fuegos artificiales|suelta los fuegos artificiales|enciende los fuegos artificiales
+fish|da de comer a los peces|dale de comer a los peces|dar de comer a los peces|alimenta a los peces|alimentar a los peces|alimenta los peces|dale comida a los peces
+snake|juega a la serpiente|jugar a la serpiente|juguemos a la serpiente|vamos a jugar a la serpiente|quiero jugar a la serpiente|juego de la serpiente|abre el juego de la serpiente|jugar snake|jugar al snake|quiero jugar al snake|jugar a la culebrita|juego de la culebrita
+wallpaper|siguiente fondo de pantalla|próximo fondo de pantalla|otro fondo de pantalla|cambia el fondo de pantalla|cambiar el fondo de pantalla|cambia de fondo de pantalla|siguiente fondo|cambia el fondo|pasa al siguiente fondo de pantalla|siguiente wallpaper|cambia mi fondo de pantalla|pon otro fondo de pantalla|muestra otro fondo de pantalla|pon el siguiente fondo de pantalla
+surprise|sorpresa|una sorpresa|aleatorio|al azar|cualquiera
+named|Fondo de pantalla|Brillo suave|Todo negro|Cielo estrellado|Aurora boreal|Luciérnagas|Nieve|Burbujas|Lluvia digital|Fuegos artificiales|Acuario|Recife|São Paulo|Nueva York|Toronto|París|Londres|Tokio|Sorpréndeme
+please|por favor|gracias|ahora|ahora mismo|en la tv|en la tele
 [N]
 Café filtrado|Pan casero|Estiramiento matinal|Aves del mundo|Mercados callejeros|Huerto en casa|Jazz de la mañana|Dibujos animados clásicos|Caminata por el bosque 4K|Yoga fácil|Arepas|Amanecer en la playa 4K|Guitarra acústica|Curiosidades de animales|Paseo en bicicleta por la ciudad 4K
 Cómo se hace|Receta de pastel sencillo|Trucos de magia explicados|Ciencia en casa|Viaje en tren cabina 4K|Origami fácil|Ciudades históricas|Arrecife de coral 4K|Los mejores goles|Proyectos de carpintería|Instrumentos musicales raros|Despegue de avión cabina|Dominó gigante|Crías de animales tiernas|Pintura de paisajes

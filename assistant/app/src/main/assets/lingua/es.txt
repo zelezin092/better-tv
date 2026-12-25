@@ -237,3 +237,12 @@ quiz sobre cine
 recomiéndame una película de comedia
 ¿quién ganó el partido de ayer?
 La TV no te avisará: solo queda escrito en la pantalla de inicio.
+Protector de pantalla: %1$s.
+No conozco esa escena. La lista está en la configuración de la pantalla de inicio, en Protector de pantalla.
+Lanzando fuegos artificiales.
+Abriendo el acuario. OK da de comer a los peces.
+Abriendo el juego de la serpiente.
+Listo, la pantalla de inicio mostrará el siguiente fondo.
+No hay otro fondo para mostrar ahora. Elige uno en la configuración de la pantalla de inicio.
+No pude comunicarme con la pantalla de inicio. No se cambió nada.
+Primero actualiza la pantalla de inicio: esta versión todavía no hace eso.

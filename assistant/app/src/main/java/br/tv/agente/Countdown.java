@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
 final class Countdown {
     static final String TOOL = "timer", WARN = "avisar", OFF = "desligar", LEFT = "consultar", CANCEL = "cancelar";
     static final int MOST = 180;
-    private static final String LAUNCHER = "content://com.gathin.tvhome.timers";
+    static final String LAUNCHER = "content://com.gathin.tvhome.timers";
 
     private static final Map<String, Integer> WORDS = Map.ofEntries(Map.entry("um", 1), Map.entry("uma", 1), Map.entry("dois", 2),
             Map.entry("duas", 2), Map.entry("tres", 3), Map.entry("quatro", 4), Map.entry("cinco", 5), Map.entry("seis", 6), Map.entry("sete", 7),

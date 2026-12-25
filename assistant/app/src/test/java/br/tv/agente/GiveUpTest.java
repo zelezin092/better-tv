@@ -82,6 +82,19 @@ public class GiveUpTest {
         assertEquals(1, ran.size());
     }
 
+    /** The scene was kept, or the launcher refused: that is what is told, and not that something failed. */
+    @Test(timeout = 60_000) public void theLookIsToldWhenTheNextTripFailsOrSaysNothing() throws Exception {
+        for (String told : new String[] {"Proteção de tela: Neve.", "Atualize a tela inicial primeiro: esta versão ainda não faz isso."}) {
+            for (String next : new String[] {"503 {}", reply("{\"text\":\"\"}"), "200 {\"candidates\":[]}"}) {
+                Gemini.forgetRests();
+                asked.set(0);
+                gemini(MODEL, n -> n == 1 ? use(Look.TOOL) : next);
+                assertEquals(told, new Gemini("chave", "http://127.0.0.1:" + server.getLocalPort(), "", MODEL, (name, in) -> told).ask("agora", "quero neve quando a TV descansar"));
+                server.close();
+            }
+        }
+    }
+
     @Test(timeout = 20_000) public void aNoteIsToldWhenTheModelThenSaysNothing() throws Exception {
         assertEquals("Certo, aviso em 10 minutos.", gemini(MODEL, n -> n == 1 ? use(Notes.TOOL) : reply("{\"text\":\"\"}")).ask("agora", "guarda isso"));
     }

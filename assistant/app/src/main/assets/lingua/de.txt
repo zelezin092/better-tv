@@ -237,3 +237,12 @@ warum ist der Himmel blau?
 empfiehl mir eine Komödie
 wer hat gestern das Spiel gewonnen?
 Der Fernseher erinnert nicht von selbst: Es steht nur auf dem Startbildschirm.
+Bildschirmschoner: %1$s.
+Diese Szene kenne ich nicht. Die Liste steht in den Einstellungen des Startbildschirms unter Bildschirmschoner.
+Das Feuerwerk geht los.
+Ich öffne das Aquarium. OK füttert die Fische.
+Ich öffne das Schlangenspiel.
+OK, der Startbildschirm zeigt das nächste Hintergrundbild.
+Es gibt gerade kein anderes Hintergrundbild. Wähle eines in den Einstellungen des Startbildschirms.
+Der Startbildschirm war nicht erreichbar. Es wurde nichts geändert.
+Aktualisiere zuerst den Startbildschirm: Diese Version kann das noch nicht.
