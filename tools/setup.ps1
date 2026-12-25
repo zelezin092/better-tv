@@ -4,9 +4,9 @@ param([switch]$KeyOnly, [string]$Adb, [string]$Language)
 
 function Save-Before {
     $file = Before-File
-    if (Test-Path $file) { return }   # the first copy is the one that counts
-    @{ homeScreen = Current-Home; assistant = Tv 'settings get secure assistant'; accessibility = Tv 'settings get secure enabled_accessibility_services'
-       screensaver = Tv 'settings get secure screensaver_components' } | ConvertTo-Json | Set-Content -Encoding UTF8 $file
+    if (Test-Path -LiteralPath $file) { return }   # the first copy is the one that counts
+    @{ homeScreen = Current-Home; assistant = Setting 'assistant'; accessibility = Setting 'enabled_accessibility_services'
+       screensaver = Setting 'screensaver_components' } | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath $file
 }
 
 function Install-Apps {
@@ -15,7 +15,12 @@ function Install-Apps {
     foreach ($a in $script:apps) {
         $extra = @(if ($a -eq 'assistant' -and $script:sdk -ge 30) { '--force-queryable' })   # without it the remote's buttons cannot see the app; the outer @() keeps it from being split into letters
         $r = Adb -s $script:tv install -r @extra (Join-Path $root "apks\$a.apk")
-        if ($r -match 'Success') { Ok $names[$a]; continue }
+        if ($r -match 'Success') {
+            Ok $names[$a]
+            # At once, and only on a new TV: if the assistant fails below, the next time the launcher is no longer new. On a TV that already has it, this would erase the person's settings.
+            if ($a -eq 'launcher' -and $script:isNew) { Send-Theme }
+            continue
+        }
         if ($r -match 'UPDATE_INCOMPATIBLE') { Stop-Here 'The TV already has another version of the {0} app, made by someone else. Run UNDO, then INSTALL.' (T $names[$a]) }
         if ($r -match 'VERIFICATION') { Stop-Here 'The TV''s protection stopped the {0} app. If the TV shows a message, answer it; then open INSTALL again.' (T $names[$a]) }
         if ($r -match 'INSUFFICIENT_STORAGE') { Stop-Here 'The TV is out of space. Uninstall an app you do not use and try again.' }
@@ -25,11 +30,11 @@ function Install-Apps {
 
 function Send-Theme {
     $uri = "content://$LAUNCHER.theme"
-    $files = @('config.json') + (Get-ChildItem (Join-Path $root 'theme\wallpapers') -File | ForEach-Object { "wallpapers/$($_.Name)" })
+    $files = @('config.json') + (Get-ChildItem -LiteralPath (Join-Path $root 'theme\wallpapers') -File | ForEach-Object { "wallpapers/$($_.Name)" })
     foreach ($f in $files) {
         Adb -s $script:tv push (Join-Path $root "theme\$f") /data/local/tmp/theme.tmp | Out-Null
-        $r = Tv "content write --uri $uri/$f < /data/local/tmp/theme.tmp; rm -f /data/local/tmp/theme.tmp"
-        if ($r -match 'Error|Exception') { Warn 'The wallpapers could not be copied. Everything else works.'; return }
+        $r = Try-Tv "content write --uri $uri/$f < /data/local/tmp/theme.tmp; rm -f /data/local/tmp/theme.tmp"
+        if ($null -eq $r -or $r -match 'Error|Exception|No such file') { Warn 'The wallpapers could not be copied. Everything else works.'; return }
     }
     Tv "am force-stop $LAUNCHER" | Out-Null
     Ok 'Wallpapers.'
@@ -49,7 +54,7 @@ function Enable-FireHome {
 }
 
 function Enable-Accessibility([string[]]$services) {
-    $list = Tv 'settings get secure enabled_accessibility_services'
+    $list = Setting 'enabled_accessibility_services'
     if ($list -eq 'null') { $list = '' }
     $list = (@($list -split ':') + $services | Where-Object { $_ } | Select-Object -Unique) -join ':'
     Tv "settings put secure enabled_accessibility_services '$list'; settings put secure accessibility_enabled 1" | Out-Null
@@ -73,7 +78,7 @@ function Enable-Buttons {
     Say 'key presses and notices which app opened. This stays on the TV: the launcher has no internet access.'
     if (-not (Yes 'Turn it on?')) { Warn 'Left off. You can turn it on later by opening INSTALL again.'; return }
     Enable-Accessibility $BUTTONS
-    if ((Tv 'settings get secure enabled_accessibility_services') -like "*$BUTTONS*") { Ok 'Buttons and timers.' }
+    if ((Setting 'enabled_accessibility_services') -like "*$BUTTONS*") { Ok 'Buttons and timers.' }
     else { Warn 'The TV did not allow it. Turn it on there: Settings > System > Accessibility > "Remote buttons".' }
 }
 
@@ -107,7 +112,7 @@ function Send-Key {
     Say '     The key shows as ***. It is encrypted here and not kept on the PC.'
     Write-Host "     $site"
     if (-not $Adb) { Start-Process $site }
-    $out = Tv "am broadcast -n $ASSISTANT/.SetupReceiver -a $ASSISTANT.PUBLICA"
+    $out = Try-Tv "am broadcast -n $ASSISTANT/.SetupReceiver -a $ASSISTANT.PUBLICA"
     if ($out -notmatch 'data="([A-Za-z0-9+/=]+):([A-Za-z0-9+/=]+)"') { Warn 'The assistant did not answer on the TV. Open CHANGE-KEY in a little while.'; return }
     $p = New-Object System.Security.Cryptography.RSAParameters
     $p.Modulus = [Convert]::FromBase64String($Matches[1]); $p.Exponent = [Convert]::FromBase64String($Matches[2])
@@ -123,7 +128,8 @@ function Send-Key {
             if ($good) { $box = [Convert]::ToBase64String($rsa.Encrypt([Text.Encoding]::UTF8.GetBytes($plain), $true)) }
         } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr); $plain = $null }
         if (-not $good) { Warn 'That does not look like the whole {0} key. Copy it again on the site.' (T $name); continue }
-        $out = Tv "am broadcast -n $ASSISTANT/.SetupReceiver -a $ASSISTANT.CHAVE --es empresa $id --es dados '$box'"
+        $out = Try-Tv "am broadcast -n $ASSISTANT/.SetupReceiver -a $ASSISTANT.CHAVE --es empresa $id --es dados '$box'"
+        if ($null -eq $out) { Warn 'The TV did not answer.'; Say '  Check that it is on, on the same Wi-Fi as the PC, with debugging on, and that the address is right.'; continue }
         if ($out -notmatch 'GUARDADA') { Warn 'The TV did not keep the key. If its assistant is an old one, open INSTALL to update it.'; continue }
         if ($out -match 'NAO_ACEITA') { Warn 'Kept, but {0} has not accepted it yet. If the key is new, wait a minute; if not, copy it again.' (T $name) }
         else { Ok 'The key is on the TV and accepted: {0}.' (T $name) }
@@ -142,7 +148,7 @@ function Enable-Voice {
     if (-not (Yes 'Change it?')) { Warn 'Google Assistant stays on the microphone button.'; return }
     Tv "cmd role add-role-holder --user 0 android.app.role.ASSISTANT $ASSISTANT" | Out-Null
     Start-Sleep -Seconds 1
-    if ((Tv 'settings get secure assistant') -like "$ASSISTANT/*") { $script:voice = $true; Ok 'Assistant on the microphone button. The first time, the TV asks to use the microphone: choose allow.' }
+    if ((Setting 'assistant') -like "$ASSISTANT/*") { $script:voice = $true; Ok 'Assistant on the microphone button. The first time, the TV asks to use the microphone: choose allow.' }
     else { Warn 'This TV did not allow the change. You can still open "Agente" from the list of apps.' }
 }
 
@@ -152,22 +158,21 @@ Run-Steps {
     else {
         Say 'This puts a new home screen, the weather and a voice assistant on your TV.'
         Say 'Nothing already on it is deleted, and UNDO puts it back as it was. Keep the TV on and the remote at hand.'
-        foreach ($a in 'weather', 'launcher', 'assistant') { if (-not (Test-Path (Join-Path $root "apks\$a.apk"))) { Stop-Here 'A file is missing from the "apks" folder. Download the project again and extract everything.' } }
+        foreach ($a in 'weather', 'launcher', 'assistant') { if (-not (Test-Path -LiteralPath (Join-Path $root "apks\$a.apk"))) { Stop-Here 'A file is missing from the "apks" folder. Download the project again and extract everything.' } }
     }
     Prepare-Adb $Adb
     Connect-Tv
     if ($script:sdk -lt 26) { Stop-Here 'This TV has an Android older than 8, and the apps do not work on it. Nothing was changed.' }
     if ($KeyOnly) {
-        if ((Tv "pm path $ASSISTANT") -notmatch 'package:') { Stop-Here 'The assistant is not on this TV yet. Open INSTALL.' }
+        if ((Installed $ASSISTANT) -ne 'yes') { Stop-Here 'The assistant is not on this TV yet. Open INSTALL.' }
         Send-Key; Close-Port; return
     }
     $script:apps = @('weather', 'launcher')
     if ($script:sdk -ge 28) { $script:apps += 'assistant' }
     else { Warn 'This Android is older than 9. The home screen and the weather will be installed; the assistant does not work on it.' }
     Save-Before
-    $isNew = (Tv "pm path $LAUNCHER") -notmatch 'package:'
+    $script:isNew = (Installed $LAUNCHER) -eq 'no'   # in doubt, not new: the theme would erase the person's settings
     Install-Apps
-    if ($isNew) { Send-Theme }   # on a TV that already has the launcher, it would erase the person's settings
     Title 'Turn everything on'
     if ($script:fire) { Enable-FireHome } else { Enable-Home; Enable-Buttons }
     if ($script:apps -contains 'assistant') { Enable-Voice; Send-Key }

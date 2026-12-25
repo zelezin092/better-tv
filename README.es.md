@@ -183,7 +183,7 @@ Mira [las otras empresas](#otras-empresas-de-ia).
 
 1. Escribe el número de la empresa. El instalador abre su sitio. Para Gemini es <https://aistudio.google.com/apikey>. Entra con tu cuenta.
 2. Haz clic en **Create API key** (crear clave de API) y copia la clave. **No añadas una tarjeta ni actives la facturación.**
-3. Vuelve a la ventana del instalador, haz clic derecho en ella para pegar y pulsa **Enter**.
+3. Vuelve a la ventana del instalador, haz clic derecho en ella para pegar (en Mac y Linux, pega como siempre) y pulsa **Enter**.
 
 ![Crear la clave en el sitio de Google y pegarla en la ventana del instalador](images/install/7-key.jpg)
 
@@ -220,8 +220,8 @@ Si algo falla a mitad de camino, abre `INSTALL` otra vez. Repetirlo no causa nin
 
 El instalador habla inglés, francés, portugués o español, según el idioma del ordenador. En Mac y Linux, los archivos terminan en `.sh`.
 
-**¿Versión nueva?** Descarga el proyecto otra vez y abre `INSTALL`. Los ajustes, las notas y la clave se quedan en la TV. La pantalla de inicio avisa
-cuando hay una versión nueva.
+**¿Versión nueva?** Descarga el proyecto otra vez, copia la subcarpeta `data` de la carpeta antigua a la nueva y abre `INSTALL`. Los ajustes, las
+notas y la clave se quedan en la TV. La pantalla de inicio avisa cuando hay una versión nueva.
 
 Guarda la carpeta del proyecto en el PC. La subcarpeta `data`, creada por el instalador, recuerda cómo estaba tu TV antes. No envíes esa subcarpeta a
 nadie.
@@ -229,6 +229,7 @@ nadie.
 ### Qué hace el instalador en la TV
 
 - Instala las apps: pantalla de inicio, tiempo y asistente. **No borra ni desactiva nada** de lo que ya está ahí.
+- Pone la nueva pantalla en el botón **Inicio**, si la TV lo permite. En un Fire TV, pregunta antes.
 - Pregunta antes de activar los botones del control, cambiar el asistente y desactivar la depuración.
 - Descarga en el PC un programa de Google (`platform-tools`), si lo permites. Queda solo en la carpeta del proyecto.
 
@@ -327,11 +328,11 @@ nombre del dispositivo, en **Mi Fire TV → Acerca de**.
 
 </details>
 
-<details><summary><b>«The TV did not answer» o «does not look like a TV»</b></summary>
+<details><summary><b>«La TV no respondió» o «no parece una TV»</b></summary>
 
-Quieren decir que la TV no respondió o que el dispositivo no parece una TV. Revisa el Wi-Fi, la dirección y que la depuración siga activada. Si nunca
-responde, puede que el dispositivo no acepte la instalación por la red: cierra la ventana, no se cambió nada. El instalador también rechaza los
-dispositivos que dicen tener teléfono, para no tocar nunca un teléfono por error. Algunas cajas caen en esa regla y no se pueden usar.
+Revisa el Wi-Fi, la dirección y que la depuración siga activada. Si nunca responde, puede que el dispositivo no acepte la instalación por la red:
+cierra la ventana, no se cambió nada. El instalador también rechaza los dispositivos que dicen tener teléfono, para no tocar nunca un teléfono por
+error. Algunas cajas caen en esa regla y no se pueden usar.
 
 </details>
 
@@ -392,10 +393,12 @@ apps no cambian.
   control y qué app se abrió. Eso se queda en la TV.
 - **Preguntas:** las que necesitan IA van a la empresa elegida, y cada una tiene sus reglas. En la cuota gratuita de Gemini, Google puede usar el contenido
   para mejorar sus productos, y puede haber personas que lo lean. No digas datos personales.
-- **Búsquedas del asistente:** las palabras de la búsqueda van a Google Noticias y a Bing.
+- **Búsquedas del asistente:** las palabras de la búsqueda van a Google Noticias y a Bing. En preguntas con «cerca de mí» o «mi ciudad», también va el nombre
+  de la ciudad.
 - **Voz:** el servicio de voz que viene con la TV convierte el habla en texto.
 - **Agenda:** se lee solo en la TV y nunca se envía a la IA. Viene desactivada.
-- **Notas:** se quedan en la TV y solo van a la empresa de IA si le haces a la IA una pregunta sobre ellas.
+- **Notas:** se quedan en la TV. Van a la empresa de IA si le haces a la IA una pregunta sobre ellas, o si dices un tiempo en la nota, como «en 10
+  minutos», porque entonces es la IA la que pone el temporizador.
 - **Tiempo y marea:** la ciudad elegida va a Open-Meteo.
 - **Feriados y moneda:** si activas esas líneas, las letras de tu país van a [Nager.Date](https://date.nager.at/) y las de su moneda a
   [AwesomeAPI](https://docs.awesomeapi.com.br/) o [Exchange Rate API](https://www.exchangerate-api.com). Los feriados de Brasil ya están en la app.

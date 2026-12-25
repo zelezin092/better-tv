@@ -1,5 +1,35 @@
 # Changes
 
+## 1.1.0 (December 2026: home screen 4.6.0, assistant 4.6.0, weather 1.6.0)
+
+**New**
+- Screensaver: with "Surprise me", another scene comes in by itself every 20 minutes. The time can be changed, or turned off.
+- Screensaver: "At night" shows only a dim clock on black, at the hours you choose. It starts turned off.
+- The New Year countdown also appears in the system screensaver. Not yet seen at the real hour on a TV.
+
+**Fixed**
+- Assistant: "remind me to take out the cake in 10 minutes" became a note that never warned, in every language but Portuguese. Now it sets a timer.
+  Without a key it is kept as a note, and the assistant says that the key is missing.
+- Assistant: notes and reminders no longer start a web search by themselves.
+- Assistant: weather and date questions no longer wait for a web search, and one news source that fails no longer cuts the others short.
+- Assistant: "Disney Plus" opens Disney+, and the microphone gives up when the speech service does not answer.
+- The New Year countdown could be late or missed on a TV left on for days.
+- Screensaver: city windows and a wallpaper that never changes move slowly, so they do not mark the screen.
+- Installer and `UNDO`: a connection that dropped at the wrong moment could erase the home screen's settings or damage the list of accessibility
+  helpers. Now both stop instead.
+- Installer: if the TV drops the connection while you create the key, the installer connects again. If it cannot, it says so. Before, it blamed the
+  assistant and could say debugging was off when it was still on.
+- Installer and `UNDO`: only an answer that certainly came from the TV is used. An error of the connection is never kept or written as a setting, and
+  they stop if another device answers at the TV's address.
+- `UNDO` no longer says everything is back when the TV stopped answering halfway, and it keeps the copy of how the TV was until all the apps are removed.
+- Installer: if the assistant could not be installed, opening `INSTALL` again left the home screen without the wallpapers.
+- Installer for Windows: a downloaded program without Google's signature was refused, but still opened once when closing. Now it never runs.
+- Installer: an interrupted download or extraction no longer leaves half of Google's program behind.
+- Installer for Windows: it works in a folder with `[` or `]` in its name.
+- Installer: when it cannot write in its own folder, it says so and stops before touching the TV.
+- Guide: when a note goes to the AI company, and that the city's name goes along in "near me" searches.
+- Guide: how to keep `UNDO`'s memory when you download a new version.
+
 ## 1.0.0 (December 2026: home screen 4.5.0, assistant 4.5.0, weather 1.6.0)
 
 **New**

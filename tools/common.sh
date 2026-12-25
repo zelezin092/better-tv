@@ -54,8 +54,40 @@ has() { case $1 in *"$2"*) return 0;; esac; return 1; }
 
 # Without /dev/null, adb would swallow the answers typed for the next questions.
 adb() { "$program" -P $port "$@" </dev/null 2>&1 | tr -d '\r'; }
-# One command on the TV.
-on_tv() { adb -s "$tv" shell "$1" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'; }
+# An answer only counts when the TV itself ends it with this mark. Anything else (an error of adb, silence, half an answer) is never used as if the TV had said it.
+MARK=better-tv-end
+said=''; serial=''
+# These leave the answer in $said, and never run inside $( ): from there, stop_here would not stop the installer.
+ask_tv() {
+    said=$(adb -s "$tv" shell "$1; echo $MARK")
+    if ! has "$said" $MARK; then said=''; return 1; fi
+    said=$(printf '%s\n' "${said//$MARK/}" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//; /^$/d')
+}
+# One command on the TV; it fails when the TV does not answer. The TV may drop the connection while the person is away, creating the key
+# for instance: then it connects again, once, if it is still the same TV.
+try_tv() {
+    local same
+    ask_tv "$1" && return 0
+    adb disconnect "$tv" >/dev/null; adb connect "$tv" >/dev/null
+    ask_tv 'getprop ro.serialno'
+    same=$(printf '%s' "$said" | tr -cd A-Za-z0-9); said=''
+    if [ -z "$same" ] || [ -z "$serial" ]; then return 1; fi
+    [ "$same" = "$serial" ] || stop_here 'Another device answered at the address of the TV, so this stopped. Open it again and type the address that the TV shows now.'
+    ask_tv "$1"
+}
+stop_lost() { stop_here 'The TV stopped answering halfway. Check that it is on and open this again: repeating it does no harm.'; }
+# The same, for when nothing may go on without the answer.
+on_tv() { try_tv "$1" || stop_lost; }
+# A setting of the TV. It may be empty, but it never has spaces: a sentence there is an error, not a value to keep or to write back.
+setting() {
+    on_tv "settings get secure $1"
+    case $said in *[[:space:]]*|*"'"*) stop_lost;; esac
+}
+# In $there: yes, no or, in any doubt, unknown. It is only "no" when the TV finds itself (android) and not the app.
+installed() {
+    on_tv "pm path $1 || (pm path android > /dev/null && echo none)"
+    case $said in package:*|*$'\n'package:*) there=yes;; none) there=no;; *) there=unknown;; esac
+}
 finish() { [ -n "$program" ] && adb kill-server >/dev/null; }
 trap finish EXIT
 trap 'exit 130' INT TERM
@@ -63,8 +95,9 @@ trap 'exit 130' INT TERM
 need() { command -v "$1" >/dev/null || stop_here 'This computer has no "{0}", which is needed here. Install it and open this again.' "$1"; }
 
 prepare_adb() {
-    mkdir -p "$data"
     local mine system zip
+    if ! mkdir -p "$data" 2>/dev/null || ! (: > "$data/platform-tools.zip") 2>/dev/null; then stop_here 'The installer cannot write in its own folder. Move the project folder to another place, such as Documents, and open this again. Nothing was changed.'; fi
+    rm -f "$data/platform-tools.zip"
     if [ -n "$BETTER_TV_ADB" ]; then program=$BETTER_TV_ADB   # the tests' own
     else
         # The system's own adb serves, when it is new enough to pair by code.
@@ -83,11 +116,14 @@ prepare_adb() {
         echo '  https://developer.android.com/studio/releases/platform-tools'
         yes 'Download it now?' || { program=''; stop_here 'It is not possible to go on without that program. Nothing was changed.'; }
         zip=$data/platform-tools.zip
-        if ! curl -fsSL --proto '=https' --proto-redir '=https' -o "$zip" "https://dl.google.com/android/repository/platform-tools-latest-$system.zip" || ! unzip -qo "$zip" -d "$data" || [ ! -x "$program" ]; then
-            program=''; rm -f "$zip"
+        # Extracted beside and moved only when whole: half a program would look ready the next time.
+        rm -rf "$data/new" "$data/platform-tools"
+        if ! curl -fsSL --proto '=https' --proto-redir '=https' -o "$zip" "https://dl.google.com/android/repository/platform-tools-latest-$system.zip" || ! (cd "$data" && unzip -qo platform-tools.zip -d new) ||
+            ! mv "$data/new/platform-tools" "$data/platform-tools" || [ ! -x "$program" ]; then
+            program=''; rm -rf "$zip" "$data/new"
             stop_here "The download failed. Check this PC's internet connection and open this again."
         fi
-        rm -f "$zip"
+        rm -rf "$zip" "$data/new"
         ok 'Downloaded.'
     fi
     # Network only: a phone plugged into USB is not touched and gets no prompt.
@@ -179,7 +215,7 @@ connect_over_network() {
 }
 
 connect_tv() {
-    local features
+    local features model
     title 'Let this PC reach the TV'
     say 'The PC and the TV must be on the same Wi-Fi. Names may differ a little from one TV to another.'
     yes 'Is the device an Amazon Fire TV?' && fire=1
@@ -205,11 +241,15 @@ connect_tv() {
         while [ "$answer" != 1 ] && [ "$answer" != 2 ]; do ask 'Type 1 or 2'; done
         if [ "$answer" = 1 ]; then connect_with_code; else connect_over_network; fi
     fi
-    sdk=$(on_tv 'getprop ro.build.version.sdk' | tr -cd 0-9); sdk=${sdk:-0}
-    serial=$(on_tv 'getprop ro.serialno' | tr -cd A-Za-z0-9)
+    on_tv 'getprop ro.serialno'; serial=$(printf '%s' "$said" | tr -cd A-Za-z0-9)
+    on_tv 'getprop ro.build.version.sdk'; sdk=$said
+    case $sdk in ''|*[!0-9]*) stop_lost;; esac
+    on_tv 'getprop ro.product.model'; model=$said
+    on_tv 'getprop ro.build.version.release'
     before=$data/before-$serial.txt
-    ok 'Connected: {0}, Android {1}' "$(on_tv 'getprop ro.product.model')" "$(on_tv 'getprop ro.build.version.release')"
-    features=$(on_tv 'pm list features')
+    ok 'Connected: {0}, Android {1}' "$model" "$said"
+    on_tv 'pm list features'; features=$said
+    has "$features" feature: || stop_lost   # without the list, a phone would not be recognized
     fire=''; has "$features" amazon.hardware.fire_tv && fire=1   # what the device says counts, not the answer
     if [ -z "$fire" ] && ! has "$features" android.software.leanback; then
         # Some boxes use plain Android. A phone gives itself away by its telephony.
@@ -220,14 +260,23 @@ connect_tv() {
     yes 'Is this your TV?' || stop_here 'Then the address belonged to another device. Nothing was changed.'
 }
 
-current_home() { on_tv 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME' | tail -1; }
-installed() { has "$(on_tv "pm path $1")" package:; }
+current_home() {
+    on_tv 'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME'
+    [ -n "$said" ] || stop_lost
+    said=$(printf '%s\n' "$said" | tail -1)
+}
 
 close_port() {
+    local i heard=''
     title 'Close the door'
     say 'Debugging was only needed to install. While it is on, another device on your Wi-Fi could try to change the TV.'
     if ! yes 'Turn debugging off now? (recommended)'; then warn 'It was left on. To turn it off: Developer options, on the TV.'; return; fi
-    on_tv 'settings put global adb_wifi_enabled 0; settings put global adb_enabled 0' >/dev/null
+    # The mark comes first: turning debugging off cuts the conversation. So there is no asking again, only a second try from the start.
+    for i in 1 2; do
+        try_tv true || break
+        if has "$(adb -s "$tv" shell "echo $MARK; settings put global adb_wifi_enabled 0; settings put global adb_enabled 0")" $MARK; then heard=1; break; fi
+    done
+    if [ -z "$heard" ]; then warn 'The TV did not answer.'; warn 'It was left on. To turn it off: Developer options, on the TV.'; return; fi
     sleep 3
     adb disconnect "$tv" >/dev/null
     if has "$(adb connect "$tv")" 'connected to'; then warn 'The TV still answers. Turn debugging off on the TV, in Developer options, and restart it.'

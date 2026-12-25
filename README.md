@@ -218,8 +218,8 @@ If something fails halfway, open `INSTALL` again. Repeating it does no harm.
 
 The installer speaks English, French, Portuguese or Spanish, following the language of the computer. On Mac and Linux, the files end in `.sh`.
 
-**New version?** Download the project again and open `INSTALL`. The settings, the notes and the key stay on the TV. The home screen tells you when
-there is a new version.
+**New version?** Download the project again, copy the `data` subfolder from the old folder into the new one, and open `INSTALL`. The settings, the
+notes and the key stay on the TV. The home screen tells you when there is a new version.
 
 Keep the project folder on the PC. The `data` subfolder, created by the installer, remembers how your TV was before. Do not send that
 subfolder to anyone.
@@ -227,6 +227,7 @@ subfolder to anyone.
 ### What the installer does on the TV
 
 - Installs the apps: home screen, weather and assistant. It **does not delete or disable anything** that is already there.
+- Sets the **Home** button to open the new home screen, if the TV allows it. On a Fire TV, it asks first.
 - Asks before turning on the remote buttons, changing the assistant and turning debugging off.
 - Downloads a Google program (`platform-tools`) to the PC, if you allow it. It stays in the project folder only.
 
@@ -388,10 +389,11 @@ and assistant. Your other apps do not change.
   presses and which app opened. This stays on the TV.
 - **Questions:** the ones that need AI go to the chosen company, and each has its own rules. On Gemini's free quota, Google may use the content to improve its products, and people may read
   it. Do not say personal information.
-- **The assistant's searches:** the search words go to Google News and Bing.
+- **The assistant's searches:** the search words go to Google News and Bing. In questions with "near me" or "my city", the city's name goes too.
 - **Voice:** speech is turned into text by the speech service that comes with the TV.
 - **Calendar:** read only on the TV and never sent to the AI. It comes turned off.
-- **Notes:** they stay on the TV and only go to the AI company if you ask the AI a question about them.
+- **Notes:** they stay on the TV. They go to the AI company if you ask the AI a question about them, or if you say a time in the note, such as "in 10
+  minutes", because then the AI sets the timer.
 - **Weather and tide:** the chosen city goes to Open-Meteo.
 - **Holidays and money:** if you turn those lines on, the letters of your country go to [Nager.Date](https://date.nager.at/) and the ones of its money to
   [AwesomeAPI](https://docs.awesomeapi.com.br/) or [Exchange Rate API](https://www.exchangerate-api.com). Brazil's holidays are already in the app.
