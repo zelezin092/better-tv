@@ -173,7 +173,7 @@ connect_with_code() {
         read_address 'Type the "IP address & Port" shown there, colon included' port; pair=$address
         code=''
         while [ ${#code} -ne 6 ]; do ask 'Type the 6-digit code'; code=$(printf '%s' "$answer" | tr -cd 0-9); done
-        if has "$(adb pair "$pair" "$code")" 'Successfully paired'; then ok 'The TV accepted this PC.'; break; fi
+        if has "$(adb pair "$pair" "$code")" 'Successfully paired'; then ok 'The TV accepted this PC.'; door=1; break; fi   # as in connect_tv: debugging is on already
         warn 'That did not work. The code and the end of the address change every time.'
         say '  Check that the PC and the TV are on the same Wi-Fi, go back one screen on the TV, open the code again and type the new numbers.'
     done
@@ -208,6 +208,7 @@ connect_over_network() {
         read_address "Type the TV's IP address"; place=$address:5555
         reply=$(adb connect "$place")
         if has "$reply" 'connected to' || has "$reply" authenticate; then
+            door=1   # it answers: debugging is on already
             is_ready "$place" || say '  Look at the TV: tick "Always allow" and choose Allow or OK.'
             i=0
             while [ $i -lt 60 ]; do

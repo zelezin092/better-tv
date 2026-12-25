@@ -77,6 +77,7 @@ def run(a):
         return ''
     if a[0] == 'pair':
         good = a[1].endswith(':37123') and a[2] == '123456'
+        s['reached'] = s.get('reached') or good
         return f'Successfully paired to {a[1]} [guid=adb-X]' if good else 'Failed: Unable to start pairing client.'
     if a[0] == 'mdns':
         return 'List of discovered mdns services' + ('\nadb-X\t_adb-tls-connect._tcp\t127.0.0.1:43211' if s.get('mdns') else '')

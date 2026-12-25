@@ -35,8 +35,9 @@ install_apps() {
             *INSUFFICIENT_STORAGE*) stop_here 'The TV is out of space. Uninstall an app you do not use and try again.';;
             *)
                 # What adb says at the end of a line when the connection is gone, or nothing where the answer should be. A refusal by the TV itself comes as "Failure [...]".
-                last=$(printf '%s\n' "$reply" | sed 's/[[:space:]]*$//; /^$/d' | tail -1)
-                if ! has "$reply" 'Failure ['; then case $last in ''|Performing*Install|*.apk:) stop_lost;; esac; fi
+                # "Performing Streamed Install" says nothing, and may come after the error.
+                last=$(printf '%s\n' "$reply" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//; /^Performing .*Install$/d; /^$/d' | tail -1)
+                if ! has "$reply" 'Failure ['; then case $last in ''|*.apk:) stop_lost;; esac; fi
                 if ! has "$reply" 'Failure [' && printf '%s\n' "$reply" | grep -qE "(device '[^']*' not found|device offline|: closed)\.?[[:space:]]*\$"; then stop_lost; fi
                 stop_here 'The TV refused the {0} app. Show this line to whoever helps you: {1}' "$name" "$last";;
         esac
@@ -45,13 +46,16 @@ install_apps() {
 
 # config.json makes the launcher forget what the person chose in its settings; the pictures do not. So, on a launcher that is not new, it only goes if the person agrees.
 send_theme() {
-    local f name good i
+    local f name good i sent plain='' line
+    sent=$'\n'$(tr -d '\r' < "$arrived")$'\n'   # setup.ps1 may have written it
+    has "$sent" $'\nno config.json\n' && plain=1   # the person did not want it: the pictures are there, but none is shown until it is chosen
     for f in "$root/theme/config.json" "$root"/theme/wallpapers/*; do
         name=${f#"$root/theme/"}
-        grep -qxF "$name" "$arrived" && continue
-        good=''
+        has "$sent" $'\n'"$name"$'\n' && continue
+        [ "$name" = config.json ] && [ -n "$plain" ] && continue
+        good=''; line=$name
         if [ "$name" = config.json ] && [ -z "$is_new" ]; then
-            yes 'The look of the home screen may not have arrived last time. Sending it now undoes what was changed in "Launcher settings". Send it?' || good=1
+            yes 'The look of the home screen may not have arrived last time. Sending it now undoes what was changed in "Launcher settings". Send it?' || { good=1; plain=1; line='no config.json'; }
         fi
         for i in 1 2; do   # the connection may drop on the way: the file goes again, from the start
             [ -n "$good" ] && break
@@ -61,11 +65,11 @@ send_theme() {
             else try_tv true || break; fi
         done
         if [ -z "$good" ]; then warn 'The wallpapers could not be copied. Everything else works.'; say '  Open INSTALL again later: it sends what is missing.'; return; fi
-        printf '%s\n' "$name" >> "$arrived"
+        { printf '%s\n' "$line" >> "$arrived"; } 2>/dev/null   # not written down, it only goes again next time
     done
-    rm -f "$arrived"
+    rm -f "$arrived" 2>/dev/null
     if [ -n "$is_new" ]; then on_tv "am force-stop $LAUNCHER"; fi   # later it would turn its accessibility off
-    ok 'Wallpapers.'
+    if [ -n "$plain" ]; then ok 'Wallpapers copied. To see one, choose it in "Launcher settings".'; else ok 'Wallpapers.'; fi
 }
 
 enable_accessibility() {
@@ -230,7 +234,11 @@ if [ "$sdk" -ge 28 ]; then apps="$apps assistant"
 else warn 'This Android is older than 9. The home screen and the weather will be installed; the assistant does not work on it.'; fi
 save_before
 is_new=''; installed $LAUNCHER; [ $there = no ] && is_new=1   # in doubt, not new: the theme would erase the person's settings
-[ -n "$is_new" ] && : > "$arrived"
+if [ -n "$is_new" ]; then
+    # An old list would say that files are there which are not.
+    rm -f "$arrived" 2>/dev/null
+    if ! (: > "$arrived") 2>/dev/null; then stop_here 'The installer cannot write in its own folder. Move the project folder to another place, such as Documents, and open this again. Nothing was changed.'; fi
+fi
 install_apps
 title 'Turn everything on'
 if [ -n "$fire" ]; then enable_fire_home; else enable_home; enable_buttons; fi

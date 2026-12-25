@@ -235,6 +235,9 @@ A aparência da tela inicial pode não ter chegado da última vez. Enviar agora 
 Wallpapers.
 Papéis de parede.
 
+Wallpapers copied. To see one, choose it in "Launcher settings".
+Papéis de parede copiados. Para ver um deles, escolha em "Configurações do launcher".
+
 A Fire TV always opens Amazon's screen with the Home button. "Accessibility" can open the new screen right after it.
 O Fire TV sempre abre a tela da Amazon no botão Início. A "Acessibilidade" pode abrir a tela nova logo em seguida.
 

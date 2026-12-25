@@ -235,6 +235,9 @@ L'apparence de l'écran d'accueil n'est peut-être pas arrivée la dernière foi
 Wallpapers.
 Fonds d'écran.
 
+Wallpapers copied. To see one, choose it in "Launcher settings".
+Fonds d'écran copiés. Pour en voir un, choisissez-le dans « Paramètres du lanceur ».
+
 A Fire TV always opens Amazon's screen with the Home button. "Accessibility" can open the new screen right after it.
 Un Fire TV ouvre toujours l'écran d'Amazon avec le bouton Accueil. L'« Accessibilité » peut ouvrir le nouvel écran juste après.
 
