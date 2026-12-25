@@ -176,6 +176,12 @@
     <string name="panel_notes">Notes vocales</string>
     <string name="panel_notes_help">Ce que vous avez demandé à l\'agent de noter. Dites : \"note acheter du café\". Toute personne devant la TV les voit.</string>
     <string name="key_luck">Chaîne surprise</string>
+    <string name="saver_face">Style de l\'horloge</string>
+    <string name="saver_face_help">La façon de dessiner l\'heure.</string>
+    <string name="saver_face_classic">Classique</string>
+    <string name="saver_face_stacked">Superposé</string>
+    <string name="saver_face_analogue">À aiguilles</string>
+    <string name="saver_face_flip">À volets</string>
     <string name="language_label">Langue</string>
     <string name="language_help">Pour l\'accueil, la météo et l\'agent vocal. L\'agent écoute et parle aussi dans cette langue.</string>
     <string name="language_tv">Comme la TV</string>

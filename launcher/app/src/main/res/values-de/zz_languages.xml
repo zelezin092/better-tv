@@ -176,6 +176,12 @@
     <string name="panel_notes">Gesprochene Notizen</string>
     <string name="panel_notes_help">Was der Agent für dich notiert hat. Sag: \"notiere Kaffee kaufen\". Jeder vor dem Fernseher sieht sie.</string>
     <string name="key_luck">Überraschungskanal</string>
+    <string name="saver_face">Zifferblatt</string>
+    <string name="saver_face_help">Wie die Uhrzeit gezeichnet wird.</string>
+    <string name="saver_face_classic">Klassisch</string>
+    <string name="saver_face_stacked">Gestapelt</string>
+    <string name="saver_face_analogue">Analog</string>
+    <string name="saver_face_flip">Klappzahlen</string>
     <string name="language_label">Sprache</string>
     <string name="language_help">Für Startbildschirm, Wetter und Sprachagent. Der Agent hört und spricht dann auch in dieser Sprache.</string>
     <string name="language_tv">Wie der Fernseher</string>

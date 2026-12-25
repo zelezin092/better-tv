@@ -343,6 +343,12 @@
     <string name="panel_notes">Bilhetes falados</string>
     <string name="panel_notes_help">O que você pediu ao agente para anotar. Diga: \"anota comprar café\". Quem estiver na frente da TV vê.</string>
     <string name="key_luck">Canal da sorte</string>
+    <string name="saver_face">Estilo do relógio</string>
+    <string name="saver_face_help">O jeito de desenhar as horas.</string>
+    <string name="saver_face_classic">Clássico</string>
+    <string name="saver_face_stacked">Empilhado</string>
+    <string name="saver_face_analogue">De ponteiros</string>
+    <string name="saver_face_flip">De placas</string>
     <string name="language_label">Idioma</string>
     <string name="language_help">Vale para a tela inicial, o clima e o agente de voz. O agente também passa a ouvir e falar nesse idioma.</string>
     <string name="language_tv">O mesmo da TV</string>

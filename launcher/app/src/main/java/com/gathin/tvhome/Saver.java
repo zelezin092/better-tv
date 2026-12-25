@@ -9,7 +9,7 @@ import java.util.Random;
 final class Saver {
     static final String SCENE = "saver_scene", COLOUR = "saver_colour", SPEED = "saver_speed", LIGHT = "saver_light",
             CLOCK = "saver_clock", SIZE = "saver_clock_size", WEATHER = "saver_weather", IDLE = "saver_idle_minutes",
-            CHANGE = "saver_change_minutes", NIGHT = "saver_night";
+            CHANGE = "saver_change_minutes", NIGHT = "saver_night", FACE = "saver_clock_face";
     static final String SURPRISE = "SURPRISE";
     /** Minutes without a key on Home; 0 is never. */
     static final int[] MINUTES = {0, 1, 2, 3, 5, 10, 15, 30};
@@ -24,6 +24,9 @@ final class Saver {
     static final float[] SPEEDS = {.55f, 1, 1.7f}, SIZES = {.7f, 1, 1.3f};
     /** 0 is the scene's own colours. */
     static final int[] COLOURS = {0, 0xFFFFC27A, 0xFF4D8DFF, 0xFF35D6A0, 0xFFA06BFF, 0xFFFF5C93, 0xFFF6F1EA};
+
+    /** How the time is drawn; the first is the clock of the layout, the others are ClockFace's. Saved by their place. */
+    enum Face { CLASSIC, STACKED, ANALOGUE, FLIP }
 
     enum Scene {
         WALLPAPER(R.string.saver_wallpaper, false), GLOW(R.string.saver_glow, false), BLACK(R.string.saver_black, false),
@@ -62,6 +65,7 @@ final class Saver {
     final float speed, size;
     /** Minutes, as in CHANGES, and a place in NIGHTS. */
     final int change, night;
+    final Face face;
 
     /** themes: what the theme asks for, until the owner picks a scene. */
     Saver(SharedPreferences p, Scene themes) {
@@ -76,6 +80,7 @@ final class Saver {
         weather = p.getBoolean(WEATHER, true);
         change = Math.max(0, p.getInt(CHANGE, CHANGE_STARTS));
         night = within(p.getInt(NIGHT, 0), NIGHTS.length);
+        face = Face.values()[within(p.getInt(FACE, 0), Face.values().length)];
     }
 
     static Scene themes(Config c) { return c.clockWallpaper ? Scene.WALLPAPER : c.clockGlow ? Scene.GLOW : Scene.BLACK; }

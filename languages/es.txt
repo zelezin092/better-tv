@@ -478,6 +478,12 @@ La próxima marea alta o baja, en ciudades costeras. Es una estimación: no la u
 Notas por voz
 Lo que le pediste al agente que anotara. Di: \"anota comprar café\". Cualquiera frente a la TV las ve.
 Canal sorpresa
+Estilo del reloj
+Cómo se dibuja la hora.
+Clásico
+Apilado
+De agujas
+De láminas
 Idioma
 Para la pantalla de inicio, el clima y el agente de voz. El agente también escucha y habla en este idioma.
 El mismo de la TV

@@ -478,6 +478,12 @@ Kıyı kentlerinde bir sonraki yükselme ya da alçalma. Tahminidir: seyir için
 Sesli notlar
 Asistandan not etmesini istediklerin. Şöyle de: \"not al kahve al\". TV'nin önündeki herkes görür.
 Sürpriz kanal
+Saat görünümü
+Saatin nasıl çizildiği.
+Klasik
+Alt alta
+Akrepli
+Yapraklı
 Dil
 Ana ekran, hava durumu ve sesli asistan için. Asistan da bu dilde dinler ve konuşur.
 TV ile aynı

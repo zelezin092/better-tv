@@ -176,6 +176,12 @@
     <string name="panel_notes">Sesli notlar</string>
     <string name="panel_notes_help">Asistandan not etmesini istediklerin. Şöyle de: \"not al kahve al\". TV\'nin önündeki herkes görür.</string>
     <string name="key_luck">Sürpriz kanal</string>
+    <string name="saver_face">Saat görünümü</string>
+    <string name="saver_face_help">Saatin nasıl çizildiği.</string>
+    <string name="saver_face_classic">Klasik</string>
+    <string name="saver_face_stacked">Alt alta</string>
+    <string name="saver_face_analogue">Akrepli</string>
+    <string name="saver_face_flip">Yapraklı</string>
     <string name="language_label">Dil</string>
     <string name="language_help">Ana ekran, hava durumu ve sesli asistan için. Asistan da bu dilde dinler ve konuşur.</string>
     <string name="language_tv">TV ile aynı</string>

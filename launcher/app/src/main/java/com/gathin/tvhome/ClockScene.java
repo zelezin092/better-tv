@@ -236,6 +236,7 @@ final class ClockScene {
             weather.setVisibility(View.GONE);
             ((LinearLayout) content).addView(weather);
         }
+        if (saver.clock && saver.face != Saver.Face.CLASSIC) ClockFace.replace((LinearLayout) content, cfg.clockFormat, saver.face);
         shade = black(screen, -1);
         boolean dark = dark();
         dress(dark ? Saver.Scene.BLACK : saver.now(random), dark);

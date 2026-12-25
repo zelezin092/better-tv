@@ -478,6 +478,12 @@ Das nächste Hoch- oder Niedrigwasser, in Küstenstädten. Eine Schätzung: nich
 Gesprochene Notizen
 Was der Agent für dich notiert hat. Sag: \"notiere Kaffee kaufen\". Jeder vor dem Fernseher sieht sie.
 Überraschungskanal
+Zifferblatt
+Wie die Uhrzeit gezeichnet wird.
+Klassisch
+Gestapelt
+Analog
+Klappzahlen
 Sprache
 Für Startbildschirm, Wetter und Sprachagent. Der Agent hört und spricht dann auch in dieser Sprache.
 Wie der Fernseher

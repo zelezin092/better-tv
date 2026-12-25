@@ -478,6 +478,12 @@ La prossima alta o bassa marea, nelle città costiere. È una stima: non usarla 
 Note vocali
 Quello che hai chiesto all'agente di annotare. Di': \"annota comprare il caffè\". Le vede chiunque sia davanti alla TV.
 Canale a sorpresa
+Stile dell'orologio
+Come viene disegnata l'ora.
+Classico
+Impilato
+A lancette
+A palette
 Lingua
 Per la Home, il meteo e l'agente vocale. L'agente ascolta e parla anche in questa lingua.
 Come la TV

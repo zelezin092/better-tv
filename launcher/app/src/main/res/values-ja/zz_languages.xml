@@ -176,6 +176,12 @@
     <string name="panel_notes">音声メモ</string>
     <string name="panel_notes_help">アシスタントに頼んだメモです。\"コーヒーを買うとメモして\"と言ってください。テレビの前の人全員に見えます。</string>
     <string name="key_luck">ラッキーチャンネル</string>
+    <string name="saver_face">時計のデザイン</string>
+    <string name="saver_face_help">時刻の描き方です。</string>
+    <string name="saver_face_classic">クラシック</string>
+    <string name="saver_face_stacked">縦並び</string>
+    <string name="saver_face_analogue">アナログ</string>
+    <string name="saver_face_flip">パタパタ</string>
     <string name="language_label">言語</string>
     <string name="language_help">ホーム画面、天気、音声アシスタントの言語です。アシスタントもこの言語で聞いて話します。</string>
     <string name="language_tv">テレビと同じ</string>
