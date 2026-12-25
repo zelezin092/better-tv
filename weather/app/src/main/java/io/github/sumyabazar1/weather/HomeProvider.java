@@ -30,6 +30,8 @@ public final class HomeProvider extends ContentProvider {
     private Forecast.Sea sea;
     private Forecast.Report seaOf;
     private long fetchedAt;
+    /** The same moment on the clock that nobody sets, which only counts. */
+    private long fetchedReal;
     private long lastTry;
     private final Look look = new Look();
     private String placeKey = "";
@@ -61,6 +63,8 @@ public final class HomeProvider extends ContentProvider {
             try {
                 Forecast.Place p = finder.find();
                 if (p != null) keepFirst(place, p);
+            } catch (java.io.FileNotFoundException refused) {
+                // Android's name for any answer of 400 and up, "too many requests" too: insisting would make it worse.
             } catch (java.io.IOException noAnswer) {
                 failures = before + 1;
             } catch (org.json.JSONException | RuntimeException noCity) {
@@ -108,6 +112,11 @@ public final class HomeProvider extends ContentProvider {
     /** "2026-12-23T05:03" as "05:03". */
     static String hour(String iso) { return iso == null || iso.length() < 16 ? "" : iso.substring(11, 16); }
 
+    private long age(long now) { return age(now - fetchedAt, android.os.SystemClock.elapsedRealtime() - fetchedReal); }
+
+    /** How old the reading is: with the TV's clock put back it would look newer than it is. */
+    static long age(long byTheClock, long real) { return Math.max(byTheClock, real); }
+
     private void add(MatrixCursor out, Object... row) {
         out.addRow(withSky(row, report.code, report.day, report.sunrise, report.sunset, fetchedAt));
     }
@@ -139,19 +148,20 @@ public final class HomeProvider extends ContentProvider {
             sea = null;
             lastTry = 0;
         }
-        boolean stale = report == null || now - fetchedAt >= Forecast.REFRESH_MS || now < fetchedAt || report.over(now);
+        boolean stale = report == null || age(now) >= Forecast.REFRESH_MS || now < fetchedAt || report.over(now);
         if (stale && Math.abs(now - lastTry) >= 30_000) {
             lastTry = now;
             try {
                 report = Forecast.fetch(lat, lon, 1);
                 fetchedAt = System.currentTimeMillis();
+                fetchedReal = android.os.SystemClock.elapsedRealtime();
                 stale = false;
             } catch (Exception offline) {
                 // Keeps the last reading for up to three hours; asked again below.
             }
         }
         now = System.currentTimeMillis();
-        if (report != null && now - fetchedAt > STALE_LIMIT) report = null;
+        if (report != null && age(now) > STALE_LIMIT) report = null;
         // The launcher names the lines it wants; without that, the weather now and tomorrow.
         String asked = uri.getQueryParameter("itens"), items = "," + (asked == null ? "agora,amanha" : asked) + ",";
         MatrixCursor out = new MatrixCursor(COLUMNS);

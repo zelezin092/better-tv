@@ -637,7 +637,10 @@ public class LanguagesTest {
                 {"pt", "anota não me deixa esquecer de comprar pão"},
                 {"pt", "anota outro lembrete comprar pão"},
                 {"pt", "anota e me lembra de comprar pão"},
-                {"pt", "anota me avisa de comprar pão"}}) {
+                {"pt", "anota me avisa de comprar pão"},
+                {"pt", "anota pra eu não esquecer de comprar pão"},
+                {"pt", "anota pra mim lembrar de comprar pão"},
+                {"pt", "anota não me deixes esquecer de comprar pão"}}) {
             use(a[0]);
             all.add(a[0]);
             Shortcuts.Command c = Shortcuts.of(a[1], APPS, List.of(), true);

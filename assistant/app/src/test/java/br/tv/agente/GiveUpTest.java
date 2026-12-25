@@ -102,7 +102,7 @@ public class GiveUpTest {
                 {keep("comprar pão"), "Anotado: comprar pão."},
                 {keep("comprar pão") + "," + keep("pagar a luz"), "Anotado: comprar pão. Anotado: pagar a luz."},
                 {keep("comprar pão") + "," + keep("comprar pão"), "Anotado: comprar pão. Esse bilhete já está anotado."},
-                {keep("comprar pão") + "," + timer, "Anotado: comprar pão. Certo, aviso em 10 minutos."},
+                {keep("comprar pão") + "," + timer, "Certo, aviso em 10 minutos. Anotado: comprar pão."},
                 {timer + "," + keep("comprar pão"), "Certo, aviso em 10 minutos. Anotado: comprar pão."}};
         // The next trip fails, says nothing, or is cut short.
         for (String next : new String[] {"503 {}", reply("{\"text\":\"\"}"), "200 {\"candidates\":[]}"}) for (String[] k : kept) {

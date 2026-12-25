@@ -78,7 +78,7 @@ public class FirstCityTest {
     }
 
     @Test public void anAnswerWithoutACityIsGoodForTenMinutes() {
-        HomeProvider.Look.Finder[] answers = {() -> null, () -> { throw new IllegalStateException("not what was expected"); }};
+        HomeProvider.Look.Finder[] answers = {() -> null, () -> { throw new java.io.FileNotFoundException("too many requests"); }, () -> { throw new IllegalStateException("not what was expected"); }};
         for (HomeProvider.Look.Finder answer : answers) {
             looks = 0;
             now += 60 * MINUTE;

@@ -106,6 +106,14 @@ public class ForecastTest {
         for (int i = 10; i < 15; i++) assertEquals(null, notice[i]);
     }
 
+    /** The reading of 40 minutes ago, after the clock was put back an hour, is not a new one. */
+    @Test
+    public void aClockPutBackMakesNoReadingNew() {
+        assertEquals(40 * 60_000L, HomeProvider.age(-20 * 60_000L, 40 * 60_000L));
+        assertEquals(70 * 60_000L, HomeProvider.age(10 * 60_000L, 70 * 60_000L));
+        assertEquals("nor does one put forward", 95 * 60_000L, HomeProvider.age(95 * 60_000L, 35 * 60_000L));
+    }
+
     private static long at(String utc) { return java.time.Instant.parse(utc).toEpochMilli(); }
 
     @Test
