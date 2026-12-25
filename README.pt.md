@@ -245,7 +245,7 @@ As perguntas e os passos na TV são os mesmos. Só muda o jeito de abrir os arqu
 bash INSTALL.sh
 ```
 
-Para trocar a chave, use `bash CHANGE-KEY.sh`; para desfazer, `bash UNDO.sh`. Se você já tem o `adb` do Google, ele é usado. Se não, o instalador
+Para mandar fotos, use `bash PHOTOS.sh`. Para trocar a chave, use `bash CHANGE-KEY.sh`; para desfazer, `bash UNDO.sh`. Se você já tem o `adb` do Google, ele é usado. Se não, o instalador
 oferece baixar. Num computador Linux com processador ARM, instale antes o pacote `adb` do seu sistema.
 
 ## O que ele faz
@@ -424,6 +424,7 @@ Achou um problema de segurança? Veja [SECURITY.md](SECURITY.md).
   francês, português e espanhol.
 - A voz em cada língua depende das vozes que a TV tem.
 - O instalador para Mac e Linux passa nos mesmos ensaios que o do Windows, mas ainda não foi usado com uma TV de verdade.
+- As fotos de iPhone no formato HEIC ainda não foram testadas numa TV de verdade, e precisam do Android 9 ou mais novo. JPG e PNG servem em todas.
 - As janelas para as cidades são desenhos, não fotos, e mostram a hora da sua TV, não a da cidade.
 - Só aparecem os feriados do país inteiro, não os de um estado ou cidade. Alguns países, como a Índia, não estão na lista usada.
 - Em outros modelos, os botões do controle podem se comportar diferente.

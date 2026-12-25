@@ -244,7 +244,7 @@ The questions and the steps on the TV are the same. Only the way to open the fil
 bash INSTALL.sh
 ```
 
-To change the key, use `bash CHANGE-KEY.sh`; to undo, `bash UNDO.sh`. If you already have Google's `adb`, it is used. If not, the installer offers to
+To send photos, use `bash PHOTOS.sh`; to change the key, `bash CHANGE-KEY.sh`; to undo, `bash UNDO.sh`. If you already have Google's `adb`, it is used. If not, the installer offers to
 download it. On a Linux computer with an ARM processor, install your system's `adb` package first.
 
 ## What it does
@@ -422,6 +422,7 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
   Portuguese and Spanish.
 - The voice in each language depends on the voices the TV has.
 - The Mac and Linux installer passes the same rehearsals as the Windows one, but has not yet been used with a real TV.
+- iPhone photos in the HEIC format have not been tried on a real TV yet, and need Android 9 or newer. JPG and PNG work on all.
 - The city windows are drawings, not photos, and show your TV's time, not that city's.
 - Only holidays for the whole country are shown, not the ones of a state or city. A few countries, such as India, are not in the list used.
 - On other models, the remote's buttons may behave differently.

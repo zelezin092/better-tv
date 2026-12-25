@@ -255,7 +255,7 @@ Les questions et les étapes sur la TV sont les mêmes. Seule la façon d'ouvrir
 bash INSTALL.sh
 ```
 
-Pour changer la clé, utilisez `bash CHANGE-KEY.sh` ; pour annuler, `bash UNDO.sh`. Si vous avez déjà l'`adb` de Google, il est utilisé. Sinon,
+Pour envoyer des photos, utilisez `bash PHOTOS.sh`. Pour changer la clé, utilisez `bash CHANGE-KEY.sh` ; pour annuler, `bash UNDO.sh`. Si vous avez déjà l'`adb` de Google, il est utilisé. Sinon,
 l'installateur propose de le télécharger. Sur un ordinateur Linux à processeur ARM, installez d'abord le paquet `adb` de votre système.
 
 ## Fonctions
@@ -436,6 +436,7 @@ Vous avez trouvé un problème de sécurité ? Voir [SECURITY.md](SECURITY.md) (
   anglais, français, portugais et espagnol.
 - La voix dans chaque langue dépend des voix présentes sur la TV.
 - L'installateur pour Mac et Linux réussit les mêmes essais que celui de Windows, mais n'a pas encore servi avec une vraie TV.
+- Les photos d'iPhone au format HEIC n'ont pas encore été essayées sur une vraie TV, et demandent Android 9 ou plus récent. JPG et PNG conviennent à toutes.
 - Les fenêtres sur les villes sont des dessins, pas des photos, et montrent l'heure de votre TV, pas celle de la ville.
 - Seuls les jours fériés de tout le pays apparaissent, pas ceux d'une région ou d'une ville. Quelques pays, comme l'Inde, manquent dans la liste utilisée.
 - Sur d'autres modèles, les boutons de la télécommande peuvent se comporter autrement.
